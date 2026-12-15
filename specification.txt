@@ -1,0 +1,30 @@
+// Standard booking request (existing slot):
+{
+  id: 'r1',
+  slotId: 's9',          // Links to cb_slots
+  isCustom: false,
+  studentId: 'S1001',
+  studentName: 'Aisyah Rahman',
+  topic: 'Normalisation and ER diagram review',
+  status: 'Pending',     // 'Pending' | 'Approved' | 'Rejected' | 'Canceled'
+  rejectionReason: '',
+  createdAt: 1734250000000
+}
+
+// NEW: Custom slot request (when slotId is null):
+{
+  id: 'r6',
+  slotId: null,          // No pre-existing slot yet!
+  isCustom: true,        // Flag so lecturer.html knows it's a custom proposal
+  lecturerId: 'L2001',
+  lecturerName: 'Dr. Aminah Hassan',
+  subject: 'Data Structures',
+  date: '2026-12-20',
+  startTime: '14:00',
+  endTime: '15:00',
+  mode: 'Online',        // 'Online' | 'Face-to-Face'
+  topic: 'Need extra guidance on binary trees',
+  status: 'Pending',
+  rejectionReason: '',
+  createdAt: 1734260000000
+}

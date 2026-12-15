@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consultation Desk – Academic Consultation Portal</title>
+<style>
+:root{
+  --navy:#0f265c;
+  --navy-deep:#09183d;
+  --royal:#1d4ed8;
+  --gold:#f5b700;
+  --gold-hover:#ffca28;
+  --gold-soft:#fff7db;
+  --ice:#f4f7fc;
+  --white:#ffffff;
+  --ink:#102042;
+  --muted:#475569;
+  --line:#d8e2f3;
+  --red:#b91c1c;
+  --red-soft:#fee2e2;
+  --serif:Georgia, "Times New Roman", serif;
+  --sans:"Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --shadow:0 16px 40px rgba(15,38,92,.10);
+  --shadow-sm:0 4px 14px rgba(15,38,92,.06);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:radial-gradient(circle at 85% 20%, #e7effd 0%, var(--ice) 52%, #eef3fb 100%);
+  color:var(--ink);
+  font:15px/1.6 var(--sans);
+}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* Top Editorial Header */
+header{
+  background:linear-gradient(90deg, var(--navy-deep) 0%, var(--navy) 100%);
+  color:#fff;
+  border-bottom:4px solid var(--gold);
+  position:relative;
+  z-index:10;
+}
+.bar{
+  max-width:1200px;
+  margin:auto;
+  padding:14px 24px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:14px;margin-right:auto}
+.logo{
+  height:44px;
+  width:auto;
+  display:flex;
+  align-items:center;
+}
+.logo img{
+  height:100%;
+  width:auto;
+  object-fit:contain;
+  display:block;
+}
+.brand h1{margin:0;font:700 21px/1.15 var(--serif);letter-spacing:.2px}
+.brand p{margin:2px 0 0;font-size:12.5px;color:#c7d7f7}
+
+.lang-switch{
+  display:inline-flex;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:999px;
+  padding:3px;
+}
+.lang-btn{
+  border:0;background:transparent;color:#dbe7ff;
+  padding:5px 13px;border-radius:999px;
+  font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s;
+}
+.lang-btn.on{background:var(--gold);color:var(--navy)}
+
+.btn-outline-light{
+  background:transparent;color:#fff;
+  border:1px solid rgba(255,255,255,.55);
+  border-radius:7px;padding:7px 14px;
+  font-size:13px;font-weight:700;cursor:pointer;transition:.15s;
+}
+.btn-outline-light:hover{background:rgba(255,255,255,.14);border-color:#fff}
+
+/* Hero Workspace with Watermark Emblem */
+.hero-wrap{
+  flex:1;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+}
+.watermark-crest{
+  position:absolute;
+  left:-38px;
+  top:50%;
+  transform:translateY(-50%);
+  width:470px;
+  max-width:72vw;
+  opacity:.20;
+  pointer-events:none;
+  user-select:none;
+  z-index:0;
+  filter:drop-shadow(0 8px 20px rgba(15,38,92,.08));
+}
+.hero-grid{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:1200px;
+  margin:auto;
+  padding:44px 24px 56px;
+  display:grid;
+  grid-template-columns:1.15fr 430px;
+  gap:48px;
+  align-items:center;
+}
+
+/* Left Editorial Column */
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--gold-soft);
+  color:#7a5600;
+  border:1px solid #f0cf65;
+  padding:5px 12px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.4px;
+  text-transform:uppercase;
+  margin-bottom:16px;
+}
+.eyebrow span{width:7px;height:7px;border-radius:50%;background:var(--royal)}
+
+.left-copy h2{
+  margin:0 0 16px;
+  font:700 44px/1.12 var(--serif);
+  color:var(--navy);
+  letter-spacing:-.4px;
+}
+.left-copy .lead{
+  margin:0 0 28px;
+  font-size:16.5px;
+  line-height:1.65;
+  color:#2b3b5c;
+  max-width:540px;
+  font-weight:500;
+}
+
+.feature-list{
+  display:grid;
+  gap:12px;
+  max-width:530px;
+}
+.f-item{
+  background:rgba(255,255,255,.82);
+  backdrop-filter:blur(6px);
+  border:1px solid var(--line);
+  border-left:4px solid var(--gold);
+  border-radius:9px;
+  padding:12px 16px;
+  box-shadow:var(--shadow-sm);
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+}
+.f-num{
+  width:26px;height:26px;flex-shrink:0;
+  border-radius:6px;
+  background:var(--navy);color:var(--gold);
+  font:700 13px var(--serif);
+  display:grid;place-items:center;
+  margin-top:2px;
+}
+.f-item b{display:block;color:var(--navy);font-size:14.5px}
+.f-item small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+
+/* Right Login Card */
+.login-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-top:5px solid var(--navy);
+  border-radius:14px;
+  padding:28px 28px 24px;
+  box-shadow:var(--shadow);
+}
+.role-tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  background:var(--ice);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:5px;
+  margin-bottom:22px;
+}
+.role-btn{
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  padding:10px 12px;
+  border-radius:7px;
+  font-weight:700;
+  font-size:14.5px;
+  cursor:pointer;
+  transition:.18s;
+}
+.role-btn:hover{color:var(--navy)}
+.role-btn.on{
+  background:var(--navy);
+  color:#fff;
+  box-shadow:0 4px 10px rgba(15,38,92,.22);
+}
+
+.field{margin-bottom:16px}
+.field label{
+  display:block;
+  font-weight:700;
+  font-size:13.5px;
+  color:var(--navy);
+  margin-bottom:6px;
+}
+.input-wrap{position:relative}
+.field input{
+  width:100%;
+  padding:11px 14px;
+  border:1.5px solid var(--line);
+  border-radius:8px;
+  font-size:15px;
+  background:#fff;
+  transition:.15s;
+}
+.field input:focus{
+  outline:0;
+  border-color:var(--royal);
+  box-shadow:0 0 0 3px rgba(29,78,216,.14);
+}
+.toggle-pw{
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  padding:4px 6px;
+}
+.toggle-pw:hover{color:var(--navy)}
+
+.err-box{
+  display:none;
+  background:var(--red-soft);
+  border:1px solid #f5a3a3;
+  color:var(--red);
+  border-radius:8px;
+  padding:10px 12px;
+  font-size:13.5px;
+  font-weight:600;
+  margin-bottom:14px;
+}
+.err-box.show{display:block}
+
+.btn-submit{
+  width:100%;
+  border:0;
+  border-radius:8px;
+  padding:13px 16px;
+  background:var(--gold);
+  color:var(--navy);
+  font-weight:800;
+  font-size:15.5px;
+  cursor:pointer;
+  transition:.15s;
+  box-shadow:0 4px 14px rgba(245,183,0,.32);
+}
+.btn-submit:hover{background:var(--gold-hover);transform:translateY(-1px)}
+.btn-submit:active{transform:translateY(0)}
+
+.demo-sec{
+  margin-top:20px;
+  padding-top:16px;
+  border-top:1px dashed var(--line);
+}
+.demo-sec p{
+  margin:0 0 10px;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--muted);
+}
+.demo-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+}
+.demo-pill{
+  text-align:left;
+  background:var(--ice);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:9px 11px;
+  cursor:pointer;
+  transition:.15s;
+}
+.demo-pill:hover{
+  border-color:var(--royal);
+  background:#eaf1ff;
+}
+.demo-pill b{display:block;font-size:12.5px;color:var(--navy);line-height:1.25}
+.demo-pill small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+
+footer{
+  background:#fff;
+  border-top:1px solid var(--line);
+  padding:13px 24px;
+  text-align:center;
+  font-size:12.5px;
+  color:var(--muted);
+}
+
+#toast{
+  position:fixed;right:18px;bottom:18px;
+  background:var(--navy);color:#fff;
+  padding:11px 16px;border-radius:8px;
+  border-left:5px solid var(--gold);
+  box-shadow:var(--shadow);
+  font-size:13.5px;display:none;z-index:60;
+}
+
+@media(max-width:920px){
+  .hero-grid{grid-template-columns:1fr;gap:30px;padding-top:32px}
+  .left-copy h2{font-size:34px}
+  .watermark-crest{left:50%;transform:translate(-50%,-50%);width:420px;opacity:.14}
+}
+@media(max-width:480px){
+  .demo-grid{grid-template-columns:1fr}
+  .login-card{padding:22px 18px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="brand">
+      <div class="logo">
+  <img src="uum-logo.png" alt="Universiti Utara Malaysia Logo">
+</div>
+      <div>
+        <h1>Consultation Desk</h1>
+        <p id="t-sub">Academic consultation booking</p>
+      </div>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language switch">
+      <button type="button" class="lang-btn on" id="btn-en">EN</button>
+      <button type="button" class="lang-btn" id="btn-bm">BM</button>
+    </div>
+    <button type="button" class="btn-outline-light" id="resetBtn">Reset Demo Data</button>
+  </div>
+</header>
+
+<main class="hero-wrap">
+  <!-- UUM Shield Emblem Watermark -->
+  <svg class="watermark-crest" viewBox="0 0 320 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- Outer Gold Shield -->
+    <path d="M160 12 C188 45 235 64 282 70 L282 204 C282 292 226 346 160 368 C94 346 38 292 38 204 L38 70 C85 64 132 45 160 12 Z" fill="#f5b700"/>
+    <!-- Inner Royal Blue Shield -->
+    <path d="M160 22 C186 52 230 70 273 76 L273 202 C273 284 221 335 160 356 C99 335 47 284 47 202 L47 76 C90 70 134 52 160 22 Z" fill="#253b95"/>
+    <!-- Center White Pillar -->
+    <path d="M160 40 L171 54 L171 174 L149 174 L149 54 Z" fill="#ffffff"/>
+    <!-- Left White Curve -->
+    <path d="M138 66 L138 144 C138 176 116 196 86 196 L68 196 L64 176 L86 176 C106 176 118 164 118 144 L118 66 Z" fill="#ffffff"/>
+    <!-- Right White Curve -->
+    <path d="M182 66 L202 66 L202 144 C202 164 214 176 234 176 L256 176 L252 196 L234 196 C204 196 182 176 182 144 Z" fill="#ffffff"/>
+    <!-- Outer U Curve -->
+    <path d="M84 206 L104 206 L104 234 C104 274 128 298 160 298 C192 298 216 274 216 234 L216 206 L236 206 L236 234 C236 286 204 318 160 318 C116 318 84 286 84 234 Z" fill="#ffffff"/>
+    <!-- Inner U Curve -->
+    <path d="M114 206 L132 206 L132 232 C132 254 143 268 160 268 C177 268 188 254 188 232 L188 206 L206 206 L206 232 C206 266 187 286 160 286 C133 286 114 266 114 232 Z" fill="#ffffff"/>
+    <!-- Gold Paddy Grains (Left & Right Pairs) -->
+    <path d="M158 198 C147 188 136 190 136 201 C136 210 147 211 158 206 Z" fill="#f5b700"/>
+    <path d="M162 198 C173 188 184 190 184 201 C184 210 173 211 162 206 Z" fill="#f5b700"/>
+    <path d="M158 220 C147 210 136 212 136 223 C136 232 147 233 158 228 Z" fill="#f5b700"/>
+    <path d="M162 220 C173 210 184 212 184 223 C184 232 173 233 162 228 Z" fill="#f5b700"/>
+    <path d="M158 242 C147 232 136 234 136 245 C136 254 147 255 158 250 Z" fill="#f5b700"/>
+    <path d="M162 242 C173 232 184 234 184 245 C184 254 173 255 162 250 Z" fill="#f5b700"/>
+  </svg>
+
+  <div class="hero-grid">
+    <!-- Left Editorial Headline & Key Info -->
+    <section class="left-copy">
+      <div class="eyebrow"><span></span><span id="t-badge" style="width:auto;height:auto;background:none;border-radius:0">Universiti Utara Malaysia · SOC</span></div>
+      <h2 id="t-headline">Schedule academic guidance without the guesswork.</h2>
+      <p class="lead" id="t-lead">
+        Browse verified consultation hours from your lecturers and academic counselors, propose custom meeting times, and track approval status in one unified portal.
+      </p>
+
+      <div class="feature-list">
+        <div class="f-item">
+          <div class="f-num">01</div>
+          <div>
+            <b id="t-f1-title">Instant Slot Discovery</b>
+            <small id="t-f1-desc">Filter open lecturer and counseling hours by subject, date, time of day, or online/face-to-face mode.</small>
+          </div>
+        </div>
+        <div class="f-item">
+          <div class="f-num">02</div>
+          <div>
+            <b id="t-f2-title">Flexible Custom Requests</b>
+            <small id="t-f2-desc">Need a different time? Submit a custom consultation or counseling request directly for lecturer review.</small>
+          </div>
+        </div>
+        <div class="f-item">
+          <div class="f-num">03</div>
+          <div>
+            <b id="t-f3-title">Verified Room &amp; Meeting Links</b>
+            <small id="t-f3-desc">Receive immediate confirmation with office room numbers or Google Meet links once approved.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Sign-In Card -->
+    <section class="login-card" aria-label="Sign in form">
+      <div class="role-tabs" role="tablist">
+        <button type="button" class="role-btn on" id="role-student" role="tab" aria-selected="true">Student</button>
+        <button type="button" class="role-btn" id="role-lecturer" role="tab" aria-selected="false">Lecturer</button>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="userId" id="t-id-label">Matric / Student ID</label>
+          <div class="input-wrap">
+            <input type="text" id="userId" value="S1001" autocomplete="username" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="userPw" id="t-pw-label">Password</label>
+          <div class="input-wrap">
+            <input type="password" id="userPw" value="1234" autocomplete="current-password" required>
+            <button type="button" class="toggle-pw" id="togglePw">Show</button>
+          </div>
+        </div>
+
+        <div class="err-box" id="errBox" role="alert"></div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">Sign In as Student</button>
+      </form>
+
+      <div class="demo-sec">
+        <p id="t-demo-title">Quick demo fill (for testing):</p>
+        <div class="demo-grid">
+          <button type="button" class="demo-pill" id="fillStudent">
+            <b>Aisyah Rahman (S1001)</b>
+            <small id="t-demo-s">Pass: 1234 · Student</small>
+          </button>
+          <button type="button" class="demo-pill" id="fillLecturer">
+            <b>Dr. Aminah Hassan (L2001)</b>
+            <small id="t-demo-l">Pass: 1234 · Lecturer</small>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer id="t-footer">
+  Consultation Desk · Student-Lecturer Consultation Booking System
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const KEYS = {
+  users: 'cb_users',
+  slots: 'cb_slots',
+  requests: 'cb_requests',
+  session: 'cb_session'
+};
+
+let lang = 'en';
+let selectedRole = 'student';
+
+const I18N = {
+  en: {
+    sub: 'Academic consultation booking',
+    reset: 'Reset Demo Data',
+    badge: 'Universiti Utara Malaysia · SOC',
+    headline: 'Schedule academic guidance without the guesswork.',
+    lead: 'Browse verified consultation hours from your lecturers and academic counselors, propose custom meeting times, and track approval status in one unified portal.',
+    f1Title: 'Instant Slot Discovery',
+    f1Desc: 'Filter open lecturer and counseling hours by subject, date, time of day, or online/face-to-face mode.',
+    f2Title: 'Flexible Custom Requests',
+    f2Desc: 'Need a different time? Submit a custom consultation or counseling request directly for lecturer review.',
+    f3Title: 'Verified Room & Meeting Links',
+    f3Desc: 'Receive immediate confirmation with office room numbers or Google Meet links once approved.',
+    roleStudent: 'Student',
+    roleLecturer: 'Lecturer',
+    idStudent: 'Matric / Student ID',
+    idLecturer: 'Staff / Lecturer ID',
+    pwLabel: 'Password',
+    show: 'Show',
+    hide: 'Hide',
+    signStudent: 'Sign In as Student',
+    signLecturer: 'Sign In as Lecturer',
+    demoTitle: 'Quick demo fill (for testing):',
+    demoS: 'Pass: 1234 · Student',
+    demoL: 'Pass: 1234 · Lecturer',
+    errEmpty: 'Please enter both your ID and password.',
+    errInvalid: 'Invalid ID, password, or role selected. Try the quick demo buttons below.',
+    toastReset: 'Demo accounts, slots, and requests have been reset.',
+    footer: 'Consultation Desk · Student-Lecturer Consultation Booking System'
+  },
+  bm: {
+    sub: 'Tempahan konsultasi akademik',
+    reset: 'Set Semula Data Demo',
+    badge: 'Universiti Utara Malaysia · SOC',
+    headline: 'Jadualkan bimbingan akademik dengan lebih teratur.',
+    lead: 'Semak slot konsultasi pensyarah dan kaunselor akademik yang sah, cadangkan masa khas, dan pantau status kelulusan dalam satu portal.',
+    f1Title: 'Carian Slot Pantas',
+    f1Desc: 'Tapis slot pensyarah dan kaunseling mengikut subjek, tarikh, waktu, atau mod dalam talian/bersemuka.',
+    f2Title: 'Permohonan Masa Khas',
+    f2Desc: 'Perlukan waktu lain? Hantar permohonan konsultasi atau kaunseling khas terus untuk semakan pensyarah.',
+    f3Title: 'Bilik & Pautan Mesyuarat Sah',
+    f3Desc: 'Terima pengesahan segera berserta nombor bilik pejabat atau pautan Google Meet setelah diluluskan.',
+    roleStudent: 'Pelajar',
+    roleLecturer: 'Pensyarah',
+    idStudent: 'No. Matrik / ID Pelajar',
+    idLecturer: 'ID Staf / Pensyarah',
+    pwLabel: 'Kata Laluan',
+    show: 'Tunjuk',
+    hide: 'Sembunyi',
+    signStudent: 'Log Masuk sebagai Pelajar',
+    signLecturer: 'Log Masuk sebagai Pensyarah',
+    demoTitle: 'Isian pantas demo (untuk ujian):',
+    demoS: 'Kata laluan: 1234 · Pelajar',
+    demoL: 'Kata laluan: 1234 · Pensyarah',
+    errEmpty: 'Sila masukkan ID dan kata laluan anda.',
+    errInvalid: 'ID, kata laluan, atau peranan tidak sah. Cuba butang demo di bawah.',
+    toastReset: 'Akaun, slot, dan permohonan demo telah ditetapkan semula.',
+    footer: 'Consultation Desk · Sistem Tempahan Konsultasi Pelajar-Pensyarah'
+  }
+};
+
+function seedDemoData(force = false) {
+  if (!force && localStorage.getItem(KEYS.users)) return;
+
+  const users = [
+    { id: 'S1001', password: '1234', role: 'student', name: 'Aisyah Rahman', program: 'BSc Computer Science' },
+    { id: 'S1002', password: '1234', role: 'student', name: 'Daniel Tan', program: 'BSc Information Technology' },
+    { id: 'L2001', password: '1234', role: 'lecturer', name: 'Dr. Aminah Hassan', dept: 'Software Engineering' },
+    { id: 'L2002', password: '1234', role: 'lecturer', name: 'Prof. Lim Wei Jie', dept: 'Data Science' },
+    { id: 'L2003', password: '1234', role: 'lecturer', name: 'Dr. Farid Ismail', dept: 'Web & Mobile Systems' },
+    { id: 'L2004', password: '1234', role: 'lecturer', name: 'Ms. Nurul Huda', dept: 'System Analysis & Design' }
+  ];
+
+  const slots = [
+    { id: 's1', lecturerId: 'L2001', lecturerName: 'Dr. Aminah Hassan', subject: 'Data Structures', isCounseling: false, date: '2026-12-16', startTime: '09:00', endTime: '10:00', mode: 'Face-to-Face', room: 'SOC Room 3.12', meetingLink: '', status: 'Open' },
+    { id: 's2', lecturerId: 'L2002', lecturerName: 'Prof. Lim Wei Jie', subject: 'Database Systems', isCounseling: false, date: '2026-12-16', startTime: '14:00', endTime: '15:00', mode: 'Online', room: '', meetingLink: 'https://meet.google.com/db-lim-201', status: 'Open' },
+    { id: 's3', lecturerId: 'L2003', lecturerName: 'Dr. Farid Ismail', subject: 'Web Programming', isCounseling: false, date: '2026-12-17', startTime: '10:00', endTime: '11:00', mode: 'Online', room: '', meetingLink: 'https://meet.google.com/web-frd-302', status: 'Open' },
+    { id: 's4', lecturerId: 'L2004', lecturerName: 'Ms. Nurul Huda', subject: 'Software Engineering', isCounseling: false, date: '2026-12-18', startTime: '15:00', endTime: '16:00', mode: 'Face-to-Face', room: 'SOC Room 2.08', meetingLink: '', status: 'Open' },
+    { id: 's5', lecturerId: 'L2001', lecturerName: 'Dr. Aminah Hassan', subject: 'Academic Advisor Counseling', isCounseling: true, counselorType: 'Academic Advisor', date: '2026-12-19', startTime: '10:30', endTime: '11:30', mode: 'Online', room: '', meetingLink: 'https://meet.google.com/adv-amh-105', status: 'Open' },
+    { id: 's6', lecturerId: 'L2004', lecturerName: 'Ms. Nurul Huda', subject: 'Career & Internship Counseling', isCounseling: true, counselorType: 'Career & Internship Counselor', date: '2026-12-20', startTime: '14:30', endTime: '15:30', mode: 'Face-to-Face', room: 'HEP Counseling Suite B', meetingLink: '', status: 'Open' },
+    { id: 's7', lecturerId: 'L2003', lecturerName: 'Dr. Farid Ismail', subject: 'Web Programming', isCounseling: false, date: '2026-12-21', startTime: '14:00', endTime: '15:00', mode: 'Online', room: '', meetingLink: 'https://meet.google.com/web-frd-rty', status: 'Booked' },
+    { id: 's8', lecturerId: 'L2002', lecturerName: 'Prof. Lim Wei Jie', subject: 'Database Systems', isCounseling: false, date: '2026-12-22', startTime: '11:00', endTime: '12:00', mode: 'Face-to-Face', room: 'SOC Room 4.02', meetingLink: '', status: 'Booked' }
+  ];
+
+  const requests = [
+    { id: 'r1', slotId: 's7', isCustom: false, studentId: 'S1001', studentName: 'Aisyah Rahman', topic: 'Help with my JavaScript DOM assignment', status: 'Approved', rejectionReason: '', createdAt: Date.now() - 86400000 * 2 },
+    { id: 'r2', slotId: 's8', isCustom: false, studentId: 'S1001', studentName: 'Aisyah Rahman', topic: 'ER Diagram & 4NF Normalization review', status: 'Pending', rejectionReason: '', createdAt: Date.now() - 3600000 * 5 }
+  ];
+
+  localStorage.setItem(KEYS.users, JSON.stringify(users));
+  localStorage.setItem(KEYS.slots, JSON.stringify(slots));
+  localStorage.setItem(KEYS.requests, JSON.stringify(requests));
+}
+
+function setRole(role) {
+  selectedRole = role;
+  const isStudent = role === 'student';
+  document.getElementById('role-student').classList.toggle('on', isStudent);
+  document.getElementById('role-student').setAttribute('aria-selected', isStudent);
+  document.getElementById('role-lecturer').classList.toggle('on', !isStudent);
+  document.getElementById('role-lecturer').setAttribute('aria-selected', !isStudent);
+  document.getElementById('errBox').classList.remove('show');
+  applyTranslations();
+}
+
+function applyTranslations() {
+  const t = I18N[lang];
+  document.getElementById('t-sub').textContent = t.sub;
+  document.getElementById('resetBtn').textContent = t.reset;
+  document.getElementById('t-badge').textContent = t.badge;
+  document.getElementById('t-headline').textContent = t.headline;
+  document.getElementById('t-lead').textContent = t.lead;
+  document.getElementById('t-f1-title').textContent = t.f1Title;
+  document.getElementById('t-f1-desc').textContent = t.f1Desc;
+  document.getElementById('t-f2-title').textContent = t.f2Title;
+  document.getElementById('t-f2-desc').textContent = t.f2Desc;
+  document.getElementById('t-f3-title').textContent = t.f3Title;
+  document.getElementById('t-f3-desc').textContent = t.f3Desc;
+  document.getElementById('role-student').textContent = t.roleStudent;
+  document.getElementById('role-lecturer').textContent = t.roleLecturer;
+  document.getElementById('t-id-label').textContent = selectedRole === 'student' ? t.idStudent : t.idLecturer;
+  document.getElementById('t-pw-label').textContent = t.pwLabel;
+  const pwInput = document.getElementById('userPw');
+  document.getElementById('togglePw').textContent = pwInput.type === 'password' ? t.show : t.hide;
+  document.getElementById('submitBtn').textContent = selectedRole === 'student' ? t.signStudent : t.signLecturer;
+  document.getElementById('t-demo-title').textContent = t.demoTitle;
+  document.getElementById('t-demo-s').textContent = t.demoS;
+  document.getElementById('t-demo-l').textContent = t.demoL;
+  document.getElementById('t-footer').textContent = t.footer;
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => { el.style.display = 'none'; }, 3000);
+}
+
+document.getElementById('role-student').addEventListener('click', () => {
+  setRole('student');
+  document.getElementById('userId').value = 'S1001';
+  document.getElementById('userPw').value = '1234';
+});
+
+document.getElementById('role-lecturer').addEventListener('click', () => {
+  setRole('lecturer');
+  document.getElementById('userId').value = 'L2001';
+  document.getElementById('userPw').value = '1234';
+});
+
+document.getElementById('fillStudent').addEventListener('click', () => {
+  setRole('student');
+  document.getElementById('userId').value = 'S1001';
+  document.getElementById('userPw').value = '1234';
+});
+
+document.getElementById('fillLecturer').addEventListener('click', () => {
+  setRole('lecturer');
+  document.getElementById('userId').value = 'L2001';
+  document.getElementById('userPw').value = '1234';
+});
+
+document.getElementById('togglePw').addEventListener('click', () => {
+  const pw = document.getElementById('userPw');
+  pw.type = pw.type === 'password' ? 'text' : 'password';
+  applyTranslations();
+});
+
+document.getElementById('btn-en').addEventListener('click', () => {
+  lang = 'en';
+  document.getElementById('btn-en').classList.add('on');
+  document.getElementById('btn-bm').classList.remove('on');
+  applyTranslations();
+});
+
+document.getElementById('btn-bm').addEventListener('click', () => {
+  lang = 'bm';
+  document.getElementById('btn-bm').classList.add('on');
+  document.getElementById('btn-en').classList.remove('on');
+  applyTranslations();
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  seedDemoData(true);
+  localStorage.removeItem(KEYS.session);
+  showToast(I18N[lang].toastReset);
+});
+
+document.getElementById('loginForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const idVal = document.getElementById('userId').value.trim().toUpperCase();
+  const pwVal = document.getElementById('userPw').value.trim();
+  const errBox = document.getElementById('errBox');
+  const t = I18N[lang];
+
+  if (!idVal || !pwVal) {
+    errBox.textContent = t.errEmpty;
+    errBox.classList.add('show');
+    return;
+  }
+
+  const users = JSON.parse(localStorage.getItem(KEYS.users) || '[]');
+  const matched = users.find(u => u.id.toUpperCase() === idVal && u.password === pwVal && u.role === selectedRole);
+
+  if (!matched) {
+    errBox.textContent = t.errInvalid;
+    errBox.classList.add('show');
+    return;
+  }
+
+  errBox.classList.remove('show');
+  localStorage.setItem(KEYS.session, JSON.stringify({
+    id: matched.id,
+    name: matched.name,
+    role: matched.role,
+    lang
+  }));
+
+  window.location.href = matched.role === 'student' ? 'student.html' : 'lecturer.html';
+});
+
+seedDemoData(false);
+applyTranslations();
+</script>
+</body>
+</html>
