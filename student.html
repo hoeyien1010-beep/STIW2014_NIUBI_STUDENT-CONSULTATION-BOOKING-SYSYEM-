@@ -12,7 +12,7 @@
   --green:#15803d; --green-s:#e3f6e8; --red:#b91c1c; --red-s:#fdeaea; --grey:#475569; --grey-s:#e8edf5;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --sans:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
-  --sw:296px;
+  --sw:296px; --hh:76px;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans)}
@@ -25,18 +25,20 @@ button,input,textarea,select{font:inherit;color:inherit}
 .btn-line{background:#fff;color:var(--blue);border:1.5px solid var(--line)}.btn-line:hover{border-color:var(--blue)}
 .btn-danger{background:#fff;color:var(--red);border:1.5px solid #f3bcbc}.btn-danger:hover{background:var(--red-s);border-color:var(--red)}
 
-/* Sidebar */
-.side{position:fixed;inset:0 auto 0 0;width:var(--sw);background:var(--side);color:#e6ebff;display:flex;flex-direction:column;border-right:4px solid var(--gold);z-index:20}
-.side-top{padding:20px 20px 14px;border-bottom:1px solid rgba(255,255,255,.14)}
-.brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+/* Top Masthead & Sidebar */
+.mast{position:fixed;top:0;left:0;right:0;height:var(--hh);background:var(--side);color:#fff;border-bottom:4px solid var(--gold);z-index:30;display:flex;align-items:center;gap:18px;padding:0 24px}
+.mast-r{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.btn-mast{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45);padding:7px 14px;font-size:13.5px}.btn-mast:hover{background:rgba(255,255,255,.14);border-color:var(--gold)}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto}
 .mark{width:42px;height:42px;border:2px solid var(--gold);color:var(--gold);display:grid;place-items:center;font:700 23px var(--serif);flex:none}
 .brand h1{margin:0;font:700 21px/1.1 var(--serif);color:#fff}.brand p{margin:2px 0 0;font-size:12.5px;color:#aab6e8}
-.user{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.user{display:flex;align-items:center;gap:10px;padding-right:16px;border-right:1px solid rgba(255,255,255,.25)}
 .avatar{width:36px;height:36px;border-radius:50%;background:var(--sky);color:var(--navy);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
 .user b{display:block;font-size:14px;line-height:1.2;color:#fff}.user small{color:#aab6e8;font-size:12px}
 .lang{display:inline-flex;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:2px}
 .lang button{border:0;background:transparent;color:#fff;font-weight:700;font-size:13px;padding:4px 14px;border-radius:999px;cursor:pointer;transition:background .15s}
 .lang button:hover{background:rgba(255,255,255,.14)}.lang button[aria-pressed=true]{background:var(--gold);color:#2b1f00}
+.side{position:fixed;top:var(--hh);bottom:0;left:0;width:var(--sw);background:var(--side);color:#e6ebff;display:flex;flex-direction:column;border-right:4px solid var(--gold);z-index:20}
 .side-scroll{flex:1;overflow:auto;padding:6px 20px}
 .acc{border-bottom:1px solid rgba(255,255,255,.12)}
 .acc-h{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;padding:14px 0;font:700 16px var(--serif);cursor:pointer;text-align:left}
@@ -67,12 +69,9 @@ button,input,textarea,select{font:inherit;color:inherit}
 .side-act{padding:12px 20px;display:grid;gap:8px;border-top:1px solid rgba(255,255,255,.14)}
 .side-act .btn{width:100%}
 .btn-clear{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}.btn-clear:hover{background:rgba(255,255,255,.12);border-color:#fff}
-.side-foot{display:flex;gap:8px;padding:0 20px 16px}
-.side-foot .btn{flex:1;padding:7px 8px;font-size:13px;background:transparent;color:#c7d1f5;border:1px solid rgba(255,255,255,.22)}
-.side-foot .btn:hover{color:#fff;border-color:var(--gold)}
 
 /* Main */
-.main{margin-left:var(--sw);min-height:100vh}
+.main{margin-left:var(--sw);padding-top:var(--hh);min-height:100vh}
 .content{max-width:960px;margin:0 auto;padding:0 28px}
 .nav{background:#fff;border-bottom:1px solid var(--line)}
 .nav .content{display:flex;gap:30px}
@@ -164,9 +163,13 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(max-width:1180px){
+  .mast{gap:12px;padding:0 16px}.mast-r{gap:10px}.brand p,.user small{display:none}
+}
 @media(max-width:900px){
+  .mast{position:static;height:auto;flex-wrap:wrap;padding:12px 16px}
   .side{position:static;width:auto;border-right:0;border-bottom:4px solid var(--gold)}
-  .side-scroll{max-height:none}.main{margin-left:0;min-height:0}
+  .side-scroll{max-height:none}.main{margin-left:0;padding-top:0;min-height:0}
   .hero{grid-template-columns:1fr;gap:20px}
 }
 @media(max-width:620px){
@@ -179,21 +182,22 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
 </head>
 <body>
 
-<aside class="side">
-  <div class="side-top">
-    <div class="brand"><div class="mark">C</div><div><h1 data-i18n="brand"></h1><p data-i18n="brandSub"></p></div></div>
+<header class="mast">
+  <div class="brand"><div class="mark">C</div><div><h1 data-i18n="brand"></h1><p data-i18n="brandSub"></p></div></div>
+  <div class="mast-r">
     <div class="user"><div class="avatar" id="avatar">AR</div><div><b id="uname">Student</b><small id="uid"></small></div></div>
+    <button class="btn btn-mast" id="logoutBtn" data-i18n="logout"></button>
     <div class="lang" role="group" data-i18n-aria="langLabel">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="bm" aria-pressed="false">BM</button>
     </div>
+    <button class="btn btn-mast" id="resetBtn" data-i18n="reset"></button>
   </div>
+</header>
+
+<aside class="side">
   <div class="side-scroll" id="sideBody"></div>
   <div class="side-act" id="sideAct"></div>
-  <div class="side-foot">
-    <button class="btn" id="resetBtn" data-i18n="reset"></button>
-    <button class="btn" id="logoutBtn" data-i18n="logout"></button>
-  </div>
 </aside>
 
 <div class="main">
@@ -302,7 +306,7 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
 const T = {
 en:{
   title:'Student Dashboard – Consultation Booking', brand:'Consultation Desk', brandSub:'Academic consultation booking', student:'Student',
-  langLabel:'Language', reset:'Reset Demo Data', logout:'Log out', close:'Close',
+  langLabel:'Language', reset:'Reset Demo Data', logout:'Log Out', close:'Close',
   tabSlots:'Available Slots', tabReqs:'My Requests',
   heroSlotsH:'Find a consultation hour', heroSlotsD:'Browse open slots from lecturers and counselors, or request a time that suits you.',
   heroReqsH:'Your bookings', heroReqsD:'Track each request, find your room or meeting link once approved, and cancel if your plans change.',
@@ -349,7 +353,7 @@ en:{
 },
 bm:{
   title:'Papan Pemuka Pelajar – Tempahan Konsultasi', brand:'Meja Konsultasi', brandSub:'Tempahan konsultasi akademik', student:'Pelajar',
-  langLabel:'Bahasa', reset:'Set Semula Data Demo', logout:'Log keluar', close:'Tutup',
+  langLabel:'Bahasa', reset:'Set Semula Data Demo', logout:'Log Keluar', close:'Tutup',
   tabSlots:'Slot Tersedia', tabReqs:'Permohonan Saya',
   heroSlotsH:'Cari waktu konsultasi', heroSlotsD:'Layari slot terbuka daripada pensyarah dan kaunselor, atau mohon masa yang sesuai dengan anda.',
   heroReqsH:'Tempahan anda', heroReqsD:'Jejaki setiap permohonan, dapatkan bilik atau pautan mesyuarat selepas diluluskan, dan batalkan jika rancangan anda berubah.',
@@ -394,11 +398,10 @@ bm:{
   cfResetY:'Set semula data', cfResetN:'Kekalkan data saya',
   foot:'Pensyarah anda menyemak setiap permohonan. Keputusan akan dipaparkan di bawah Permohonan Saya.'
 }};
-const LANG_KEY = 'cb_lang';   // UI preference only; never touches booking data
+const LANG_KEY = 'cb_lang';
 let lang = localStorage.getItem(LANG_KEY) === 'bm' ? 'bm' : 'en';
 const t = (k, p) => { let s = T[lang][k] ?? T.en[k] ?? k; if (p) for (const x in p) s = s.split('{' + x + '}').join(p[x]); return s; };
 
-/* ---------- Storage (shared keys) ---------- */
 const K = { users:'cb_users', slots:'cb_slots', reqs:'cb_requests', session:'cb_session' };
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
@@ -447,7 +450,7 @@ function seed() {
   write(K.users, users); write(K.slots, slots); write(K.reqs, reqs); write(K.session, { userId:'S1001' });
 }
 if (!localStorage.getItem(K.slots)) seed();
-else { const s = read(K.slots, []); if (!s.some(x => x.type === 'Counseling')) write(K.slots, s.concat(counselSlots())); }  // upgrade older demo data
+else { const s = read(K.slots, []); if (!s.some(x => x.type === 'Counseling')) write(K.slots, s.concat(counselSlots())); }
 if (!read(K.session)) write(K.session, { userId:'S1001' });
 
 const getSlots = () => read(K.slots, []);
@@ -456,7 +459,6 @@ const me = () => { const s = read(K.session, {}); return read(K.users, []).find(
 const myReqs = () => getReqs().filter(r => r.studentId === me().id);
 const slotById = id => getSlots().find(s => s.id === id);
 
-/* ---------- Helpers ---------- */
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const initials = n => n.replace(/^(Dr|Prof|Mr|Ms|Mrs)\.?\s+/i,'').split(/\s+/).slice(0,2).map(w => w[0]).join('').toUpperCase();
@@ -471,13 +473,11 @@ const sortSlots = (a,b) => (a.date+a.startTime).localeCompare(b.date+b.startTime
 const modeTxt = m => `<span class="mode ${m==='Online'?'m-online':''}">${t('mode.'+m)}</span>`;
 const lockIco = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 
-/* One shape for a request whether it points at a slot or is a custom "Request Slot" entry */
 function info(r) {
   const s = r.slotId && slotById(r.slotId);
   if (s) return { name:s.lecturerName, subject:s.subject, date:s.date, start:s.startTime, end:s.endTime, mode:s.mode, room:s.room, link:s.meetingLink, counsel:s.type === 'Counseling', custom:false };
   return { name:r.lecturerName || t(r.targetType === 'Counselor' ? 'anyCounselor' : 'anyLecturer'), subject:r.subject, date:r.date, start:r.startTime, end:r.endTime, mode:r.mode, room:r.room, link:r.meetingLink, counsel:r.targetType === 'Counselor', custom:true };
 }
-/* Does a new session overlap any of this student's active bookings? */
 function clashFor(date, start, end) {
   return myReqs().filter(r => r.status === 'Pending' || r.status === 'Approved').map(info)
     .find(o => o.date === date && toMin(o.start) < toMin(end) && toMin(start) < toMin(o.end));
@@ -493,14 +493,12 @@ function copyText(text) {
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
 }
 
-/* ---------- State ---------- */
 const now0 = new Date();
 const state = { tab:'slots', q:'', mode:'All', subjects:[], tod:null, time:'', date:null, counsel:false,
   status:'All', focus:null, cal:{ y:now0.getFullYear(), m:now0.getMonth() },
   open:{ mode:true, subject:false, coun:false, time:false, cal:false, status:false, focus:false },
   bookId:null, conflict:null, conf:null, rq:{ type:'Lecturer', mode:'Online' } };
 
-/* ---------- Data selectors ---------- */
 const scope = () => getSlots().filter(s => s.status === 'Open');
 const pool = () => scope().filter(s => !state.counsel || s.type === 'Counseling');
 function filtered() {
@@ -521,7 +519,6 @@ function filteredReqs() {
   });
 }
 
-/* ---------- Sidebar ---------- */
 const acc = (id, titleKey, body, on) => `<div class="acc ${state.open[id] ? 'open' : ''}" data-accwrap="${id}">
   <button class="acc-h" data-acc="${id}" aria-expanded="${!!state.open[id]}"><span class="chev">&gt;</span><span>${t(titleKey)}</span><i class="ind" id="ind-${id}" ${on ? '' : 'hidden'}></i></button>
   <div class="acc-b">${body}</div></div>`;
@@ -567,7 +564,6 @@ function renderSide() {
   body.scrollTop = sc;
 }
 
-/* ---------- Main area ---------- */
 function renderChrome() {
   const u = me(), mine = myReqs();
   $('uname').textContent = u.name; $('uid').textContent = t('student') + ' ' + u.id; $('avatar').textContent = initials(u.name);
@@ -579,7 +575,6 @@ function renderChrome() {
   $('heroH').textContent = t('hero' + k + 'H'); $('heroD').textContent = t('hero' + k + 'D');
 }
 
-/* FR06–FR10 */
 function renderSlots() {
   const list = filtered();
   $('showSlots').textContent = t('showing', { n:list.length, m:scope().length });
@@ -594,7 +589,6 @@ function renderSlots() {
   : `<div class="empty"><h3>${t('noSlots')}</h3><div>${scope().length ? t('noSlotsFilter') : t('noSlotsAll')}</div></div>`;
 }
 
-/* FR16–FR20 */
 function renderReqs() {
   const list = filteredReqs();
   $('showReqs').textContent = t('showingReq', { n:list.length, m:myReqs().length });
@@ -644,7 +638,6 @@ function clearFilters() {
   render();
 }
 
-/* ---------- Language switcher ---------- */
 function applyLang() {
   document.documentElement.lang = lang === 'bm' ? 'ms' : 'en';
   document.title = t('title');
@@ -659,7 +652,6 @@ function applyLang() {
 }
 function setLang(l) { lang = l; try { localStorage.setItem(LANG_KEY, l); } catch {} applyLang(); }
 
-/* ---------- Modals ---------- */
 const openOv = id => $(id).classList.add('open');
 function closeOv(id) { $(id).classList.remove('open'); if (id === 'bookOv') state.conflict = null; if (id === 'confOv') state.conf = null; }
 const closeAll = () => { ['bookOv','reqOv','confOv'].forEach(closeOv); render(); };
@@ -693,13 +685,12 @@ function showConflict(key, p) {
   const box = $('conflict'); box.classList.remove('show'); void box.offsetWidth; box.classList.add('show');
   paintConflict(); $('bookSubmit').disabled = true;
 }
-/* FR11–FR15 */
 function submitBooking() {
   if ($('bookSubmit').disabled) return;
   const topic = $('topic').value.trim();
   if (!topic) { $('topic').classList.add('bad'); $('topicErr').classList.add('show'); $('topic').focus(); return; }
   const slots = getSlots(), s = slots.find(x => x.id === state.bookId);
-  if ($('sim').checked) {                       // FR13–FR14: simulated conflict
+  if ($('sim').checked) {
     if (s) { s.status = 'Booked'; write(K.slots, slots); }
     showConflict('cSim'); renderSide(); renderChrome(); return;
   }
@@ -713,7 +704,6 @@ function submitBooking() {
   closeOv('bookOv'); toast(t('tSent', { n:s.lecturerName })); render();
 }
 
-/* Request Slot (custom request for lecturer.html to review) */
 function paintReq() {
   document.querySelectorAll('[data-rqtype]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rqtype === state.rq.type));
   document.querySelectorAll('[data-rqmode]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.rqmode === state.rq.mode); b.textContent = t('mode.' + b.dataset.rqmode); });
@@ -751,7 +741,6 @@ function confirmBox(c) {
   $('confYes').onclick = () => { closeOv('confOv'); c.onYes(); };
   openOv('confOv'); $('confNo').focus();
 }
-/* FR20: cancel and reopen slot */
 function cancelRequest(id) {
   const reqs = getReqs(), r = reqs.find(x => x.id === id); if (!r) return;
   const i = info(r);
@@ -765,7 +754,6 @@ function cancelRequest(id) {
   });
 }
 
-/* ---------- Events ---------- */
 $('tab-slots').onclick = () => setTab('slots');
 $('tab-reqs').onclick = () => setTab('reqs');
 $('q').addEventListener('input', e => { state.q = e.target.value; renderSlots(); });
@@ -779,7 +767,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button, .overlay'); if (!b) return;
   const d = b.dataset;
   if (d.lang) setLang(d.lang);
-  else if (d.acc) {   // single-open: opening one section closes the rest
+  else if (d.acc) {
     const was = state.open[d.acc];
     Object.keys(state.open).forEach(k => state.open[k] = false); state.open[d.acc] = !was;
     document.querySelectorAll('.acc[data-accwrap]').forEach(w => { const on = !!state.open[w.dataset.accwrap]; w.classList.toggle('open', on); w.querySelector('.acc-h').setAttribute('aria-expanded', on); });
