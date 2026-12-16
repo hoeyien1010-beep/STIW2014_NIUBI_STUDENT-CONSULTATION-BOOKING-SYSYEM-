@@ -220,13 +220,6 @@ button{font-family:inherit;cursor:pointer}
   <div class="mf"><button class="btn btn-ln" id="confNo"></button><button class="btn btn-no" id="confYes"></button></div>
 </div></div>
 
-<!-- Demo sign-in (only shows when no lecturer session exists) -->
-<div class="ov" id="loginOv"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="lgT">
-  <div class="mh"><h3 id="lgT" data-i18n="lgTitle">Sign in as a lecturer</h3></div>
-  <div class="mb"><p data-i18n="lgSub">Demo sign-in. In the full system, the login page creates this session.</p>
-    <div id="lgList" style="margin-top:20px;display:grid;gap:12px"></div></div>
-</div></div>
-
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -242,10 +235,14 @@ const read=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}
 const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const getSlots=()=>read(K.slots,[]);
 const getReqs=()=>read(K.reqs,[]);
-const me=()=>{const s=read(K.session,null);if(!s)return null;return read(K.users,[]).find(u=>u.id===s.userId&&u.role==='lecturer')||null};
-const mySlots=()=>getSlots().filter(s=>s.lecturerName===me().name);
-const myReqs=()=>getReqs().filter(r=>r.lecturerName===me().name);
+const me=()=>{const s=read(K.session,null);if(!s)return null;return read(K.users,[]).find(u=>u.id===(s.id||s.userId)&&u.role==='lecturer')||null};
+const mySlots=()=>getSlots().filter(s=>s.lecturerId?s.lecturerId===me().id:s.lecturerName===me().name);
 const slotById=id=>getSlots().find(s=>s.id===id);
+/* A normal booking only stores slotId; date/time/mode/lecturer live in cb_slots. info() merges them.
+   A custom request (slotId:null) already carries its own fields. */
+const info=r=>{const s=r.slotId?slotById(r.slotId):null;
+  return s?{...r,lecturerId:s.lecturerId,lecturerName:s.lecturerName,subject:s.subject,date:s.date,startTime:s.startTime,endTime:s.endTime,mode:s.mode,room:s.room,meetingLink:s.meetingLink}:{...r}};
+const myReqs=()=>getReqs().map(info).filter(r=>r.date&&(r.lecturerId?r.lecturerId===me().id:r.lecturerName===me().name));
 
 /* ---------- time / format helpers ---------- */
 const pad=n=>String(n).padStart(2,'0');
@@ -301,7 +298,8 @@ en:{appName:'Consultation Desk',appSub:'Academic consultation booking',
  tTaken:'This slot is already approved for another student.',tNotPending:'This request is no longer pending.',tReset:'Demo data restored.',
  cDelT:'Delete this slot?',cDelB:'Remove your slot on {date}, {start}–{end}? Students will no longer see it.',
  cDoneT:'Mark as completed?',cDoneB:'Mark the consultation with {name} on {date} as completed?',
- cResetT:'Reset demo data?',cResetB:'This replaces all slots, requests and users with the sample data.',
+ cResetT:'Reset demo data?',cResetB:'This clears all demo data and returns to the login page, which restores the sample data.',
+ cLogoutT:'Log out?',cLogoutB:'You will return to the login page.',yesLogout:'Log out',stay:'Stay signed in',
  yesDel:'Delete slot',yesDone:'Mark completed',yesReset:'Reset data',keep:'Keep',
  lgTitle:'Sign in as a lecturer',lgSub:'Demo sign-in. In the full system, the login page creates this session.',
  emptySlots:'You have no slots yet. Create one so students can book you.',emptyReqs:'No requests match this view.',emptyNone:'Nothing matches your filters.',
@@ -336,7 +334,8 @@ bm:{appName:'Meja Konsultasi',appSub:'Tempahan konsultasi akademik',
  tTaken:'Slot ini sudah diluluskan untuk pelajar lain.',tNotPending:'Permohonan ini tidak lagi menunggu.',tReset:'Data demo dipulihkan.',
  cDelT:'Padam slot ini?',cDelB:'Buang slot anda pada {date}, {start}–{end}? Pelajar tidak akan melihatnya lagi.',
  cDoneT:'Tanda sebagai selesai?',cDoneB:'Tanda konsultasi dengan {name} pada {date} sebagai selesai?',
- cResetT:'Set semula data demo?',cResetB:'Ini menggantikan semua slot, permohonan dan pengguna dengan data contoh.',
+ cResetT:'Set semula data demo?',cResetB:'Ini memadam semua data demo dan kembali ke halaman log masuk yang memulihkan data contoh.',
+ cLogoutT:'Log keluar?',cLogoutB:'Anda akan kembali ke halaman log masuk.',yesLogout:'Log keluar',stay:'Kekal log masuk',
  yesDel:'Padam slot',yesDone:'Tanda selesai',yesReset:'Set semula',keep:'Kekalkan',
  lgTitle:'Log masuk sebagai pensyarah',lgSub:'Log masuk demo. Dalam sistem penuh, halaman log masuk mencipta sesi ini.',
  emptySlots:'Anda belum ada slot. Cipta satu supaya pelajar boleh menempah.',emptyReqs:'Tiada permohonan sepadan dengan paparan ini.',emptyNone:'Tiada yang sepadan dengan penapis anda.',
@@ -359,35 +358,8 @@ const f={range:'All',mode:'All',slotSt:'All',reqSt:'All',q:''};
 const openSec={};
 let slotMode='Face-to-Face',rejId=null,apId=null,confCb=null;
 
-/* ---------- seed data ---------- */
-const SUBJ={L2001:'Data Structures',L2002:'Database Systems',L2003:'Web Programming'};
-const LECTS=[{id:'L2001',name:'Dr. Aminah Hassan',role:'lecturer'},{id:'L2002',name:'Prof. Lim Wei Jie',role:'lecturer'},{id:'L2003',name:'Dr. Farid Ismail',role:'lecturer'}];
-const STUDS=[{id:'S1001',name:'Aisyah Rahman',role:'student'},{id:'S1002',name:'Daniel Wong',role:'student'},{id:'S1003',name:'Nurul Izzati',role:'student'}];
-function seed(force){
-  let users=read(K.users,[]);
-  if(force||!users.length)users=[...STUDS,...LECTS];
-  else LECTS.forEach(l=>{if(!users.some(u=>u.id===l.id))users.push(l)});
-  write(K.users,users);
-  if(force||!read(K.slots,null)){
-    const S=(id,lec,subj,off,a,b,mode,status,room,link)=>({id,type:'Lecturer',lecturerName:lec,subject:subj,date:iso(off),startTime:a,endTime:b,mode,status,room:room||'',meetingLink:link||''});
-    write(K.slots,[
-      S('SL001','Dr. Aminah Hassan','Data Structures',0,'09:00','10:00','Face-to-Face','Open','Block B, Room 204'),
-      S('SL002','Dr. Aminah Hassan','Data Structures',1,'11:00','12:00','Online','Open','','https://meet.example.com/aminah'),
-      S('SL003','Dr. Aminah Hassan','Data Structures',2,'09:00','10:00','Face-to-Face','Booked','Block B, Room 204'),
-      S('SL004','Prof. Lim Wei Jie','Database Systems',0,'14:00','15:00','Online','Open','','https://meet.example.com/lim'),
-      S('SL005','Prof. Lim Wei Jie','Database Systems',3,'11:00','12:00','Face-to-Face','Booked','Block C, Room 110'),
-      S('SL006','Dr. Farid Ismail','Web Programming',0,'10:00','11:00','Online','Open','','https://meet.example.com/farid'),
-      S('SL007','Dr. Farid Ismail','Web Programming',4,'14:00','15:00','Online','Booked','','https://meet.example.com/farid')]);
-  }
-  if(force||!read(K.reqs,null)){
-    const R=(id,slotId,lec,stu,sid,off,a,b,mode,subj,topic,status,hrs,rej)=>({id,slotId,custom:false,targetType:'Lecturer',lecturerName:lec,studentId:sid,studentName:stu,date:iso(off),startTime:a,endTime:b,mode,subject:subj,topic,status,rejectionReason:rej||'',createdAt:Date.now()-hrs*3600e3});
-    write(K.reqs,[
-      R('RQ001','SL003','Dr. Aminah Hassan','Aisyah Rahman','S1001',2,'09:00','10:00','Face-to-Face','Data Structures','Exam preparation','Pending',3),
-      R('RQ002','SL005','Prof. Lim Wei Jie','Daniel Wong','S1002',3,'11:00','12:00','Face-to-Face','Database Systems','ER Diagram & 4NF Normalization review','Pending',5),
-      R('RQ003','SL007','Dr. Farid Ismail','Nurul Izzati','S1003',4,'14:00','15:00','Online','Web Programming','Help with my JavaScript DOM assignment','Approved',30),
-      {...R('RQ004',null,'Dr. Aminah Hassan','Daniel Wong','S1002',5,'16:00','17:00','Online','Data Structures','Binary tree traversal clarification','Pending',1),custom:true}]);
-  }
-}
+/* ---------- subjects (default per lecturer; data itself is seeded by index.html) ---------- */
+const SUBJ={L2001:'Data Structures',L2002:'Database Systems',L2003:'Web Programming',L2004:'Software Engineering'};
 
 /* ---------- ui helpers ---------- */
 let toastT;
@@ -424,7 +396,7 @@ function saveSlot(){
   const err=validateSlot(d,a,b,subj,place);
   if(err)return showErr('slotErr',err);
   const all=getSlots();
-  all.push({id:'SL'+Date.now(),type:'Lecturer',lecturerName:me().name,subject:subj.trim(),date:d,startTime:a,endTime:b,mode:slotMode,status:'Open',
+  all.push({id:'SL'+Date.now(),type:'Lecturer',lecturerId:me().id,isCounseling:false,lecturerName:me().name,subject:subj.trim(),date:d,startTime:a,endTime:b,mode:slotMode,status:'Open',
     room:slotMode==='Face-to-Face'?place.trim():'',meetingLink:slotMode==='Online'?place.trim():''});
   write(K.slots,all);closeM('slotOv');toast(t('tSlotAdded'));render();
 }
@@ -435,7 +407,7 @@ function deleteSlot(id){
     write(K.slots,getSlots().filter(x=>x.id!==id));toast(t('tSlotDel'));render()}});
 }
 function approve(id){
-  const r=getReqs().find(x=>x.id===id);
+  const r0=getReqs().find(x=>x.id===id),r=r0&&info(r0);
   if(!r||r.status!=='Pending')return toast(t('tNotPending'),true);
   if(!r.slotId||!slotById(r.slotId)){ // custom request: lecturer supplies the place
     apId=id;hideErr('apErr');
@@ -460,7 +432,7 @@ function doApprove(id,place){
     const on=r.mode==='Online';
     if(on&&!/^https?:\/\/\S+\.\S+/i.test((place||'').trim())){showErr('apErr',t('ePlaceLink'));return}
     if(!on&&!(place||'').trim()){showErr('apErr',t('ePlaceRoom'));return}
-    s={id:'SL'+Date.now(),type:'Lecturer',lecturerName:r.lecturerName,subject:r.subject,date:r.date,startTime:r.startTime,endTime:end,mode:r.mode,status:'Booked',
+    s={id:'SL'+Date.now(),type:'Lecturer',lecturerId:r.lecturerId||me().id,isCounseling:false,lecturerName:r.lecturerName,subject:r.subject,date:r.date,startTime:r.startTime,endTime:end,mode:r.mode,status:'Booked',
        room:on?'':place.trim(),meetingLink:on?place.trim():''};
     sl.push(s);r.slotId=s.id;r.endTime=end;
   }
@@ -468,7 +440,7 @@ function doApprove(id,place){
   write(K.slots,sl);write(K.reqs,rs);closeM('apOv');toast(t('tApproved'));render();
 }
 function openReject(id){
-  const r=getReqs().find(x=>x.id===id);
+  const r0=getReqs().find(x=>x.id===id),r=r0&&info(r0);
   if(!r||r.status!=='Pending')return toast(t('tNotPending'),true);
   rejId=id;$('rejBody').textContent=t('rejBody',{name:r.studentName,date:fmtDate(r.date)});$('rjReason').value='';openM('rejOv');
 }
@@ -483,7 +455,7 @@ function doReject(){
   closeM('rejOv');toast(t('tRejected'));render();
 }
 function completeReq(id){
-  const r=getReqs().find(x=>x.id===id);if(!r||r.status!=='Approved')return;
+  const r0=getReqs().find(x=>x.id===id),r=r0&&info(r0);if(!r||r.status!=='Approved')return;
   confirmBox({title:t('cDoneT'),body:t('cDoneB',{name:r.studentName,date:fmtDate(r.date)}),yes:t('yesDone'),onYes:()=>{
     const rs=getReqs(),x=rs.find(y=>y.id===id);x.status='Completed';write(K.reqs,rs);toast(t('tDone'));render()}});
 }
@@ -587,7 +559,6 @@ function renderMain(){
 }
 function render(){
   const m=me();if(!m)return showLogin();
-  closeM('loginOv');
   $('uname').textContent=m.name;$('uid').textContent=`${t('tabOv')==='Overview'?'Lecturer':'Pensyarah'} ${m.id}`;
   $('avatar').textContent=m.name.replace(/^(Dr\.|Prof\.)\s*/,'').split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
   document.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.tab===state.tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
@@ -595,11 +566,7 @@ function render(){
   $('cReqs').textContent=myReqs().filter(r=>r.status==='Pending').length;
   renderSide();renderMain();
 }
-function showLogin(){
-  const ls=read(K.users,[]).filter(u=>u.role==='lecturer');
-  $('lgList').innerHTML=ls.map(u=>`<button class="btn btn-ln" style="text-align:left" data-login="${u.id}">${esc(u.name)} <small style="color:var(--muted)">${esc(u.id)}</small></button>`).join('');
-  openM('loginOv');
-}
+function showLogin(){location.replace('index.html')} // no lecturer session -> back to the login page
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
@@ -611,8 +578,7 @@ document.addEventListener('click',e=>{
   if(d.sec){openSec[d.sec]=!openSec[d.sec];return renderSide()}
   if(d.f){const [k,v]=d.f.split(':');f[k]=v;return render()}
   if(d.view){state.view[state.tab==='slots'?'slots':'reqs']=d.view;return render()}
-  if(d.login){write(K.session,{userId:d.login});return render()}
-  if(d.mode){slotMode=d.mode;return setMode()}
+    if(d.mode){slotMode=d.mode;return setMode()}
   if(d.delslot)return deleteSlot(d.delslot);
   if(d.approve)return approve(d.approve);
   if(d.reject)return openReject(d.reject);
@@ -622,8 +588,8 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='q'){f.q=e.target.value;renderList()}});
 $('clearBtn').onclick=()=>{Object.assign(f,{range:'All',mode:'All',slotSt:'All',reqSt:'All',q:''});render()};
-$('logoutBtn').onclick=()=>{localStorage.removeItem(K.session);/* full system: location.href='login.html'; */render()};
-$('resetBtn').onclick=()=>confirmBox({title:t('cResetT'),body:t('cResetB'),yes:t('yesReset'),onYes:()=>{seed(true);toast(t('tReset'));render()}});
+$('logoutBtn').onclick=()=>confirmBox({title:t('cLogoutT'),body:t('cLogoutB'),yes:t('yesLogout'),no:t('stay'),onYes:()=>{localStorage.removeItem(K.session);location.href='index.html'}});
+$('resetBtn').onclick=()=>confirmBox({title:t('cResetT'),body:t('cResetB'),yes:t('yesReset'),onYes:()=>{[K.users,K.slots,K.reqs,K.session].forEach(k=>localStorage.removeItem(k));location.href='index.html'}});
 $('slotSave').onclick=saveSlot;
 $('rejSend').onclick=doReject;
 $('apSend').onclick=()=>doApprove(apId,$('apPlace').value);
@@ -645,7 +611,6 @@ function openSlotForm(){
 }
 
 /* ---------- init ---------- */
-seed(false);
 applyLang();
 render();
 </script>
