@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consultation Desk – Lecturer</title>
+<style>
+:root{
+  --navy:#212a5f; --navy-d:#18204b; --ink:#16205a; --gold:#f2b705; --gold-d:#d9a400;
+  --blue:#1d4ed8; --bg:#f5f8fe; --line:#dbe3f1; --muted:#5b6788; --white:#fff;
+  --red:#b42323; --green:#17693a;
+  --serif:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15px}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.app{display:grid;grid-template-columns:395px 1fr;min-height:100vh}
+/* ---------- sidebar ---------- */
+.side{background:var(--navy);color:#fff;display:flex;flex-direction:column;border-right:5px solid var(--gold);position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:16px;align-items:center;padding:24px 28px 18px}
+.logo{width:56px;height:56px;border:2px solid var(--gold);display:grid;place-items:center;font:600 32px var(--serif);color:var(--gold)}
+.brand h1{margin:0;font:600 28px var(--serif)}
+.brand p{margin:2px 0 0;font-size:15px;color:#b9c3f2}
+.user{display:flex;gap:14px;align-items:center;padding:6px 28px}
+.avatar{width:50px;height:50px;border-radius:50%;background:#dfe6ff;color:var(--navy);display:grid;place-items:center;font-weight:700}
+.user b{display:block;font-size:17px}.user small{color:#b9c3f2;font-size:14px}
+.lang{margin:16px 28px 22px;display:inline-flex;border:2px solid #9aa6e0;border-radius:30px;padding:3px;align-self:flex-start}
+.lang button{border:0;background:none;color:#fff;font-weight:700;padding:8px 20px;border-radius:30px}
+.lang button.on{background:var(--gold);color:var(--navy)}
+.nav{flex:1;overflow:auto;border-top:1px solid #3a4580;padding:6px 28px}
+.sec{border-bottom:1px solid #3a4580}
+.sec>button{width:100%;background:none;border:0;color:#fff;text-align:left;display:flex;align-items:center;gap:14px;padding:18px 0;font:600 21px var(--serif)}
+.sec>button .chev{color:var(--gold);font:700 16px var(--sans);width:14px}
+.sec>button .dot{margin-left:auto;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.sec.active>button{color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0 0 18px 28px}
+.chip{background:none;border:1.5px solid #8a96d6;color:#fff;padding:8px 14px;font-size:15px;font-weight:600}
+.chip small{opacity:.7;margin-left:4px}
+.chip.on{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.sidefoot{padding:18px 28px 22px;border-top:1px solid #3a4580}
+.btn-outline{width:100%;background:none;border:2px solid #aab4ea;color:#fff;font:600 17px var(--sans);padding:14px}
+.row2{display:flex;gap:10px;margin-top:14px}
+.row2 button{flex:1;background:none;border:1.5px solid #6a77c0;color:#cfd6fb;padding:11px;font-size:14px}
+.btn-outline:hover,.row2 button:hover{background:#2b3675}
+
+/* ---------- main ---------- */
+.tabs{display:flex;gap:42px;background:#fff;border-bottom:1px solid var(--line);padding:0 140px;position:sticky;top:0;z-index:5}
+.tab{background:none;border:0;padding:18px 0 16px;font:500 18px var(--sans);color:var(--muted);border-bottom:4px solid transparent;display:flex;gap:10px;align-items:center}
+.tab.on{color:var(--ink);font-weight:600;border-color:var(--gold)}
+.pill{background:var(--navy);color:#fff;border-radius:20px;font-size:13px;font-weight:700;padding:2px 9px}
+.tab.on .pill{background:var(--gold);color:var(--navy)}
+.wrap{padding:42px 140px 70px;max-width:1500px}
+.hero{display:flex;justify-content:space-between;gap:40px;align-items:flex-start;margin-bottom:26px}
+.hero h2{margin:46px 0 16px;font:600 52px/1.1 var(--serif);color:var(--ink)}
+.hero p{margin:0;max-width:560px;font:19px/1.7 var(--serif);color:var(--muted)}
+.glance{border-left:4px solid var(--gold);padding-left:22px;min-width:300px;margin-top:10px}
+.glance h4{margin:0 0 12px;font:600 21px var(--serif)}
+.glance div{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);color:var(--muted)}
+.glance div:first-of-type{border-top:0}
+.glance b{font:600 27px var(--serif);color:var(--blue);line-height:1}
+.toolbar{display:flex;gap:14px;align-items:stretch;margin-top:6px}
+.search{flex:1;display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);padding:0 18px}
+.search:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px #c9d6fb}
+.search input{flex:1;border:0;outline:0;padding:18px 0;font:17px var(--sans);background:none;color:var(--ink)}
+.search svg{width:20px;height:20px;stroke:var(--muted);fill:none;stroke-width:2}
+.viewtog{display:flex;border:2px solid var(--line);background:#fff}
+.viewtog button{border:0;background:none;padding:0 16px;font-weight:600;color:var(--muted)}
+.viewtog button.on{background:var(--navy);color:#fff}
+.btn-gold{background:var(--gold);border:0;color:var(--navy);font:700 17px var(--sans);padding:14px 26px}
+.btn-gold:hover{background:var(--gold-d)}
+.count{margin:20px 0 14px;color:var(--muted);font-size:16px}
+.list{border-top:4px solid var(--navy);background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy)}
+.list.card{display:grid;grid-template-columns:repeat(auto-fill,minmax(480px,1fr));gap:18px;background:none;border:0;border-top:4px solid var(--navy);padding-top:18px}
+.list.card .item{border:1px solid var(--line);background:#fff}
+.item{display:flex;gap:34px;padding:30px 36px 28px 32px;border-bottom:1px solid var(--line);position:relative;border-left:4px solid transparent}
+.item:last-child{border-bottom:0}
+.item.hi{border-left-color:var(--gold)}
+.date{min-width:116px;padding-top:12px;border-top:4px solid var(--gold);align-self:flex-start}
+.date.s-Approved{border-color:var(--green)} .date.s-Rejected{border-color:#d33}
+.date.s-Canceled{border-color:#9aa6bd} .date.s-Completed{border-color:var(--blue)}
+.date b{display:block;font:600 52px/1 var(--serif);color:var(--ink)}
+.date .mon{display:block;color:var(--blue);font-weight:700;font-size:18px;margin-top:8px}
+.date .wd{color:var(--muted);font-size:15px}
+.body{flex:1;min-width:0}
+.body h3{margin:0;font:600 27px var(--serif);color:var(--ink)}
+.body .sub{color:var(--blue);font-weight:600;font-size:18px;margin:6px 0 18px;word-break:break-all}
+.meta{display:flex;gap:0;flex-wrap:wrap}
+.meta>div{border-left:2px solid var(--line);padding:2px 26px 2px 16px;margin-right:6px}
+.meta label{display:block;color:var(--muted);font-size:15px}
+.meta span{font-weight:600;font-size:18px;color:var(--ink);word-break:break-all}
+.sq{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:baseline}
+.sq.F{background:var(--gold)} .sq.O{background:var(--blue)}
+.topic{margin-top:18px;border-left:3px solid var(--line);padding-left:18px;color:var(--muted)}
+.topic i{font:italic 19px var(--serif);color:var(--ink);margin-left:6px}
+.stamp{margin-top:14px;color:var(--muted);font-size:14px}
+.rejnote{margin-top:12px;color:var(--red);font-size:15px}
+.right{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:16px}
+.badge{border:1px solid;padding:7px 14px;font-weight:700;font-size:15px;white-space:nowrap}
+.b-Pending{background:#fdf0bf;color:#8a6100;border-color:#e9cf70}
+.b-Approved{background:#dff3e4;color:var(--green);border-color:#8fcfa0}
+.b-Rejected{background:#fde4e4;color:#a31f1f;border-color:#efb0b0}
+.b-Completed{background:#e0e9ff;color:#1e3a9f;border-color:#a9bdf3}
+.b-Canceled{background:#eaeef5;color:#4a5570;border-color:#c5cddd}
+.b-Open{background:#e6f3ff;color:#0e4f9a;border-color:#a9cdf0}
+.b-Booked{background:#fdf0bf;color:#8a6100;border-color:#e9cf70}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.btn{background:#fff;border:1.5px solid;padding:13px 22px;font-weight:700;font-size:16px}
+.btn-ok{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn-ok:hover{background:var(--gold-d)}
+.btn-no{color:var(--red);border-color:#e7b4b4}.btn-no:hover{background:#fdf0f0}
+.btn-ln{color:var(--blue);border-color:#b6c6f3}.btn-ln:hover{background:#eef3ff}
+.empty{padding:60px 30px;text-align:center;color:var(--muted);font:19px/1.6 var(--serif)}
+.sectitle{margin:44px 0 14px;font:600 28px var(--serif)}
+.foot{border-top:1px solid var(--line);margin-top:34px;padding-top:20px;color:var(--muted)}
+
+/* ---------- modal ---------- */
+.ov{position:fixed;inset:0;background:rgba(22,32,90,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.ov.show{display:flex}
+.modal{background:#fff;width:100%;max-width:580px;max-height:92vh;overflow:auto;border-top:6px solid var(--gold);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:22px 32px;border-bottom:1px solid var(--line)}
+.mh h3{margin:0;font:600 28px var(--serif);color:var(--ink)}
+.x{background:none;border:0;font-size:28px;color:var(--muted);line-height:1}
+.mb{padding:26px 32px}
+.mf{padding:0 32px 28px;display:flex;justify-content:flex-end;gap:12px}
+.fld{margin-bottom:20px}
+.fld>label{display:block;font:600 19px var(--serif);margin-bottom:8px}
+.fld input,.fld select,.fld textarea{width:100%;border:2px solid var(--line);padding:14px 16px;font:17px var(--sans);color:var(--ink);background:#fff}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--blue);outline:0;box-shadow:0 0 0 3px #c9d6fb}
+.fld textarea{min-height:100px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--line)}
+.seg button{border:0;background:#fff;padding:14px;font:600 17px var(--sans);color:var(--muted)}
+.seg button.on{background:var(--navy);color:#fff}
+.err{background:#fde4e4;border-left:4px solid #d33;color:#8f1d1d;padding:12px 16px;margin-bottom:18px;display:none;font-size:15px}
+.err.show{display:block}
+.mb p{margin:0;font-size:17px;line-height:1.6}
+.hint{color:var(--muted);font-size:14px;margin-top:6px}
+
+.toast{position:fixed;right:24px;bottom:24px;background:var(--navy-d);border-left:5px solid var(--gold);color:#fff;padding:18px 26px;max-width:380px;z-index:80;transform:translateY(30px);opacity:0;pointer-events:none;transition:.25s}
+.toast.show{transform:none;opacity:1}
+.toast.bad{border-left-color:#ff6b6b}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+
+@media(max-width:1200px){.tabs,.wrap{padding-left:40px;padding-right:40px}.hero{flex-direction:column;gap:10px}}
+@media(max-width:900px){
+  .app{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:0;border-bottom:5px solid var(--gold)}
+  .nav{max-height:300px}
+  .tabs{padding:0 16px;gap:20px;overflow:auto}.wrap{padding:24px 16px 60px}
+  .hero h2{font-size:36px;margin-top:20px}
+  .item{flex-direction:column;gap:18px;padding:22px 18px}
+  .right{align-items:flex-start}.list.card{grid-template-columns:1fr}
+  .toolbar{flex-wrap:wrap}.two{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">C</div><div><h1 data-i18n="appName">Consultation Desk</h1><p data-i18n="appSub">Academic consultation booking</p></div></div>
+    <div class="user"><div class="avatar" id="avatar">--</div><div><b id="uname">—</b><small id="uid">—</small></div></div>
+    <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="bm">BM</button></div>
+    <div class="nav" id="nav"></div>
+    <div class="sidefoot">
+      <button class="btn-outline" id="clearBtn" data-i18n="clear">Clear Filter</button>
+      <div class="row2"><button id="resetBtn" data-i18n="reset">Reset Demo Data</button><button id="logoutBtn" data-i18n="logout">Log out</button></div>
+    </div>
+  </aside>
+  <main>
+    <nav class="tabs" role="tablist">
+      <button class="tab" id="tab-ov" data-tab="ov" role="tab"><span data-i18n="tabOv">Overview</span></button>
+      <button class="tab" id="tab-slots" data-tab="slots" role="tab"><span data-i18n="tabSlots">My Slots</span><span class="pill" id="cSlots">0</span></button>
+      <button class="tab" id="tab-reqs" data-tab="reqs" role="tab"><span data-i18n="tabReqs">Requests</span><span class="pill" id="cReqs">0</span></button>
+    </nav>
+    <div class="wrap" id="main"></div>
+  </main>
+</div>
+
+<!-- Create slot -->
+<div class="ov" id="slotOv"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="slotT">
+  <div class="mh"><h3 id="slotT" data-i18n="newSlot">Create consultation slot</h3><button class="x" data-close="slotOv" aria-label="Close">×</button></div>
+  <div class="mb">
+    <div class="err" id="slotErr" role="alert"></div>
+    <div class="fld"><label for="sDate" data-i18n="fDate">Date</label><input type="date" id="sDate"></div>
+    <div class="two">
+      <div class="fld"><label for="sStart" data-i18n="fStart">Start time</label><input type="time" id="sStart"></div>
+      <div class="fld"><label for="sEnd" data-i18n="fEnd">End time</label><input type="time" id="sEnd"></div>
+    </div>
+    <div class="fld"><label data-i18n="mode">Mode</label>
+      <div class="seg" id="sMode"><button type="button" data-mode="Face-to-Face" id="mF"></button><button type="button" data-mode="Online" id="mO"></button></div></div>
+    <div class="fld"><label for="sSubject" data-i18n="fSubject">Subject</label><input id="sSubject" list="subjList" autocomplete="off"><datalist id="subjList"></datalist></div>
+    <div class="fld"><label for="sPlace" id="sPlaceL">Room</label><input id="sPlace" autocomplete="off"><div class="hint" id="sPlaceH"></div></div>
+  </div>
+  <div class="mf"><button class="btn btn-ln" data-close="slotOv" data-i18n="cancel">Cancel</button><button class="btn btn-ok" id="slotSave" data-i18n="saveSlot">Save slot</button></div>
+</div></div>
+
+<!-- Reject -->
+<div class="ov" id="rejOv"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="rejT">
+  <div class="mh"><h3 id="rejT" data-i18n="rejTitle">Reject this request?</h3><button class="x" data-close="rejOv" aria-label="Close">×</button></div>
+  <div class="mb"><p id="rejBody"></p><div class="fld" style="margin-top:20px"><label for="rjReason" data-i18n="rejReason">Reason (optional)</label><textarea id="rjReason" data-i18n-ph="rejPh"></textarea></div></div>
+  <div class="mf"><button class="btn btn-ln" data-close="rejOv" data-i18n="keepReq">Keep request</button><button class="btn btn-no" id="rejSend" data-i18n="rejBtn">Reject request</button></div>
+</div></div>
+
+<!-- Approve custom request -->
+<div class="ov" id="apOv"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="apT">
+  <div class="mh"><h3 id="apT" data-i18n="apTitle">Approve this request</h3><button class="x" data-close="apOv" aria-label="Close">×</button></div>
+  <div class="mb"><div class="err" id="apErr" role="alert"></div><p id="apBody"></p>
+    <div class="fld" style="margin-top:20px"><label for="apPlace" id="apPlaceL">Room</label><input id="apPlace" autocomplete="off"></div></div>
+  <div class="mf"><button class="btn btn-ln" data-close="apOv" data-i18n="cancel">Cancel</button><button class="btn btn-ok" id="apSend" data-i18n="approve">Approve</button></div>
+</div></div>
+
+<!-- Confirm -->
+<div class="ov" id="confOv"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="confT">
+  <div class="mh"><h3 id="confT"></h3><button class="x" data-close="confOv" aria-label="Close">×</button></div>
+  <div class="mb"><p id="confBody"></p></div>
+  <div class="mf"><button class="btn btn-ln" id="confNo"></button><button class="btn btn-no" id="confYes"></button></div>
+</div></div>
+
+<!-- Demo sign-in (only shows when no lecturer session exists) -->
+<div class="ov" id="loginOv"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="lgT">
+  <div class="mh"><h3 id="lgT" data-i18n="lgTitle">Sign in as a lecturer</h3></div>
+  <div class="mb"><p data-i18n="lgSub">Demo sign-in. In the full system, the login page creates this session.</p>
+    <div id="lgList" style="margin-top:20px;display:grid;gap:12px"></div></div>
+</div></div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =====================================================================
+   Consultation Desk – Lecturer module (lecturer.html)
+   Uses the shared localStorage contract from student.html:
+   cb_users, cb_slots, cb_requests, cb_session, cb_lang
+   ===================================================================== */
+const K={users:'cb_users',slots:'cb_slots',reqs:'cb_requests',session:'cb_session',lang:'cb_lang'};
+
+/* ---------- storage helpers (same names as student.html) ---------- */
+const read=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const getSlots=()=>read(K.slots,[]);
+const getReqs=()=>read(K.reqs,[]);
+const me=()=>{const s=read(K.session,null);if(!s)return null;return read(K.users,[]).find(u=>u.id===s.userId&&u.role==='lecturer')||null};
+const mySlots=()=>getSlots().filter(s=>s.lecturerName===me().name);
+const myReqs=()=>getReqs().filter(r=>r.lecturerName===me().name);
+const slotById=id=>getSlots().find(s=>s.id===id);
+
+/* ---------- time / format helpers ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const iso=o=>{const d=new Date();d.setDate(d.getDate()+o);return ymd(d)};
+const today=()=>ymd(new Date());
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const toMin=h=>{const [a,b]=h.split(':').map(Number);return a*60+b};
+const fromMin=m=>`${pad(Math.floor(m/60))}:${pad(m%60)}`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sortSlots=(a,b)=>(a.date+a.startTime).localeCompare(b.date+b.startTime);
+const DAYS={en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],bm:['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu']};
+const MONS={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],bm:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis']};
+const fmtDate=s=>{const d=parse(s);return `${DAYS[lang][d.getDay()].slice(0,3)}, ${d.getDate()} ${MONS[lang][d.getMonth()]} ${d.getFullYear()}`};
+const fmtStamp=ts=>{const d=new Date(ts);return `${d.getDate()} ${MONS[lang][d.getMonth()]}, ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const inRange=ds=>{
+  const r=f.range;if(r==='All')return true;
+  const t=parse(today()),x=parse(ds);
+  if(r==='Today')return ds===today();
+  if(r==='Week'){const s=new Date(t);s.setDate(t.getDate()-((t.getDay()+6)%7));const e=new Date(s);e.setDate(s.getDate()+6);return x>=s&&x<=e}
+  if(r==='Month')return x.getMonth()===t.getMonth()&&x.getFullYear()===t.getFullYear();
+  return true};
+
+/* ---------- translations ---------- */
+const T={
+en:{appName:'Consultation Desk',appSub:'Academic consultation booking',
+ tabOv:'Overview',tabSlots:'My Slots',tabReqs:'Requests',
+ clear:'Clear Filter',reset:'Reset Demo Data',logout:'Log out',
+ secRange:'Date Range',secMode:'Consultation Mode',secSlotSt:'Slot Status',secReqSt:'Request Status',
+ all:'All',rToday:'Today',rWeek:'This Week',rMonth:'This Month',Online:'Online','Face-to-Face':'Face-to-Face',Open:'Open',Booked:'Booked',
+ stPending:'Pending',stApproved:'Approved',stRejected:'Rejected',stCompleted:'Completed',stCanceled:'Canceled',
+ glance:'At a glance',
+ ovTitle:'Welcome back, {name}',ovSub:'See what needs your reply and what is coming up next.',
+ gPending:'Pending requests',gUpcoming:'Upcoming approved',gCompleted:'Completed',
+ next:'Your next consultation',noNext:'No upcoming consultation yet. Approved requests will appear here.',upcoming:'Upcoming consultations',
+ slTitle:'Your consultation slots',slSub:'Publish open hours for students to book. Overlapping slots are blocked automatically.',
+ gOpen:'Open slots',gBooked:'Booked slots',gTotal:'Total slots',
+ createSlot:'Create slot',sSearch:'Search by subject, room or link',rSearch:'Search by student name or topic',
+ showing:'Showing {a} of {b} {what}',wSlots:'slots',wReqs:'requests',
+ rqTitle:'Student requests',rqSub:'Approving locks the slot for that student. Rejecting keeps it open for others.',
+ time:'Time',mode:'Mode',room:'Room',link:'Meeting link',topic:'Topic',student:'Student',requested:'Requested {x}',reasonL:'Reason',
+ approve:'Approve',reject:'Reject',complete:'Mark completed',del:'Delete slot',cancel:'Cancel',copy:'Copy link',copied:'Link copied.',
+ newSlot:'Create consultation slot',fDate:'Date',fStart:'Start time',fEnd:'End time',fSubject:'Subject',
+ roomL:'Room / location',linkL:'Meeting link',roomPh:'e.g. Block B, Room 204',linkPh:'https://meet.example.com/your-room',
+ roomH:'Students see this once they are approved.',linkH:'Students see this link once they are approved.',saveSlot:'Save slot',
+ rejTitle:'Reject this request?',rejBody:'Reject {name}’s request for {date}? The slot stays open for other students.',rejReason:'Reason (optional)',rejPh:'Tell the student why',rejBtn:'Reject request',keepReq:'Keep request',
+ apTitle:'Approve this request',apBody:'{name} asked for a custom time on {date}, {start}–{end}. Add where you will meet.',
+ eDate:'Choose a date.',ePast:'The date cannot be in the past.',eTime:'Choose a start and end time.',eOrder:'End time must be after the start time.',eSubj:'Enter a subject.',
+ ePlaceRoom:'Enter the room or location.',ePlaceLink:'Enter a valid meeting link that starts with http:// or https://.',
+ eOverlap:'This overlaps your slot on {date}, {start}–{end}.',
+ tSlotAdded:'Slot created. Students can now book it.',tSlotDel:'Slot deleted.',tSlotBusy:'This slot has an active booking. Reject or cancel the request first.',
+ tApproved:'Request approved. The slot is now locked.',tRejected:'Request rejected. The slot is open again.',tDone:'Consultation marked as completed.',
+ tTaken:'This slot is already approved for another student.',tNotPending:'This request is no longer pending.',tReset:'Demo data restored.',
+ cDelT:'Delete this slot?',cDelB:'Remove your slot on {date}, {start}–{end}? Students will no longer see it.',
+ cDoneT:'Mark as completed?',cDoneB:'Mark the consultation with {name} on {date} as completed?',
+ cResetT:'Reset demo data?',cResetB:'This replaces all slots, requests and users with the sample data.',
+ yesDel:'Delete slot',yesDone:'Mark completed',yesReset:'Reset data',keep:'Keep',
+ lgTitle:'Sign in as a lecturer',lgSub:'Demo sign-in. In the full system, the login page creates this session.',
+ emptySlots:'You have no slots yet. Create one so students can book you.',emptyReqs:'No requests match this view.',emptyNone:'Nothing matches your filters.',
+ where:'Where'},
+bm:{appName:'Meja Konsultasi',appSub:'Tempahan konsultasi akademik',
+ tabOv:'Gambaran',tabSlots:'Slot Saya',tabReqs:'Permohonan',
+ clear:'Kosongkan Penapis',reset:'Set Semula Data Demo',logout:'Log keluar',
+ secRange:'Julat Tarikh',secMode:'Mod Konsultasi',secSlotSt:'Status Slot',secReqSt:'Status Permohonan',
+ all:'Semua',rToday:'Hari Ini',rWeek:'Minggu Ini',rMonth:'Bulan Ini',Online:'Dalam Talian','Face-to-Face':'Bersemuka',Open:'Terbuka',Booked:'Ditempah',
+ stPending:'Menunggu',stApproved:'Diluluskan',stRejected:'Ditolak',stCompleted:'Selesai',stCanceled:'Dibatalkan',
+ glance:'Sekilas pandang',
+ ovTitle:'Selamat kembali, {name}',ovSub:'Lihat apa yang perlu dibalas dan apa yang akan datang.',
+ gPending:'Permohonan menunggu',gUpcoming:'Diluluskan akan datang',gCompleted:'Selesai',
+ next:'Konsultasi seterusnya',noNext:'Belum ada konsultasi akan datang. Permohonan yang diluluskan akan dipaparkan di sini.',upcoming:'Konsultasi akan datang',
+ slTitle:'Slot konsultasi anda',slSub:'Terbitkan waktu terbuka untuk ditempah pelajar. Slot bertindih disekat secara automatik.',
+ gOpen:'Slot terbuka',gBooked:'Slot ditempah',gTotal:'Jumlah slot',
+ createSlot:'Cipta slot',sSearch:'Cari ikut subjek, bilik atau pautan',rSearch:'Cari ikut nama pelajar atau topik',
+ showing:'Menunjukkan {a} daripada {b} {what}',wSlots:'slot',wReqs:'permohonan',
+ rqTitle:'Permohonan pelajar',rqSub:'Kelulusan mengunci slot untuk pelajar itu. Penolakan mengekalkan slot terbuka.',
+ time:'Masa',mode:'Mod',room:'Bilik',link:'Pautan mesyuarat',topic:'Topik',student:'Pelajar',requested:'Dimohon {x}',reasonL:'Sebab',
+ approve:'Luluskan',reject:'Tolak',complete:'Tanda selesai',del:'Padam slot',cancel:'Batal',copy:'Salin pautan',copied:'Pautan disalin.',
+ newSlot:'Cipta slot konsultasi',fDate:'Tarikh',fStart:'Masa mula',fEnd:'Masa tamat',fSubject:'Subjek',
+ roomL:'Bilik / lokasi',linkL:'Pautan mesyuarat',roomPh:'cth. Blok B, Bilik 204',linkPh:'https://meet.example.com/bilik-anda',
+ roomH:'Pelajar nampak ini selepas diluluskan.',linkH:'Pelajar nampak pautan ini selepas diluluskan.',saveSlot:'Simpan slot',
+ rejTitle:'Tolak permohonan ini?',rejBody:'Tolak permohonan {name} untuk {date}? Slot kekal terbuka untuk pelajar lain.',rejReason:'Sebab (pilihan)',rejPh:'Beritahu pelajar sebabnya',rejBtn:'Tolak permohonan',keepReq:'Kekalkan',
+ apTitle:'Luluskan permohonan ini',apBody:'{name} meminta masa khas pada {date}, {start}–{end}. Tambah tempat pertemuan.',
+ eDate:'Pilih tarikh.',ePast:'Tarikh tidak boleh pada masa lalu.',eTime:'Pilih masa mula dan tamat.',eOrder:'Masa tamat mesti selepas masa mula.',eSubj:'Masukkan subjek.',
+ ePlaceRoom:'Masukkan bilik atau lokasi.',ePlaceLink:'Masukkan pautan sah yang bermula dengan http:// atau https://.',
+ eOverlap:'Ini bertindih dengan slot anda pada {date}, {start}–{end}.',
+ tSlotAdded:'Slot dicipta. Pelajar kini boleh menempahnya.',tSlotDel:'Slot dipadam.',tSlotBusy:'Slot ini mempunyai tempahan aktif. Tolak atau batalkan permohonan dahulu.',
+ tApproved:'Permohonan diluluskan. Slot kini dikunci.',tRejected:'Permohonan ditolak. Slot terbuka semula.',tDone:'Konsultasi ditanda selesai.',
+ tTaken:'Slot ini sudah diluluskan untuk pelajar lain.',tNotPending:'Permohonan ini tidak lagi menunggu.',tReset:'Data demo dipulihkan.',
+ cDelT:'Padam slot ini?',cDelB:'Buang slot anda pada {date}, {start}–{end}? Pelajar tidak akan melihatnya lagi.',
+ cDoneT:'Tanda sebagai selesai?',cDoneB:'Tanda konsultasi dengan {name} pada {date} sebagai selesai?',
+ cResetT:'Set semula data demo?',cResetB:'Ini menggantikan semua slot, permohonan dan pengguna dengan data contoh.',
+ yesDel:'Padam slot',yesDone:'Tanda selesai',yesReset:'Set semula',keep:'Kekalkan',
+ lgTitle:'Log masuk sebagai pensyarah',lgSub:'Log masuk demo. Dalam sistem penuh, halaman log masuk mencipta sesi ini.',
+ emptySlots:'Anda belum ada slot. Cipta satu supaya pelajar boleh menempah.',emptyReqs:'Tiada permohonan sepadan dengan paparan ini.',emptyNone:'Tiada yang sepadan dengan penapis anda.',
+ where:'Lokasi'}};
+let lang=read(K.lang,'en');if(!T[lang])lang='en';
+const t=(k,p={})=>String(T[lang][k]??T.en[k]??k).replace(/\{(\w+)\}/g,(m,x)=>p[x]??'');
+function applyLang(){
+  document.documentElement.lang=lang==='bm'?'ms':'en';
+  document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
+  document.querySelectorAll('[data-i18n-ph]').forEach(e=>e.placeholder=t(e.dataset.i18nPh));
+  document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+  $('mF').textContent=t('Face-to-Face');$('mO').textContent=t('Online');
+}
+function setLang(l){lang=l;write(K.lang,l);applyLang();render()}
+
+/* ---------- state ---------- */
+const $=id=>document.getElementById(id);
+const state={tab:'ov',view:{slots:'list',reqs:'list'}};
+const f={range:'All',mode:'All',slotSt:'All',reqSt:'All',q:''};
+const openSec={};
+let slotMode='Face-to-Face',rejId=null,apId=null,confCb=null;
+
+/* ---------- seed data ---------- */
+const SUBJ={L2001:'Data Structures',L2002:'Database Systems',L2003:'Web Programming'};
+const LECTS=[{id:'L2001',name:'Dr. Aminah Hassan',role:'lecturer'},{id:'L2002',name:'Prof. Lim Wei Jie',role:'lecturer'},{id:'L2003',name:'Dr. Farid Ismail',role:'lecturer'}];
+const STUDS=[{id:'S1001',name:'Aisyah Rahman',role:'student'},{id:'S1002',name:'Daniel Wong',role:'student'},{id:'S1003',name:'Nurul Izzati',role:'student'}];
+function seed(force){
+  let users=read(K.users,[]);
+  if(force||!users.length)users=[...STUDS,...LECTS];
+  else LECTS.forEach(l=>{if(!users.some(u=>u.id===l.id))users.push(l)});
+  write(K.users,users);
+  if(force||!read(K.slots,null)){
+    const S=(id,lec,subj,off,a,b,mode,status,room,link)=>({id,type:'Lecturer',lecturerName:lec,subject:subj,date:iso(off),startTime:a,endTime:b,mode,status,room:room||'',meetingLink:link||''});
+    write(K.slots,[
+      S('SL001','Dr. Aminah Hassan','Data Structures',0,'09:00','10:00','Face-to-Face','Open','Block B, Room 204'),
+      S('SL002','Dr. Aminah Hassan','Data Structures',1,'11:00','12:00','Online','Open','','https://meet.example.com/aminah'),
+      S('SL003','Dr. Aminah Hassan','Data Structures',2,'09:00','10:00','Face-to-Face','Booked','Block B, Room 204'),
+      S('SL004','Prof. Lim Wei Jie','Database Systems',0,'14:00','15:00','Online','Open','','https://meet.example.com/lim'),
+      S('SL005','Prof. Lim Wei Jie','Database Systems',3,'11:00','12:00','Face-to-Face','Booked','Block C, Room 110'),
+      S('SL006','Dr. Farid Ismail','Web Programming',0,'10:00','11:00','Online','Open','','https://meet.example.com/farid'),
+      S('SL007','Dr. Farid Ismail','Web Programming',4,'14:00','15:00','Online','Booked','','https://meet.example.com/farid')]);
+  }
+  if(force||!read(K.reqs,null)){
+    const R=(id,slotId,lec,stu,sid,off,a,b,mode,subj,topic,status,hrs,rej)=>({id,slotId,custom:false,targetType:'Lecturer',lecturerName:lec,studentId:sid,studentName:stu,date:iso(off),startTime:a,endTime:b,mode,subject:subj,topic,status,rejectionReason:rej||'',createdAt:Date.now()-hrs*3600e3});
+    write(K.reqs,[
+      R('RQ001','SL003','Dr. Aminah Hassan','Aisyah Rahman','S1001',2,'09:00','10:00','Face-to-Face','Data Structures','Exam preparation','Pending',3),
+      R('RQ002','SL005','Prof. Lim Wei Jie','Daniel Wong','S1002',3,'11:00','12:00','Face-to-Face','Database Systems','ER Diagram & 4NF Normalization review','Pending',5),
+      R('RQ003','SL007','Dr. Farid Ismail','Nurul Izzati','S1003',4,'14:00','15:00','Online','Web Programming','Help with my JavaScript DOM assignment','Approved',30),
+      {...R('RQ004',null,'Dr. Aminah Hassan','Daniel Wong','S1002',5,'16:00','17:00','Online','Data Structures','Binary tree traversal clarification','Pending',1),custom:true}]);
+  }
+}
+
+/* ---------- ui helpers ---------- */
+let toastT;
+function toast(msg,bad){const e=$('toast');e.textContent=msg;e.className='toast show'+(bad?' bad':'');clearTimeout(toastT);toastT=setTimeout(()=>e.className='toast',3400)}
+const openM=id=>$(id).classList.add('show'), closeM=id=>$(id).classList.remove('show');
+function confirmBox({title,body,yes,no,onYes}){
+  $('confT').textContent=title;$('confBody').textContent=body;$('confYes').textContent=yes;$('confNo').textContent=no||t('keep');
+  confCb=onYes;openM('confOv');
+}
+const showErr=(id,msg)=>{const e=$(id);e.textContent=msg;e.classList.add('show')};
+const hideErr=id=>$(id).classList.remove('show');
+
+/* ---------- business logic ---------- */
+/* Overlap check for the lecturer's own slots (FR07). Same date + time ranges intersect. */
+function clashFor(date,start,end,excludeId){
+  return mySlots().find(s=>s.id!==excludeId&&s.date===date&&toMin(s.startTime)<toMin(end)&&toMin(start)<toMin(s.endTime));
+}
+const activeReqs=(slotId,exceptId)=>getReqs().filter(r=>r.slotId===slotId&&r.id!==exceptId&&['Pending','Approved','Completed'].includes(r.status));
+
+function validateSlot(d,a,b,subj,place){
+  if(!d)return t('eDate');
+  if(d<today())return t('ePast');
+  if(!a||!b)return t('eTime');
+  if(toMin(b)<=toMin(a))return t('eOrder');
+  if(!subj.trim())return t('eSubj');
+  if(slotMode==='Online'){if(!/^https?:\/\/\S+\.\S+/i.test(place.trim()))return t('ePlaceLink')}
+  else if(!place.trim())return t('ePlaceRoom');
+  const c=clashFor(d,a,b);
+  if(c)return t('eOverlap',{date:fmtDate(c.date),start:c.startTime,end:c.endTime});
+  return '';
+}
+function saveSlot(){
+  const d=$('sDate').value,a=$('sStart').value,b=$('sEnd').value,subj=$('sSubject').value,place=$('sPlace').value;
+  const err=validateSlot(d,a,b,subj,place);
+  if(err)return showErr('slotErr',err);
+  const all=getSlots();
+  all.push({id:'SL'+Date.now(),type:'Lecturer',lecturerName:me().name,subject:subj.trim(),date:d,startTime:a,endTime:b,mode:slotMode,status:'Open',
+    room:slotMode==='Face-to-Face'?place.trim():'',meetingLink:slotMode==='Online'?place.trim():''});
+  write(K.slots,all);closeM('slotOv');toast(t('tSlotAdded'));render();
+}
+function deleteSlot(id){
+  const s=slotById(id);if(!s)return;
+  if(s.status==='Booked'||activeReqs(id).length)return toast(t('tSlotBusy'),true);
+  confirmBox({title:t('cDelT'),body:t('cDelB',{date:fmtDate(s.date),start:s.startTime,end:s.endTime}),yes:t('yesDel'),onYes:()=>{
+    write(K.slots,getSlots().filter(x=>x.id!==id));toast(t('tSlotDel'));render()}});
+}
+function approve(id){
+  const r=getReqs().find(x=>x.id===id);
+  if(!r||r.status!=='Pending')return toast(t('tNotPending'),true);
+  if(!r.slotId||!slotById(r.slotId)){ // custom request: lecturer supplies the place
+    apId=id;hideErr('apErr');
+    const on=r.mode==='Online';
+    $('apBody').textContent=t('apBody',{name:r.studentName,date:fmtDate(r.date),start:r.startTime,end:r.endTime||fromMin(toMin(r.startTime)+60)});
+    $('apPlaceL').textContent=t(on?'linkL':'roomL');$('apPlace').placeholder=t(on?'linkPh':'roomPh');$('apPlace').value='';
+    return openM('apOv');
+  }
+  doApprove(id);
+}
+function doApprove(id,place){
+  const rs=getReqs(),r=rs.find(x=>x.id===id),sl=getSlots();
+  if(!r||r.status!=='Pending')return toast(t('tNotPending'),true);
+  // lock check: another student already holds this slot
+  if(r.slotId&&rs.some(x=>x.id!==id&&x.slotId===r.slotId&&['Approved','Completed'].includes(x.status)))return toast(t('tTaken'),true);
+  let s=sl.find(x=>x.id===r.slotId);
+  if(s){s.status='Booked'}
+  else{
+    const end=r.endTime||fromMin(toMin(r.startTime)+60);
+    const c=clashFor(r.date,r.startTime,end);
+    if(c){showErr('apErr',t('eOverlap',{date:fmtDate(c.date),start:c.startTime,end:c.endTime}));return}
+    const on=r.mode==='Online';
+    if(on&&!/^https?:\/\/\S+\.\S+/i.test((place||'').trim())){showErr('apErr',t('ePlaceLink'));return}
+    if(!on&&!(place||'').trim()){showErr('apErr',t('ePlaceRoom'));return}
+    s={id:'SL'+Date.now(),type:'Lecturer',lecturerName:r.lecturerName,subject:r.subject,date:r.date,startTime:r.startTime,endTime:end,mode:r.mode,status:'Booked',
+       room:on?'':place.trim(),meetingLink:on?place.trim():''};
+    sl.push(s);r.slotId=s.id;r.endTime=end;
+  }
+  r.status='Approved';r.rejectionReason='';
+  write(K.slots,sl);write(K.reqs,rs);closeM('apOv');toast(t('tApproved'));render();
+}
+function openReject(id){
+  const r=getReqs().find(x=>x.id===id);
+  if(!r||r.status!=='Pending')return toast(t('tNotPending'),true);
+  rejId=id;$('rejBody').textContent=t('rejBody',{name:r.studentName,date:fmtDate(r.date)});$('rjReason').value='';openM('rejOv');
+}
+function doReject(){
+  const rs=getReqs(),r=rs.find(x=>x.id===rejId);
+  if(!r||r.status!=='Pending')return toast(t('tNotPending'),true);
+  r.status='Rejected';r.rejectionReason=$('rjReason').value.trim();
+  write(K.reqs,rs);
+  if(r.slotId&&!activeReqs(r.slotId,r.id).length){ // keep the slot open for others
+    const sl=getSlots(),s=sl.find(x=>x.id===r.slotId);if(s){s.status='Open';write(K.slots,sl)}
+  }
+  closeM('rejOv');toast(t('tRejected'));render();
+}
+function completeReq(id){
+  const r=getReqs().find(x=>x.id===id);if(!r||r.status!=='Approved')return;
+  confirmBox({title:t('cDoneT'),body:t('cDoneB',{name:r.studentName,date:fmtDate(r.date)}),yes:t('yesDone'),onYes:()=>{
+    const rs=getReqs(),x=rs.find(y=>y.id===id);x.status='Completed';write(K.reqs,rs);toast(t('tDone'));render()}});
+}
+
+/* ---------- rendering ---------- */
+const badge=s=>`<span class="badge b-${s}">${esc(T[lang]['st'+s]||T.en['st'+s]||t(s))}</span>`;
+const modeSq=m=>`<span class="sq ${m==='Online'?'O':'F'}"></span>${esc(t(m))}`;
+const dateBlock=(ds,cls)=>{const d=parse(ds);return `<div class="date s-${cls||''}"><b>${d.getDate()}</b><span class="mon">${MONS[lang][d.getMonth()]}</span><span class="wd">${DAYS[lang][d.getDay()]}</span></div>`};
+const where=o=>o.mode==='Online'?(o.meetingLink?{l:t('link'),v:o.meetingLink,link:true}:null):(o.room?{l:t('room'),v:o.room}:null);
+const metaBox=(l,v)=>`<div><label>${esc(l)}</label><span>${v}</span></div>`;
+const glance=rows=>`<div class="glance"><h4>${t('glance')}</h4>${rows.map(r=>`<div><span>${esc(r[0])}</span><b>${r[1]}</b></div>`).join('')}</div>`;
+const hero=(title,sub,rows,extra)=>`<div class="hero"><div><h2>${esc(title)}</h2><p>${esc(sub)}</p></div>${glance(rows)}</div>${extra||''}`;
+const searchBar=(ph,withBtn,view)=>`<div class="toolbar"><label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" value="${esc(f.q)}" placeholder="${esc(ph)}" aria-label="${esc(ph)}"></label>
+ <div class="viewtog" role="group"><button data-view="list" class="${view==='list'?'on':''}">List</button><button data-view="card" class="${view==='card'?'on':''}">Card</button></div>
+ ${withBtn?`<button class="btn-gold" id="newSlotBtn">+ ${t('createSlot')}</button>`:''}</div><div id="listWrap"></div>`;
+
+function slotItem(s){
+  const w=where(s);
+  return `<article class="item ${s.status==='Open'?'hi':''}">${dateBlock(s.date,s.status==='Booked'?'Approved':'')}
+   <div class="body"><h3>${esc(s.subject)}</h3><div class="sub">${s.mode==='Online'?esc(s.meetingLink||'—'):esc(s.room||'—')}</div>
+   <div class="meta">${metaBox(t('time'),`${s.startTime} – ${s.endTime}`)}${metaBox(t('mode'),modeSq(s.mode))}</div></div>
+   <div class="right">${badge2(s.status)}<div class="acts">${s.status==='Open'?`<button class="btn btn-no" data-delslot="${s.id}">${t('del')}</button>`:''}</div></div></article>`;
+}
+const badge2=s=>`<span class="badge b-${s}">${esc(t(s))}</span>`;
+
+function reqItem(r,opts={}){
+  const w=where(r);
+  const acts=[];
+  if(r.status==='Pending')acts.push(`<button class="btn btn-no" data-reject="${r.id}">${t('reject')}</button><button class="btn btn-ok" data-approve="${r.id}">${t('approve')}</button>`);
+  if(r.status==='Approved')acts.push(`<button class="btn btn-ok" data-complete="${r.id}">${t('complete')}</button>`);
+  if(w&&w.link&&['Approved','Completed'].includes(r.status))acts.unshift(`<button class="btn btn-ln" data-copy="${esc(w.v)}">${t('copy')}</button>`);
+  const wv=w?(w.link?`<a href="${esc(w.v)}" target="_blank" rel="noopener" style="color:var(--blue)">${esc(w.v)}</a>`:esc(w.v)):'';
+  return `<article class="item ${r.status==='Pending'?'hi':''}">${dateBlock(r.date,r.status)}
+   <div class="body"><h3>${esc(r.studentName)}</h3><div class="sub" style="word-break:normal">${esc(r.subject)} · ${esc(r.studentId)}</div>
+   <div class="meta">${metaBox(t('time'),`${r.startTime} – ${r.endTime||fromMin(toMin(r.startTime)+60)}`)}${metaBox(t('mode'),modeSq(r.mode))}${w&&['Approved','Completed'].includes(r.status)?metaBox(w.l,wv):''}</div>
+   ${r.topic?`<div class="topic">${t('topic')} <i>${esc(r.topic)}</i></div>`:''}
+   ${r.rejectionReason?`<div class="rejnote">${t('reasonL')}: ${esc(r.rejectionReason)}</div>`:''}
+   <div class="stamp">${t('requested',{x:fmtStamp(r.createdAt)})}</div></div>
+   <div class="right">${badge(r.status)}<div class="acts">${acts.join('')}</div></div></article>`;
+}
+const upcomingList=()=>myReqs().filter(r=>r.status==='Approved'&&r.date>=today()&&inRange(r.date)).sort((a,b)=>sortSlots(a,b));
+
+function renderSide(){
+  const mine=mySlots(),rq=myReqs();
+  const cnt=(arr,fn)=>arr.filter(fn).length;
+  const secs=[];
+  const range={key:'range',title:t('secRange'),cur:f.range,items:[['All',t('all')],['Today',t('rToday')],['Week',t('rWeek')],['Month',t('rMonth')]]};
+  if(state.tab==='ov')secs.push(range);
+  if(state.tab==='slots'){
+    secs.push({key:'mode',title:t('secMode'),cur:f.mode,items:[['All',t('all'),mine.length],['Online',t('Online'),cnt(mine,s=>s.mode==='Online')],['Face-to-Face',t('Face-to-Face'),cnt(mine,s=>s.mode==='Face-to-Face')]]});
+    secs.push({key:'slotSt',title:t('secSlotSt'),cur:f.slotSt,items:[['All',t('all')],['Open',t('Open'),cnt(mine,s=>s.status==='Open')],['Booked',t('Booked'),cnt(mine,s=>s.status==='Booked')]]});
+    secs.push(range);
+  }
+  if(state.tab==='reqs'){
+    secs.push({key:'reqSt',title:t('secReqSt'),cur:f.reqSt,items:[['All',t('all'),rq.length],...['Pending','Approved','Completed','Rejected','Canceled'].map(s=>[s,t('st'+s),cnt(rq,r=>r.status===s)])]});
+    secs.push({key:'mode',title:t('secMode'),cur:f.mode,items:[['All',t('all')],['Online',t('Online')],['Face-to-Face',t('Face-to-Face')]]});
+    secs.push(range);
+  }
+  $('nav').innerHTML=secs.map(s=>{
+    const active=s.cur!=='All',isOpen=openSec[s.key];
+    return `<div class="sec ${active?'active':''}"><button data-sec="${s.key}" aria-expanded="${!!isOpen}"><span class="chev">${isOpen?'v':'>'}</span>${esc(s.title)}${active?'<span class="dot"></span>':''}</button>
+    ${isOpen?`<div class="chips">${s.items.map(i=>`<button class="chip ${s.cur===i[0]?'on':''}" data-f="${s.key}:${i[0]}">${esc(i[1])}${i[2]!=null?`<small>${i[2]}</small>`:''}</button>`).join('')}</div>`:''}</div>`}).join('');
+}
+
+function renderList(){
+  const w=$('listWrap');if(!w)return;
+  const q=f.q.trim().toLowerCase();
+  if(state.tab==='slots'){
+    const all=mySlots();
+    const list=all.filter(s=>(f.mode==='All'||s.mode===f.mode)&&(f.slotSt==='All'||s.status===f.slotSt)&&inRange(s.date)&&
+      (!q||[s.subject,s.room,s.meetingLink].join(' ').toLowerCase().includes(q))).sort(sortSlots);
+    w.innerHTML=`<div class="count">${t('showing',{a:list.length,b:all.length,what:t('wSlots')})}</div>`+
+      (list.length?`<div class="list ${state.view.slots}">${list.map(slotItem).join('')}</div>`:`<div class="list"><div class="empty">${all.length?t('emptyNone'):t('emptySlots')}</div></div>`);
+  }else if(state.tab==='reqs'){
+    const all=myReqs();
+    const rank={Pending:0,Approved:1,Completed:2,Rejected:3,Canceled:4};
+    const list=all.filter(r=>(f.reqSt==='All'||r.status===f.reqSt)&&(f.mode==='All'||r.mode===f.mode)&&inRange(r.date)&&
+      (!q||[r.studentName,r.studentId,r.topic,r.subject].join(' ').toLowerCase().includes(q)))
+      .sort((a,b)=>rank[a.status]-rank[b.status]||sortSlots(a,b));
+    w.innerHTML=`<div class="count">${t('showing',{a:list.length,b:all.length,what:t('wReqs')})}</div>`+
+      (list.length?`<div class="list ${state.view.reqs}">${list.map(r=>reqItem(r)).join('')}</div>`:`<div class="list"><div class="empty">${t('emptyReqs')}</div></div>`);
+  }
+}
+
+function renderMain(){
+  const m=me(),mine=mySlots(),rq=myReqs(),el=$('main');
+  if(state.tab==='ov'){
+    const up=upcomingList(),nx=up[0];
+    const pend=rq.filter(r=>r.status==='Pending'&&inRange(r.date)).length,done=rq.filter(r=>r.status==='Completed'&&inRange(r.date)).length;
+    el.innerHTML=hero(t('ovTitle',{name:m.name}),t('ovSub'),[[t('gPending'),pend],[t('gUpcoming'),up.length],[t('gCompleted'),done]])+
+      `<h3 class="sectitle" style="margin-top:10px">${t('next')}</h3>`+
+      (nx?`<div class="list">${reqItem(nx)}</div>`:`<div class="list"><div class="empty">${t('noNext')}</div></div>`)+
+      (up.length>1?`<h3 class="sectitle">${t('upcoming')}</h3><div class="list ${state.view.reqs}">${up.slice(1).map(r=>reqItem(r)).join('')}</div>`:'');
+  }else if(state.tab==='slots'){
+    el.innerHTML=hero(t('slTitle'),t('slSub'),[[t('gOpen'),mine.filter(s=>s.status==='Open').length],[t('gBooked'),mine.filter(s=>s.status==='Booked').length],[t('gTotal'),mine.length]])+searchBar(t('sSearch'),true,state.view.slots);
+    renderList();
+  }else{
+    el.innerHTML=hero(t('rqTitle'),t('rqSub'),[[t('gPending'),rq.filter(r=>r.status==='Pending').length],[t('stApproved'),rq.filter(r=>r.status==='Approved').length],[t('stCompleted'),rq.filter(r=>r.status==='Completed').length]])+searchBar(t('rSearch'),false,state.view.reqs);
+    renderList();
+  }
+}
+function render(){
+  const m=me();if(!m)return showLogin();
+  closeM('loginOv');
+  $('uname').textContent=m.name;$('uid').textContent=`${t('tabOv')==='Overview'?'Lecturer':'Pensyarah'} ${m.id}`;
+  $('avatar').textContent=m.name.replace(/^(Dr\.|Prof\.)\s*/,'').split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  document.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.tab===state.tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  $('cSlots').textContent=mySlots().filter(s=>s.status==='Open').length;
+  $('cReqs').textContent=myReqs().filter(r=>r.status==='Pending').length;
+  renderSide();renderMain();
+}
+function showLogin(){
+  const ls=read(K.users,[]).filter(u=>u.role==='lecturer');
+  $('lgList').innerHTML=ls.map(u=>`<button class="btn btn-ln" style="text-align:left" data-login="${u.id}">${esc(u.name)} <small style="color:var(--muted)">${esc(u.id)}</small></button>`).join('');
+  openM('loginOv');
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const c=e.target.closest('button,[data-close]');if(!c)return;
+  const d=c.dataset;
+  if(d.close)return closeM(d.close);
+  if(d.tab){state.tab=d.tab;f.q='';return render()}
+  if(d.lang)return setLang(d.lang);
+  if(d.sec){openSec[d.sec]=!openSec[d.sec];return renderSide()}
+  if(d.f){const [k,v]=d.f.split(':');f[k]=v;return render()}
+  if(d.view){state.view[state.tab==='slots'?'slots':'reqs']=d.view;return render()}
+  if(d.login){write(K.session,{userId:d.login});return render()}
+  if(d.mode){slotMode=d.mode;return setMode()}
+  if(d.delslot)return deleteSlot(d.delslot);
+  if(d.approve)return approve(d.approve);
+  if(d.reject)return openReject(d.reject);
+  if(d.complete)return completeReq(d.complete);
+  if(d.copy){navigator.clipboard&&navigator.clipboard.writeText(d.copy).then(()=>toast(t('copied')));return}
+  if(c.id==='newSlotBtn')return openSlotForm();
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){f.q=e.target.value;renderList()}});
+$('clearBtn').onclick=()=>{Object.assign(f,{range:'All',mode:'All',slotSt:'All',reqSt:'All',q:''});render()};
+$('logoutBtn').onclick=()=>{localStorage.removeItem(K.session);/* full system: location.href='login.html'; */render()};
+$('resetBtn').onclick=()=>confirmBox({title:t('cResetT'),body:t('cResetB'),yes:t('yesReset'),onYes:()=>{seed(true);toast(t('tReset'));render()}});
+$('slotSave').onclick=saveSlot;
+$('rejSend').onclick=doReject;
+$('apSend').onclick=()=>doApprove(apId,$('apPlace').value);
+$('confYes').onclick=()=>{closeM('confOv');const cb=confCb;confCb=null;cb&&cb()};
+$('confNo').onclick=()=>closeM('confOv');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.ov.show').forEach(o=>{if(o.id!=='loginOv')o.classList.remove('show')})});
+
+function setMode(){
+  document.querySelectorAll('#sMode button').forEach(b=>b.classList.toggle('on',b.dataset.mode===slotMode));
+  const on=slotMode==='Online';
+  $('sPlaceL').textContent=t(on?'linkL':'roomL');$('sPlace').placeholder=t(on?'linkPh':'roomPh');$('sPlaceH').textContent=t(on?'linkH':'roomH');
+}
+function openSlotForm(){
+  hideErr('slotErr');
+  $('sDate').min=today();$('sDate').value=iso(1);$('sStart').value='09:00';$('sEnd').value='10:00';
+  $('sSubject').value=SUBJ[me().id]||'';$('sPlace').value='';
+  $('subjList').innerHTML=[...new Set([...Object.values(SUBJ),'Software Engineering','Academic Advisor Counseling'])].map(s=>`<option value="${esc(s)}">`).join('');
+  slotMode='Face-to-Face';setMode();openM('slotOv');
+}
+
+/* ---------- init ---------- */
+seed(false);
+applyLang();
+render();
+</script>
+</body>
+</html>
