@@ -92,7 +92,13 @@ button,input,textarea,select{font:inherit;color:inherit}
 .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
 .search input{width:100%;padding:10px 12px 10px 38px;border:1.5px solid var(--line);border-radius:3px;background:#fff}
 .search input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,78,216,.15)}
-.showing{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+.showrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.showing{font-size:13.5px;color:var(--muted);margin:0}
+.vsw{display:inline-flex;background:#fff;border:1.5px solid var(--line);border-radius:3px;overflow:hidden}
+.vsw button{display:flex;align-items:center;gap:6px;border:0;background:#fff;color:var(--muted);padding:6px 13px;font-weight:600;font-size:13.5px;cursor:pointer;transition:background .15s,color .15s}
+.vsw button+button{border-left:1.5px solid var(--line)}
+.vsw button:hover{background:var(--paper);color:var(--blue)}
+.vsw button[aria-pressed=true]{background:var(--navy);color:#fff}
 .list{background:#fff;border:1px solid var(--line);border-top:3px solid var(--navy)}
 .entry{display:grid;grid-template-columns:86px 1fr auto;gap:24px;padding:22px 26px;border-top:1px solid var(--line);transition:background .15s,box-shadow .15s}
 .entry:first-child{border-top:0}
@@ -124,6 +130,21 @@ button,input,textarea,select{font:inherit;color:inherit}
 .empty{padding:54px 20px;text-align:center;color:var(--muted)}
 .empty h3{margin:0 0 6px;font:700 22px var(--serif);color:var(--navy)}
 .foot{max-width:960px;margin:34px auto 50px;padding:16px 28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+
+/* Card view */
+.list.cards{background:none;border:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.list.cards .entry{display:flex;flex-direction:column;gap:14px;padding:18px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--navy);transition:transform .18s,box-shadow .18s}
+.list.cards .entry:hover{background:#fff;transform:translateY(-3px);box-shadow:0 10px 24px rgba(33,40,87,.14)}
+.list.cards .dt{display:inline-flex;align-self:flex-start;align-items:baseline;gap:6px;padding:5px 12px;border-top:0;border-left:4px solid var(--gold);background:var(--gold-s)}
+.list.cards .dt b{font-size:22px}.list.cards .dt span{margin:0}.list.cards .dt i{font-size:13px}
+.list.cards .entry.s-Approved .dt{border-left-color:var(--green)}
+.list.cards .entry.s-Rejected .dt{border-left-color:var(--red)}
+.list.cards .entry.s-Canceled .dt{border-left-color:#94a3b8}
+.list.cards .bd{flex:1}.list.cards .bd .sub{margin-bottom:10px}
+.list.cards .act{flex-direction:row;align-items:center;justify-content:space-between;margin-top:auto}
+.list.cards .act>span:empty{display:none}
+.list.cards .act .btn-gold{width:100%}
+.list.cards .empty{grid-column:1/-1;background:#fff;border:1px solid var(--line)}
 
 /* Modals */
 .overlay{position:fixed;inset:0;background:rgba(13,27,62,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
@@ -228,11 +249,11 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
           <input id="q" type="search" data-i18n-ph="searchPh" data-i18n-aria="searchPh">
         </div>
       </div>
-      <p class="showing" id="showSlots"></p>
+      <div class="showrow"><p class="showing" id="showSlots"></p><div class="vsw" role="group" data-i18n-aria="viewLabel"><button type="button" data-view="list" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-i18n="viewList"></span></button><button type="button" data-view="card" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-i18n="viewCard"></span></button></div></div>
       <div class="list" id="slotList"></div>
     </section>
     <section id="view-reqs" hidden>
-      <p class="showing" id="showReqs"></p>
+      <div class="showrow"><p class="showing" id="showReqs"></p><div class="vsw" role="group" data-i18n-aria="viewLabel"><button type="button" data-view="list" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-i18n="viewList"></span></button><button type="button" data-view="card" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-i18n="viewCard"></span></button></div></div>
       <div class="list" id="reqList"></div>
     </section>
   </main>
@@ -306,7 +327,7 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
 const T = {
 en:{
   title:'Student Dashboard – Consultation Booking', brand:'Consultation Desk', brandSub:'Academic consultation booking', student:'Student',
-  langLabel:'Language', reset:'Reset Demo Data', logout:'Log Out', close:'Close',
+  langLabel:'Language', reset:'Reset Demo Data', logout:'Log Out', close:'Close', viewLabel:'View', viewList:'List', viewCard:'Card',
   tabSlots:'Available Slots', tabReqs:'My Requests',
   heroSlotsH:'Find a consultation hour', heroSlotsD:'Browse open slots from lecturers and counselors, or request a time that suits you.',
   heroReqsH:'Your bookings', heroReqsD:'Track each request, find your room or meeting link once approved, and cancel if your plans change.',
@@ -353,7 +374,7 @@ en:{
 },
 bm:{
   title:'Papan Pemuka Pelajar – Tempahan Konsultasi', brand:'Meja Konsultasi', brandSub:'Tempahan konsultasi akademik', student:'Pelajar',
-  langLabel:'Bahasa', reset:'Set Semula Data Demo', logout:'Log Keluar', close:'Tutup',
+  langLabel:'Bahasa', reset:'Set Semula Data Demo', logout:'Log Keluar', close:'Tutup', viewLabel:'Paparan', viewList:'Senarai', viewCard:'Kad',
   tabSlots:'Slot Tersedia', tabReqs:'Permohonan Saya',
   heroSlotsH:'Cari waktu konsultasi', heroSlotsD:'Layari slot terbuka daripada pensyarah dan kaunselor, atau mohon masa yang sesuai dengan anda.',
   heroReqsH:'Tempahan anda', heroReqsD:'Jejaki setiap permohonan, dapatkan bilik atau pautan mesyuarat selepas diluluskan, dan batalkan jika rancangan anda berubah.',
@@ -497,7 +518,7 @@ const now0 = new Date();
 const state = { tab:'slots', q:'', mode:'All', subjects:[], tod:null, time:'', date:null, counsel:false,
   status:'All', focus:null, cal:{ y:now0.getFullYear(), m:now0.getMonth() },
   open:{ mode:true, subject:false, coun:false, time:false, cal:false, status:false, focus:false },
-  bookId:null, conflict:null, conf:null, rq:{ type:'Lecturer', mode:'Online' } };
+  view:{ slots:'list', reqs:'list' }, bookId:null, conflict:null, conf:null, rq:{ type:'Lecturer', mode:'Online' } };
 
 const scope = () => getSlots().filter(s => s.status === 'Open');
 const pool = () => scope().filter(s => !state.counsel || s.type === 'Counseling');
@@ -577,6 +598,7 @@ function renderChrome() {
 
 function renderSlots() {
   const list = filtered();
+  $('slotList').className = 'list' + (state.view.slots === 'card' ? ' cards' : '');
   $('showSlots').textContent = t('showing', { n:list.length, m:scope().length });
   $('slotList').innerHTML = list.length ? list.map(s => `
     <article class="entry">
@@ -591,6 +613,7 @@ function renderSlots() {
 
 function renderReqs() {
   const list = filteredReqs();
+  $('reqList').className = 'list' + (state.view.reqs === 'card' ? ' cards' : '');
   $('showReqs').textContent = t('showingReq', { n:list.length, m:myReqs().length });
   const lab = state.focus ? t(state.focus === 'approved' ? 'focusApproved' : 'focusRejected') : t('st.' + state.status);
   $('reqList').innerHTML = list.length ? list.map(r => {
@@ -620,7 +643,10 @@ function renderReqs() {
      <div>${state.focus || state.status !== 'All' ? t('noReqsStHint') : t('noReqsHint')}</div></div>`;
 }
 
-const renderMain = () => { renderChrome(); state.tab === 'slots' ? renderSlots() : renderReqs(); };
+const renderMain = () => {
+  renderChrome(); state.tab === 'slots' ? renderSlots() : renderReqs();
+  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === state.view[state.tab]));
+};
 const render = () => { renderSide(); renderMain(); };
 
 function setTab(x) {
@@ -767,6 +793,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button, .overlay'); if (!b) return;
   const d = b.dataset;
   if (d.lang) setLang(d.lang);
+  else if (d.view) { state.view[state.tab] = d.view; renderMain(); }
   else if (d.acc) {
     const was = state.open[d.acc];
     Object.keys(state.open).forEach(k => state.open[k] = false); state.open[d.acc] = !was;
