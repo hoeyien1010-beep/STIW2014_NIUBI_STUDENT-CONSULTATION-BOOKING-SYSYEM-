@@ -6,92 +6,108 @@
 <title>Student Dashboard – Consultation Booking</title>
 <style>
 :root{
-  --navy:#0f2a73; --blue:#1d4ed8; --sky:#dbeafe; --paper:#f5f8ff; --white:#fff;
+  --side:#212857; --navy:#212857; --blue:#1d4ed8; --sky:#dbeafe; --paper:#f5f8ff;
   --ink:#0d1b3e; --muted:#51618a; --line:#d5e1f5;
   --gold:#f2b705; --gold-d:#8a6200; --gold-s:#fff3c4;
   --green:#15803d; --green-s:#e3f6e8; --red:#b91c1c; --red-s:#fdeaea; --grey:#475569; --grey-s:#e8edf5;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --sans:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --sw:296px;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans)}
-button,input{font:inherit;color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-
-/* Masthead */
-.mast{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold)}
-.mast-in{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
-.brand{display:flex;align-items:center;gap:14px;margin-right:auto}
-.mark{width:44px;height:44px;border:2px solid var(--gold);color:var(--gold);display:grid;place-items:center;font:700 24px var(--serif)}
-.brand h1{margin:0;font:700 24px/1.1 var(--serif);letter-spacing:.2px}
-.brand p{margin:2px 0 0;font-size:13px;color:#b9cdf5}
-.user{display:flex;align-items:center;gap:10px;padding-right:18px;border-right:1px solid rgba(255,255,255,.25)}
-.avatar{width:34px;height:34px;border-radius:50%;background:var(--sky);color:var(--navy);display:grid;place-items:center;font-weight:700;font-size:13px}
-.user b{display:block;font-size:14px;line-height:1.2}.user small{color:#b9cdf5;font-size:12px}
-.lang{display:inline-flex;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:2px}
-.lang button{border:0;background:transparent;color:#fff;font-weight:700;font-size:13px;padding:5px 13px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
-.lang button:hover{background:rgba(255,255,255,.15)}
-.lang button[aria-pressed=true]{background:var(--gold);color:#2b1f00}
 .btn{border:0;border-radius:3px;padding:9px 18px;font-weight:600;cursor:pointer;transition:background .15s,box-shadow .15s,transform .15s}
-.btn:active{transform:translateY(1px)}
-.btn[disabled]{opacity:.5;cursor:not-allowed}
-.btn-reset{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}.btn-reset:hover{background:rgba(255,255,255,.14);border-color:#fff}
+.btn:active{transform:translateY(1px)}.btn[disabled]{opacity:.5;cursor:not-allowed}
 .btn-gold{background:var(--gold);color:#2b1f00}.btn-gold:hover{background:#ffcb2e;box-shadow:0 3px 0 var(--gold-d)}
 .btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--navy)}
 .btn-line{background:#fff;color:var(--blue);border:1.5px solid var(--line)}.btn-line:hover{border-color:var(--blue)}
 .btn-danger{background:#fff;color:var(--red);border:1.5px solid #f3bcbc}.btn-danger:hover{background:var(--red-s);border-color:var(--red)}
 
-/* Section nav */
+/* Sidebar */
+.side{position:fixed;inset:0 auto 0 0;width:var(--sw);background:var(--side);color:#e6ebff;display:flex;flex-direction:column;border-right:4px solid var(--gold);z-index:20}
+.side-top{padding:20px 20px 14px;border-bottom:1px solid rgba(255,255,255,.14)}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.mark{width:42px;height:42px;border:2px solid var(--gold);color:var(--gold);display:grid;place-items:center;font:700 23px var(--serif);flex:none}
+.brand h1{margin:0;font:700 21px/1.1 var(--serif);color:#fff}.brand p{margin:2px 0 0;font-size:12.5px;color:#aab6e8}
+.user{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--sky);color:var(--navy);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.user b{display:block;font-size:14px;line-height:1.2;color:#fff}.user small{color:#aab6e8;font-size:12px}
+.lang{display:inline-flex;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:2px}
+.lang button{border:0;background:transparent;color:#fff;font-weight:700;font-size:13px;padding:4px 14px;border-radius:999px;cursor:pointer;transition:background .15s}
+.lang button:hover{background:rgba(255,255,255,.14)}.lang button[aria-pressed=true]{background:var(--gold);color:#2b1f00}
+.side-scroll{flex:1;overflow:auto;padding:6px 20px}
+.acc{border-bottom:1px solid rgba(255,255,255,.12)}
+.acc-h{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;padding:14px 0;font:700 16px var(--serif);cursor:pointer;text-align:left}
+.acc-h:hover{color:var(--gold)}
+.chev{color:var(--gold);font:700 16px var(--sans);display:inline-block;transition:transform .2s;width:12px}
+.acc.open .chev{transform:rotate(90deg)}
+.ind{width:8px;height:8px;border-radius:50%;background:var(--gold);margin-left:auto}
+.acc-b{display:none;padding:0 0 16px 22px}.acc.open .acc-b{display:block}
+.sc-row{display:flex;flex-wrap:wrap;gap:6px}
+.sc{border:1.5px solid rgba(255,255,255,.28);background:transparent;color:#dfe6ff;border-radius:3px;padding:5px 11px;font-size:13.5px;font-weight:600;cursor:pointer;transition:all .15s;text-align:left}
+.sc:hover{border-color:var(--gold);color:#fff}.sc.on{background:var(--gold);border-color:var(--gold);color:#2b1f00}
+.sc small{margin-left:6px;opacity:.7}
+.lbl{display:block;font-size:12.5px;color:#aab6e8;margin:12px 0 5px}
+.side input[type=time]{width:100%;padding:8px 10px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.07);color:#fff;border-radius:3px;color-scheme:dark}
+.none{font-size:13.5px;color:#aab6e8;margin:0}
+.hint-s{font-size:13px;color:#aab6e8;margin:8px 0 0}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.cal-h b{font:700 14.5px var(--serif);color:#fff}
+.cal-h button{background:rgba(255,255,255,.1);border:0;color:#fff;width:26px;height:26px;border-radius:3px;cursor:pointer;font-weight:700}.cal-h button:hover{background:var(--gold);color:#2b1f00}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.wd{font-size:11.5px;color:#aab6e8;padding:2px 0}
+.cd{position:relative;height:31px;border:1.5px solid transparent;background:none;color:#e6ebff;border-radius:3px;font-size:13px;cursor:pointer;padding:0}
+.cd:hover{background:rgba(255,255,255,.14)}
+.cd.today{border-color:var(--gold);color:var(--gold);font-weight:700}
+.cd.sel{background:var(--gold);color:#2b1f00;font-weight:700}
+.cd i{position:absolute;bottom:3px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--gold)}
+.cd.sel i{background:var(--navy)}
+.side-act{padding:12px 20px;display:grid;gap:8px;border-top:1px solid rgba(255,255,255,.14)}
+.side-act .btn{width:100%}
+.btn-clear{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}.btn-clear:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.side-foot{display:flex;gap:8px;padding:0 20px 16px}
+.side-foot .btn{flex:1;padding:7px 8px;font-size:13px;background:transparent;color:#c7d1f5;border:1px solid rgba(255,255,255,.22)}
+.side-foot .btn:hover{color:#fff;border-color:var(--gold)}
+
+/* Main */
+.main{margin-left:var(--sw);min-height:100vh}
+.content{max-width:960px;margin:0 auto;padding:0 28px}
 .nav{background:#fff;border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;gap:30px}
+.nav .content{display:flex;gap:30px}
 .tab{border:0;background:none;padding:15px 0 12px;font:600 16px var(--sans);color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;display:flex;align-items:center;gap:8px;transition:color .15s,border-color .15s}
-.tab:hover{color:var(--blue)}
-.tab[aria-selected=true]{color:var(--navy);border-bottom-color:var(--gold)}
+.tab:hover{color:var(--blue)}.tab[aria-selected=true]{color:var(--navy);border-bottom-color:var(--gold)}
 .count{background:var(--navy);color:#fff;border-radius:999px;font-size:12px;font-weight:700;min-width:22px;padding:1px 7px;text-align:center}
 .tab[aria-selected=true] .count{background:var(--gold);color:#2b1f00}
-
-/* Hero */
-.hero{display:grid;grid-template-columns:1fr 250px;gap:40px;padding-top:34px;padding-bottom:26px;align-items:end}
-.hero h2{margin:0 0 10px;font:700 clamp(30px,4.4vw,44px)/1.08 var(--serif);color:var(--navy);letter-spacing:-.4px}
+.hero{display:grid;grid-template-columns:1fr 240px;gap:36px;padding-top:30px;padding-bottom:22px;align-items:end}
+.hero h2{margin:0 0 10px;font:700 clamp(28px,4vw,42px)/1.08 var(--serif);color:var(--navy);letter-spacing:-.4px}
 .hero p{margin:0;max-width:56ch;font:18px/1.55 var(--serif);color:var(--muted)}
 .glance{border-left:3px solid var(--gold);padding-left:18px}
 .glance h3{margin:0 0 8px;font:700 16px var(--serif);color:var(--navy)}
 .glance ul{list-style:none;margin:0;padding:0}
-.glance li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-.glance li:first-child{border-top:0}
-.glance b{font:700 20px var(--serif);color:var(--blue)}
-
-/* Toolbar */
-.toolbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding-bottom:16px}
+.glance li{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.glance li:first-child{border-top:0}.glance b{font:700 20px var(--serif);color:var(--blue)}
+.toolbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding-bottom:12px}
 .search{flex:1 1 280px;position:relative}
 .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
-.search input{width:100%;padding:10px 12px 10px 38px;border:1.5px solid var(--line);border-radius:3px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.search input{width:100%;padding:10px 12px 10px 38px;border:1.5px solid var(--line);border-radius:3px;background:#fff}
 .search input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,78,216,.15)}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1.5px solid var(--line);background:#fff;color:var(--muted);border-radius:3px;padding:6px 13px;font-weight:600;font-size:14px;cursor:pointer;transition:all .15s}
-.chip:hover{border-color:var(--blue);color:var(--blue)}
-.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.chip small{margin-left:6px;font-size:12px;opacity:.75}
-.chip.on small{color:var(--gold);opacity:1}
-.showing{margin-left:auto;font-size:13.5px;color:var(--muted)}
-
-/* Listing */
+.showing{font-size:13.5px;color:var(--muted);margin:0 0 12px}
 .list{background:#fff;border:1px solid var(--line);border-top:3px solid var(--navy)}
 .entry{display:grid;grid-template-columns:86px 1fr auto;gap:24px;padding:22px 26px;border-top:1px solid var(--line);transition:background .15s,box-shadow .15s}
 .entry:first-child{border-top:0}
 .entry:hover{background:#f7faff;box-shadow:inset 4px 0 0 var(--gold)}
-.dt{border-top:3px solid var(--gold);padding-top:8px;text-align:left;align-self:start}
+.dt{border-top:3px solid var(--gold);padding-top:8px;align-self:start}
 .dt b{display:block;font:700 40px/1 var(--serif);color:var(--navy)}
-.dt span{display:block;font-weight:700;color:var(--blue);margin-top:2px}
-.dt i{display:block;font-style:normal;font-size:12.5px;color:var(--muted)}
+.dt span{display:block;font-weight:700;color:var(--blue);margin-top:2px}.dt i{display:block;font-style:normal;font-size:12.5px;color:var(--muted)}
 .entry.s-Approved .dt{border-top-color:var(--green)}.entry.s-Rejected .dt{border-top-color:var(--red)}.entry.s-Canceled .dt{border-top-color:#94a3b8}
-.bd h3{margin:0;font:700 21px/1.25 var(--serif);color:var(--ink)}
+.bd h3{margin:0;font:700 21px/1.25 var(--serif)}
+.tag{display:inline-block;margin-left:8px;vertical-align:middle;font:700 11.5px var(--sans);background:var(--gold-s);color:var(--gold-d);border:1px solid #e6c04d;padding:1px 8px;border-radius:2px}
 .bd .sub{margin:2px 0 12px;color:var(--blue);font-weight:600}
 .facts{display:flex;gap:30px;flex-wrap:wrap;margin:0}
 .facts div{border-left:2px solid var(--line);padding-left:10px}
-.facts dt{font-size:12.5px;color:var(--muted)}
-.facts dd{margin:0;font-weight:600}
+.facts dt{font-size:12.5px;color:var(--muted)}.facts dd{margin:0;font-weight:600}
 .mode::before{content:"";display:inline-block;width:9px;height:9px;margin-right:7px;background:var(--gold)}
 .mode.m-online::before{background:var(--blue)}
 .act{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:12px}
@@ -103,15 +119,12 @@ button,input{font:inherit;color:inherit}
 .topic{margin:14px 0 0;padding:2px 0 2px 14px;border-left:3px solid var(--sky);font:italic 16px/1.45 var(--serif)}
 .topic span{font:600 13px var(--sans);font-style:normal;color:var(--muted);margin-right:6px}
 .note{margin-top:14px;padding:11px 14px;border-left:4px solid;font-size:14.5px;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
-.note.ok{background:var(--green-s);border-color:var(--green);color:#14532d}
-.note.no{background:var(--red-s);border-color:var(--red);color:#7f1d1d}
-.note a{color:var(--blue);font-weight:600;word-break:break-all}
-.note .btn{padding:4px 12px;font-size:13px}
+.note.ok{background:var(--green-s);border-color:var(--green);color:#14532d}.note.no{background:var(--red-s);border-color:var(--red);color:#7f1d1d}
+.note a{color:var(--blue);font-weight:600;word-break:break-all}.note .btn{padding:4px 12px;font-size:13px}
 .when{font-size:12.5px;color:var(--muted);margin-top:12px}
-
 .empty{padding:54px 20px;text-align:center;color:var(--muted)}
 .empty h3{margin:0 0 6px;font:700 22px var(--serif);color:var(--navy)}
-.foot{max-width:1040px;margin:34px auto 50px;padding:16px 24px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.foot{max-width:960px;margin:34px auto 50px;padding:16px 28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 
 /* Modals */
 .overlay{position:fixed;inset:0;background:rgba(13,27,62,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
@@ -125,13 +138,20 @@ button,input{font:inherit;color:inherit}
 .lock{border:1px solid var(--line);background:var(--paper);padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-bottom:18px}
 .lock .t{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;color:var(--blue);padding-bottom:8px;border-bottom:1px solid var(--line)}
 .lock small{display:block;color:var(--muted);font-size:12.5px}.lock b{font-family:var(--serif);font-size:16px}
-label.f{display:block;font:700 17px var(--serif);margin-bottom:4px}
+label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
 .hint{font-size:13.5px;color:var(--muted);margin:0 0 8px}
 .sugg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.sugg .chip{padding:4px 11px;font-size:13px}
-.m-body input[type=text]{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:3px}
-.m-body input[type=text]:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,78,216,.15)}
-.m-body input.bad{border-color:var(--red);background:#fff8f8}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--muted);border-radius:3px;padding:4px 11px;font-weight:600;font-size:13px;cursor:pointer;transition:all .15s}
+.chip:hover{border-color:var(--blue);color:var(--blue)}
+.m-body input[type=text],.m-body input[type=date],.m-body input[type=time],.m-body textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:3px;background:#fff}
+.m-body textarea{min-height:84px;resize:vertical}
+.m-body input:focus,.m-body textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,78,216,.15)}
+.m-body .bad{border-color:var(--red)!important;background:#fff8f8}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:3px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;padding:9px 10px;font-weight:600;cursor:pointer;color:var(--muted);transition:background .15s}
+.seg button+button{border-left:1.5px solid var(--line)}.seg button:hover{background:var(--paper)}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
 .err{display:none;color:var(--red);font-size:13.5px;margin-top:5px}.err.show{display:block}
 .alert{display:none;background:var(--red-s);border-left:4px solid var(--red);color:#7f1d1d;padding:11px 14px;margin-bottom:16px;font-size:14.5px}
 .alert.show{display:block;animation:shake .35s}
@@ -144,74 +164,76 @@ label.f{display:block;font:700 17px var(--serif);margin-bottom:4px}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-@media(max-width:760px){
-  .hero{grid-template-columns:1fr;gap:22px}
+@media(max-width:900px){
+  .side{position:static;width:auto;border-right:0;border-bottom:4px solid var(--gold)}
+  .side-scroll{max-height:none}.main{margin-left:0;min-height:0}
+  .hero{grid-template-columns:1fr;gap:20px}
+}
+@media(max-width:620px){
   .entry{grid-template-columns:66px 1fr;gap:16px;padding:18px}
   .act{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}
-  .dt b{font-size:32px}.user small{display:none}.user{border:0;padding:0}.showing{margin-left:0}
-  .lock{grid-template-columns:1fr}
+  .dt b{font-size:32px}.lock,.two{grid-template-columns:1fr}.content{padding:0 16px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<header class="mast">
-  <div class="wrap mast-in">
-    <div class="brand">
-      <div class="mark">C</div>
-      <div><h1 data-i18n="brand"></h1><p data-i18n="brandSub"></p></div>
-    </div>
-    <div class="user">
-      <div class="avatar" id="avatar">AR</div>
-      <div><b id="uname">Student</b><small id="uid"></small></div>
-    </div>
+<aside class="side">
+  <div class="side-top">
+    <div class="brand"><div class="mark">C</div><div><h1 data-i18n="brand"></h1><p data-i18n="brandSub"></p></div></div>
+    <div class="user"><div class="avatar" id="avatar">AR</div><div><b id="uname">Student</b><small id="uid"></small></div></div>
     <div class="lang" role="group" data-i18n-aria="langLabel">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="bm" aria-pressed="false">BM</button>
     </div>
-    <button class="btn btn-reset" id="resetBtn" data-i18n="reset"></button>
   </div>
-</header>
-
-<nav class="nav">
-  <div class="wrap" role="tablist">
-    <button class="tab" role="tab" id="tab-slots" aria-selected="true"><span data-i18n="tabSlots"></span><span class="count" id="cSlots">0</span></button>
-    <button class="tab" role="tab" id="tab-reqs" aria-selected="false"><span data-i18n="tabReqs"></span><span class="count" id="cReqs">0</span></button>
+  <div class="side-scroll" id="sideBody"></div>
+  <div class="side-act" id="sideAct"></div>
+  <div class="side-foot">
+    <button class="btn" id="resetBtn" data-i18n="reset"></button>
+    <button class="btn" id="logoutBtn" data-i18n="logout"></button>
   </div>
-</nav>
+</aside>
 
-<section class="wrap hero">
-  <div><h2 id="heroH"></h2><p id="heroD"></p></div>
-  <aside class="glance">
-    <h3 data-i18n="glance"></h3>
-    <ul>
-      <li><span data-i18n="gOpen"></span><b id="vOpen">0</b></li>
-      <li><span data-i18n="gPending"></span><b id="vPending">0</b></li>
-      <li><span data-i18n="gApproved"></span><b id="vApproved">0</b></li>
-    </ul>
-  </aside>
-</section>
-
-<main class="wrap">
-  <section id="view-slots">
-    <div class="toolbar">
-      <div class="search">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" data-i18n-ph="searchPh" data-i18n-aria="searchPh">
-      </div>
-      <div class="chips" id="modeChips"></div>
+<div class="main">
+  <nav class="nav">
+    <div class="content" role="tablist">
+      <button class="tab" role="tab" id="tab-slots" aria-selected="true"><span data-i18n="tabSlots"></span><span class="count" id="cSlots">0</span></button>
+      <button class="tab" role="tab" id="tab-reqs" aria-selected="false"><span data-i18n="tabReqs"></span><span class="count" id="cReqs">0</span></button>
     </div>
-    <div class="toolbar" style="padding-top:0"><span class="showing" id="showing" style="margin-left:0"></span></div>
-    <div class="list" id="slotList"></div>
+  </nav>
+
+  <section class="content hero">
+    <div><h2 id="heroH"></h2><p id="heroD"></p></div>
+    <aside class="glance">
+      <h3 data-i18n="glance"></h3>
+      <ul>
+        <li><span data-i18n="gOpen"></span><b id="vOpen">0</b></li>
+        <li><span data-i18n="gPending"></span><b id="vPending">0</b></li>
+        <li><span data-i18n="gApproved"></span><b id="vApproved">0</b></li>
+      </ul>
+    </aside>
   </section>
 
-  <section id="view-reqs" hidden>
-    <div class="toolbar"><div class="chips" id="statusChips"></div></div>
-    <div class="list" id="reqList"></div>
-  </section>
-</main>
-<p class="foot" data-i18n="foot"></p>
+  <main class="content">
+    <section id="view-slots">
+      <div class="toolbar">
+        <div class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" data-i18n-ph="searchPh" data-i18n-aria="searchPh">
+        </div>
+      </div>
+      <p class="showing" id="showSlots"></p>
+      <div class="list" id="slotList"></div>
+    </section>
+    <section id="view-reqs" hidden>
+      <p class="showing" id="showReqs"></p>
+      <div class="list" id="reqList"></div>
+    </section>
+  </main>
+  <p class="foot" data-i18n="foot"></p>
+</div>
 
 <!-- Booking modal -->
 <div class="overlay" id="bookOv">
@@ -220,7 +242,7 @@ label.f{display:block;font:700 17px var(--serif);margin-bottom:4px}
     <div class="m-body">
       <div class="alert" id="conflict" role="alert"></div>
       <div class="lock" id="summary"></div>
-      <label class="f" for="topic"><span data-i18n="topicLabel"></span> <span style="color:var(--red)">*</span></label>
+      <label class="f" for="topic" style="margin-top:0"><span data-i18n="topicLabel"></span> <span style="color:var(--red)">*</span></label>
       <p class="hint" data-i18n="suggHint"></p>
       <div class="sugg" id="sugg"></div>
       <input type="text" id="topic" maxlength="120" autocomplete="off" data-i18n-ph="topicPh">
@@ -229,6 +251,35 @@ label.f{display:block;font:700 17px var(--serif);margin-bottom:4px}
       <div class="m-foot">
         <button class="btn btn-line" data-close id="bookCancel" data-i18n="cancel"></button>
         <button class="btn btn-blue" id="bookSubmit" data-i18n="bookBtn"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Request Slot modal -->
+<div class="overlay" id="reqOv">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rqTitle">
+    <div class="m-head"><h2 id="rqTitle" data-i18n="rqTitle"></h2><button class="x" data-close data-i18n-aria="close">×</button></div>
+    <div class="m-body">
+      <p class="hint" style="margin-top:0" data-i18n="rqIntro"></p>
+      <div class="alert" id="rqErr" role="alert" data-i18n="rqErr"></div>
+      <label class="f" style="margin-top:0" data-i18n="rqType"></label>
+      <div class="seg" id="rqType"><button type="button" data-rqtype="Lecturer" data-i18n="typeLecturer"></button><button type="button" data-rqtype="Counselor" data-i18n="typeCounselor"></button></div>
+      <div class="two">
+        <div><label class="f" for="rqDate" data-i18n="rqDate"></label><input type="date" id="rqDate"></div>
+        <div><label class="f" for="rqTime" data-i18n="rqTime"></label><input type="time" id="rqTime"></div>
+      </div>
+      <p class="hint" style="margin:4px 0 0" data-i18n="rqHour"></p>
+      <label class="f" data-i18n="lblMode"></label>
+      <div class="seg" id="rqMode"><button type="button" data-rqmode="Online"></button><button type="button" data-rqmode="Face-to-Face"></button></div>
+      <label class="f" for="rqSubject" data-i18n="rqSubject"></label>
+      <input type="text" id="rqSubject" list="subjList" maxlength="80" autocomplete="off" data-i18n-ph="rqSubjectPh">
+      <datalist id="subjList"></datalist>
+      <label class="f" for="rqReason" data-i18n="rqReason"></label>
+      <textarea id="rqReason" maxlength="300" data-i18n-ph="rqReasonPh"></textarea>
+      <div class="m-foot">
+        <button class="btn btn-line" data-close data-i18n="cancel"></button>
+        <button class="btn btn-blue" id="rqSend" data-i18n="rqSend"></button>
       </div>
     </div>
   </div>
@@ -251,17 +302,24 @@ label.f{display:block;font:700 17px var(--serif);margin-bottom:4px}
 const T = {
 en:{
   title:'Student Dashboard – Consultation Booking', brand:'Consultation Desk', brandSub:'Academic consultation booking', student:'Student',
-  langLabel:'Language', reset:'Reset Demo Data', close:'Close',
+  langLabel:'Language', reset:'Reset Demo Data', logout:'Log out', close:'Close',
   tabSlots:'Available Slots', tabReqs:'My Requests',
-  heroSlotsH:'Find a consultation hour', heroSlotsD:'Browse open slots from your lecturers, then book one with a topic you want to discuss.',
+  heroSlotsH:'Find a consultation hour', heroSlotsD:'Browse open slots from lecturers and counselors, or request a time that suits you.',
   heroReqsH:'Your bookings', heroReqsD:'Track each request, find your room or meeting link once approved, and cancel if your plans change.',
   glance:'At a glance', gOpen:'Open slots', gPending:'Awaiting reply', gApproved:'Approved',
-  searchPh:'Search by lecturer name or subject', showing:'Showing {n} of {m} open slots',
+  searchPh:'Search by lecturer name or subject', showing:'Showing {n} of {m} open slots', showingReq:'Showing {n} of {m} requests',
+  accMode:'Consultation Mode', accSubject:'Filter by Subject', accTime:'Time of Day', accCal:'Calendar', accCoun:'Counseling',
+  accStatus:'Request Status', accFocus:'Quick Focus',
+  todM:'Morning', todA:'Night/Afternoon', customTime:'Custom time (starting from)', noSubj:'No subjects available.',
+  counChip:'Counseling slots', counHint:'Show only sessions with university counselors. Click again to see all open slots.',
+  calPrev:'Previous month', calNext:'Next month', calPick:'Showing {d}',
+  focusApproved:'Approved Upcoming', focusRejected:'Rejected', reqSlot:'Request slot', clear:'Clear Filter',
   'mode.All':'All','mode.Online':'Online','mode.Face-to-Face':'Face-to-Face', 'st.All':'All',
   'st.Pending':'Pending','st.Approved':'Approved','st.Rejected':'Rejected','st.Canceled':'Canceled',
-  bookBtn:'Book slot', noSlots:'No open slots found', noSlotsFilter:'Try a different search or switch the filter to All.', noSlotsAll:'Every slot is booked right now. Check back later.',
-  noReqs:'No requests yet', noReqsHint:'Book a slot from Available Slots and it will appear here.',
-  noReqsSt:'No {s} requests', noReqsStHint:'Nothing matches this status yet.',
+  tagCoun:'Counseling', tagCustom:'Custom request', anyLecturer:'Any available lecturer', anyCounselor:'Any available counselor',
+  bookBtn:'Book slot', noSlots:'No open slots found', noSlotsFilter:'Try different filters, clear them, or request a slot that suits you.', noSlotsAll:'Every slot is booked right now. You can request a slot instead.',
+  noReqs:'No requests yet', noReqsHint:'Book or request a slot and it will appear here.',
+  noReqsSt:'No {s} requests', noReqsStHint:'Nothing matches this filter yet.',
   lblTime:'Time', lblMode:'Mode', lblLecturer:'Lecturer', lblSubject:'Subject', lblDate:'Date', topic:'Topic',
   meetLink:'Meeting link', copyLink:'Copy link', room:'Office room', roomTbc:'To be confirmed by lecturer',
   reason:'Lecturer’s reason', noReason:'No reason provided.', requested:'Requested {t}', cancelBtn:'Cancel booking',
@@ -270,14 +328,20 @@ en:{
   simTitle:'Simulate double-booking conflict', simHint:'Testing only: pretends another student booked this slot first.',
   cancel:'Cancel', backSlots:'Back to slots',
   sugg:['Assignment help','Exam preparation','Project guidance','Grade clarification','Concept revision','Career advice'],
+  rqTitle:'Request a slot', rqIntro:'Can’t find a suitable slot? Tell us when you are free and a lecturer or counselor will review your request.',
+  rqType:'Who would you like to see?', typeLecturer:'Lecturer', typeCounselor:'Counselor', rqDate:'Preferred date', rqTime:'Preferred time',
+  rqHour:'Sessions last one hour.', rqSubject:'Subject', rqSubjectPh:'e.g. Database Systems', rqReason:'Reason for request',
+  rqReasonPh:'Briefly describe what you need help with', rqSend:'Send request',
+  rqErr:'Please complete every field and choose a date and time that are not in the past.',
+  subjCou:['Academic Counseling','Career Counseling','Stress & Wellbeing','Study Skills'],
   failed:'Booking failed.',
   cSim:'This slot was just booked by another student. It has been removed from Available Slots. Choose a different slot.',
   cGone:'This slot is no longer available. Choose a different slot.',
   cClash:'You already have a booking with {n} ({s}–{e}) at this time.',
-  tGone:'That slot is no longer available.', tSent:'Request sent to {n}. Status: Pending.',
+  tGone:'That slot is no longer available.', tSent:'Request sent to {n}. Status: Pending.', tReqSent:'Slot request sent. Status: Pending.',
   tCanceled:'Booking canceled. The slot is open again in Available Slots.', tCopied:'Meeting link copied to clipboard',
   tCopyFail:'Copy failed. Select the link and copy it manually.', tReset:'Demo data restored.',
-  cfCancelT:'Cancel this booking?', cfCancelX:'Cancel your consultation with <b>{n}</b> on {d}? The slot will become available to other students again.',
+  cfCancelT:'Cancel this booking?', cfCancelX:'Cancel your consultation with <b>{n}</b> on {d}? Any reserved slot will become available to other students again.',
   cfCancelY:'Cancel booking', cfCancelN:'Keep booking',
   cfResetT:'Reset demo data?', cfResetX:'This restores the original sample slots and requests. Anything you booked or canceled will be lost.',
   cfResetY:'Reset data', cfResetN:'Keep my data',
@@ -285,17 +349,24 @@ en:{
 },
 bm:{
   title:'Papan Pemuka Pelajar – Tempahan Konsultasi', brand:'Meja Konsultasi', brandSub:'Tempahan konsultasi akademik', student:'Pelajar',
-  langLabel:'Bahasa', reset:'Set Semula Data Demo', close:'Tutup',
+  langLabel:'Bahasa', reset:'Set Semula Data Demo', logout:'Log keluar', close:'Tutup',
   tabSlots:'Slot Tersedia', tabReqs:'Permohonan Saya',
-  heroSlotsH:'Cari waktu konsultasi', heroSlotsD:'Layari slot terbuka daripada pensyarah anda, kemudian tempah satu dengan topik yang ingin dibincangkan.',
+  heroSlotsH:'Cari waktu konsultasi', heroSlotsD:'Layari slot terbuka daripada pensyarah dan kaunselor, atau mohon masa yang sesuai dengan anda.',
   heroReqsH:'Tempahan anda', heroReqsD:'Jejaki setiap permohonan, dapatkan bilik atau pautan mesyuarat selepas diluluskan, dan batalkan jika rancangan anda berubah.',
   glance:'Sepintas lalu', gOpen:'Slot terbuka', gPending:'Menunggu jawapan', gApproved:'Diluluskan',
-  searchPh:'Cari mengikut nama pensyarah atau subjek', showing:'Memaparkan {n} daripada {m} slot terbuka',
+  searchPh:'Cari mengikut nama pensyarah atau subjek', showing:'Memaparkan {n} daripada {m} slot terbuka', showingReq:'Memaparkan {n} daripada {m} permohonan',
+  accMode:'Mod Konsultasi', accSubject:'Tapis mengikut Subjek', accTime:'Waktu Hari', accCal:'Kalendar', accCoun:'Kaunseling',
+  accStatus:'Status Permohonan', accFocus:'Fokus Pantas',
+  todM:'Pagi', todA:'Petang/Malam', customTime:'Masa tersuai (bermula dari)', noSubj:'Tiada subjek tersedia.',
+  counChip:'Slot kaunseling', counHint:'Papar hanya sesi bersama kaunselor universiti. Klik sekali lagi untuk melihat semua slot terbuka.',
+  calPrev:'Bulan sebelumnya', calNext:'Bulan seterusnya', calPick:'Memaparkan {d}',
+  focusApproved:'Diluluskan Akan Datang', focusRejected:'Ditolak', reqSlot:'Mohon slot', clear:'Kosongkan Penapis',
   'mode.All':'Semua','mode.Online':'Dalam talian','mode.Face-to-Face':'Bersemuka', 'st.All':'Semua',
   'st.Pending':'Menunggu','st.Approved':'Diluluskan','st.Rejected':'Ditolak','st.Canceled':'Dibatalkan',
-  bookBtn:'Tempah slot', noSlots:'Tiada slot terbuka dijumpai', noSlotsFilter:'Cuba carian lain atau tukar penapis kepada Semua.', noSlotsAll:'Semua slot telah ditempah buat masa ini. Sila semak semula nanti.',
-  noReqs:'Tiada permohonan lagi', noReqsHint:'Tempah slot daripada Slot Tersedia dan ia akan dipaparkan di sini.',
-  noReqsSt:'Tiada permohonan {s}', noReqsStHint:'Belum ada yang sepadan dengan status ini.',
+  tagCoun:'Kaunseling', tagCustom:'Permohonan tersuai', anyLecturer:'Mana-mana pensyarah yang ada', anyCounselor:'Mana-mana kaunselor yang ada',
+  bookBtn:'Tempah slot', noSlots:'Tiada slot terbuka dijumpai', noSlotsFilter:'Cuba penapis lain, kosongkan penapis, atau mohon slot yang sesuai dengan anda.', noSlotsAll:'Semua slot telah ditempah buat masa ini. Anda boleh memohon slot.',
+  noReqs:'Tiada permohonan lagi', noReqsHint:'Tempah atau mohon slot dan ia akan dipaparkan di sini.',
+  noReqsSt:'Tiada permohonan {s}', noReqsStHint:'Belum ada yang sepadan dengan penapis ini.',
   lblTime:'Masa', lblMode:'Mod', lblLecturer:'Pensyarah', lblSubject:'Subjek', lblDate:'Tarikh', topic:'Topik',
   meetLink:'Pautan mesyuarat', copyLink:'Salin pautan', room:'Bilik pejabat', roomTbc:'Akan disahkan oleh pensyarah',
   reason:'Sebab daripada pensyarah', noReason:'Tiada sebab diberikan.', requested:'Dimohon pada {t}', cancelBtn:'Batalkan tempahan',
@@ -304,14 +375,20 @@ bm:{
   simTitle:'Simulasi konflik tempahan berganda', simHint:'Untuk ujian sahaja: berpura-pura pelajar lain menempah slot ini dahulu.',
   cancel:'Batal', backSlots:'Kembali ke slot',
   sugg:['Bantuan tugasan','Persediaan peperiksaan','Bimbingan projek','Penjelasan gred','Ulang kaji konsep','Nasihat kerjaya'],
+  rqTitle:'Mohon slot', rqIntro:'Tidak jumpa slot yang sesuai? Beritahu kami bila anda lapang dan pensyarah atau kaunselor akan menyemak permohonan anda.',
+  rqType:'Siapa yang ingin anda temui?', typeLecturer:'Pensyarah', typeCounselor:'Kaunselor', rqDate:'Tarikh pilihan', rqTime:'Masa pilihan',
+  rqHour:'Setiap sesi berlangsung selama satu jam.', rqSubject:'Subjek', rqSubjectPh:'cth. Sistem Pangkalan Data', rqReason:'Sebab permohonan',
+  rqReasonPh:'Terangkan secara ringkas bantuan yang anda perlukan', rqSend:'Hantar permohonan',
+  rqErr:'Sila lengkapkan semua medan dan pilih tarikh serta masa yang bukan di masa lampau.',
+  subjCou:['Kaunseling Akademik','Kaunseling Kerjaya','Tekanan & Kesejahteraan','Kemahiran Belajar'],
   failed:'Tempahan gagal.',
   cSim:'Slot ini baru sahaja ditempah oleh pelajar lain. Ia telah dialihkan daripada Slot Tersedia. Sila pilih slot lain.',
   cGone:'Slot ini tidak lagi tersedia. Sila pilih slot lain.',
   cClash:'Anda sudah mempunyai tempahan dengan {n} ({s}–{e}) pada masa ini.',
-  tGone:'Slot itu tidak lagi tersedia.', tSent:'Permohonan dihantar kepada {n}. Status: Menunggu.',
+  tGone:'Slot itu tidak lagi tersedia.', tSent:'Permohonan dihantar kepada {n}. Status: Menunggu.', tReqSent:'Permohonan slot dihantar. Status: Menunggu.',
   tCanceled:'Tempahan dibatalkan. Slot dibuka semula dalam Slot Tersedia.', tCopied:'Pautan mesyuarat disalin ke papan klip',
   tCopyFail:'Penyalinan gagal. Pilih pautan dan salin secara manual.', tReset:'Data demo dipulihkan.',
-  cfCancelT:'Batalkan tempahan ini?', cfCancelX:'Batalkan konsultasi anda dengan <b>{n}</b> pada {d}? Slot akan tersedia semula untuk pelajar lain.',
+  cfCancelT:'Batalkan tempahan ini?', cfCancelX:'Batalkan konsultasi anda dengan <b>{n}</b> pada {d}? Mana-mana slot yang ditempah akan tersedia semula untuk pelajar lain.',
   cfCancelY:'Batalkan tempahan', cfCancelN:'Kekalkan tempahan',
   cfResetT:'Set semula data demo?', cfResetX:'Ini memulihkan slot dan permohonan contoh yang asal. Semua tempahan atau pembatalan anda akan hilang.',
   cfResetY:'Set semula data', cfResetN:'Kekalkan data saya',
@@ -321,35 +398,43 @@ const LANG_KEY = 'cb_lang';   // UI preference only; never touches booking data
 let lang = localStorage.getItem(LANG_KEY) === 'bm' ? 'bm' : 'en';
 const t = (k, p) => { let s = T[lang][k] ?? T.en[k] ?? k; if (p) for (const x in p) s = s.split('{' + x + '}').join(p[x]); return s; };
 
-/* ---------- Storage (shared keys: teammates can read/write the same ones) ---------- */
+/* ---------- Storage (shared keys) ---------- */
 const K = { users:'cb_users', slots:'cb_slots', reqs:'cb_requests', session:'cb_session' };
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-const iso = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0,10); };
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const iso = n => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
+const today = () => ymd(new Date());
 const LINK = 'https://meet.google.com/';
-
+const ROOM = { s1:'Block C, Room C3-12', s4:'Block A, Room A1-07', s6:'Block D, Room D2-03', s8:'Block C, Room C3-12', s11:'Block A, Room A1-07', s13:'Block D, Room D2-03', c2:'Student Wellness Centre, Room W1-02', c3:'Student Wellness Centre, Room W1-04' };
+const MEET = { s2:'dbs-kmk-vpa', s3:'web-prg-zqe', s5:'aii-cns-mtr', s7:'fyp-tan-hlx', s9:'dbs-lim-qwe', s10:'web-frd-rty', s12:'aii-prn-plm', c1:'cns-acd-sit', c4:'cns-stu-jtn' };
+const mk = (id,lec,subject,day,start,end,mode,status,type='Lecturer') => ({
+  id, type, lecturerName:lec, subject, date:iso(day), startTime:start, endTime:end, mode, status,
+  room: mode === 'Face-to-Face' ? ROOM[id] : '', meetingLink: mode === 'Online' ? LINK + MEET[id] : ''
+});
+const counselSlots = () => [
+  mk('c1','Ms. Siti Aminah','Academic Counseling',2,'10:00','11:00','Online','Open','Counseling'),
+  mk('c2','Mr. Joseph Tan','Career Counseling',3,'14:00','15:00','Face-to-Face','Open','Counseling'),
+  mk('c3','Ms. Siti Aminah','Stress & Wellbeing',4,'16:00','17:00','Face-to-Face','Open','Counseling'),
+  mk('c4','Mr. Joseph Tan','Study Skills',6,'20:00','21:00','Online','Open','Counseling')
+];
 function seed() {
   const users = [ { id:'S1001', name:'Aisyah Rahman', role:'student' }, { id:'S1002', name:'Daniel Wong', role:'student' } ];
-  const S = (id,lec,subject,day,start,end,mode,status) => ({
-    id, lecturerName:lec, subject, date:iso(day), startTime:start, endTime:end, mode, status,
-    room: mode==='Face-to-Face' ? ({s1:'Block C, Room C3-12',s4:'Block A, Room A1-07',s6:'Block D, Room D2-03',s8:'Block C, Room C3-12',s11:'Block A, Room A1-07',s13:'Block D, Room D2-03'}[id]) : '',
-    meetingLink: mode==='Online' ? LINK + ({s2:'dbs-kmk-vpa',s3:'web-prg-zqe',s5:'aii-cns-mtr',s7:'fyp-tan-hlx',s9:'dbs-lim-qwe',s10:'web-frd-rty',s12:'aii-prn-plm'}[id]) : ''
-  });
   const slots = [
-    S('s1','Dr. Aminah Hassan','Data Structures',1,'09:00','10:00','Face-to-Face','Open'),
-    S('s2','Prof. Lim Wei Jie','Database Systems',1,'14:00','15:00','Online','Open'),
-    S('s3','Dr. Farid Ismail','Web Programming',2,'10:00','11:00','Online','Open'),
-    S('s4','Ms. Nurul Huda','Software Engineering',2,'15:00','16:00','Face-to-Face','Open'),
-    S('s5','Dr. Priya Nair','Artificial Intelligence',3,'11:00','12:00','Online','Open'),
-    S('s6','Mr. Haziq Zulkifli','Computer Networks',3,'16:00','17:00','Face-to-Face','Open'),
-    S('s7','Prof. Tan Mei Ling','Final Year Project',4,'09:30','10:30','Online','Open'),
-    S('s8','Dr. Aminah Hassan','Algorithms',5,'13:00','14:00','Face-to-Face','Open'),
-    S('s9','Prof. Lim Wei Jie','Database Systems',6,'10:00','11:00','Online','Booked'),
-    S('s10','Dr. Farid Ismail','Web Programming',7,'14:00','15:00','Online','Booked'),
-    S('s11','Ms. Nurul Huda','Software Engineering',8,'09:00','10:00','Face-to-Face','Booked'),
-    S('s12','Dr. Priya Nair','Artificial Intelligence',9,'15:00','16:00','Online','Open'),
-    S('s13','Mr. Haziq Zulkifli','Computer Networks',10,'11:00','12:00','Face-to-Face','Open')
-  ];
+    mk('s1','Dr. Aminah Hassan','Data Structures',1,'09:00','10:00','Face-to-Face','Open'),
+    mk('s2','Prof. Lim Wei Jie','Database Systems',1,'14:00','15:00','Online','Open'),
+    mk('s3','Dr. Farid Ismail','Web Programming',2,'10:00','11:00','Online','Open'),
+    mk('s4','Ms. Nurul Huda','Software Engineering',2,'15:00','16:00','Face-to-Face','Open'),
+    mk('s5','Dr. Priya Nair','Artificial Intelligence',3,'11:00','12:00','Online','Open'),
+    mk('s6','Mr. Haziq Zulkifli','Computer Networks',3,'16:00','17:00','Face-to-Face','Open'),
+    mk('s7','Prof. Tan Mei Ling','Final Year Project',4,'09:30','10:30','Online','Open'),
+    mk('s8','Dr. Aminah Hassan','Algorithms',5,'13:00','14:00','Face-to-Face','Open'),
+    mk('s9','Prof. Lim Wei Jie','Database Systems',6,'10:00','11:00','Online','Booked'),
+    mk('s10','Dr. Farid Ismail','Web Programming',7,'14:00','15:00','Online','Booked'),
+    mk('s11','Ms. Nurul Huda','Software Engineering',8,'09:00','10:00','Face-to-Face','Booked'),
+    mk('s12','Dr. Priya Nair','Artificial Intelligence',9,'15:00','16:00','Online','Open'),
+    mk('s13','Mr. Haziq Zulkifli','Computer Networks',10,'11:00','12:00','Face-to-Face','Open')
+  ].concat(counselSlots());
   const now = Date.now(), h = 3600000;
   const R = (id,slotId,topic,status,hrsAgo,reason='') => ({ id, slotId, studentId:'S1001', studentName:'Aisyah Rahman', topic, status, rejectionReason:reason, createdAt:now - hrsAgo*h });
   const reqs = [
@@ -362,12 +447,14 @@ function seed() {
   write(K.users, users); write(K.slots, slots); write(K.reqs, reqs); write(K.session, { userId:'S1001' });
 }
 if (!localStorage.getItem(K.slots)) seed();
+else { const s = read(K.slots, []); if (!s.some(x => x.type === 'Counseling')) write(K.slots, s.concat(counselSlots())); }  // upgrade older demo data
 if (!read(K.session)) write(K.session, { userId:'S1001' });
 
 const getSlots = () => read(K.slots, []);
 const getReqs = () => read(K.reqs, []);
 const me = () => { const s = read(K.session, {}); return read(K.users, []).find(x => x.id === (s.userId || s.id)) || { id:'S1001', name:'Aisyah Rahman' }; };
 const myReqs = () => getReqs().filter(r => r.studentId === me().id);
+const slotById = id => getSlots().find(s => s.id === id);
 
 /* ---------- Helpers ---------- */
 const $ = id => document.getElementById(id);
@@ -377,12 +464,24 @@ const loc = () => lang === 'bm' ? 'ms-MY' : 'en-GB';
 const dObj = d => new Date(d + 'T00:00');
 const fmtDate = d => dObj(d).toLocaleDateString(loc(), { weekday:'short', day:'numeric', month:'short', year:'numeric' });
 const fmtStamp = ts => new Date(ts).toLocaleString(loc(), { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' });
-const dateBlock = d => `<div class="dt"><b>${dObj(d).getDate()}</b><span>${dObj(d).toLocaleDateString(loc(),{month:'short'})}</span><i>${dObj(d).toLocaleDateString(loc(),{weekday:'long'})}</i></div>`;
+const dateBlock = d => d ? `<div class="dt"><b>${dObj(d).getDate()}</b><span>${dObj(d).toLocaleDateString(loc(),{month:'short'})}</span><i>${dObj(d).toLocaleDateString(loc(),{weekday:'long'})}</i></div>` : '<div class="dt"></div>';
 const toMin = x => { const [h,m] = x.split(':').map(Number); return h*60+m; };
-const slotById = id => getSlots().find(s => s.id === id);
+const fromMin = n => { n = Math.min(n, 1439); return String(Math.floor(n/60)).padStart(2,'0') + ':' + String(n%60).padStart(2,'0'); };
 const sortSlots = (a,b) => (a.date+a.startTime).localeCompare(b.date+b.startTime);
 const modeTxt = m => `<span class="mode ${m==='Online'?'m-online':''}">${t('mode.'+m)}</span>`;
 const lockIco = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+
+/* One shape for a request whether it points at a slot or is a custom "Request Slot" entry */
+function info(r) {
+  const s = r.slotId && slotById(r.slotId);
+  if (s) return { name:s.lecturerName, subject:s.subject, date:s.date, start:s.startTime, end:s.endTime, mode:s.mode, room:s.room, link:s.meetingLink, counsel:s.type === 'Counseling', custom:false };
+  return { name:r.lecturerName || t(r.targetType === 'Counselor' ? 'anyCounselor' : 'anyLecturer'), subject:r.subject, date:r.date, start:r.startTime, end:r.endTime, mode:r.mode, room:r.room, link:r.meetingLink, counsel:r.targetType === 'Counselor', custom:true };
+}
+/* Does a new session overlap any of this student's active bookings? */
+function clashFor(date, start, end) {
+  return myReqs().filter(r => r.status === 'Pending' || r.status === 'Approved').map(info)
+    .find(o => o.date === date && toMin(o.start) < toMin(end) && toMin(start) < toMin(o.end));
+}
 
 function toast(msg, isErr) {
   const el = document.createElement('div'); el.className = 'toast' + (isErr ? ' err' : ''); el.textContent = msg;
@@ -395,14 +494,85 @@ function copyText(text) {
 }
 
 /* ---------- State ---------- */
-const state = { tab:'slots', q:'', mode:'All', status:'All', bookId:null, conflict:null, conf:null };
+const now0 = new Date();
+const state = { tab:'slots', q:'', mode:'All', subjects:[], tod:null, time:'', date:null, counsel:false,
+  status:'All', focus:null, cal:{ y:now0.getFullYear(), m:now0.getMonth() },
+  open:{ mode:true, subject:false, coun:false, time:false, cal:false, status:false, focus:false },
+  bookId:null, conflict:null, conf:null, rq:{ type:'Lecturer', mode:'Online' } };
 
-/* ---------- Render ---------- */
+/* ---------- Data selectors ---------- */
+const scope = () => getSlots().filter(s => s.status === 'Open');
+const pool = () => scope().filter(s => !state.counsel || s.type === 'Counseling');
+function filtered() {
+  const q = state.q.trim().toLowerCase();
+  return pool().filter(s => (state.mode === 'All' || s.mode === state.mode)
+    && (!state.subjects.length || state.subjects.includes(s.subject))
+    && (!state.tod || (state.tod === 'morning' ? toMin(s.startTime) < 720 : toMin(s.startTime) >= 720))
+    && (!state.time || toMin(s.startTime) >= toMin(state.time))
+    && (!state.date || s.date === state.date)
+    && (!q || s.lecturerName.toLowerCase().includes(q) || s.subject.toLowerCase().includes(q))).sort(sortSlots);
+}
+function filteredReqs() {
+  const td = today();
+  return myReqs().sort((a,b) => b.createdAt - a.createdAt).filter(r => {
+    if (state.focus === 'approved') return r.status === 'Approved' && (info(r).date || '') >= td;
+    if (state.focus === 'rejected') return r.status === 'Rejected';
+    return state.status === 'All' || r.status === state.status;
+  });
+}
+
+/* ---------- Sidebar ---------- */
+const acc = (id, titleKey, body, on) => `<div class="acc ${state.open[id] ? 'open' : ''}" data-accwrap="${id}">
+  <button class="acc-h" data-acc="${id}" aria-expanded="${!!state.open[id]}"><span class="chev">&gt;</span><span>${t(titleKey)}</span><i class="ind" id="ind-${id}" ${on ? '' : 'hidden'}></i></button>
+  <div class="acc-b">${body}</div></div>`;
+
+function calHTML() {
+  const { y, m } = state.cal, first = new Date(y, m, 1), off = (first.getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
+  const dots = new Set(pool().map(s => s.date)), td = today();
+  let h = `<div class="cal-h"><button data-calnav="-1" aria-label="${t('calPrev')}">&lt;</button><b>${first.toLocaleDateString(loc(), { month:'long', year:'numeric' })}</b><button data-calnav="1" aria-label="${t('calNext')}">&gt;</button></div><div class="cal-g">`;
+  for (let i = 0; i < 7; i++) h += `<span class="wd">${new Date(2024, 0, 1 + i).toLocaleDateString(loc(), { weekday:'narrow' })}</span>`;
+  for (let i = 0; i < off; i++) h += '<span></span>';
+  for (let d = 1; d <= days; d++) {
+    const k = ymd(new Date(y, m, d));
+    h += `<button class="cd${k === td ? ' today' : ''}${k === state.date ? ' sel' : ''}" data-day="${k}">${d}${dots.has(k) ? '<i></i>' : ''}</button>`;
+  }
+  return h + '</div>' + (state.date ? `<p class="hint-s">${t('calPick', { d:fmtDate(state.date) })}</p>` : '');
+}
+
+function renderSide() {
+  const body = $('sideBody'), sc = body.scrollTop, act = $('sideAct');
+  if (state.tab === 'slots') {
+    const sl = pool(), subs = [...new Set(sl.map(s => s.subject))].sort();
+    const modes = ['All','Online','Face-to-Face'].map(m => `<button class="sc ${state.mode === m ? 'on' : ''}" data-mode="${m}">${t('mode.' + m)}<small>${m === 'All' ? sl.length : sl.filter(s => s.mode === m).length}</small></button>`).join('');
+    const subj = subs.length ? subs.map(x => `<button class="sc ${state.subjects.includes(x) ? 'on' : ''}" data-subj="${esc(x)}">${esc(x)}</button>`).join('') : `<p class="none">${t('noSubj')}</p>`;
+    const time = `<div class="sc-row"><button class="sc ${state.tod === 'morning' ? 'on' : ''}" data-tod="morning">${t('todM')}</button><button class="sc ${state.tod === 'afternoon' ? 'on' : ''}" data-tod="afternoon">${t('todA')}</button></div>
+      <label class="lbl" for="customTime">${t('customTime')}</label><input type="time" id="customTime" value="${esc(state.time)}">`;
+    const nC = scope().filter(s => s.type === 'Counseling').length;
+    const coun = `<div class="sc-row"><button class="sc ${state.counsel ? 'on' : ''}" data-coun>${t('counChip')}<small>${nC}</small></button></div><p class="hint-s">${t('counHint')}</p>`;
+    body.innerHTML = acc('mode','accMode',`<div class="sc-row">${modes}</div>`, state.mode !== 'All')
+      + acc('subject','accSubject',`<div class="sc-row">${subj}</div>`, state.subjects.length)
+      + acc('coun','accCoun',coun, state.counsel)
+      + acc('time','accTime',time, state.tod || state.time)
+      + acc('cal','accCal',calHTML(), state.date)
+      + `<div class="acc"><button class="acc-h" data-reqslot><span class="chev">&gt;</span><span>${t('reqSlot')}</span></button></div>`;
+    act.innerHTML = `<button class="btn btn-clear" data-clear>${t('clear')}</button>`;
+  } else {
+    const mine = myReqs(), td = today();
+    const sts = ['All','Pending','Approved','Rejected','Canceled'].map(s => `<button class="sc ${!state.focus && state.status === s ? 'on' : ''}" data-status="${s}">${t('st.' + s)}<small>${s === 'All' ? mine.length : mine.filter(r => r.status === s).length}</small></button>`).join('');
+    const nA = mine.filter(r => r.status === 'Approved' && (info(r).date || '') >= td).length, nR = mine.filter(r => r.status === 'Rejected').length;
+    const foc = `<div class="sc-row"><button class="sc ${state.focus === 'approved' ? 'on' : ''}" data-focus="approved">${t('focusApproved')}<small>${nA}</small></button><button class="sc ${state.focus === 'rejected' ? 'on' : ''}" data-focus="rejected">${t('focusRejected')}<small>${nR}</small></button></div>`;
+    body.innerHTML = acc('status','accStatus',`<div class="sc-row">${sts}</div>`, !state.focus && state.status !== 'All') + acc('focus','accFocus',foc, state.focus);
+    act.innerHTML = `<button class="btn btn-clear" data-clear>${t('clear')}</button>`;
+  }
+  body.scrollTop = sc;
+}
+
+/* ---------- Main area ---------- */
 function renderChrome() {
-  const u = me(), open = getSlots().filter(s => s.status === 'Open').length, mine = myReqs();
+  const u = me(), mine = myReqs();
   $('uname').textContent = u.name; $('uid').textContent = t('student') + ' ' + u.id; $('avatar').textContent = initials(u.name);
-  $('cSlots').textContent = open; $('cReqs').textContent = mine.length;
-  $('vOpen').textContent = open;
+  const open = scope().length;
+  $('cSlots').textContent = open; $('cReqs').textContent = mine.length; $('vOpen').textContent = open;
   $('vPending').textContent = mine.filter(r => r.status === 'Pending').length;
   $('vApproved').textContent = mine.filter(r => r.status === 'Approved').length;
   const k = state.tab === 'slots' ? 'Slots' : 'Reqs';
@@ -411,50 +581,40 @@ function renderChrome() {
 
 /* FR06–FR10 */
 function renderSlots() {
-  const open = getSlots().filter(s => s.status === 'Open');
-  $('modeChips').innerHTML = ['All','Online','Face-to-Face'].map(m => {
-    const n = m === 'All' ? open.length : open.filter(s => s.mode === m).length;
-    return `<button class="chip ${state.mode===m?'on':''}" data-mode="${m}">${t('mode.'+m)}<small>${n}</small></button>`;
-  }).join('');
-  const q = state.q.trim().toLowerCase();
-  const list = open.filter(s => (state.mode === 'All' || s.mode === state.mode) &&
-    (!q || s.lecturerName.toLowerCase().includes(q) || s.subject.toLowerCase().includes(q))).sort(sortSlots);
-  $('showing').textContent = t('showing', { n:list.length, m:open.length });
+  const list = filtered();
+  $('showSlots').textContent = t('showing', { n:list.length, m:scope().length });
   $('slotList').innerHTML = list.length ? list.map(s => `
     <article class="entry">
       ${dateBlock(s.date)}
-      <div class="bd"><h3>${esc(s.lecturerName)}</h3><p class="sub">${esc(s.subject)}</p>
+      <div class="bd"><h3>${esc(s.lecturerName)}${s.type === 'Counseling' ? `<span class="tag">${t('tagCoun')}</span>` : ''}</h3><p class="sub">${esc(s.subject)}</p>
         <dl class="facts"><div><dt>${t('lblTime')}</dt><dd>${s.startTime} – ${s.endTime}</dd></div>
         <div><dt>${t('lblMode')}</dt><dd>${modeTxt(s.mode)}</dd></div></dl></div>
       <div class="act"><span></span><button class="btn btn-gold" data-book="${s.id}">${t('bookBtn')}</button></div>
     </article>`).join('')
-  : `<div class="empty"><h3>${t('noSlots')}</h3><div>${open.length ? t('noSlotsFilter') : t('noSlotsAll')}</div></div>`;
+  : `<div class="empty"><h3>${t('noSlots')}</h3><div>${scope().length ? t('noSlotsFilter') : t('noSlotsAll')}</div></div>`;
 }
 
 /* FR16–FR20 */
 function renderReqs() {
-  const mine = myReqs().sort((a,b) => b.createdAt - a.createdAt);
-  $('statusChips').innerHTML = ['All','Pending','Approved','Rejected','Canceled'].map(s => {
-    const n = s === 'All' ? mine.length : mine.filter(r => r.status === s).length;
-    return `<button class="chip ${state.status===s?'on':''}" data-status="${s}">${t('st.'+s)}<small>${n}</small></button>`;
-  }).join('');
-  const list = mine.filter(r => state.status === 'All' || r.status === state.status);
+  const list = filteredReqs();
+  $('showReqs').textContent = t('showingReq', { n:list.length, m:myReqs().length });
+  const lab = state.focus ? t(state.focus === 'approved' ? 'focusApproved' : 'focusRejected') : t('st.' + state.status);
   $('reqList').innerHTML = list.length ? list.map(r => {
-    const s = slotById(r.slotId) || {};
-    let note = '';
+    const i = info(r); let note = '';
     if (r.status === 'Approved') {
-      note = s.mode === 'Online'
-        ? `<div class="note ok"><span><b>${t('meetLink')}:</b> <a href="${esc(s.meetingLink)}" target="_blank" rel="noopener noreferrer">${esc(s.meetingLink)}</a></span><button class="btn btn-blue" data-copy="${esc(s.meetingLink)}">${t('copyLink')}</button></div>`
-        : `<div class="note ok"><span><b>${t('room')}:</b> ${esc(s.room || t('roomTbc'))}</span></div>`;
+      note = i.mode === 'Online'
+        ? `<div class="note ok"><span><b>${t('meetLink')}:</b> ${i.link ? `<a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${esc(i.link)}</a>` : esc(t('roomTbc'))}</span>${i.link ? `<button class="btn btn-blue" data-copy="${esc(i.link)}">${t('copyLink')}</button>` : ''}</div>`
+        : `<div class="note ok"><span><b>${t('room')}:</b> ${esc(i.room || t('roomTbc'))}</span></div>`;
     } else if (r.status === 'Rejected') {
       note = `<div class="note no"><span><b>${t('reason')}:</b> ${esc(r.rejectionReason || t('noReason'))}</span></div>`;
     }
     const active = r.status === 'Pending' || r.status === 'Approved';
+    const tag = i.custom ? `<span class="tag">${t('tagCustom')}</span>` : i.counsel ? `<span class="tag">${t('tagCoun')}</span>` : '';
     return `<article class="entry s-${r.status}">
-      ${s.date ? dateBlock(s.date) : '<div class="dt"></div>'}
-      <div class="bd"><h3>${esc(s.lecturerName)}</h3><p class="sub">${esc(s.subject)}</p>
-        <dl class="facts"><div><dt>${t('lblTime')}</dt><dd>${s.startTime} – ${s.endTime}</dd></div>
-        <div><dt>${t('lblMode')}</dt><dd>${modeTxt(s.mode)}</dd></div></dl>
+      ${dateBlock(i.date)}
+      <div class="bd"><h3>${esc(i.name)}${tag}</h3><p class="sub">${esc(i.subject)}</p>
+        <dl class="facts"><div><dt>${t('lblTime')}</dt><dd>${i.start} – ${i.end}</dd></div>
+        <div><dt>${t('lblMode')}</dt><dd>${modeTxt(i.mode)}</dd></div></dl>
         <p class="topic"><span>${t('topic')}</span>${esc(r.topic)}</p>
         ${note}
         <div class="when">${t('requested', { t:fmtStamp(r.createdAt) })}</div></div>
@@ -462,16 +622,25 @@ function renderReqs() {
         ${active ? `<button class="btn btn-danger" data-cancel="${r.id}">${t('cancelBtn')}</button>` : '<span></span>'}</div>
     </article>`;
   }).join('')
-  : `<div class="empty"><h3>${state.status === 'All' ? t('noReqs') : t('noReqsSt', { s:t('st.' + state.status).toLowerCase() })}</h3>
-     <div>${state.status === 'All' ? t('noReqsHint') : t('noReqsStHint')}</div></div>`;
+  : `<div class="empty"><h3>${state.focus || state.status !== 'All' ? t('noReqsSt', { s:lab.toLowerCase() }) : t('noReqs')}</h3>
+     <div>${state.focus || state.status !== 'All' ? t('noReqsStHint') : t('noReqsHint')}</div></div>`;
 }
 
-function render() { renderChrome(); state.tab === 'slots' ? renderSlots() : renderReqs(); }
+const renderMain = () => { renderChrome(); state.tab === 'slots' ? renderSlots() : renderReqs(); };
+const render = () => { renderSide(); renderMain(); };
 
 function setTab(x) {
   state.tab = x;
+  Object.keys(state.open).forEach(k => state.open[k] = false); state.open[x === 'slots' ? 'mode' : 'status'] = true;
   $('tab-slots').setAttribute('aria-selected', x === 'slots'); $('tab-reqs').setAttribute('aria-selected', x === 'reqs');
   $('view-slots').hidden = x !== 'slots'; $('view-reqs').hidden = x !== 'reqs';
+  render();
+}
+function clearFilters() {
+  if (state.tab === 'slots') {
+    Object.assign(state, { q:'', mode:'All', subjects:[], tod:null, time:'', date:null, counsel:false, cal:{ y:now0.getFullYear(), m:now0.getMonth() } });
+    $('q').value = '';
+  } else { state.status = 'All'; state.focus = null; }
   render();
 }
 
@@ -485,6 +654,7 @@ function applyLang() {
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   render();
   if ($('bookOv').classList.contains('open')) paintBooking();
+  if ($('reqOv').classList.contains('open')) paintReq();
   if ($('confOv').classList.contains('open')) paintConf();
 }
 function setLang(l) { lang = l; try { localStorage.setItem(LANG_KEY, l); } catch {} applyLang(); }
@@ -492,6 +662,7 @@ function setLang(l) { lang = l; try { localStorage.setItem(LANG_KEY, l); } catch
 /* ---------- Modals ---------- */
 const openOv = id => $(id).classList.add('open');
 function closeOv(id) { $(id).classList.remove('open'); if (id === 'bookOv') state.conflict = null; if (id === 'confOv') state.conf = null; }
+const closeAll = () => { ['bookOv','reqOv','confOv'].forEach(closeOv); render(); };
 
 function paintBooking() {
   const s = slotById(state.bookId); if (!s) return;
@@ -508,7 +679,6 @@ function paintConflict() {
   box.innerHTML = `<b>${t('failed')}</b> ${t(c.key, c.p)}`;
   $('bookCancel').dataset.i18n = 'backSlots'; $('bookCancel').textContent = t('backSlots');
 }
-
 function openBooking(slotId) {
   const s = slotById(slotId);
   if (!s || s.status !== 'Open') { toast(t('tGone'), true); render(); return; }
@@ -518,13 +688,11 @@ function openBooking(slotId) {
   $('bookCancel').dataset.i18n = 'cancel'; $('bookCancel').textContent = t('cancel');
   paintBooking(); openOv('bookOv'); setTimeout(() => $('topic').focus(), 50);
 }
-
 function showConflict(key, p) {
   state.conflict = { key, p };
   const box = $('conflict'); box.classList.remove('show'); void box.offsetWidth; box.classList.add('show');
   paintConflict(); $('bookSubmit').disabled = true;
 }
-
 /* FR11–FR15 */
 function submitBooking() {
   if ($('bookSubmit').disabled) return;
@@ -533,17 +701,44 @@ function submitBooking() {
   const slots = getSlots(), s = slots.find(x => x.id === state.bookId);
   if ($('sim').checked) {                       // FR13–FR14: simulated conflict
     if (s) { s.status = 'Booked'; write(K.slots, slots); }
-    showConflict('cSim'); renderChrome(); return;
+    showConflict('cSim'); renderSide(); renderChrome(); return;
   }
   if (!s || s.status !== 'Open') { showConflict('cGone'); return; }
-  const clash = myReqs().filter(r => r.status === 'Pending' || r.status === 'Approved').map(r => slotById(r.slotId))
-    .find(o => o && o.date === s.date && toMin(o.startTime) < toMin(s.endTime) && toMin(s.startTime) < toMin(o.endTime));
-  if (clash) { showConflict('cClash', { n:esc(clash.lecturerName), s:clash.startTime, e:clash.endTime }); return; }
+  const clash = clashFor(s.date, s.startTime, s.endTime);
+  if (clash) { showConflict('cClash', { n:esc(clash.name), s:clash.start, e:clash.end }); return; }
   s.status = 'Booked'; write(K.slots, slots);
   const reqs = getReqs();
   reqs.push({ id:'r' + Date.now(), slotId:s.id, studentId:me().id, studentName:me().name, topic, status:'Pending', rejectionReason:'', createdAt:Date.now() });
   write(K.reqs, reqs);
   closeOv('bookOv'); toast(t('tSent', { n:s.lecturerName })); render();
+}
+
+/* Request Slot (custom request for lecturer.html to review) */
+function paintReq() {
+  document.querySelectorAll('[data-rqtype]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rqtype === state.rq.type));
+  document.querySelectorAll('[data-rqmode]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.rqmode === state.rq.mode); b.textContent = t('mode.' + b.dataset.rqmode); });
+  const list = state.rq.type === 'Counselor' ? T[lang].subjCou : [...new Set(getSlots().filter(s => s.type !== 'Counseling').map(s => s.subject))].sort();
+  $('subjList').innerHTML = list.map(x => `<option value="${esc(x)}">`).join('');
+}
+function openReq() {
+  state.rq = { type:'Lecturer', mode:'Online' };
+  ['rqDate','rqTime','rqSubject','rqReason'].forEach(id => { $(id).value = ''; $(id).classList.remove('bad'); });
+  $('rqDate').min = today(); $('rqErr').classList.remove('show');
+  paintReq(); openOv('reqOv'); setTimeout(() => $('rqDate').focus(), 50);
+}
+function submitReq() {
+  const date = $('rqDate').value, time = $('rqTime').value, subject = $('rqSubject').value.trim(), reason = $('rqReason').value.trim();
+  const past = date && time && new Date(date + 'T' + time) < new Date();
+  const bad = { rqDate:!date || date < today(), rqTime:!time || past, rqSubject:!subject, rqReason:!reason };
+  Object.keys(bad).forEach(id => $(id).classList.toggle('bad', bad[id]));
+  if (Object.values(bad).some(Boolean)) { const a = $('rqErr'); a.classList.remove('show'); void a.offsetWidth; a.classList.add('show'); return; }
+  const end = fromMin(toMin(time) + 60), clash = clashFor(date, time, end);
+  if (clash) { toast(t('cClash', { n:clash.name, s:clash.start, e:clash.end }), true); return; }
+  const reqs = getReqs();
+  reqs.push({ id:'r' + Date.now(), slotId:null, custom:true, targetType:state.rq.type, lecturerName:'', studentId:me().id, studentName:me().name,
+    date, startTime:time, endTime:end, mode:state.rq.mode, subject, topic:reason, status:'Pending', rejectionReason:'', createdAt:Date.now() });
+  write(K.reqs, reqs);
+  closeOv('reqOv'); state.status = 'All'; state.focus = null; toast(t('tReqSent')); setTab('reqs');
 }
 
 function paintConf() {
@@ -556,17 +751,15 @@ function confirmBox(c) {
   $('confYes').onclick = () => { closeOv('confOv'); c.onYes(); };
   openOv('confOv'); $('confNo').focus();
 }
-
 /* FR20: cancel and reopen slot */
 function cancelRequest(id) {
   const reqs = getReqs(), r = reqs.find(x => x.id === id); if (!r) return;
-  const s = slotById(r.slotId) || {};
+  const i = info(r);
   confirmBox({
-    title:'cfCancelT', text:'cfCancelX', p:{ n:esc(s.lecturerName), d:s.date ? fmtDate(s.date) : '' }, yes:'cfCancelY', no:'cfCancelN',
+    title:'cfCancelT', text:'cfCancelX', p:{ n:esc(i.name), d:i.date ? fmtDate(i.date) : '' }, yes:'cfCancelY', no:'cfCancelN',
     onYes() {
       r.status = 'Canceled'; write(K.reqs, reqs);
-      const slots = getSlots(), sl = slots.find(x => x.id === r.slotId);
-      if (sl) { sl.status = 'Open'; write(K.slots, slots); }
+      if (r.slotId) { const slots = getSlots(), sl = slots.find(x => x.id === r.slotId); if (sl) { sl.status = 'Open'; write(K.slots, slots); } }
       toast(t('tCanceled')); render();
     }
   });
@@ -578,25 +771,50 @@ $('tab-reqs').onclick = () => setTab('reqs');
 $('q').addEventListener('input', e => { state.q = e.target.value; renderSlots(); });
 $('resetBtn').onclick = () => confirmBox({
   title:'cfResetT', text:'cfResetX', yes:'cfResetY', no:'cfResetN',
-  onYes() { seed(); state.q = ''; $('q').value = ''; state.mode = 'All'; state.status = 'All'; toast(t('tReset')); render(); }
+  onYes() { seed(); Object.assign(state, { q:'', mode:'All', subjects:[], tod:null, time:'', date:null, counsel:false, status:'All', focus:null }); $('q').value = ''; toast(t('tReset')); render(); }
 });
+$('logoutBtn').onclick = () => { localStorage.removeItem(K.session); location.href = 'index.html'; };
+
 document.addEventListener('click', e => {
   const b = e.target.closest('button, .overlay'); if (!b) return;
   const d = b.dataset;
   if (d.lang) setLang(d.lang);
-  else if (d.mode) { state.mode = d.mode; renderSlots(); }
-  else if (d.status) { state.status = d.status; renderReqs(); }
+  else if (d.acc) {   // single-open: opening one section closes the rest
+    const was = state.open[d.acc];
+    Object.keys(state.open).forEach(k => state.open[k] = false); state.open[d.acc] = !was;
+    document.querySelectorAll('.acc[data-accwrap]').forEach(w => { const on = !!state.open[w.dataset.accwrap]; w.classList.toggle('open', on); w.querySelector('.acc-h').setAttribute('aria-expanded', on); });
+  }
+  else if (d.mode) { state.mode = d.mode; render(); }
+  else if (d.subj) { state.subjects = state.subjects.includes(d.subj) ? state.subjects.filter(x => x !== d.subj) : state.subjects.concat(d.subj); render(); }
+  else if (d.tod) { state.tod = state.tod === d.tod ? null : d.tod; render(); }
+  else if (d.day) { state.date = state.date === d.day ? null : d.day; render(); }
+  else if (d.calnav) { const c = state.cal, n = new Date(c.y, c.m + Number(d.calnav), 1); state.cal = { y:n.getFullYear(), m:n.getMonth() }; renderSide(); }
+  else if (d.status) { state.status = d.status; state.focus = null; render(); }
+  else if (d.focus) { state.focus = state.focus === d.focus ? null : d.focus; state.status = 'All'; render(); }
+  else if ('coun' in d) { state.counsel = !state.counsel; const ids = new Set(pool().map(s => s.subject)); state.subjects = state.subjects.filter(x => ids.has(x)); render(); }
+  else if ('clear' in d) clearFilters();
+  else if ('reqslot' in d) openReq();
+  else if (d.rqtype) { state.rq.type = d.rqtype; paintReq(); }
+  else if (d.rqmode) { state.rq.mode = d.rqmode; paintReq(); }
   else if (d.book) openBooking(d.book);
   else if (d.cancel) cancelRequest(d.cancel);
   else if (d.copy) copyText(d.copy);
   else if (d.sugg) { $('topic').value = d.sugg; $('topic').classList.remove('bad'); $('topicErr').classList.remove('show'); $('topic').focus(); }
   else if (b.id === 'bookSubmit') submitBooking();
-  else if (b.hasAttribute('data-close')) { closeOv('bookOv'); closeOv('confOv'); render(); }
-  else if (b.classList.contains('overlay') && e.target === b) { closeOv(b.id); render(); }
+  else if (b.id === 'rqSend') submitReq();
+  else if (b.hasAttribute('data-close')) closeAll();
+  else if (b.classList.contains('overlay') && e.target === b) closeAll();
 });
+document.addEventListener('change', e => {
+  if (e.target.id === 'customTime') {
+    state.time = e.target.value; renderMain();
+    $('ind-time').hidden = !(state.tod || state.time);
+  }
+});
+['rqDate','rqTime','rqSubject','rqReason'].forEach(id => $(id).addEventListener('input', () => $(id).classList.remove('bad')));
 $('topic').addEventListener('keydown', e => { if (e.key === 'Enter') submitBooking(); });
 $('topic').addEventListener('input', () => { $('topic').classList.remove('bad'); $('topicErr').classList.remove('show'); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeOv('bookOv'); closeOv('confOv'); render(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
 
 applyLang();
 </script>
