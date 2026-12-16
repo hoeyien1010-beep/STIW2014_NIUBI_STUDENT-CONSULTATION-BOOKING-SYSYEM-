@@ -117,6 +117,62 @@ button{font-family:inherit;cursor:pointer}
 .sectitle{margin:44px 0 14px;font:600 28px var(--serif)}
 .foot{border-top:1px solid var(--line);margin-top:34px;padding-top:20px;color:var(--muted)}
 
+
+/* ---------- pastel bento overview ---------- */
+.bento{background:#f3f4f4;border-radius:30px;padding:28px 30px;color:#1c1f26;--mint:#d3e4e1;--pink:#fcd5e6;--yel:#fde4a4;--lav:#d9cdea}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.bh h2{margin:0;font:500 36px/1.15 var(--sans);letter-spacing:-.5px}
+.bsr{display:flex;align-items:center;gap:12px}
+.bsr input{border:0;background:#fff;border-radius:40px;padding:14px 22px;font:15px var(--sans);min-width:240px;outline:0;color:#1c1f26}
+.bsr input:focus{box-shadow:0 0 0 3px #c9d6fb}
+.bav{width:48px;height:48px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:600}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px}
+.bt{font:500 26px var(--sans);margin:0 0 14px;letter-spacing:-.3px}
+.bt small{color:#a9aec0;font-size:inherit;font-weight:500}
+.bcards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:30px}
+.bc{border-radius:30px;padding:16px 16px 16px 22px;min-height:168px;display:flex;flex-direction:column;justify-content:space-between;position:relative;text-align:left;border:0;font:inherit;color:inherit}
+.bc.pink{background:var(--pink)}.bc.mint{background:var(--mint)}
+.btag{position:absolute;right:16px;top:14px;background:#fff;border-radius:20px;font-size:12px;padding:4px 11px}
+.bav2{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;display:grid;place-items:center;margin-top:26px;border:2px solid rgba(255,255,255,.7)}
+.bc .row{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.bc b{display:block;font:500 21px var(--sans)}.bc span.s{font-size:13px;color:#4c5160}
+.arr{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;border:0;flex:none;cursor:pointer;color:#1c1f26}
+.arr:hover{background:var(--gold)}
+.bc.empty{grid-column:1/-1;background:var(--mint);min-height:110px;justify-content:center;font-size:17px}
+.bstats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.bs{border-radius:28px;padding:16px 14px 14px 20px;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.bs.m{background:var(--mint)}.bs.y{background:var(--yel)}.bs.l{background:var(--lav)}
+.bs .lb{font-size:15px}.bs .vr{display:flex;justify-content:space-between;align-items:flex-end}
+.bs .n{font:500 46px/1.15 var(--sans)}
+.bs .arr{width:38px;height:38px;font-size:17px}
+.bnext{background:var(--yel);border-radius:30px;padding:18px 20px 22px 22px}
+.bnext .top{display:flex;justify-content:space-between;align-items:center;font-size:15px;gap:10px}
+.bnext .where{font-size:14px;color:#6b5a28;margin:14px 0 4px}
+.bnext h3{margin:0 0 14px;font:500 28px/1.2 var(--sans)}
+.pbar{height:8px;background:#e3c877;border-radius:8px;overflow:hidden}.pbar i{display:block;height:100%;background:#1c1f26;border-radius:8px}
+.bcal{background:#fff;border-radius:30px;padding:18px 16px 14px}
+.bcal .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.bcal .hd b{font:500 20px var(--sans)}
+.bcal .nv button{border:0;background:none;font-size:22px;padding:0 8px;color:#444}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0;text-align:center}
+.cwd{font-size:12px;color:#8a8f98;padding-bottom:6px}
+.cd{border:0;background:none;width:36px;height:36px;border-radius:50%;margin:auto;font:14px var(--sans);color:#1c1f26;cursor:pointer}
+.cd.o{color:#c3c7d0}.cd.book{background:var(--mint)}.cd.pend{background:var(--yel)}
+.cd.today{background:#1c1f26;color:#fff}.cd.sel{outline:2px solid var(--navy);outline-offset:1px}
+.leg{display:flex;gap:14px;font-size:12px;color:#6b7080;margin-top:10px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.dtitle{font:500 17px var(--sans);margin:18px 0 10px}
+.dp{border-radius:24px;padding:10px 14px 10px 10px;margin-bottom:8px;display:flex;gap:12px;align-items:center;font-size:15px}
+.dp.b{background:var(--mint)}.dp.p{background:var(--yel)}.dp.o{background:#ece6f6}
+.dp .dt{background:#fff;border-radius:18px;padding:8px 10px;font-weight:600;font-size:13px;min-width:56px;text-align:center}
+.dp small{display:block;color:#4c5160;font-size:12px;word-break:break-all}
+.dp.none{background:#fff;color:#8a8f98;font-size:14px;padding:16px}
+.bmore{background:none;border:0;color:var(--blue);font:600 14px var(--sans);margin-top:6px;cursor:pointer}
+.wrap.ovw{padding-left:48px;padding-right:48px;max-width:none}
+.bc b{font-size:19px}
+@media(max-width:1200px){.bgrid{grid-template-columns:1fr}}
+@media(max-width:700px){.bcards,.bstats{grid-template-columns:1fr}.bh h2{font-size:28px}}
+
 /* ---------- modal ---------- */
 .ov{position:fixed;inset:0;background:rgba(22,32,90,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
 .ov.show{display:flex}
@@ -256,6 +312,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const sortSlots=(a,b)=>(a.date+a.startTime).localeCompare(b.date+b.startTime);
 const DAYS={en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],bm:['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu']};
 const MONS={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],bm:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis']};
+const MONF={en:['January','February','March','April','May','June','July','August','September','October','November','December'],bm:['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember']};
 const fmtDate=s=>{const d=parse(s);return `${DAYS[lang][d.getDay()].slice(0,3)}, ${d.getDate()} ${MONS[lang][d.getMonth()]} ${d.getFullYear()}`};
 const fmtStamp=ts=>{const d=new Date(ts);return `${d.getDate()} ${MONS[lang][d.getMonth()]}, ${pad(d.getHours())}:${pad(d.getMinutes())}`};
 const inRange=ds=>{
@@ -299,9 +356,11 @@ en:{appName:'Consultation Desk',appSub:'Academic consultation booking',
  cDelT:'Delete this slot?',cDelB:'Remove your slot on {date}, {start}–{end}? Students will no longer see it.',
  cDoneT:'Mark as completed?',cDoneB:'Mark the consultation with {name} on {date} as completed?',
  cResetT:'Reset demo data?',cResetB:'This clears all demo data and returns to the login page, which restores the sample data.',
+ cLogoutT:'Log out?',cLogoutB:'You will return to the login page.',yesLogout:'Log out',stay:'Stay signed in',
  yesDel:'Delete slot',yesDone:'Mark completed',yesReset:'Reset data',keep:'Keep',
  lgTitle:'Sign in as a lecturer',lgSub:'Demo sign-in. In the full system, the login page creates this session.',
  emptySlots:'You have no slots yet. Create one so students can book you.',emptyReqs:'No requests match this view.',emptyNone:'Nothing matches your filters.',
+ needReply:'Needs your reply',progress:'Consultation progress',schedule:'Schedule',legBooked:'Booked',legReply:'Needs reply',startsIn:'Starts in {x}',inProg:'In progress now',uMin:' min',uHr:'h ',uDay:' day(s)',caught:'You’re all caught up. New requests will show up here.',seeAll:'See all requests',nothingDay:'Nothing scheduled on this day.',openSlot:'Open slot',awaiting:'Awaiting your reply',searchStu:'Search a student',lblUpcoming:'Upcoming',lblPending:'Pending',lblDone:'Completed',
  where:'Where'},
 bm:{appName:'Meja Konsultasi',appSub:'Tempahan konsultasi akademik',
  tabOv:'Gambaran',tabSlots:'Slot Saya',tabReqs:'Permohonan',
@@ -334,9 +393,11 @@ bm:{appName:'Meja Konsultasi',appSub:'Tempahan konsultasi akademik',
  cDelT:'Padam slot ini?',cDelB:'Buang slot anda pada {date}, {start}–{end}? Pelajar tidak akan melihatnya lagi.',
  cDoneT:'Tanda sebagai selesai?',cDoneB:'Tanda konsultasi dengan {name} pada {date} sebagai selesai?',
  cResetT:'Set semula data demo?',cResetB:'Ini memadam semua data demo dan kembali ke halaman log masuk yang memulihkan data contoh.',
+ cLogoutT:'Log keluar?',cLogoutB:'Anda akan kembali ke halaman log masuk.',yesLogout:'Log keluar',stay:'Kekal log masuk',
  yesDel:'Padam slot',yesDone:'Tanda selesai',yesReset:'Set semula',keep:'Kekalkan',
  lgTitle:'Log masuk sebagai pensyarah',lgSub:'Log masuk demo. Dalam sistem penuh, halaman log masuk mencipta sesi ini.',
  emptySlots:'Anda belum ada slot. Cipta satu supaya pelajar boleh menempah.',emptyReqs:'Tiada permohonan sepadan dengan paparan ini.',emptyNone:'Tiada yang sepadan dengan penapis anda.',
+ needReply:'Perlu balasan anda',progress:'Kemajuan konsultasi',schedule:'Jadual',legBooked:'Ditempah',legReply:'Perlu balasan',startsIn:'Bermula dalam {x}',inProg:'Sedang berlangsung',uMin:' min',uHr:'j ',uDay:' hari',caught:'Semua sudah dibalas. Permohonan baharu akan dipaparkan di sini.',seeAll:'Lihat semua permohonan',nothingDay:'Tiada jadual pada hari ini.',openSlot:'Slot terbuka',awaiting:'Menunggu balasan anda',searchStu:'Cari pelajar',lblUpcoming:'Akan datang',lblPending:'Menunggu',lblDone:'Selesai',
  where:'Lokasi'}};
 let lang=read(K.lang,'en');if(!T[lang])lang='en';
 const t=(k,p={})=>String(T[lang][k]??T.en[k]??k).replace(/\{(\w+)\}/g,(m,x)=>p[x]??'');
@@ -351,7 +412,7 @@ function setLang(l){lang=l;write(K.lang,l);applyLang();render()}
 
 /* ---------- state ---------- */
 const $=id=>document.getElementById(id);
-const state={tab:'ov',view:{slots:'list',reqs:'list'}};
+const state={tab:'ov',view:{slots:'list',reqs:'list'},cal:{y:new Date().getFullYear(),m:new Date().getMonth()},sel:ymd(new Date())};
 const f={range:'All',mode:'All',slotSt:'All',reqSt:'All',q:''};
 const openSec={};
 let slotMode='Face-to-Face',rejId=null,apId=null,confCb=null;
@@ -538,15 +599,68 @@ function renderList(){
   }
 }
 
+
+/* ---------- pastel bento overview ---------- */
+const initials=n=>n.replace(/^(Dr\.|Prof\.|Ms\.|Mr\.)\s*/,'').split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const nowHM=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+const endOf=r=>r.endTime||fromMin(toMin(r.startTime)+60);
+function nextConsult(){return myReqs().filter(r=>r.status==='Approved'&&(r.date>today()||(r.date===today()&&endOf(r)>=nowHM()))).sort(sortSlots)[0]}
+function startsIn(r){
+  const st=new Date(r.date+'T'+r.startTime+':00'),en=new Date(r.date+'T'+endOf(r)+':00'),now=new Date();
+  if(now>=st&&now<en)return{label:t('inProg'),pct:100};
+  const m=Math.max(0,Math.round((st-now)/60000));
+  const x=m<60?m+t('uMin'):m<1440?Math.floor(m/60)+t('uHr')+(m%60)+t('uMin'):Math.round(m/1440)+t('uDay');
+  return{label:t('startsIn',{x}),pct:Math.max(6,Math.round((1-Math.min(m,1440)/1440)*100))};
+}
+function calHtml(){
+  const {y,m}=state.cal,off=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),pdim=new Date(y,m,0).getDate();
+  const rq=myReqs(),book=new Set(rq.filter(r=>['Approved','Completed'].includes(r.status)).map(r=>r.date)),pend=new Set(rq.filter(r=>r.status==='Pending').map(r=>r.date));
+  let h=[1,2,3,4,5,6,0].map(i=>`<div class="cwd">${DAYS[lang][i].slice(0,3)}</div>`).join('');
+  for(let i=0;i<off;i++)h+=`<button class="cd o" disabled>${pdim-off+1+i}</button>`;
+  for(let d=1;d<=dim;d++){
+    const ds=`${y}-${pad(m+1)}-${pad(d)}`;
+    h+=`<button class="cd ${pend.has(ds)?'pend':book.has(ds)?'book':''} ${ds===today()?'today':''} ${ds===state.sel?'sel':''}" data-day="${ds}">${d}</button>`;
+  }
+  const tail=(7-((off+dim)%7))%7;for(let i=1;i<=tail;i++)h+=`<button class="cd o" disabled>${i}</button>`;
+  return `<div class="bcal"><div class="hd"><b>${MONF[lang][m]} ${y}</b><span class="nv"><button data-cal="-1" aria-label="Previous month">‹</button><button data-cal="1" aria-label="Next month">›</button></span></div>
+   <div class="cg">${h}</div><div class="leg"><span><i style="background:var(--mint,#d3e4e1)"></i>${t('legBooked')}</span><span><i style="background:#fde4a4"></i>${t('legReply')}</span></div></div>`;
+}
+function dayList(){
+  const ds=state.sel;
+  const items=[...myReqs().filter(r=>r.date===ds&&['Pending','Approved','Completed'].includes(r.status)).map(r=>{const w=where(r);
+      return{s:r.startTime,k:r.status==='Pending'?'p':'b',a:r.studentName,b:r.status==='Pending'?t('awaiting'):(w?w.v:t(r.mode))}}),
+    ...mySlots().filter(x=>x.date===ds&&x.status==='Open').map(x=>({s:x.startTime,k:'o',a:t('openSlot'),b:x.subject}))].sort((a,b)=>a.s.localeCompare(b.s));
+  return `<div class="dtitle">${esc(fmtDate(ds))}</div>`+(items.length?items.map(i=>`<div class="dp ${i.k}"><span class="dt">${i.s}</span><span>${esc(i.a)}<small>${esc(i.b)}</small></span></div>`).join(''):`<div class="dp none">${t('nothingDay')}</div>`);
+}
+function bentoHtml(){
+  const m=me(),rq=myReqs();
+  const pendAll=rq.filter(r=>r.status==='Pending').sort(sortSlots);
+  const pend=rq.filter(r=>r.status==='Pending'&&inRange(r.date)).length,done=rq.filter(r=>r.status==='Completed'&&inRange(r.date)).length,up=upcomingList().length;
+  const cards=pendAll.slice(0,2).map((r,i)=>{const w=r.mode==='Online'?t('Online'):(r.room||t('Face-to-Face'));
+    return `<div class="bc ${i?'mint':'pink'}"><span class="btag">${esc(w)}</span><span class="bav2">${esc(initials(r.studentName))}</span>
+     <div class="row"><div><b>${esc(r.studentName)}</b><span class="s">${esc(fmtDate(r.date))} · ${r.startTime}</span></div><button class="arr" data-goreq="${r.id}" aria-label="${t('reject')}/${t('approve')}">↗</button></div></div>`}).join('')
+    ||`<div class="bc empty">${t('caught')}</div>`;
+  const nx=nextConsult(),si=nx&&startsIn(nx),nw=nx&&where(nx);
+  const next=nx?`<div class="bnext"><div class="top"><span><b style="font-weight:500">${t('next')}</b> · ${esc(si.label)}</span><button class="arr" data-gostat="Approved" aria-label="${t('stApproved')}">↗</button></div>
+    <div class="where">${esc(fmtDate(nx.date))} · ${nx.startTime}–${endOf(nx)} · ${esc(t(nx.mode))}${nw?' · '+esc(nw.v):''}</div>
+    <h3>${esc(nx.studentName)} · ${esc(nx.topic||nx.subject)}</h3><div class="pbar"><i style="width:${si.pct}%"></i></div></div>`
+   :`<div class="bnext"><div class="top"><span>${t('next')}</span></div><h3 style="margin-top:14px">${t('noNext')}</h3></div>`;
+  return `<div class="bento"><div class="bh"><h2>${esc(t('ovTitle',{name:m.name}))}</h2><div class="bsr"><input id="ovSearch" placeholder="${esc(t('searchStu'))}" aria-label="${esc(t('searchStu'))}"><span class="bav">${esc(initials(m.name))}</span></div></div>
+   <div class="bgrid"><div>
+     <div class="bt">${t('needReply')} <small>(${pendAll.length})</small></div><div class="bcards">${cards}</div>
+     <div class="bt">${t('progress')}</div>
+     <div class="bstats">
+       <button class="bs m" data-gostat="Completed"><div class="lb">${t('lblDone')}</div><div class="vr"><span class="n">${done}</span><span class="arr">↗</span></div></button>
+       <button class="bs y" data-gostat="Pending"><div class="lb">${t('lblPending')}</div><div class="vr"><span class="n">${pend}</span><span class="arr">↗</span></div></button>
+       <button class="bs l" data-gostat="Approved"><div class="lb">${t('lblUpcoming')}</div><div class="vr"><span class="n">${up}</span><span class="arr">↗</span></div></button>
+     </div>${next}
+   </div><div><div class="bt">${t('schedule')}</div>${calHtml()}${dayList()}<button class="bmore" data-gostat="All">${t('seeAll')} →</button></div></div></div>`;
+}
+
 function renderMain(){
   const m=me(),mine=mySlots(),rq=myReqs(),el=$('main');
   if(state.tab==='ov'){
-    const up=upcomingList(),nx=up[0];
-    const pend=rq.filter(r=>r.status==='Pending'&&inRange(r.date)).length,done=rq.filter(r=>r.status==='Completed'&&inRange(r.date)).length;
-    el.innerHTML=hero(t('ovTitle',{name:m.name}),t('ovSub'),[[t('gPending'),pend],[t('gUpcoming'),up.length],[t('gCompleted'),done]])+
-      `<h3 class="sectitle" style="margin-top:10px">${t('next')}</h3>`+
-      (nx?`<div class="list">${reqItem(nx)}</div>`:`<div class="list"><div class="empty">${t('noNext')}</div></div>`)+
-      (up.length>1?`<h3 class="sectitle">${t('upcoming')}</h3><div class="list ${state.view.reqs}">${up.slice(1).map(r=>reqItem(r)).join('')}</div>`:'');
+    el.innerHTML=bentoHtml();
   }else if(state.tab==='slots'){
     el.innerHTML=hero(t('slTitle'),t('slSub'),[[t('gOpen'),mine.filter(s=>s.status==='Open').length],[t('gBooked'),mine.filter(s=>s.status==='Booked').length],[t('gTotal'),mine.length]])+searchBar(t('sSearch'),true,state.view.slots);
     renderList();
@@ -562,6 +676,7 @@ function render(){
   document.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.tab===state.tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   $('cSlots').textContent=mySlots().filter(s=>s.status==='Open').length;
   $('cReqs').textContent=myReqs().filter(r=>r.status==='Pending').length;
+  $('main').classList.toggle('ovw',state.tab==='ov');
   renderSide();renderMain();
 }
 function showLogin(){location.replace('index.html')} // no lecturer session -> back to the login page
@@ -573,6 +688,10 @@ document.addEventListener('click',e=>{
   if(d.close)return closeM(d.close);
   if(d.tab){state.tab=d.tab;f.q='';return render()}
   if(d.lang)return setLang(d.lang);
+  if(d.day){state.sel=d.day;return renderMain()}
+  if(d.cal){let {y,m}=state.cal;m+=Number(d.cal);if(m<0){m=11;y--}if(m>11){m=0;y++}state.cal={y,m};return renderMain()}
+  if(d.goreq){f.reqSt='Pending';f.q='';state.tab='reqs';return render()}
+  if(d.gostat){f.reqSt=d.gostat;f.q='';state.tab='reqs';return render()}
   if(d.sec){openSec[d.sec]=!openSec[d.sec];return renderSide()}
   if(d.f){const [k,v]=d.f.split(':');f[k]=v;return render()}
   if(d.view){state.view[state.tab==='slots'?'slots':'reqs']=d.view;return render()}
@@ -584,9 +703,10 @@ document.addEventListener('click',e=>{
   if(d.copy){navigator.clipboard&&navigator.clipboard.writeText(d.copy).then(()=>toast(t('copied')));return}
   if(c.id==='newSlotBtn')return openSlotForm();
 });
+document.addEventListener('keydown',e=>{if(e.target.id==='ovSearch'&&e.key==='Enter'){f.q=e.target.value;f.reqSt='All';state.tab='reqs';render()}});
 document.addEventListener('input',e=>{if(e.target.id==='q'){f.q=e.target.value;renderList()}});
 $('clearBtn').onclick=()=>{Object.assign(f,{range:'All',mode:'All',slotSt:'All',reqSt:'All',q:''});render()};
-$('logoutBtn').onclick=()=>{localStorage.removeItem(K.session);location.href='index.html'};
+$('logoutBtn').onclick=()=>confirmBox({title:t('cLogoutT'),body:t('cLogoutB'),yes:t('yesLogout'),no:t('stay'),onYes:()=>{localStorage.removeItem(K.session);location.href='index.html'}});
 $('resetBtn').onclick=()=>confirmBox({title:t('cResetT'),body:t('cResetB'),yes:t('yesReset'),onYes:()=>{[K.users,K.slots,K.reqs,K.session].forEach(k=>localStorage.removeItem(k));location.href='index.html'}});
 $('slotSave').onclick=saveSlot;
 $('rejSend').onclick=doReject;
