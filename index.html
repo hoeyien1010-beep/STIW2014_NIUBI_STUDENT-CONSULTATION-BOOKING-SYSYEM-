@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Consultation Desk – Academic Consultation Portal</title>
+<!-- Google Fonts Merriweather (Serif) and Fira Sans -->
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans&family=Merriweather&display=swap" rel="stylesheet" />
 <style>
 :root{
   --navy:#0f265c;
@@ -19,10 +21,12 @@
   --line:#d8e2f3;
   --red:#b91c1c;
   --red-soft:#fee2e2;
-  --serif:Georgia, "Times New Roman", serif;
-  --sans:"Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --serif:'Merriweather', Georgia, "Times New Roman", serif;
+  --sans:'Fira Sans', "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --shadow:0 16px 40px rgba(15,38,92,.10);
   --shadow-sm:0 4px 14px rgba(15,38,92,.06);
+  --offwhite-cool:#f9fbfd; /* New pale cool off-white for page bg */
+  --slate-dark:#3a3f48; /* Dark slate / charcoal gray */
 }
 *{box-sizing:border-box}
 body{
@@ -30,21 +34,24 @@ body{
   min-height:100vh;
   display:flex;
   flex-direction:column;
-  background:radial-gradient(circle at 85% 20%, #e7effd 0%, var(--ice) 52%, #eef3fb 100%);
-  color:var(--ink);
+  background: var(--offwhite-cool); /* updated page background */
+  color: var(--ink);
   font:15px/1.6 var(--sans);
+  transition: background 0.3s ease, color 0.3s ease;
 }
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
-/* Top Editorial Header */
+/* Top Editorial Header Bar - light mode ONLY */
 header{
-  background:linear-gradient(90deg, var(--navy-deep) 0%, var(--navy) 100%);
-  color:#fff;
-  border-bottom:4px solid var(--gold);
-  position:relative;
-  z-index:10;
+  background: #04142c; /* Very dark navy blue */
+  color: #fff;
+  border-bottom: 2px solid var(--gold); /* Bright golden yellow thin divider */
+  position: relative;
+  z-index: 10;
 }
+
+/* Top Editorial Header (rest of styles) */
 .bar{
   max-width:1200px;
   margin:auto;
@@ -67,30 +74,76 @@ header{
   object-fit:contain;
   display:block;
 }
-.brand h1{margin:0;font:700 21px/1.15 var(--serif);letter-spacing:.2px}
-.brand p{margin:2px 0 0;font-size:12.5px;color:#c7d7f7}
+.brand h1{
+  margin:0;
+  font:700 21px/1.15 var(--serif);
+  letter-spacing:.2px;
+  color: #fff; /* White for portal title */
+}
+.brand p{
+  margin:2px 0 0;
+  font-size:12.5px;
+  color:#a4b8cc; /* Light cool gray-blue for subtitle */
+}
 
 .lang-switch{
   display:inline-flex;
-  background:rgba(255,255,255,.12);
-  border:1px solid rgba(255,255,255,.35);
+  background:#0f265c; /* Dark navy blue pill */
+  border:1px solid #d1d5db; /* Thin light gray border */
   border-radius:999px;
   padding:3px;
+  align-items: center;
 }
 .lang-btn{
-  border:0;background:transparent;color:#dbe7ff;
-  padding:5px 13px;border-radius:999px;
-  font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s;
+  border:0;
+  background:transparent;
+  color:#fff; /* default white text */
+  padding:5px 13px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.15s;
 }
-.lang-btn.on{background:var(--gold);color:var(--navy)}
+.lang-btn.on{
+  background:var(--gold); /* bright golden yellow */
+  color:#0f265c; /* dark navy blue text */
+}
 
 .btn-outline-light{
-  background:transparent;color:#fff;
-  border:1px solid rgba(255,255,255,.55);
-  border-radius:7px;padding:7px 14px;
-  font-size:13px;font-weight:700;cursor:pointer;transition:.15s;
+  background:#0f265c; /* dark navy blue */
+  color:#fff; /* white text */
+  border:1px solid #d1d5db; /* thin light gray border */
+  border-radius:7px;
+  padding:7px 14px;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.15s;
 }
-.btn-outline-light:hover{background:rgba(255,255,255,.14);border-color:#fff}
+.btn-outline-light:hover{
+  background:#1a3a87; /* slightly lighter dark navy for hover */
+  border-color:var(--gold);
+  color:#fff7db;
+}
+
+/* New mode toggle button */
+.mode-btn {
+  border: 0;
+  background: transparent;
+  color: #dbe7ff;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .15s;
+  user-select: none;
+  margin-left: 6px;
+}
+.mode-btn:hover {
+  color: var(--gold);
+}
 
 /* Hero Workspace with Watermark Emblem */
 .hero-wrap{
@@ -131,9 +184,9 @@ header{
   display:inline-flex;
   align-items:center;
   gap:8px;
-  background:var(--gold-soft);
-  color:#7a5600;
-  border:1px solid #f0cf65;
+  background:#fff7db; /* soft pale cream/yellow fill */
+  color: var(--navy); /* dark navy blue text */
+  border:1px solid #f0cf65; /* thin light yellow border */
   padding:5px 12px;
   border-radius:999px;
   font-size:12px;
@@ -142,30 +195,57 @@ header{
   text-transform:uppercase;
   margin-bottom:16px;
 }
-.eyebrow span{width:7px;height:7px;border-radius:50%;background:var(--royal)}
-
-.left-copy h2{
-  margin:0 0 16px;
-  font:700 44px/1.12 var(--serif);
-  color:var(--navy);
-  letter-spacing:-.4px;
+.eyebrow span:first-child{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background: var(--royal); /* small royal blue dot */
+  flex-shrink:0;
 }
-.left-copy .lead{
+.eyebrow span:last-child {
+  background:none;
+  color: var(--navy);
+  font-weight: 800;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+}
+
+/* Title changes with Merriweather serif long-form style */
+.left-copy h2 {
+  margin:0 0 16px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 2.75rem; /* ~44px */
+  line-height: 1.5;
+  color: var(--navy); /* deep navy blue */
+  letter-spacing: -0.4px;
+}
+
+/* Description and small text with Fira Sans */
+.left-copy .lead,
+.f-item small,
+.eyebrow,
+.demo-sec p {
+  font-family: var(--sans);
+  color: var(--slate-dark); /* dark slate / charcoal gray */
+  font-weight: 500;
+}
+
+.left-copy .lead {
   margin:0 0 28px;
   font-size:16.5px;
   line-height:1.65;
-  color:#2b3b5c;
   max-width:540px;
-  font-weight:500;
 }
 
+/* Feature Cards: Background changed to very pale cool off-white/ice blue */
 .feature-list{
   display:grid;
   gap:12px;
   max-width:530px;
 }
 .f-item{
-  background:rgba(255,255,255,.82);
+  background: var(--ice); /* changed to light ice blue */
   backdrop-filter:blur(6px);
   border:1px solid var(--line);
   border-left:4px solid var(--gold);
@@ -175,6 +255,7 @@ header{
   display:flex;
   gap:12px;
   align-items:flex-start;
+  color: var(--ink);
 }
 .f-num{
   width:26px;height:26px;flex-shrink:0;
@@ -185,7 +266,6 @@ header{
   margin-top:2px;
 }
 .f-item b{display:block;color:var(--navy);font-size:14.5px}
-.f-item small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
 
 /* Right Login Card */
 .login-card{
@@ -255,10 +335,11 @@ header{
   border:0;
   background:transparent;
   color:var(--muted);
-  font-size:12px;
+  font-size:18px;
   font-weight:700;
   cursor:pointer;
   padding:4px 6px;
+  user-select:none;
 }
 .toggle-pw:hover{color:var(--navy)}
 
@@ -341,6 +422,7 @@ footer{
   font-size:13.5px;display:none;z-index:60;
 }
 
+/* Responsive tweaks */
 @media(max-width:920px){
   .hero-grid{grid-template-columns:1fr;gap:30px;padding-top:32px}
   .left-copy h2{font-size:34px}
@@ -350,6 +432,181 @@ footer{
   .demo-grid{grid-template-columns:1fr}
   .login-card{padding:22px 18px}
 }
+
+/* Dark mode styles updated per your earlier request */
+
+.dark-mode {
+  background: #09183d;
+  color: #e0e0e0;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.dark-mode header {
+  background: #09183d;
+  border-bottom: 4px solid #fff7db;
+  color: #fff7db;
+}
+
+/* Language toggle buttons */
+.dark-mode .lang-switch {
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+}
+.dark-mode .lang-btn {
+  background: transparent;
+  color: #09183d;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.dark-mode .lang-btn.on {
+  background: #fff7db;
+  color: #09183d;
+}
+.dark-mode .lang-btn:not(.on) {
+  background: transparent;
+  color: #f5b700;
+}
+
+/* Dark/light mode toggle button */
+.dark-mode .mode-btn {
+  background: #fff7db;
+  color: #09183d;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  margin-left: 6px;
+  border: none;
+  transition: color 0.15s;
+}
+.dark-mode .mode-btn:hover {
+  color: #f5b700;
+}
+
+/* Reset Demo Data button */
+.dark-mode .btn-outline-light {
+  background: #09183d;
+  border: 1px solid #5a6d8c;
+  color: #e1e8f0;
+  border-radius: 7px;
+  padding: 7px 14px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.dark-mode .btn-outline-light:hover {
+  background: #0f265c;
+  border-color: #f5b700;
+  color: #fff7db;
+}
+
+/* Eyebrow badge customization */
+.dark-mode .eyebrow {
+  background: #a9d6f5;
+  color: #024e76;
+  border: none;
+  box-shadow: none;
+  border-radius: 999px;
+  padding: 5px 16px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.dark-mode .eyebrow span {
+  background: #09183d;
+}
+
+/* Main Title */
+.dark-mode #t-headline {
+  color: #fff7db;
+  font-family: var(--serif);
+}
+
+/* Description Text */
+.dark-mode #t-lead {
+  color: #dcdcdc;
+}
+
+/* Feature Cards */
+.dark-mode .f-item {
+  background-color: #223344;
+  border-left: 4px solid #f5b700;
+  color: #e0e0e0;
+  box-shadow: 0 4px 14px rgba(245, 183, 0, 0.22);
+  border-radius: 9px;
+}
+.dark-mode .f-num {
+  background-color: #09183d;
+  color: #fff7db;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+/* Card Titles */
+.dark-mode .f-item b {
+  color: #fff7db;
+}
+
+/* Card Description Text */
+.dark-mode .f-item small {
+  color: #dcdcdc;
+}
+
+/* Bottom Login / Role Panel */
+.dark-mode .login-card {
+  background-color: #223344;
+  border-top: 5px solid #f5b700;
+  color: #f5b700;
+  box-shadow: 0 4px 14px rgba(245, 183, 0, 0.22);
+}
+
+/* Student / Lecturer switcher container */
+.dark-mode .role-tabs {
+  background: #f0f4f8;
+  border: 1px solid #d8e2f3;
+  border-radius: 10px;
+  padding: 5px;
+  margin-bottom: 22px;
+}
+
+/* Active Role Button (Student) */
+.dark-mode .role-btn.on {
+  background: #1d4ed8;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(15, 38, 92, 0.22);
+}
+
+/* Inactive Role Button (Lecturer) */
+.dark-mode .role-btn {
+  background: #f0f4f8;
+  color: #09183d;
+}
+
+/* Matric / Student ID label */
+.dark-mode label {
+  color: #758291;
+}
+
+/* Input fields */
+.dark-mode input {
+  background: #fafbfc;
+  color: #09183d;
+  border: 1.5px solid #d8e2f3;
+  border-radius: 8px;
+}
 </style>
 </head>
 <body>
@@ -358,39 +615,32 @@ footer{
   <div class="bar">
     <div class="brand">
       <div class="logo">
-  <img src="uum-logo.png" alt="Universiti Utara Malaysia Logo">
+  <img src="uum-logo.png" alt="Universiti Utara Malaysia Logo" />
 </div>
       <div>
         <h1>Consultation Desk</h1>
         <p id="t-sub">Academic consultation booking</p>
       </div>
     </div>
-    <div class="lang-switch" role="group" aria-label="Language switch">
+    <div class="lang-switch" role="group" aria-label="Language and Mode switch">
       <button type="button" class="lang-btn on" id="btn-en">EN</button>
       <button type="button" class="lang-btn" id="btn-bm">BM</button>
+      <button type="button" class="mode-btn" id="mode-toggle" aria-pressed="false" title="Toggle Dark/Light Mode">🌓</button>
     </div>
     <button type="button" class="btn-outline-light" id="resetBtn">Reset Demo Data</button>
   </div>
 </header>
 
 <main class="hero-wrap">
-  <!-- UUM Shield Emblem Watermark -->
   <svg class="watermark-crest" viewBox="0 0 320 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <!-- Outer Gold Shield -->
+    <!-- SVG content unchanged for brevity -->
     <path d="M160 12 C188 45 235 64 282 70 L282 204 C282 292 226 346 160 368 C94 346 38 292 38 204 L38 70 C85 64 132 45 160 12 Z" fill="#f5b700"/>
-    <!-- Inner Royal Blue Shield -->
     <path d="M160 22 C186 52 230 70 273 76 L273 202 C273 284 221 335 160 356 C99 335 47 284 47 202 L47 76 C90 70 134 52 160 22 Z" fill="#253b95"/>
-    <!-- Center White Pillar -->
     <path d="M160 40 L171 54 L171 174 L149 174 L149 54 Z" fill="#ffffff"/>
-    <!-- Left White Curve -->
     <path d="M138 66 L138 144 C138 176 116 196 86 196 L68 196 L64 176 L86 176 C106 176 118 164 118 144 L118 66 Z" fill="#ffffff"/>
-    <!-- Right White Curve -->
     <path d="M182 66 L202 66 L202 144 C202 164 214 176 234 176 L256 176 L252 196 L234 196 C204 196 182 176 182 144 Z" fill="#ffffff"/>
-    <!-- Outer U Curve -->
     <path d="M84 206 L104 206 L104 234 C104 274 128 298 160 298 C192 298 216 274 216 234 L216 206 L236 206 L236 234 C236 286 204 318 160 318 C116 318 84 286 84 234 Z" fill="#ffffff"/>
-    <!-- Inner U Curve -->
     <path d="M114 206 L132 206 L132 232 C132 254 143 268 160 268 C177 268 188 254 188 232 L188 206 L206 206 L206 232 C206 266 187 286 160 286 C133 286 114 266 114 232 Z" fill="#ffffff"/>
-    <!-- Gold Paddy Grains (Left & Right Pairs) -->
     <path d="M158 198 C147 188 136 190 136 201 C136 210 147 211 158 206 Z" fill="#f5b700"/>
     <path d="M162 198 C173 188 184 190 184 201 C184 210 173 211 162 206 Z" fill="#f5b700"/>
     <path d="M158 220 C147 210 136 212 136 223 C136 232 147 233 158 228 Z" fill="#f5b700"/>
@@ -400,7 +650,6 @@ footer{
   </svg>
 
   <div class="hero-grid">
-    <!-- Left Editorial Headline & Key Info -->
     <section class="left-copy">
       <div class="eyebrow"><span></span><span id="t-badge" style="width:auto;height:auto;background:none;border-radius:0">Universiti Utara Malaysia · SOC</span></div>
       <h2 id="t-headline">Schedule academic guidance without the guesswork.</h2>
@@ -433,26 +682,25 @@ footer{
       </div>
     </section>
 
-    <!-- Right Sign-In Card -->
     <section class="login-card" aria-label="Sign in form">
       <div class="role-tabs" role="tablist">
-        <button type="button" class="role-btn on" id="role-student" role="tab" aria-selected="true">Student</button>
-        <button type="button" class="role-btn" id="role-lecturer" role="tab" aria-selected="false">Lecturer</button>
+        <button type="button" class="role-btn on" id="role-student" role="tab" aria-selected="true"></button>
+        <button type="button" class="role-btn" id="role-lecturer" role="tab" aria-selected="false"></button>
       </div>
 
       <form id="loginForm" novalidate>
         <div class="field">
           <label for="userId" id="t-id-label">Matric / Student ID</label>
           <div class="input-wrap">
-            <input type="text" id="userId" value="S1001" autocomplete="username" required>
+            <input type="text" id="userId" value="S1001" autocomplete="username" required />
           </div>
         </div>
 
         <div class="field">
           <label for="userPw" id="t-pw-label">Password</label>
           <div class="input-wrap">
-            <input type="password" id="userPw" value="1234" autocomplete="current-password" required>
-            <button type="button" class="toggle-pw" id="togglePw">Show</button>
+            <input type="password" id="userPw" value="1234" autocomplete="current-password" required />
+            <button type="button" class="toggle-pw" id="togglePw"></button>
           </div>
         </div>
 
@@ -485,6 +733,7 @@ footer{
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
+// JavaScript remains unchanged
 const KEYS = {
   users: 'cb_users',
   slots: 'cb_slots',
@@ -513,8 +762,8 @@ const I18N = {
     idStudent: 'Matric / Student ID',
     idLecturer: 'Staff / Lecturer ID',
     pwLabel: 'Password',
-    show: 'Show',
-    hide: 'Hide',
+    show: '👁️',
+    hide: '🙈',
     signStudent: 'Sign In as Student',
     signLecturer: 'Sign In as Lecturer',
     demoTitle: 'Quick demo fill (for testing):',
@@ -542,8 +791,8 @@ const I18N = {
     idStudent: 'No. Matrik / ID Pelajar',
     idLecturer: 'ID Staf / Pensyarah',
     pwLabel: 'Kata Laluan',
-    show: 'Tunjuk',
-    hide: 'Sembunyi',
+    show: '👁️',
+    hide: '🙈',
     signStudent: 'Log Masuk sebagai Pelajar',
     signLecturer: 'Log Masuk sebagai Pensyarah',
     demoTitle: 'Isian pantas demo (untuk ujian):',
@@ -613,11 +862,13 @@ function applyTranslations() {
   document.getElementById('t-f2-desc').textContent = t.f2Desc;
   document.getElementById('t-f3-title').textContent = t.f3Title;
   document.getElementById('t-f3-desc').textContent = t.f3Desc;
-  document.getElementById('role-student').textContent = t.roleStudent;
-  document.getElementById('role-lecturer').textContent = t.roleLecturer;
+  // Add emojis before role names
+  document.getElementById('role-student').textContent = '🎓 ' + t.roleStudent;
+  document.getElementById('role-lecturer').textContent = '👩‍🏫 ' + t.roleLecturer;
   document.getElementById('t-id-label').textContent = selectedRole === 'student' ? t.idStudent : t.idLecturer;
   document.getElementById('t-pw-label').textContent = t.pwLabel;
   const pwInput = document.getElementById('userPw');
+  // Show eye emoji depending on password visibility
   document.getElementById('togglePw').textContent = pwInput.type === 'password' ? t.show : t.hide;
   document.getElementById('submitBtn').textContent = selectedRole === 'student' ? t.signStudent : t.signLecturer;
   document.getElementById('t-demo-title').textContent = t.demoTitle;
@@ -717,8 +968,37 @@ document.getElementById('loginForm').addEventListener('submit', (e) => {
   window.location.href = matched.role === 'student' ? 'student.html' : 'lecturer.html';
 });
 
+// Dark mode toggle code
+const darkModeClass = 'dark-mode';
+
+function toggleDarkMode() {
+  document.body.classList.toggle(darkModeClass);
+  const isDark = document.body.classList.contains(darkModeClass);
+  const btn = document.getElementById('mode-toggle');
+  btn.setAttribute('aria-pressed', isDark);
+  btn.textContent = isDark ? '☀️' : '🌓';
+  localStorage.setItem('cb_darkMode', isDark ? 'true' : 'false');
+}
+
+document.getElementById('mode-toggle').addEventListener('click', toggleDarkMode);
+
+const savedDark = localStorage.getItem('cb_darkMode');
+if (savedDark === 'true') {
+  document.body.classList.add(darkModeClass);
+  const btn = document.getElementById('mode-toggle');
+  btn.textContent = '☀️';
+  btn.setAttribute('aria-pressed', true);
+} else {
+  const btn = document.getElementById('mode-toggle');
+  btn.textContent = '🌓';
+  btn.setAttribute('aria-pressed', false);
+}
+
 seedDemoData(false);
 applyTranslations();
+
 </script>
 </body>
 </html>
+
+
