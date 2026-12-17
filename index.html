@@ -93,6 +93,7 @@ header{
   border-radius:999px;
   padding:3px;
   align-items: center;
+  gap: 4px;
 }
 .lang-btn{
   border:0;
@@ -447,14 +448,17 @@ footer{
   color: #fff7db;
 }
 
-/* Language toggle buttons */
+/* Language toggle buttons with oval border & fill in dark mode sized like light mode */
 .dark-mode .lang-switch {
-  background: transparent;
-  border: none;
-  padding: 0;
+  background: #09183d; /* deep navy fill */
+  border: 1px solid #cfdcff; /* light periwinkle/ice blue outline */
+  border-radius: 999px; /* same pill shape as light mode */
+  padding: 3px; /* same padding as light mode */
   display: inline-flex;
   align-items: center;
+  gap: 4px; /* consistent spacing */
 }
+
 .dark-mode .lang-btn {
   background: transparent;
   color: #09183d;
@@ -1000,5 +1004,3 @@ applyTranslations();
 </script>
 </body>
 </html>
-
-
