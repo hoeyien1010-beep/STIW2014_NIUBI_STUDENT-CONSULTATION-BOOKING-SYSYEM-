@@ -254,6 +254,20 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
 .sim{display:flex;gap:11px;align-items:flex-start;margin-top:16px;padding:11px 13px;background:var(--gold-s);border:1px dashed #d9b13a;cursor:pointer;font-size:14.5px}
 .sim input{width:18px;height:18px;margin-top:2px;accent-color:var(--navy)}.sim small{display:block;color:var(--gold-d)}
 .m-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+
+/* Cancel Reason & 2s Hold-to-Confirm */
+#confReasonWrap[hidden],#confHoldHint[hidden]{display:none}
+.hold-hint{font-size:13px;color:var(--muted);margin:14px 0 -10px;text-align:right}
+.btn-hold{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;z-index:0}
+.btn-hold::before{
+  content:"";position:absolute;inset:0;background:var(--red);
+  transform:scaleX(0);transform-origin:left center;z-index:-1;
+  transition:transform .18s ease-out;
+}
+.btn-hold.holding{color:#fff;border-color:var(--red)}
+.btn-hold.holding::before{transform:scaleX(1);transition:transform 2s linear}
+.btn-hold.done{background:var(--red);color:#fff;border-color:var(--red)}
+
 #toasts{position:fixed;right:18px;bottom:18px;display:grid;gap:10px;z-index:80}
 .toast{background:var(--navy);color:#fff;padding:12px 16px;border-left:5px solid var(--gold);box-shadow:0 10px 28px rgba(0,0,0,.3);max-width:350px;font-size:14.5px;animation:pop .25s}
 .toast.err{background:#7f1d1d;border-left-color:#fca5a5}
@@ -413,6 +427,12 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
     <div class="m-head"><h2 id="confTitle"></h2><button class="x" data-close data-i18n-aria="close">×</button></div>
     <div class="m-body">
       <p id="confText" style="margin-top:0"></p>
+      <div id="confReasonWrap" hidden>
+        <label class="f" for="confReason" style="margin-top:8px"><span id="confReasonLbl"></span> <span style="color:var(--red)">*</span></label>
+        <textarea id="confReason" maxlength="300"></textarea>
+        <div class="err" id="confReasonErr"></div>
+      </div>
+      <p class="hold-hint" id="confHoldHint" hidden></p>
       <div class="m-foot"><button class="btn btn-line" data-close id="confNo"></button><button class="btn btn-danger" id="confYes"></button></div>
     </div>
   </div>
@@ -467,7 +487,11 @@ en:{
   tCanceled:'Booking canceled. The slot is open again in Available Slots.', tCopied:'Meeting link copied to clipboard',
   tCopyFail:'Copy failed. Select the link and copy it manually.', tReset:'Demo data restored.',
   cfCancelT:'Cancel this booking?', cfCancelX:'Cancel your consultation with <b>{n}</b> on {d}? Any reserved slot will become available to other students again.',
-  cfCancelY:'Cancel booking', cfCancelN:'Keep booking',
+  cfCancelY:'Hold to cancel (2s)', cfCancelN:'Keep booking', cfHolding:'Keep holding...',
+  cfHoldHint:'Press and hold the button for 2 seconds to confirm.',
+  cfReasonLbl:'Reason for canceling (sent to lecturer)', cfReasonPh:'Briefly explain why you need to cancel this approved session',
+  cfReasonErr:'Please enter a reason before canceling an approved booking.',
+  cancelReason:'Your cancellation reason',
   cfResetT:'Reset demo data?', cfResetX:'This restores the original sample slots and requests. Anything you booked or canceled will be lost.',
   cfResetY:'Reset data', cfResetN:'Keep my data',
   foot:'Your lecturer reviews every request. The outcome appears under My Requests.',
@@ -525,7 +549,11 @@ bm:{
   tCanceled:'Tempahan dibatalkan. Slot dibuka semula dalam Slot Tersedia.', tCopied:'Pautan mesyuarat disalin ke papan klip',
   tCopyFail:'Penyalinan gagal. Pilih pautan dan salin secara manual.', tReset:'Data demo dipulihkan.',
   cfCancelT:'Batalkan tempahan ini?', cfCancelX:'Batalkan konsultasi anda dengan <b>{n}</b> pada {d}? Mana-mana slot yang ditempah akan tersedia semula untuk pelajar lain.',
-  cfCancelY:'Batalkan tempahan', cfCancelN:'Kekalkan tempahan',
+  cfCancelY:'Tahan untuk batal (2s)', cfCancelN:'Kekalkan tempahan', cfHolding:'Terus tahan...',
+  cfHoldHint:'Tekan dan tahan butang selama 2 saat untuk mengesahkan.',
+  cfReasonLbl:'Sebab pembatalan (dihantar kepada pensyarah)', cfReasonPh:'Terangkan secara ringkas mengapa anda perlu membatalkan sesi ini',
+  cfReasonErr:'Sila masukkan sebab sebelum membatalkan tempahan yang telah diluluskan.',
+  cancelReason:'Sebab pembatalan anda',
   cfResetT:'Set semula data demo?', cfResetX:'Ini memulihkan slot dan permohonan contoh yang asal. Semua tempahan atau pembatalan anda akan hilang.',
   cfResetY:'Set semula data', cfResetN:'Kekalkan data saya',
   foot:'Pensyarah anda menyemak setiap permohonan. Keputusan akan dipaparkan di bawah Permohonan Saya.',
@@ -792,6 +820,8 @@ function renderReqs() {
         : `<div class="note ok"><span><b>${t('room')}:</b> ${esc(i.room || t('roomTbc'))}</span></div>`;
     } else if (r.status === 'Rejected') {
       note = `<div class="note no"><span><b>${t('reason')}:</b> ${esc(r.rejectionReason || t('noReason'))}</span></div>`;
+    } else if (r.status === 'Canceled' && r.cancelReason) {
+      note = `<div class="note no"><span><b>${t('cancelReason')}:</b> ${esc(r.cancelReason)}</span></div>`;
     }
     const active = r.status === 'Pending' || r.status === 'Approved';
     const isRem = rems.includes(r.id);
@@ -850,8 +880,18 @@ function applyLang() {
 }
 function setLang(l) { lang = l; try { localStorage.setItem(LANG_KEY, l); } catch {} applyLang(); }
 
+let holdTimer = null;
+function stopHold(btn, label) {
+  if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+  if (btn) { btn.classList.remove('holding', 'done'); if (label) btn.textContent = label; }
+}
+
 const openOv = id => $(id).classList.add('open');
-function closeOv(id) { $(id).classList.remove('open'); if (id === 'bookOv') state.conflict = null; if (id === 'confOv') state.conf = null; }
+function closeOv(id) {
+  $(id).classList.remove('open');
+  if (id === 'bookOv') state.conflict = null;
+  if (id === 'confOv') { stopHold($('confYes')); state.conf = null; }
+}
 const closeAll = () => { ['bookOv','reqOv','confOv'].forEach(closeOv); toggleInfoMenu(false); render(); };
 
 function paintBooking() {
@@ -926,7 +966,6 @@ function toggleReminder(id, btn) {
     toast(t('tRemindOn', { n:i.name }));
     addUpdate('Reminder', 'uRemindOn', { n:i.name, s:i.subject, d:i.date ? fmtDate(i.date) : '' });
   }
-  // Restart bell tickle + bling animation every click
   btn.classList.remove('bling');
   void btn.offsetWidth;
   btn.classList.add('bling');
@@ -963,21 +1002,84 @@ function submitReq() {
 
 function paintConf() {
   const c = state.conf; if (!c) return;
-  $('confTitle').textContent = t(c.title); $('confText').innerHTML = t(c.text, c.p);
-  $('confYes').textContent = t(c.yes); $('confNo').textContent = t(c.no);
+  $('confTitle').textContent = t(c.title);
+  $('confText').innerHTML = t(c.text, c.p);
+  $('confYes').textContent = t(c.yes);
+  $('confNo').textContent = t(c.no);
+  $('confYes').classList.toggle('btn-hold', !!c.hold);
+  $('confHoldHint').hidden = !c.hold;
+  $('confHoldHint').textContent = t('cfHoldHint');
+  $('confReasonWrap').hidden = !c.requireReason;
+  $('confReasonLbl').textContent = t('cfReasonLbl');
+  $('confReason').placeholder = t('cfReasonPh');
+  $('confReasonErr').textContent = t('cfReasonErr');
 }
 function confirmBox(c) {
-  state.conf = c; paintConf();
-  $('confYes').onclick = () => { closeOv('confOv'); c.onYes(); };
-  openOv('confOv'); $('confNo').focus();
+  state.conf = c;
+  const yesBtn = $('confYes'), reasonEl = $('confReason'), errEl = $('confReasonErr');
+  stopHold(yesBtn);
+  reasonEl.value = ''; reasonEl.classList.remove('bad'); errEl.classList.remove('show');
+  paintConf();
+
+  yesBtn.onclick = null;
+  yesBtn.onpointerdown = null;
+  yesBtn.onpointerup = null;
+  yesBtn.onpointerleave = null;
+  yesBtn.onpointercancel = null;
+  yesBtn.onkeydown = null;
+  yesBtn.onkeyup = null;
+
+  if (c.hold) {
+    const checkReason = () => {
+      if (!c.requireReason) return true;
+      const val = reasonEl.value.trim();
+      if (!val) {
+        reasonEl.classList.add('bad'); errEl.classList.add('show'); reasonEl.focus();
+        return false;
+      }
+      return true;
+    };
+    const startHold = e => {
+      if (e.type === 'pointerdown' && e.button !== 0) return;
+      if (holdTimer) return;
+      if (!checkReason()) return;
+      e.preventDefault();
+      yesBtn.classList.add('holding');
+      yesBtn.textContent = t('cfHolding');
+      holdTimer = setTimeout(() => {
+        holdTimer = null;
+        yesBtn.classList.remove('holding');
+        yesBtn.classList.add('done');
+        const reason = c.requireReason ? reasonEl.value.trim() : '';
+        closeOv('confOv');
+        c.onYes(reason);
+      }, 2000);
+    };
+    const cancelHold = () => stopHold(yesBtn, t(c.yes));
+    yesBtn.onpointerdown = startHold;
+    yesBtn.onpointerup = cancelHold;
+    yesBtn.onpointerleave = cancelHold;
+    yesBtn.onpointercancel = cancelHold;
+    yesBtn.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') startHold(e); };
+    yesBtn.onkeyup = e => { if (e.key === ' ' || e.key === 'Enter') cancelHold(); };
+  } else {
+    yesBtn.onclick = () => { closeOv('confOv'); c.onYes(); };
+  }
+
+  openOv('confOv');
+  (c.requireReason ? reasonEl : $('confNo')).focus();
 }
 function cancelRequest(id) {
   const reqs = getReqs(), r = reqs.find(x => x.id === id); if (!r) return;
   const i = info(r);
+  const isApproved = r.status === 'Approved';
   confirmBox({
-    title:'cfCancelT', text:'cfCancelX', p:{ n:esc(i.name), d:i.date ? fmtDate(i.date) : '' }, yes:'cfCancelY', no:'cfCancelN',
-    onYes() {
-      r.status = 'Canceled'; write(K.reqs, reqs);
+    title:'cfCancelT', text:'cfCancelX', p:{ n:esc(i.name), d:i.date ? fmtDate(i.date) : '' },
+    yes:'cfCancelY', no:'cfCancelN', hold:true, requireReason:isApproved,
+    onYes(reason) {
+      r.status = 'Canceled';
+      if (isApproved && reason) r.cancelReason = reason;
+      write(K.reqs, reqs);
       write(K.reminders, getReminders().filter(x => x !== id));
       if (r.slotId) { const slots = getSlots(), sl = slots.find(x => x.id === r.slotId); if (sl) { sl.status = 'Open'; write(K.slots, slots); } }
       addUpdate('Canceled', 'uCanceled', { n:i.name, s:i.subject, d:i.date ? fmtDate(i.date) : '' });
@@ -1072,6 +1174,7 @@ document.addEventListener('change', e => {
   }
 });
 ['rqDate','rqTime','rqSubject','rqReason'].forEach(id => $(id).addEventListener('input', () => $(id).classList.remove('bad')));
+$('confReason').addEventListener('input', () => { $('confReason').classList.remove('bad'); $('confReasonErr').classList.remove('show'); });
 $('topic').addEventListener('keydown', e => { if (e.key === 'Enter') submitBooking(); });
 $('topic').addEventListener('input', () => { $('topic').classList.remove('bad'); $('topicErr').classList.remove('show'); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
