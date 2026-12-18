@@ -73,12 +73,52 @@ button,input,textarea,select{font:inherit;color:inherit}
 /* Main */
 .main{margin-left:var(--sw);padding-top:var(--hh);min-height:100vh}
 .content{max-width:960px;margin:0 auto;padding:0 28px}
-.nav{background:#fff;border-bottom:1px solid var(--line)}
-.nav .content{display:flex;gap:30px}
+.nav{background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:25}
+.nav .content{display:flex;align-items:center;gap:30px}
+.nav-tabs{display:flex;gap:30px}
 .tab{border:0;background:none;padding:15px 0 12px;font:600 16px var(--sans);color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;display:flex;align-items:center;gap:8px;transition:color .15s,border-color .15s}
 .tab:hover{color:var(--blue)}.tab[aria-selected=true]{color:var(--navy);border-bottom-color:var(--gold)}
 .count{background:var(--navy);color:#fff;border-radius:999px;font-size:12px;font-weight:700;min-width:22px;padding:1px 7px;text-align:center}
 .tab[aria-selected=true] .count{background:var(--gold);color:#2b1f00}
+
+/* Origin-Aware Information (Updates) Menu */
+.info-wrap{margin-left:auto;position:relative}
+.info-btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:700;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.info-btn:hover{border-color:var(--blue);background:var(--paper)}
+.info-btn[aria-expanded=true]{border-color:var(--gold);background:var(--gold-s);box-shadow:0 0 0 3px rgba(242,183,5,.2)}
+.info-btn svg{color:var(--blue);flex:none}
+.info-badge{background:var(--red);color:#fff;border-radius:999px;font-size:11px;font-weight:700;min-width:18px;height:18px;padding:0 5px;display:inline-grid;place-items:center;line-height:1}
+.info-badge[hidden]{display:none}
+.origin-menu{
+  position:absolute;top:calc(100% + 10px);right:0;width:360px;max-width:calc(100vw - 32px);
+  background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:6px;
+  box-shadow:0 18px 40px rgba(13,27,62,.18);
+  transform-origin:top right;
+  opacity:0;transform:scale(.9) translateY(-8px);
+  pointer-events:none;
+  transition:opacity .22s cubic-bezier(.16,1,.3,1),transform .22s cubic-bezier(.16,1,.3,1);
+  z-index:45;overflow:hidden;
+}
+.origin-menu.open{opacity:1;transform:scale(1) translateY(0);pointer-events:auto}
+.om-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--paper)}
+.om-head b{font:700 15px var(--serif);color:var(--navy)}
+.om-acts{display:flex;gap:10px}
+.om-link{border:0;background:none;color:var(--blue);font-size:12.5px;font-weight:600;cursor:pointer;padding:2px 4px;border-radius:3px}
+.om-link:hover{background:var(--sky)}
+.om-list{max-height:330px;overflow:auto}
+.om-item{display:flex;gap:11px;padding:12px 16px;border-top:1px solid var(--line);font-size:13.5px;transition:background .15s}
+.om-item:first-child{border-top:0}
+.om-item.unread{background:#f4f7ff}
+.om-dot{width:8px;height:8px;border-radius:50%;background:var(--blue);margin-top:6px;flex:none}
+.om-dot.t-Approved{background:var(--green)}
+.om-dot.t-Rejected,.om-dot.t-Canceled{background:var(--red)}
+.om-dot.t-Reminder{background:var(--gold)}
+.om-dot.t-Read{background:#cbd5e1}
+.om-txt{flex:1;min-width:0}
+.om-txt p{margin:0;color:var(--ink);line-height:1.4}
+.om-txt small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.om-empty{padding:28px 16px;text-align:center;color:var(--muted);font-size:13.5px}
+
 .hero{display:grid;grid-template-columns:1fr 240px;gap:36px;padding-top:30px;padding-bottom:22px;align-items:end}
 .hero h2{margin:0 0 10px;font:700 clamp(28px,4vw,42px)/1.08 var(--serif);color:var(--navy);letter-spacing:-.4px}
 .hero p{margin:0;max-width:56ch;font:18px/1.55 var(--serif);color:var(--muted)}
@@ -116,11 +156,46 @@ button,input,textarea,select{font:inherit;color:inherit}
 .mode::before{content:"";display:inline-block;width:9px;height:9px;margin-right:7px;background:var(--gold)}
 .mode.m-online::before{background:var(--blue)}
 .act{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:12px}
+.act-btns{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;min-width:152px}
 .stamp{border:1.5px solid;padding:3px 12px;font-weight:700;font-size:13.5px;border-radius:2px}
 .s-Pending .stamp{color:var(--gold-d);background:var(--gold-s);border-color:#e6c04d}
 .s-Approved .stamp{color:var(--green);background:var(--green-s);border-color:#8fd3a3}
 .s-Rejected .stamp{color:var(--red);background:var(--red-s);border-color:#efa3a3}
 .s-Canceled .stamp{color:var(--grey);background:var(--grey-s);border-color:#c0cbdb}
+
+/* Remind Me Button & Bell Ring + Bling Animation */
+.btn-remind{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#fff;color:var(--gold-d);border:1.5px solid #e6c04d;padding:8px 14px;overflow:visible}
+.btn-remind:hover{background:var(--gold-s);border-color:var(--gold)}
+.btn-remind.on{background:var(--gold);color:#2b1f00;border-color:var(--gold-d)}
+.btn-remind svg{transform-origin:50% 10%;flex:none}
+.btn-remind.bling::after{
+  content:"";position:absolute;inset:-4px;border-radius:5px;
+  border:2px solid var(--gold);opacity:0;pointer-events:none;
+  animation:blingPulse .65s ease-out;
+}
+.btn-remind.bling svg{animation:bellTickle .65s ease-in-out}
+.btn-remind.bling .spark{animation:sparkPop .65s ease-out}
+.spark{position:absolute;top:-5px;right:-5px;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px 3px rgba(242,183,5,.8);opacity:0;pointer-events:none}
+@keyframes bellTickle{
+  0%{transform:rotate(0) scale(1)}
+  15%{transform:rotate(22deg) scale(1.12)}
+  30%{transform:rotate(-20deg) scale(1.14)}
+  45%{transform:rotate(16deg) scale(1.1)}
+  60%{transform:rotate(-12deg) scale(1.06)}
+  75%{transform:rotate(6deg) scale(1.02)}
+  100%{transform:rotate(0) scale(1)}
+}
+@keyframes blingPulse{
+  0%{opacity:.95;transform:scale(.95);box-shadow:0 0 0 0 rgba(242,183,5,.6)}
+  60%{opacity:.5;transform:scale(1.12);box-shadow:0 0 18px 4px rgba(242,183,5,.4)}
+  100%{opacity:0;transform:scale(1.22);box-shadow:0 0 0 0 rgba(242,183,5,0)}
+}
+@keyframes sparkPop{
+  0%{opacity:0;transform:scale(.2)}
+  35%{opacity:1;transform:scale(1.25)}
+  100%{opacity:0;transform:scale(1.9)}
+}
+
 .topic{margin:14px 0 0;padding:2px 0 2px 14px;border-left:3px solid var(--sky);font:italic 16px/1.45 var(--serif)}
 .topic span{font:600 13px var(--sans);font-style:normal;color:var(--muted);margin-right:6px}
 .note{margin-top:14px;padding:11px 14px;border-left:4px solid;font-size:14.5px;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
@@ -141,7 +216,8 @@ button,input,textarea,select{font:inherit;color:inherit}
 .list.cards .entry.s-Rejected .dt{border-left-color:var(--red)}
 .list.cards .entry.s-Canceled .dt{border-left-color:#94a3b8}
 .list.cards .bd{flex:1}.list.cards .bd .sub{margin-bottom:10px}
-.list.cards .act{flex-direction:row;align-items:center;justify-content:space-between;margin-top:auto}
+.list.cards .act{flex-direction:column;align-items:stretch;justify-content:flex-start;margin-top:auto}
+.list.cards .act .stamp{align-self:flex-start}
 .list.cards .act>span:empty{display:none}
 .list.cards .act .btn-gold{width:100%}
 .list.cards .empty{grid-column:1/-1;background:#fff;border:1px solid var(--line)}
@@ -194,8 +270,9 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
   .hero{grid-template-columns:1fr;gap:20px}
 }
 @media(max-width:620px){
+  .nav .content{gap:12px;flex-wrap:wrap;padding-top:4px;padding-bottom:8px}
   .entry{grid-template-columns:66px 1fr;gap:16px;padding:18px}
-  .act{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}
+  .act{grid-column:1/-1;flex-direction:column;align-items:stretch}
   .dt b{font-size:32px}.lock,.two{grid-template-columns:1fr}.content{padding:0 16px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -223,9 +300,29 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
 
 <div class="main">
   <nav class="nav">
-    <div class="content" role="tablist">
-      <button class="tab" role="tab" id="tab-slots" aria-selected="true"><span data-i18n="tabSlots"></span><span class="count" id="cSlots">0</span></button>
-      <button class="tab" role="tab" id="tab-reqs" aria-selected="false"><span data-i18n="tabReqs"></span><span class="count" id="cReqs">0</span></button>
+    <div class="content">
+      <div class="nav-tabs" role="tablist">
+        <button class="tab" role="tab" id="tab-slots" aria-selected="true"><span data-i18n="tabSlots"></span><span class="count" id="cSlots">0</span></button>
+        <button class="tab" role="tab" id="tab-reqs" aria-selected="false"><span data-i18n="tabReqs"></span><span class="count" id="cReqs">0</span></button>
+      </div>
+      <!-- Origin-aware Information / Updates menu directly below Reset Demo Data -->
+      <div class="info-wrap" id="infoWrap">
+        <button type="button" class="info-btn" id="infoBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="infoMenu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <span data-i18n="infoBtn"></span>
+          <span class="info-badge" id="infoBadge" hidden>0</span>
+        </button>
+        <div class="origin-menu" id="infoMenu" role="menu" aria-labelledby="infoBtn">
+          <div class="om-head">
+            <b data-i18n="infoTitle"></b>
+            <div class="om-acts">
+              <button type="button" class="om-link" id="markReadBtn" data-i18n="markRead"></button>
+              <button type="button" class="om-link" id="clearInfoBtn" data-i18n="clearInfo"></button>
+            </div>
+          </div>
+          <div class="om-list" id="infoList"></div>
+        </div>
+      </div>
     </div>
   </nav>
 
@@ -329,6 +426,7 @@ en:{
   title:'Student Dashboard – Consultation Booking', brand:'Consultation Desk', brandSub:'Academic consultation booking', student:'Student',
   langLabel:'Language', reset:'Reset Demo Data', logout:'Log Out', close:'Close', viewLabel:'View', viewList:'List', viewCard:'Card',
   tabSlots:'Available Slots', tabReqs:'My Requests',
+  infoBtn:'Updates', infoTitle:'Activity & Updates', markRead:'Mark all read', clearInfo:'Clear', infoEmpty:'No updates yet. Bookings, approvals, cancellations, and reminders will appear here.',
   heroSlotsH:'Find a consultation hour', heroSlotsD:'Browse open slots from lecturers and counselors, or request a time that suits you.',
   heroReqsH:'Your bookings', heroReqsD:'Track each request, find your room or meeting link once approved, and cancel if your plans change.',
   glance:'At a glance', gOpen:'Open slots', gPending:'Awaiting reply', gApproved:'Approved',
@@ -348,6 +446,8 @@ en:{
   lblTime:'Time', lblMode:'Mode', lblLecturer:'Lecturer', lblSubject:'Subject', lblDate:'Date', topic:'Topic',
   meetLink:'Meeting link', copyLink:'Copy link', room:'Office room', roomTbc:'To be confirmed by lecturer',
   reason:'Lecturer’s reason', noReason:'No reason provided.', requested:'Requested {t}', cancelBtn:'Cancel booking',
+  remindBtn:'Remind me', remindedBtn:'Reminded',
+  tRemindOn:'Reminder set for your session with {n}.', tRemindOff:'Reminder turned off for {n}.',
   bookTitle:'Book consultation slot', lockTitle:'Slot details (locked)', topicLabel:'Consultation topic',
   suggHint:'Pick a suggestion or type your own:', topicPh:'e.g. Help understanding binary trees', topicErr:'Enter a consultation topic before booking.',
   simTitle:'Simulate double-booking conflict', simHint:'Testing only: pretends another student booked this slot first.',
@@ -370,12 +470,21 @@ en:{
   cfCancelY:'Cancel booking', cfCancelN:'Keep booking',
   cfResetT:'Reset demo data?', cfResetX:'This restores the original sample slots and requests. Anything you booked or canceled will be lost.',
   cfResetY:'Reset data', cfResetN:'Keep my data',
-  foot:'Your lecturer reviews every request. The outcome appears under My Requests.'
+  foot:'Your lecturer reviews every request. The outcome appears under My Requests.',
+  uBooked:'Requested slot with {n} ({s}) on {d}.',
+  uCustom:'Submitted custom slot request for {s} on {d}.',
+  uCanceled:'Canceled booking with {n} ({s}) on {d}.',
+  uApproved:'Approved: consultation with {n} ({s}) is confirmed.',
+  uRejected:'Rejected: request with {n} ({s}) was declined.',
+  uRemindOn:'Reminder set for {n} ({s}) on {d}.',
+  uRemindOff:'Reminder removed for {n} ({s}).',
+  uReset:'Demo data was reset to default.'
 },
 bm:{
   title:'Papan Pemuka Pelajar – Tempahan Konsultasi', brand:'Meja Konsultasi', brandSub:'Tempahan konsultasi akademik', student:'Pelajar',
   langLabel:'Bahasa', reset:'Set Semula Data Demo', logout:'Log Keluar', close:'Tutup', viewLabel:'Paparan', viewList:'Senarai', viewCard:'Kad',
   tabSlots:'Slot Tersedia', tabReqs:'Permohonan Saya',
+  infoBtn:'Kemas Kini', infoTitle:'Aktiviti & Kemas Kini', markRead:'Tanda dibaca', clearInfo:'Kosongkan', infoEmpty:'Tiada kemas kini lagi. Tempahan, kelulusan, pembatalan dan peringatan akan dipaparkan di sini.',
   heroSlotsH:'Cari waktu konsultasi', heroSlotsD:'Layari slot terbuka daripada pensyarah dan kaunselor, atau mohon masa yang sesuai dengan anda.',
   heroReqsH:'Tempahan anda', heroReqsD:'Jejaki setiap permohonan, dapatkan bilik atau pautan mesyuarat selepas diluluskan, dan batalkan jika rancangan anda berubah.',
   glance:'Sepintas lalu', gOpen:'Slot terbuka', gPending:'Menunggu jawapan', gApproved:'Diluluskan',
@@ -395,6 +504,8 @@ bm:{
   lblTime:'Masa', lblMode:'Mod', lblLecturer:'Pensyarah', lblSubject:'Subjek', lblDate:'Tarikh', topic:'Topik',
   meetLink:'Pautan mesyuarat', copyLink:'Salin pautan', room:'Bilik pejabat', roomTbc:'Akan disahkan oleh pensyarah',
   reason:'Sebab daripada pensyarah', noReason:'Tiada sebab diberikan.', requested:'Dimohon pada {t}', cancelBtn:'Batalkan tempahan',
+  remindBtn:'Ingatkan saya', remindedBtn:'Diingatkan',
+  tRemindOn:'Peringatan ditetapkan untuk sesi dengan {n}.', tRemindOff:'Peringatan dimatikan untuk {n}.',
   bookTitle:'Tempah slot konsultasi', lockTitle:'Butiran slot (dikunci)', topicLabel:'Topik konsultasi',
   suggHint:'Pilih cadangan atau taip sendiri:', topicPh:'cth. Bantuan memahami pokok binari', topicErr:'Masukkan topik konsultasi sebelum menempah.',
   simTitle:'Simulasi konflik tempahan berganda', simHint:'Untuk ujian sahaja: berpura-pura pelajar lain menempah slot ini dahulu.',
@@ -417,13 +528,21 @@ bm:{
   cfCancelY:'Batalkan tempahan', cfCancelN:'Kekalkan tempahan',
   cfResetT:'Set semula data demo?', cfResetX:'Ini memulihkan slot dan permohonan contoh yang asal. Semua tempahan atau pembatalan anda akan hilang.',
   cfResetY:'Set semula data', cfResetN:'Kekalkan data saya',
-  foot:'Pensyarah anda menyemak setiap permohonan. Keputusan akan dipaparkan di bawah Permohonan Saya.'
+  foot:'Pensyarah anda menyemak setiap permohonan. Keputusan akan dipaparkan di bawah Permohonan Saya.',
+  uBooked:'Slot ditempah dengan {n} ({s}) pada {d}.',
+  uCustom:'Permohonan slot tersuai dihantar untuk {s} pada {d}.',
+  uCanceled:'Tempahan dengan {n} ({s}) pada {d} dibatalkan.',
+  uApproved:'Diluluskan: konsultasi dengan {n} ({s}) disahkan.',
+  uRejected:'Ditolak: permohonan dengan {n} ({s}) tidak diluluskan.',
+  uRemindOn:'Peringatan ditetapkan untuk {n} ({s}) pada {d}.',
+  uRemindOff:'Peringatan dipadam untuk {n} ({s}).',
+  uReset:'Data demo telah ditetapkan semula.'
 }};
 const LANG_KEY = 'cb_lang';
 let lang = localStorage.getItem(LANG_KEY) === 'bm' ? 'bm' : 'en';
 const t = (k, p) => { let s = T[lang][k] ?? T.en[k] ?? k; if (p) for (const x in p) s = s.split('{' + x + '}').join(p[x]); return s; };
 
-const K = { users:'cb_users', slots:'cb_slots', reqs:'cb_requests', session:'cb_session' };
+const K = { users:'cb_users', slots:'cb_slots', reqs:'cb_requests', session:'cb_session', reminders:'cb_reminders', updates:'cb_updates' };
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -469,13 +588,22 @@ function seed() {
     R('r5','s13','Subnetting practice problems','Canceled',60)
   ];
   write(K.users, users); write(K.slots, slots); write(K.reqs, reqs); write(K.session, { userId:'S1001' });
+  write(K.reminders, []);
+  write(K.updates, [
+    { id:'u1', type:'Approved', key:'uApproved', params:{ n:'Dr. Farid Ismail', s:'Web Programming' }, ts:now - 18*h, read:false },
+    { id:'u2', type:'Rejected', key:'uRejected', params:{ n:'Dr. Priya Nair', s:'Artificial Intelligence' }, ts:now - 44*h, read:true }
+  ]);
 }
 if (!localStorage.getItem(K.slots)) seed();
 else { const s = read(K.slots, []); if (!s.some(x => x.type === 'Counseling')) write(K.slots, s.concat(counselSlots())); }
 if (!read(K.session)) write(K.session, { userId:'S1001' });
+if (!localStorage.getItem(K.reminders)) write(K.reminders, []);
+if (!localStorage.getItem(K.updates)) write(K.updates, []);
 
 const getSlots = () => read(K.slots, []);
 const getReqs = () => read(K.reqs, []);
+const getReminders = () => read(K.reminders, []);
+const getUpdates = () => read(K.updates, []);
 const me = () => { const s = read(K.session, {}); return read(K.users, []).find(x => x.id === (s.userId || s.id)) || { id:'S1001', name:'Aisyah Rahman' }; };
 const myReqs = () => getReqs().filter(r => r.studentId === me().id);
 const slotById = id => getSlots().find(s => s.id === id);
@@ -493,6 +621,7 @@ const fromMin = n => { n = Math.min(n, 1439); return String(Math.floor(n/60)).pa
 const sortSlots = (a,b) => (a.date+a.startTime).localeCompare(b.date+b.startTime);
 const modeTxt = m => `<span class="mode ${m==='Online'?'m-online':''}">${t('mode.'+m)}</span>`;
 const lockIco = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const bellIco = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
 
 function info(r) {
   const s = r.slotId && slotById(r.slotId);
@@ -502,6 +631,36 @@ function info(r) {
 function clashFor(date, start, end) {
   return myReqs().filter(r => r.status === 'Pending' || r.status === 'Approved').map(info)
     .find(o => o.date === date && toMin(o.start) < toMin(end) && toMin(start) < toMin(o.end));
+}
+
+function addUpdate(type, key, params = {}) {
+  const list = getUpdates();
+  list.unshift({ id:'u' + Date.now() + Math.random().toString(16).slice(2,5), type, key, params, ts:Date.now(), read:false });
+  write(K.updates, list.slice(0, 30));
+  renderInfoMenu();
+}
+
+function renderInfoMenu() {
+  const list = getUpdates();
+  const unread = list.filter(x => !x.read).length;
+  const badge = $('infoBadge');
+  badge.textContent = unread;
+  badge.hidden = unread === 0;
+  $('infoList').innerHTML = list.length ? list.map(u => {
+    const dotCls = u.read ? 't-Read' : ('t-' + u.type);
+    const msg = u.key ? t(u.key, u.params) : esc(u.text || '');
+    return `<div class="om-item ${u.read ? '' : 'unread'}" role="menuitem">
+      <span class="om-dot ${dotCls}"></span>
+      <div class="om-txt"><p>${esc(msg)}</p><small>${fmtStamp(u.ts)}</small></div>
+    </div>`;
+  }).join('') : `<div class="om-empty">${t('infoEmpty')}</div>`;
+}
+
+function toggleInfoMenu(force) {
+  const menu = $('infoMenu'), btn = $('infoBtn');
+  const open = typeof force === 'boolean' ? force : !menu.classList.contains('open');
+  menu.classList.toggle('open', open);
+  btn.setAttribute('aria-expanded', open);
 }
 
 function toast(msg, isErr) {
@@ -601,6 +760,7 @@ function renderChrome() {
   $('vApproved').textContent = mine.filter(r => r.status === 'Approved').length;
   const k = state.tab === 'slots' ? 'Slots' : 'Reqs';
   $('heroH').textContent = t('hero' + k + 'H'); $('heroD').textContent = t('hero' + k + 'D');
+  renderInfoMenu();
 }
 
 function renderSlots() {
@@ -620,6 +780,7 @@ function renderSlots() {
 
 function renderReqs() {
   const list = filteredReqs();
+  const rems = getReminders();
   $('reqList').className = 'list' + (state.view.reqs === 'card' ? ' cards' : '');
   $('showReqs').textContent = t('showingReq', { n:list.length, m:myReqs().length });
   const lab = state.focus ? t(state.focus === 'approved' ? 'focusApproved' : 'focusRejected') : t('st.' + state.status);
@@ -633,7 +794,12 @@ function renderReqs() {
       note = `<div class="note no"><span><b>${t('reason')}:</b> ${esc(r.rejectionReason || t('noReason'))}</span></div>`;
     }
     const active = r.status === 'Pending' || r.status === 'Approved';
+    const isRem = rems.includes(r.id);
     const tag = i.custom ? `<span class="tag">${t('tagCustom')}</span>` : i.counsel ? `<span class="tag">${t('tagCoun')}</span>` : '';
+    const actBtns = active ? `<div class="act-btns">
+      <button type="button" class="btn btn-remind ${isRem ? 'on' : ''}" data-remind="${r.id}" aria-pressed="${isRem}">${bellIco}<span>${t(isRem ? 'remindedBtn' : 'remindBtn')}</span><span class="spark"></span></button>
+      <button type="button" class="btn btn-danger" data-cancel="${r.id}">${t('cancelBtn')}</button>
+    </div>` : '<span></span>';
     return `<article class="entry s-${r.status}">
       ${dateBlock(i.date)}
       <div class="bd"><h3>${esc(i.name)}${tag}</h3><p class="sub">${esc(i.subject)}</p>
@@ -642,8 +808,7 @@ function renderReqs() {
         <p class="topic"><span>${t('topic')}</span>${esc(r.topic)}</p>
         ${note}
         <div class="when">${t('requested', { t:fmtStamp(r.createdAt) })}</div></div>
-      <div class="act"><span class="stamp">${t('st.' + r.status)}</span>
-        ${active ? `<button class="btn btn-danger" data-cancel="${r.id}">${t('cancelBtn')}</button>` : '<span></span>'}</div>
+      <div class="act"><span class="stamp">${t('st.' + r.status)}</span>${actBtns}</div>
     </article>`;
   }).join('')
   : `<div class="empty"><h3>${state.focus || state.status !== 'All' ? t('noReqsSt', { s:lab.toLowerCase() }) : t('noReqs')}</h3>
@@ -687,7 +852,7 @@ function setLang(l) { lang = l; try { localStorage.setItem(LANG_KEY, l); } catch
 
 const openOv = id => $(id).classList.add('open');
 function closeOv(id) { $(id).classList.remove('open'); if (id === 'bookOv') state.conflict = null; if (id === 'confOv') state.conf = null; }
-const closeAll = () => { ['bookOv','reqOv','confOv'].forEach(closeOv); render(); };
+const closeAll = () => { ['bookOv','reqOv','confOv'].forEach(closeOv); toggleInfoMenu(false); render(); };
 
 function paintBooking() {
   const s = slotById(state.bookId); if (!s) return;
@@ -734,7 +899,38 @@ function submitBooking() {
   const reqs = getReqs();
   reqs.push({ id:'r' + Date.now(), slotId:s.id, studentId:me().id, studentName:me().name, topic, status:'Pending', rejectionReason:'', createdAt:Date.now() });
   write(K.reqs, reqs);
+  addUpdate('Booked', 'uBooked', { n:s.lecturerName, s:s.subject, d:fmtDate(s.date) });
   closeOv('bookOv'); toast(t('tSent', { n:s.lecturerName })); render();
+}
+
+function toggleReminder(id, btn) {
+  const r = getReqs().find(x => x.id === id);
+  if (!r) return;
+  const i = info(r);
+  let rems = getReminders();
+  const wasOn = rems.includes(id);
+  if (wasOn) {
+    rems = rems.filter(x => x !== id);
+    write(K.reminders, rems);
+    btn.classList.remove('on');
+    btn.setAttribute('aria-pressed', 'false');
+    btn.querySelector('span').textContent = t('remindBtn');
+    toast(t('tRemindOff', { n:i.name }));
+    addUpdate('Reminder', 'uRemindOff', { n:i.name, s:i.subject });
+  } else {
+    rems.push(id);
+    write(K.reminders, rems);
+    btn.classList.add('on');
+    btn.setAttribute('aria-pressed', 'true');
+    btn.querySelector('span').textContent = t('remindedBtn');
+    toast(t('tRemindOn', { n:i.name }));
+    addUpdate('Reminder', 'uRemindOn', { n:i.name, s:i.subject, d:i.date ? fmtDate(i.date) : '' });
+  }
+  // Restart bell tickle + bling animation every click
+  btn.classList.remove('bling');
+  void btn.offsetWidth;
+  btn.classList.add('bling');
+  setTimeout(() => btn.classList.remove('bling'), 700);
 }
 
 function paintReq() {
@@ -761,6 +957,7 @@ function submitReq() {
   reqs.push({ id:'r' + Date.now(), slotId:null, custom:true, targetType:state.rq.type, lecturerName:'', studentId:me().id, studentName:me().name,
     date, startTime:time, endTime:end, mode:state.rq.mode, subject, topic:reason, status:'Pending', rejectionReason:'', createdAt:Date.now() });
   write(K.reqs, reqs);
+  addUpdate('Booked', 'uCustom', { s:subject, d:fmtDate(date) });
   closeOv('reqOv'); state.status = 'All'; state.focus = null; toast(t('tReqSent')); setTab('reqs');
 }
 
@@ -781,7 +978,9 @@ function cancelRequest(id) {
     title:'cfCancelT', text:'cfCancelX', p:{ n:esc(i.name), d:i.date ? fmtDate(i.date) : '' }, yes:'cfCancelY', no:'cfCancelN',
     onYes() {
       r.status = 'Canceled'; write(K.reqs, reqs);
+      write(K.reminders, getReminders().filter(x => x !== id));
       if (r.slotId) { const slots = getSlots(), sl = slots.find(x => x.id === r.slotId); if (sl) { sl.status = 'Open'; write(K.slots, slots); } }
+      addUpdate('Canceled', 'uCanceled', { n:i.name, s:i.subject, d:i.date ? fmtDate(i.date) : '' });
       toast(t('tCanceled')); render();
     }
   });
@@ -789,14 +988,34 @@ function cancelRequest(id) {
 
 $('tab-slots').onclick = () => setTab('slots');
 $('tab-reqs').onclick = () => setTab('reqs');
+$('infoBtn').onclick = e => { e.stopPropagation(); toggleInfoMenu(); };
+$('markReadBtn').onclick = e => {
+  e.stopPropagation();
+  const list = getUpdates().map(u => ({ ...u, read:true }));
+  write(K.updates, list);
+  renderInfoMenu();
+};
+$('clearInfoBtn').onclick = e => {
+  e.stopPropagation();
+  write(K.updates, []);
+  renderInfoMenu();
+};
 $('q').addEventListener('input', e => { state.q = e.target.value; renderSlots(); });
 $('resetBtn').onclick = () => confirmBox({
   title:'cfResetT', text:'cfResetX', yes:'cfResetY', no:'cfResetN',
-  onYes() { seed(); Object.assign(state, { q:'', mode:'All', subjects:[], tod:null, time:'', date:null, counsel:false, counselSubj:null, status:'All', focus:null }); $('q').value = ''; toast(t('tReset')); render(); }
+  onYes() {
+    seed();
+    Object.assign(state, { q:'', mode:'All', subjects:[], tod:null, time:'', date:null, counsel:false, counselSubj:null, status:'All', focus:null });
+    $('q').value = '';
+    addUpdate('Reminder', 'uReset');
+    toast(t('tReset'));
+    render();
+  }
 });
 $('logoutBtn').onclick = () => { localStorage.removeItem(K.session); location.href = 'index.html'; };
 
 document.addEventListener('click', e => {
+  if (!e.target.closest('#infoWrap')) toggleInfoMenu(false);
   const b = e.target.closest('button, .overlay'); if (!b) return;
   const d = b.dataset;
   if (d.lang) setLang(d.lang);
@@ -807,7 +1026,13 @@ document.addEventListener('click', e => {
     document.querySelectorAll('.acc[data-accwrap]').forEach(w => { const on = !!state.open[w.dataset.accwrap]; w.classList.toggle('open', on); w.querySelector('.acc-h').setAttribute('aria-expanded', on); });
   }
   else if (d.mode) { state.mode = d.mode; render(); }
-  else if (d.subj) { state.counsel = false; state.counselSubj = null; state.subjects = state.subjects.includes(d.subj) ? state.subjects.filter(x => x !== d.subj) : state.subjects.concat(d.subj); render(); }  else if (d.tod) { state.tod = state.tod === d.tod ? null : d.tod; render(); }
+  else if (d.subj) {
+    state.counsel = false;
+    state.counselSubj = null;
+    state.subjects = state.subjects.includes(d.subj) ? state.subjects.filter(x => x !== d.subj) : state.subjects.concat(d.subj);
+    render();
+  }
+  else if (d.tod) { state.tod = state.tod === d.tod ? null : d.tod; render(); }
   else if (d.day) { state.date = state.date === d.day ? null : d.day; render(); }
   else if (d.calnav) { const c = state.cal, n = new Date(c.y, c.m + Number(d.calnav), 1); state.cal = { y:n.getFullYear(), m:n.getMonth() }; renderSide(); }
   else if (d.status) { state.status = d.status; state.focus = null; render(); }
@@ -818,19 +1043,20 @@ document.addEventListener('click', e => {
     state.counselSubj = null;
     if (turningOn) state.subjects = [];
     render();
-}
+  }
   else if (d.counsub) {
     const same = state.counsel && state.counselSubj === d.counsub;
     state.counsel = !same;
     state.counselSubj = same ? null : d.counsub;
     if (!same) state.subjects = [];
     render();
-}
+  }
   else if ('clear' in d) clearFilters();
   else if ('reqslot' in d) openReq();
   else if (d.rqtype) { state.rq.type = d.rqtype; paintReq(); }
   else if (d.rqmode) { state.rq.mode = d.rqmode; paintReq(); }
   else if (d.book) openBooking(d.book);
+  else if (d.remind) toggleReminder(d.remind, b);
   else if (d.cancel) cancelRequest(d.cancel);
   else if (d.copy) copyText(d.copy);
   else if (d.sugg) { $('topic').value = d.sugg; $('topic').classList.remove('bad'); $('topicErr').classList.remove('show'); $('topic').focus(); }
