@@ -25,6 +25,16 @@ button,input,textarea,select{font:inherit;color:inherit}
 .btn-line{background:#fff;color:var(--blue);border:1.5px solid var(--line)}.btn-line:hover{border-color:var(--blue)}
 .btn-danger{background:#fff;color:var(--red);border:1.5px solid #f3bcbc}.btn-danger:hover{background:var(--red-s);border-color:var(--red)}
 
+/* Pulse to confirm button design */
+.btn-pulse{position:relative;overflow:visible;animation:confirmPulse 2.2s infinite}
+.btn-pulse:hover{animation-play-state:paused}
+.btn-pulse[disabled]{animation:none}
+@keyframes confirmPulse{
+  0%{box-shadow:0 0 0 0 rgba(29,78,216,.55)}
+  70%{box-shadow:0 0 0 9px rgba(29,78,216,0)}
+  100%{box-shadow:0 0 0 0 rgba(29,78,216,0)}
+}
+
 /* Top Masthead & Sidebar */
 .mast{position:fixed;top:0;left:0;right:0;height:var(--hh);background:var(--side);color:#fff;border-bottom:4px solid var(--gold);z-index:30;display:flex;align-items:center;gap:18px;padding:0 24px}
 .mast-r{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
@@ -87,8 +97,14 @@ button,input,textarea,select{font:inherit;color:inherit}
 .info-btn:hover{border-color:var(--blue);background:var(--paper)}
 .info-btn[aria-expanded=true]{border-color:var(--gold);background:var(--gold-s);box-shadow:0 0 0 3px rgba(242,183,5,.2)}
 .info-btn svg{color:var(--blue);flex:none}
-.info-badge{background:var(--red);color:#fff;border-radius:999px;font-size:11px;font-weight:700;min-width:18px;height:18px;padding:0 5px;display:inline-grid;place-items:center;line-height:1}
+.info-badge{background:var(--red);color:#fff;border-radius:999px;font-size:11px;font-weight:700;min-width:19px;height:19px;padding:0 5px;display:inline-grid;place-items:center;line-height:1}
+.info-badge.pulse{animation:badgePulse 1.6s infinite}
 .info-badge[hidden]{display:none}
+@keyframes badgePulse{
+  0%{transform:scale(1);box-shadow:0 0 0 0 rgba(185,28,28,.65)}
+  60%{transform:scale(1.12);box-shadow:0 0 0 7px rgba(185,28,28,0)}
+  100%{transform:scale(1);box-shadow:0 0 0 0 rgba(185,28,28,0)}
+}
 .origin-menu{
   position:absolute;top:calc(100% + 10px);right:0;width:360px;max-width:calc(100vw - 32px);
   background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:6px;
@@ -268,6 +284,56 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
 .btn-hold.holding::before{transform:scaleX(1);transition:transform 2s linear}
 .btn-hold.done{background:var(--red);color:#fff;border-color:var(--red)}
 
+/* Booking Verified & Request Sent Popups */
+.ok-modal{text-align:center;padding:28px 26px 24px}
+.ok-modal h2{margin:14px 0 6px;font:700 24px var(--serif);color:var(--navy)}
+.ok-modal p.sub-txt{margin:0 0 18px;color:var(--muted);font-size:14.5px}
+.ok-info{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:12px 16px;text-align:left;display:grid;gap:6px;margin-bottom:22px;font-size:14px}
+.ok-info div{display:flex;justify-content:space-between;gap:12px}
+.ok-info span{color:var(--muted)}
+.ok-info b{color:var(--navy);text-align:right}
+
+/* Verification checkmark animation */
+.verify-wrap{width:76px;height:76px;margin:0 auto}
+.verify-svg{width:76px;height:76px;display:block}
+.verify-circle{stroke:var(--green);stroke-width:3.5;fill:var(--green-s);stroke-dasharray:214;stroke-dashoffset:214;stroke-linecap:round}
+.verify-check{stroke:var(--green);stroke-width:4.5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:52;stroke-dashoffset:52}
+.overlay.open .verify-circle{animation:strokeDraw .55s cubic-bezier(.65,0,.45,1) forwards}
+.overlay.open .verify-check{animation:strokeDraw .35s cubic-bezier(.65,0,.45,1) .42s forwards}
+@keyframes strokeDraw{to{stroke-dashoffset:0}}
+
+/* Light-blue Send illustration animation */
+.send-wrap{width:84px;height:84px;margin:0 auto;border-radius:50%;background:#e0f2fe;display:grid;place-items:center}
+.send-svg{width:46px;height:46px;color:#38bdf8}
+.overlay.open .send-svg{animation:planeFloat .65s cubic-bezier(.16,1,.3,1)}
+@keyframes planeFloat{
+  0%{opacity:0;transform:translate(-12px,10px) scale(.8)}
+  60%{opacity:1;transform:translate(3px,-3px) scale(1.06)}
+  100%{opacity:1;transform:translate(0,0) scale(1)}
+}
+
+/* Close button with 3s edge stroke countdown (no numeric timer) */
+.btn-stroke-close{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  min-width:140px;height:44px;padding:0 26px;border:0;border-radius:6px;
+  background:#fff;color:var(--navy);font-weight:700;cursor:pointer;
+  box-shadow:inset 0 0 0 1.5px var(--line);
+  transition:background .15s,color .15s;
+}
+.btn-stroke-close:hover{background:var(--paper);color:var(--blue)}
+.btn-stroke-close svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.btn-stroke-close rect{
+  fill:none;stroke:var(--green);stroke-width:3;rx:6;ry:6;
+  stroke-dasharray:368;stroke-dashoffset:0;
+}
+.btn-stroke-close.counting rect{
+  animation:edgeCountdown 3s linear forwards;
+}
+@keyframes edgeCountdown{
+  from{stroke-dashoffset:0}
+  to{stroke-dashoffset:368}
+}
+
 #toasts{position:fixed;right:18px;bottom:18px;display:grid;gap:10px;z-index:80}
 .toast{background:var(--navy);color:#fff;padding:12px 16px;border-left:5px solid var(--gold);box-shadow:0 10px 28px rgba(0,0,0,.3);max-width:350px;font-size:14.5px;animation:pop .25s}
 .toast.err{background:#7f1d1d;border-left-color:#fca5a5}
@@ -386,8 +452,31 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
       <label class="sim"><input type="checkbox" id="sim"><span><b data-i18n="simTitle"></b><small data-i18n="simHint"></small></span></label>
       <div class="m-foot">
         <button class="btn btn-line" data-close id="bookCancel" data-i18n="cancel"></button>
-        <button class="btn btn-blue" id="bookSubmit" data-i18n="bookBtn"></button>
+        <button class="btn btn-blue btn-pulse" id="bookSubmit" data-i18n="bookBtn"></button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- Booking Verified Popup (with 3s stroke countdown on Close button) -->
+<div class="overlay" id="bookedOkOv">
+  <div class="modal sm" role="dialog" aria-modal="true" aria-labelledby="bookedOkTitle">
+    <div class="ok-modal">
+      <div class="verify-wrap" aria-hidden="true">
+        <svg class="verify-svg" viewBox="0 0 76 76">
+          <circle class="verify-circle" cx="38" cy="38" r="34"/>
+          <path class="verify-check" d="M23 39.5 L33.5 50 L54 27"/>
+        </svg>
+      </div>
+      <h2 id="bookedOkTitle" data-i18n="bkOkTitle"></h2>
+      <p class="sub-txt" data-i18n="bkOkSub"></p>
+      <div class="ok-info" id="bookedOkInfo"></div>
+      <button type="button" class="btn-stroke-close" id="bookedOkClose">
+        <svg viewBox="0 0 140 44" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="137" height="41" rx="6" ry="6"/>
+        </svg>
+        <span data-i18n="close"></span>
+      </button>
     </div>
   </div>
 </div>
@@ -415,8 +504,26 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
       <textarea id="rqReason" maxlength="300" data-i18n-ph="rqReasonPh"></textarea>
       <div class="m-foot">
         <button class="btn btn-line" data-close data-i18n="cancel"></button>
-        <button class="btn btn-blue" id="rqSend" data-i18n="rqSend"></button>
+        <button class="btn btn-blue btn-pulse" id="rqSend" data-i18n="rqSend"></button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- Request Sent Popup (light-blue send icon) -->
+<div class="overlay" id="reqOkOv">
+  <div class="modal sm" role="dialog" aria-modal="true" aria-labelledby="reqOkTitle">
+    <div class="ok-modal">
+      <div class="send-wrap" aria-hidden="true">
+        <svg class="send-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 2 11 13" fill="#bae6fd"/>
+          <path d="M22 2 15 22l-4-9-9-4 20-7Z" fill="#bae6fd"/>
+        </svg>
+      </div>
+      <h2 id="reqOkTitle" data-i18n="rqOkTitle"></h2>
+      <p class="sub-txt" data-i18n="rqOkSub"></p>
+      <div class="ok-info" id="reqOkInfo"></div>
+      <button type="button" class="btn btn-blue" data-close data-i18n="close"></button>
     </div>
   </div>
 </div>
@@ -472,6 +579,8 @@ en:{
   suggHint:'Pick a suggestion or type your own:', topicPh:'e.g. Help understanding binary trees', topicErr:'Enter a consultation topic before booking.',
   simTitle:'Simulate double-booking conflict', simHint:'Testing only: pretends another student booked this slot first.',
   cancel:'Cancel', backSlots:'Back to slots',
+  bkOkTitle:'Successfully Booked!', bkOkSub:'Your consultation request has been submitted and is now pending review.',
+  rqOkTitle:'Request Sent!', rqOkSub:'Your custom slot request has been sent to the relevant lecturer or counselor.',
   sugg:['Assignment help','Exam preparation','Project guidance','Grade clarification','Concept revision','Career advice'],
   rqTitle:'Request a slot', rqIntro:'Can’t find a suitable slot? Tell us when you are free and a lecturer or counselor will review your request.',
   rqType:'Who would you like to see?', typeLecturer:'Lecturer', typeCounselor:'Counselor', rqDate:'Preferred date', rqTime:'Preferred time',
@@ -534,6 +643,8 @@ bm:{
   suggHint:'Pilih cadangan atau taip sendiri:', topicPh:'cth. Bantuan memahami pokok binari', topicErr:'Masukkan topik konsultasi sebelum menempah.',
   simTitle:'Simulasi konflik tempahan berganda', simHint:'Untuk ujian sahaja: berpura-pura pelajar lain menempah slot ini dahulu.',
   cancel:'Batal', backSlots:'Kembali ke slot',
+  bkOkTitle:'Berjaya Ditempah!', bkOkSub:'Permohonan konsultasi anda telah dihantar dan sedang menunggu semakan.',
+  rqOkTitle:'Permohonan Dihantar!', rqOkSub:'Permohonan slot tersuai anda telah dihantar kepada pensyarah atau kaunselor yang berkenaan.',
   sugg:['Bantuan tugasan','Persediaan peperiksaan','Bimbingan projek','Penjelasan gred','Ulang kaji konsep','Nasihat kerjaya'],
   rqTitle:'Mohon slot', rqIntro:'Tidak jumpa slot yang sesuai? Beritahu kami bila anda lapang dan pensyarah atau kaunselor akan menyemak permohonan anda.',
   rqType:'Siapa yang ingin anda temui?', typeLecturer:'Pensyarah', typeCounselor:'Kaunselor', rqDate:'Tarikh pilihan', rqTime:'Masa pilihan',
@@ -674,6 +785,7 @@ function renderInfoMenu() {
   const badge = $('infoBadge');
   badge.textContent = unread;
   badge.hidden = unread === 0;
+  badge.classList.toggle('pulse', unread > 0);
   $('infoList').innerHTML = list.length ? list.map(u => {
     const dotCls = u.read ? 't-Read' : ('t-' + u.type);
     const msg = u.key ? t(u.key, u.params) : esc(u.text || '');
@@ -881,9 +993,14 @@ function applyLang() {
 function setLang(l) { lang = l; try { localStorage.setItem(LANG_KEY, l); } catch {} applyLang(); }
 
 let holdTimer = null;
+let bookedAutoTimer = null;
 function stopHold(btn, label) {
   if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
   if (btn) { btn.classList.remove('holding', 'done'); if (label) btn.textContent = label; }
+}
+function clearBookedTimer() {
+  if (bookedAutoTimer) { clearTimeout(bookedAutoTimer); bookedAutoTimer = null; }
+  $('bookedOkClose').classList.remove('counting');
 }
 
 const openOv = id => $(id).classList.add('open');
@@ -891,8 +1008,37 @@ function closeOv(id) {
   $(id).classList.remove('open');
   if (id === 'bookOv') state.conflict = null;
   if (id === 'confOv') { stopHold($('confYes')); state.conf = null; }
+  if (id === 'bookedOkOv') clearBookedTimer();
 }
-const closeAll = () => { ['bookOv','reqOv','confOv'].forEach(closeOv); toggleInfoMenu(false); render(); };
+const closeAll = () => { ['bookOv','bookedOkOv','reqOv','reqOkOv','confOv'].forEach(closeOv); toggleInfoMenu(false); render(); };
+
+function showBookedOkPopup(s) {
+  $('bookedOkInfo').innerHTML = `
+    <div><span>${t('lblLecturer')}</span><b>${esc(s.lecturerName)}</b></div>
+    <div><span>${t('lblSubject')}</span><b>${esc(s.subject)}</b></div>
+    <div><span>${t('lblDate')}</span><b>${fmtDate(s.date)}</b></div>
+    <div><span>${t('lblTime')}</span><b>${s.startTime} – ${s.endTime}</b></div>
+    <div><span>${t('lblMode')}</span><b>${t('mode.' + s.mode)}</b></div>`;
+  clearBookedTimer();
+  openOv('bookedOkOv');
+  const closeBtn = $('bookedOkClose');
+  void closeBtn.offsetWidth;
+  closeBtn.classList.add('counting');
+  bookedAutoTimer = setTimeout(() => {
+    bookedAutoTimer = null;
+    closeOv('bookedOkOv');
+  }, 3000);
+}
+
+function showReqOkPopup(r) {
+  $('reqOkInfo').innerHTML = `
+    <div><span>${t('rqType')}</span><b>${t(r.targetType === 'Counselor' ? 'typeCounselor' : 'typeLecturer')}</b></div>
+    <div><span>${t('lblSubject')}</span><b>${esc(r.subject)}</b></div>
+    <div><span>${t('lblDate')}</span><b>${fmtDate(r.date)}</b></div>
+    <div><span>${t('lblTime')}</span><b>${r.startTime} – ${r.endTime}</b></div>
+    <div><span>${t('lblMode')}</span><b>${t('mode.' + r.mode)}</b></div>`;
+  openOv('reqOkOv');
+}
 
 function paintBooking() {
   const s = slotById(state.bookId); if (!s) return;
@@ -940,7 +1086,9 @@ function submitBooking() {
   reqs.push({ id:'r' + Date.now(), slotId:s.id, studentId:me().id, studentName:me().name, topic, status:'Pending', rejectionReason:'', createdAt:Date.now() });
   write(K.reqs, reqs);
   addUpdate('Booked', 'uBooked', { n:s.lecturerName, s:s.subject, d:fmtDate(s.date) });
-  closeOv('bookOv'); toast(t('tSent', { n:s.lecturerName })); render();
+  closeOv('bookOv');
+  render();
+  showBookedOkPopup(s);
 }
 
 function toggleReminder(id, btn) {
@@ -992,12 +1140,15 @@ function submitReq() {
   if (Object.values(bad).some(Boolean)) { const a = $('rqErr'); a.classList.remove('show'); void a.offsetWidth; a.classList.add('show'); return; }
   const end = fromMin(toMin(time) + 60), clash = clashFor(date, time, end);
   if (clash) { toast(t('cClash', { n:clash.name, s:clash.start, e:clash.end }), true); return; }
+  const newReq = { id:'r' + Date.now(), slotId:null, custom:true, targetType:state.rq.type, lecturerName:'', studentId:me().id, studentName:me().name,
+    date, startTime:time, endTime:end, mode:state.rq.mode, subject, topic:reason, status:'Pending', rejectionReason:'', createdAt:Date.now() };
   const reqs = getReqs();
-  reqs.push({ id:'r' + Date.now(), slotId:null, custom:true, targetType:state.rq.type, lecturerName:'', studentId:me().id, studentName:me().name,
-    date, startTime:time, endTime:end, mode:state.rq.mode, subject, topic:reason, status:'Pending', rejectionReason:'', createdAt:Date.now() });
+  reqs.push(newReq);
   write(K.reqs, reqs);
   addUpdate('Booked', 'uCustom', { s:subject, d:fmtDate(date) });
-  closeOv('reqOv'); state.status = 'All'; state.focus = null; toast(t('tReqSent')); setTab('reqs');
+  closeOv('reqOv'); state.status = 'All'; state.focus = null;
+  setTab('reqs');
+  showReqOkPopup(newReq);
 }
 
 function paintConf() {
@@ -1091,6 +1242,7 @@ function cancelRequest(id) {
 $('tab-slots').onclick = () => setTab('slots');
 $('tab-reqs').onclick = () => setTab('reqs');
 $('infoBtn').onclick = e => { e.stopPropagation(); toggleInfoMenu(); };
+$('bookedOkClose').onclick = () => closeOv('bookedOkOv');
 $('markReadBtn').onclick = e => {
   e.stopPropagation();
   const list = getUpdates().map(u => ({ ...u, read:true }));
