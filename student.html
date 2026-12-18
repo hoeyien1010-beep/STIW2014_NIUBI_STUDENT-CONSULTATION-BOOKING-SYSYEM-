@@ -807,23 +807,25 @@ document.addEventListener('click', e => {
     document.querySelectorAll('.acc[data-accwrap]').forEach(w => { const on = !!state.open[w.dataset.accwrap]; w.classList.toggle('open', on); w.querySelector('.acc-h').setAttribute('aria-expanded', on); });
   }
   else if (d.mode) { state.mode = d.mode; render(); }
-  else if (d.subj) { state.subjects = state.subjects.includes(d.subj) ? state.subjects.filter(x => x !== d.subj) : state.subjects.concat(d.subj); render(); }
-  else if (d.tod) { state.tod = state.tod === d.tod ? null : d.tod; render(); }
+  else if (d.subj) { state.counsel = false; state.counselSubj = null; state.subjects = state.subjects.includes(d.subj) ? state.subjects.filter(x => x !== d.subj) : state.subjects.concat(d.subj); render(); }  else if (d.tod) { state.tod = state.tod === d.tod ? null : d.tod; render(); }
   else if (d.day) { state.date = state.date === d.day ? null : d.day; render(); }
   else if (d.calnav) { const c = state.cal, n = new Date(c.y, c.m + Number(d.calnav), 1); state.cal = { y:n.getFullYear(), m:n.getMonth() }; renderSide(); }
   else if (d.status) { state.status = d.status; state.focus = null; render(); }
   else if (d.focus) { state.focus = state.focus === d.focus ? null : d.focus; state.status = 'All'; render(); }
   else if ('coun' in d) {
-    state.counsel = !(state.counsel && !state.counselSubj);
+    const turningOn = !(state.counsel && !state.counselSubj);
+    state.counsel = turningOn;
     state.counselSubj = null;
+    if (turningOn) state.subjects = [];
     render();
-  }
+}
   else if (d.counsub) {
     const same = state.counsel && state.counselSubj === d.counsub;
     state.counsel = !same;
     state.counselSubj = same ? null : d.counsub;
+    if (!same) state.subjects = [];
     render();
-  }
+}
   else if ('clear' in d) clearFilters();
   else if ('reqslot' in d) openReq();
   else if (d.rqtype) { state.rq.type = d.rqtype; paintReq(); }
