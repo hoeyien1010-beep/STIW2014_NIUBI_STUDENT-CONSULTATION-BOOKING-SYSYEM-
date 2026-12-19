@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create Account – Consultation Desk</title>
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #020817;
+  font-family: Arial, sans-serif;
+  color: #fff;
+}
+.register-card {
+  width: min(430px, 90%);
+  background: #071936;
+  padding: 28px;
+  border-radius: 14px;
+  border-top: 5px solid #f5b700;
+}
+h1 { color: #fff7db; margin-top: 0; }
+label {
+  display: block;
+  margin-top: 13px;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+input, select {
+  width: 100%;
+  padding: 11px;
+  box-sizing: border-box;
+  border-radius: 7px;
+  border: 1px solid #5575ad;
+  background: #030d24;
+  color: white;
+}
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff7db;
+  color: #09183d;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { background: #ffedaa; }
+.message { margin-top: 14px; color: #ffb4b4; }
+.back { display: block; margin-top: 16px; color: #fff7db; }
+</style>
+</head>
+<body>
+
+<section class="register-card">
+  <h1>Create an Account</h1>
+
+  <form id="registerForm">
+    <label for="role">Account Type</label>
+    <select id="role" required>
+      <option value="student">Student</option>
+      <option value="lecturer">Lecturer</option>
+    </select>
+
+    <label for="name">Full Name</label>
+    <input id="name" required>
+
+    <label for="userId">Student or Staff ID</label>
+    <input id="userId" required>
+
+    <label for="email">Email Address</label>
+    <input id="email" type="email" required>
+
+    <label for="password">Password</label>
+    <input id="password" type="password" minlength="8" required>
+
+    <label for="confirmPassword">Confirm Password</label>
+    <input id="confirmPassword" type="password" required>
+
+    <button type="submit">Create Account</button>
+    <div class="message" id="message"></div>
+  </form>
+
+  <a class="back" href="index.html">Back to Sign In</a>
+</section>
+
+<script>
+const form = document.getElementById('registerForm');
+const message = document.getElementById('message');
+
+form.addEventListener('submit', function(event) {
+  event.preventDefault();
+
+  const role = document.getElementById('role').value;
+  const name = document.getElementById('name').value.trim();
+  const id = document.getElementById('userId').value.trim().toUpperCase();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const confirmPassword = document.getElementById('confirmPassword').value;
+
+  const users = JSON.parse(localStorage.getItem('cb_users') || '[]');
+
+  if (users.some(user => user.id.toUpperCase() === id)) {
+    message.textContent = 'This ID already has an account.';
+    return;
+  }
+
+  if (password.length < 8 ||
+      (password.match(/\d/g) || []).length < 2 ||
+      !/[^A-Za-z0-9\s]/.test(password)) {
+    message.textContent = 'Password needs 8 characters, 2 numbers, and 1 symbol.';
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    message.textContent = 'Passwords do not match.';
+    return;
+  }
+
+  users.push({ id, password, role, name, email });
+  localStorage.setItem('cb_users', JSON.stringify(users));
+
+  window.location.href = 'index.html';
+});
+</script>
+
+</body>
+</html>
