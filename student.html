@@ -26,13 +26,14 @@ button,input,textarea,select{font:inherit;color:inherit}
 .btn-danger{background:#fff;color:var(--red);border:1.5px solid #f3bcbc}.btn-danger:hover{background:var(--red-s);border-color:var(--red)}
 
 /* Pulse to confirm button design */
-.btn-pulse{position:relative;overflow:visible;animation:confirmPulse 2.2s infinite}
-.btn-pulse:hover{animation-play-state:paused}
-.btn-pulse[disabled]{animation:none}
+.btn-pulse{--pulse:29,78,216;position:relative;overflow:visible;animation:confirmPulse 2.2s cubic-bezier(.22,1,.36,1) infinite}
+.btn-danger.btn-pulse{--pulse:185,28,28}
+.btn-pulse:hover,.btn-pulse:focus-visible,.btn-pulse:active{animation-play-state:paused}
+.btn-pulse[disabled]{animation:none;box-shadow:none}
 @keyframes confirmPulse{
-  0%{box-shadow:0 0 0 0 rgba(29,78,216,.55)}
-  70%{box-shadow:0 0 0 9px rgba(29,78,216,0)}
-  100%{box-shadow:0 0 0 0 rgba(29,78,216,0)}
+  0%{box-shadow:0 0 0 0 rgba(var(--pulse),.55)}
+  70%{box-shadow:0 0 0 10px rgba(var(--pulse),0)}
+  100%{box-shadow:0 0 0 0 rgba(var(--pulse),0)}
 }
 
 /* Top Masthead & Sidebar */
@@ -81,7 +82,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .btn-clear{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}.btn-clear:hover{background:rgba(255,255,255,.12);border-color:#fff}
 
 /* Main */
-.main{margin-left:var(--sw);padding-top:var(--hh);min-height:100vh}
+.main{margin-left:var(--sw);padding-top:var(--hh);min-height:100vh;overflow-x:clip}
 .content{max-width:960px;margin:0 auto;padding:0 28px}
 .nav{background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:25}
 .nav .content{display:flex;align-items:center;gap:30px}
@@ -238,6 +239,36 @@ button,input,textarea,select{font:inherit;color:inherit}
 .list.cards .act .btn-gold{width:100%}
 .list.cards .empty{grid-column:1/-1;background:#fff;border:1px solid var(--line)}
 
+/* Glide pills (tabs, segmented controls, sidebar chip groups) */
+.glide{position:absolute;left:0;top:0;z-index:0;pointer-events:none;background:var(--navy);transition:transform .34s cubic-bezier(.65,0,.35,1),width .34s cubic-bezier(.65,0,.35,1),height .34s cubic-bezier(.65,0,.35,1);will-change:transform,width,height}
+.glide.gold{background:var(--gold)}
+.glide.line{background:var(--gold);border-radius:3px 3px 0 0}
+.glide-on{position:relative}
+.glide-on>.tab,.glide-on>button{position:relative;z-index:1}
+.nav-tabs.glide-on .tab[aria-selected=true]{border-bottom-color:transparent}
+.vsw.glide-on,.seg.glide-on{background:#fff}
+.vsw.glide-on button,.seg.glide-on button{background:transparent;transition:color .25s}
+.vsw.glide-on button:hover,.seg.glide-on button:hover{background:rgba(29,78,216,.07)}
+.vsw.glide-on button[aria-pressed=true],.seg.glide-on button[aria-pressed=true]{background:transparent;color:#fff}
+.sc-row.glide-on .sc.on{background:transparent;border-color:transparent;color:#2b1f00}
+
+/* My Requests: click a row to slide its actions into view */
+.entry.expandable{cursor:pointer}
+.entry.open{background:#f7faff;box-shadow:inset 4px 0 0 var(--gold)}
+.list.cards .entry.open{background:#fff;box-shadow:0 10px 24px rgba(33,40,87,.14)}
+.exp-toggle{display:inline-flex;align-items:center;gap:6px;align-self:flex-end;background:none;border:0;padding:2px;color:var(--muted);font-size:12.5px;font-weight:600;cursor:pointer;transition:color .15s}
+.exp-toggle svg{transition:transform .32s cubic-bezier(.22,1,.36,1)}
+.entry.expandable:hover .exp-toggle,.exp-toggle:hover{color:var(--blue)}
+.entry.expandable:not(.open):hover .exp-toggle svg{transform:translateY(2px)}
+.entry.open .exp-toggle svg{transform:rotate(180deg)}
+.list.cards .exp-toggle{align-self:flex-start}
+.act-panel{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .34s cubic-bezier(.22,1,.36,1),opacity .26s ease}
+.entry.open .act-panel{grid-template-rows:1fr;opacity:1}
+.act-clip{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .34s}
+.entry.open .act-clip{visibility:visible;transition-delay:0s}
+.act-btns{padding:6px;transform:translateY(-8px);transition:transform .34s cubic-bezier(.22,1,.36,1)}
+.entry.open .act-btns{transform:none}
+
 /* Modals */
 .overlay{position:fixed;inset:0;background:rgba(13,27,62,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
 .overlay.open{display:flex;animation:fade .18s}
@@ -298,8 +329,8 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
 .verify-svg{width:76px;height:76px;display:block}
 .verify-circle{stroke:var(--green);stroke-width:3.5;fill:var(--green-s);stroke-dasharray:214;stroke-dashoffset:214;stroke-linecap:round}
 .verify-check{stroke:var(--green);stroke-width:4.5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:52;stroke-dashoffset:52}
-.overlay.open .verify-circle{animation:strokeDraw .55s cubic-bezier(.65,0,.45,1) forwards}
-.overlay.open .verify-check{animation:strokeDraw .35s cubic-bezier(.65,0,.45,1) .42s forwards}
+.draw-ok.play .verify-circle,.draw-ok.play .toast-circle{animation:strokeDraw .55s cubic-bezier(.65,0,.45,1) forwards}
+.draw-ok.play .verify-check,.draw-ok.play .toast-check{animation:strokeDraw .35s cubic-bezier(.65,0,.45,1) .5s forwards}
 @keyframes strokeDraw{to{stroke-dashoffset:0}}
 
 /* Light-blue Send illustration animation */
@@ -335,7 +366,10 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
 }
 
 #toasts{position:fixed;right:18px;bottom:18px;display:grid;gap:10px;z-index:80}
-.toast{background:var(--navy);color:#fff;padding:12px 16px;border-left:5px solid var(--gold);box-shadow:0 10px 28px rgba(0,0,0,.3);max-width:350px;font-size:14.5px;animation:pop .25s}
+.toast{display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;padding:12px 16px;border-left:5px solid var(--gold);box-shadow:0 10px 28px rgba(0,0,0,.3);max-width:350px;font-size:14.5px;animation:pop .25s}
+.toast-ico{flex:none}
+.toast-circle{fill:none;stroke:#86efac;stroke-width:2;stroke-linecap:round;stroke-dasharray:63;stroke-dashoffset:63}
+.toast-check{fill:none;stroke:#86efac;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:16;stroke-dashoffset:16}
 .toast.err{background:#7f1d1d;border-left-color:#fca5a5}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -355,7 +389,10 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
   .act{grid-column:1/-1;flex-direction:column;align-items:stretch}
   .dt b{font-size:32px}.lock,.two{grid-template-columns:1fr}.content{padding:0 16px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .verify-circle,.verify-check,.toast-circle,.toast-check{stroke-dashoffset:0!important}
+}
 </style>
 </head>
 <body>
@@ -381,7 +418,7 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
 <div class="main">
   <nav class="nav">
     <div class="content">
-      <div class="nav-tabs" role="tablist">
+      <div class="nav-tabs" role="tablist" data-glide="nav" data-glide-type="line" data-glide-on="[aria-selected='true']">
         <button class="tab" role="tab" id="tab-slots" aria-selected="true"><span data-i18n="tabSlots"></span><span class="count" id="cSlots">0</span></button>
         <button class="tab" role="tab" id="tab-reqs" aria-selected="false"><span data-i18n="tabReqs"></span><span class="count" id="cReqs">0</span></button>
       </div>
@@ -426,11 +463,11 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
           <input id="q" type="search" data-i18n-ph="searchPh" data-i18n-aria="searchPh">
         </div>
       </div>
-      <div class="showrow"><p class="showing" id="showSlots"></p><div class="vsw" role="group" data-i18n-aria="viewLabel"><button type="button" data-view="list" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-i18n="viewList"></span></button><button type="button" data-view="card" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-i18n="viewCard"></span></button></div></div>
+      <div class="showrow"><p class="showing" id="showSlots"></p><div class="vsw" role="group" data-glide="vsw-slots" data-i18n-aria="viewLabel"><button type="button" data-view="list" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-i18n="viewList"></span></button><button type="button" data-view="card" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-i18n="viewCard"></span></button></div></div>
       <div class="list" id="slotList"></div>
     </section>
     <section id="view-reqs" hidden>
-      <div class="showrow"><p class="showing" id="showReqs"></p><div class="vsw" role="group" data-i18n-aria="viewLabel"><button type="button" data-view="list" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-i18n="viewList"></span></button><button type="button" data-view="card" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-i18n="viewCard"></span></button></div></div>
+      <div class="showrow"><p class="showing" id="showReqs"></p><div class="vsw" role="group" data-glide="vsw-reqs" data-i18n-aria="viewLabel"><button type="button" data-view="list" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-i18n="viewList"></span></button><button type="button" data-view="card" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-i18n="viewCard"></span></button></div></div>
       <div class="list" id="reqList"></div>
     </section>
   </main>
@@ -462,7 +499,7 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
 <div class="overlay" id="bookedOkOv">
   <div class="modal sm" role="dialog" aria-modal="true" aria-labelledby="bookedOkTitle">
     <div class="ok-modal">
-      <div class="verify-wrap" aria-hidden="true">
+      <div class="verify-wrap draw-ok" aria-hidden="true">
         <svg class="verify-svg" viewBox="0 0 76 76">
           <circle class="verify-circle" cx="38" cy="38" r="34"/>
           <path class="verify-check" d="M23 39.5 L33.5 50 L54 27"/>
@@ -489,14 +526,14 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
       <p class="hint" style="margin-top:0" data-i18n="rqIntro"></p>
       <div class="alert" id="rqErr" role="alert" data-i18n="rqErr"></div>
       <label class="f" style="margin-top:0" data-i18n="rqType"></label>
-      <div class="seg" id="rqType"><button type="button" data-rqtype="Lecturer" data-i18n="typeLecturer"></button><button type="button" data-rqtype="Counselor" data-i18n="typeCounselor"></button></div>
+      <div class="seg" id="rqType" data-glide="rqType"><button type="button" data-rqtype="Lecturer" data-i18n="typeLecturer"></button><button type="button" data-rqtype="Counselor" data-i18n="typeCounselor"></button></div>
       <div class="two">
         <div><label class="f" for="rqDate" data-i18n="rqDate"></label><input type="date" id="rqDate"></div>
         <div><label class="f" for="rqTime" data-i18n="rqTime"></label><input type="time" id="rqTime"></div>
       </div>
       <p class="hint" style="margin:4px 0 0" data-i18n="rqHour"></p>
       <label class="f" data-i18n="lblMode"></label>
-      <div class="seg" id="rqMode"><button type="button" data-rqmode="Online"></button><button type="button" data-rqmode="Face-to-Face"></button></div>
+      <div class="seg" id="rqMode" data-glide="rqMode"><button type="button" data-rqmode="Online"></button><button type="button" data-rqmode="Face-to-Face"></button></div>
       <label class="f" for="rqSubject" data-i18n="rqSubject"></label>
       <input type="text" id="rqSubject" list="subjList" maxlength="80" autocomplete="off" data-i18n-ph="rqSubjectPh">
       <datalist id="subjList"></datalist>
@@ -573,7 +610,7 @@ en:{
   lblTime:'Time', lblMode:'Mode', lblLecturer:'Lecturer', lblSubject:'Subject', lblDate:'Date', topic:'Topic',
   meetLink:'Meeting link', copyLink:'Copy link', room:'Office room', roomTbc:'To be confirmed by lecturer',
   reason:'Lecturer’s reason', noReason:'No reason provided.', requested:'Requested {t}', cancelBtn:'Cancel booking',
-  remindBtn:'Remind me', remindedBtn:'Reminded',
+  expOptions:'Options', expHint:'Click to show options', remindBtn:'Remind me', remindedBtn:'Reminded',
   tRemindOn:'Reminder set for your session with {n}.', tRemindOff:'Reminder turned off for {n}.',
   bookTitle:'Book consultation slot', lockTitle:'Slot details (locked)', topicLabel:'Consultation topic',
   suggHint:'Pick a suggestion or type your own:', topicPh:'e.g. Help understanding binary trees', topicErr:'Enter a consultation topic before booking.',
@@ -637,7 +674,7 @@ bm:{
   lblTime:'Masa', lblMode:'Mod', lblLecturer:'Pensyarah', lblSubject:'Subjek', lblDate:'Tarikh', topic:'Topik',
   meetLink:'Pautan mesyuarat', copyLink:'Salin pautan', room:'Bilik pejabat', roomTbc:'Akan disahkan oleh pensyarah',
   reason:'Sebab daripada pensyarah', noReason:'Tiada sebab diberikan.', requested:'Dimohon pada {t}', cancelBtn:'Batalkan tempahan',
-  remindBtn:'Ingatkan saya', remindedBtn:'Diingatkan',
+  expOptions:'Pilihan', expHint:'Klik untuk lihat pilihan', remindBtn:'Ingatkan saya', remindedBtn:'Diingatkan',
   tRemindOn:'Peringatan ditetapkan untuk sesi dengan {n}.', tRemindOff:'Peringatan dimatikan untuk {n}.',
   bookTitle:'Tempah slot konsultasi', lockTitle:'Butiran slot (dikunci)', topicLabel:'Topik konsultasi',
   suggHint:'Pilih cadangan atau taip sendiri:', topicPh:'cth. Bantuan memahami pokok binari', topicErr:'Masukkan topik konsultasi sebelum menempah.',
@@ -803,8 +840,11 @@ function toggleInfoMenu(force) {
   btn.setAttribute('aria-expanded', open);
 }
 
+const CHECK_SVG = '<svg class="toast-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle class="toast-circle" cx="12" cy="12" r="10"/><path class="toast-check" d="M7 12.5 10.5 16 17 8.5"/></svg>';
 function toast(msg, isErr) {
-  const el = document.createElement('div'); el.className = 'toast' + (isErr ? ' err' : ''); el.textContent = msg;
+  const el = document.createElement('div'); el.className = 'toast' + (isErr ? ' err' : ' draw-ok play');
+  if (!isErr) el.insertAdjacentHTML('beforeend', CHECK_SVG);
+  const sp = document.createElement('span'); sp.textContent = msg; el.appendChild(sp);
   $('toasts').appendChild(el); setTimeout(() => el.remove(), 3400);
 }
 function copyText(text) {
@@ -817,7 +857,7 @@ const now0 = new Date();
 const state = { tab:'slots', q:'', mode:'All', subjects:[], tod:null, time:'', date:null, counsel:false, counselSubj:null,
   status:'All', focus:null, cal:{ y:now0.getFullYear(), m:now0.getMonth() },
   open:{ mode:true, subject:false, coun:false, time:false, cal:false, status:false, focus:false },
-  view:{ slots:'list', reqs:'list' }, bookId:null, conflict:null, conf:null, rq:{ type:'Lecturer', mode:'Online' } };
+  view:{ slots:'list', reqs:'list' }, exp:new Set(), bookId:null, conflict:null, conf:null, rq:{ type:'Lecturer', mode:'Online' } };
 
 const scope = () => getSlots().filter(s => s.status === 'Open');
 const pool = () => scope().filter(s => {
@@ -867,13 +907,13 @@ function renderSide() {
     const subs = [...new Set(acadSlots.map(s => s.subject))].sort();
     const modes = ['All','Online','Face-to-Face'].map(m => `<button class="sc ${state.mode === m ? 'on' : ''}" data-mode="${m}">${t('mode.' + m)}<small>${m === 'All' ? sl.length : sl.filter(s => s.mode === m).length}</small></button>`).join('');
     const subj = subs.length ? subs.map(x => `<button class="sc ${state.subjects.includes(x) ? 'on' : ''}" data-subj="${esc(x)}">${esc(x)}</button>`).join('') : `<p class="none">${t('noSubj')}</p>`;
-    const time = `<div class="sc-row"><button class="sc ${state.tod === 'morning' ? 'on' : ''}" data-tod="morning">${t('todM')}</button><button class="sc ${state.tod === 'afternoon' ? 'on' : ''}" data-tod="afternoon">${t('todA')}</button></div>
+    const time = `<div class="sc-row" data-glide="tod" data-glide-tone="gold" data-glide-on=".sc.on"><button class="sc ${state.tod === 'morning' ? 'on' : ''}" data-tod="morning">${t('todM')}</button><button class="sc ${state.tod === 'afternoon' ? 'on' : ''}" data-tod="afternoon">${t('todA')}</button></div>
       <label class="lbl" for="customTime">${t('customTime')}</label><input type="time" id="customTime" value="${esc(state.time)}">`;
     const counSlots = scope().filter(s => s.type === 'Counseling');
     const counSubs = [...new Set(counSlots.map(s => s.subject))].sort();
     const counChips = counSubs.map(x => `<button class="sc ${state.counsel && state.counselSubj === x ? 'on' : ''}" data-counsub="${esc(x)}">${esc(x)}</button>`).join('');
     const coun = `<div class="sc-row"><button class="sc ${state.counsel && !state.counselSubj ? 'on' : ''}" data-coun>${t('counChip')}<small>${counSlots.length}</small></button>${counChips}</div><p class="hint-s">${t('counHint')}</p>`;
-    body.innerHTML = acc('mode','accMode',`<div class="sc-row">${modes}</div>`, state.mode !== 'All')
+    body.innerHTML = acc('mode','accMode',`<div class="sc-row" data-glide="mode" data-glide-tone="gold" data-glide-on=".sc.on">${modes}</div>`, state.mode !== 'All')
       + acc('subject','accSubject',`<div class="sc-row">${subj}</div>`, state.subjects.length)
       + acc('coun','accCoun',coun, state.counsel)
       + acc('time','accTime',time, state.tod || state.time)
@@ -885,7 +925,7 @@ function renderSide() {
     const sts = ['All','Pending','Approved','Rejected','Canceled'].map(s => `<button class="sc ${!state.focus && state.status === s ? 'on' : ''}" data-status="${s}">${t('st.' + s)}<small>${s === 'All' ? mine.length : mine.filter(r => r.status === s).length}</small></button>`).join('');
     const nA = mine.filter(r => r.status === 'Approved' && (info(r).date || '') >= td).length, nR = mine.filter(r => r.status === 'Rejected').length;
     const foc = `<div class="sc-row"><button class="sc ${state.focus === 'approved' ? 'on' : ''}" data-focus="approved">${t('focusApproved')}<small>${nA}</small></button><button class="sc ${state.focus === 'rejected' ? 'on' : ''}" data-focus="rejected">${t('focusRejected')}<small>${nR}</small></button></div>`;
-    body.innerHTML = acc('status','accStatus',`<div class="sc-row">${sts}</div>`, !state.focus && state.status !== 'All') + acc('focus','accFocus',foc, state.focus);
+    body.innerHTML = acc('status','accStatus',`<div class="sc-row" data-glide="status" data-glide-tone="gold" data-glide-on=".sc.on">${sts}</div>`, !state.focus && state.status !== 'All') + acc('focus','accFocus',foc, state.focus);
     act.innerHTML = `<button class="btn btn-clear" data-clear>${t('clear')}</button>`;
   }
   body.scrollTop = sc;
@@ -908,7 +948,7 @@ function renderSlots() {
   $('slotList').className = 'list' + (state.view.slots === 'card' ? ' cards' : '');
   $('showSlots').textContent = t('showing', { n:list.length, m:scope().length });
   $('slotList').innerHTML = list.length ? list.map(s => `
-    <article class="entry">
+    <article class="entry" data-k="${s.id}">
       ${dateBlock(s.date)}
       <div class="bd"><h3>${esc(s.lecturerName)}${s.type === 'Counseling' ? `<span class="tag">${t('tagCoun')}</span>` : ''}</h3><p class="sub">${esc(s.subject)}</p>
         <dl class="facts"><div><dt>${t('lblTime')}</dt><dd>${s.startTime} – ${s.endTime}</dd></div>
@@ -938,11 +978,13 @@ function renderReqs() {
     const active = r.status === 'Pending' || r.status === 'Approved';
     const isRem = rems.includes(r.id);
     const tag = i.custom ? `<span class="tag">${t('tagCustom')}</span>` : i.counsel ? `<span class="tag">${t('tagCoun')}</span>` : '';
-    const actBtns = active ? `<div class="act-btns">
-      <button type="button" class="btn btn-remind ${isRem ? 'on' : ''}" data-remind="${r.id}" aria-pressed="${isRem}">${bellIco}<span>${t(isRem ? 'remindedBtn' : 'remindBtn')}</span><span class="spark"></span></button>
-      <button type="button" class="btn btn-danger" data-cancel="${r.id}">${t('cancelBtn')}</button>
-    </div>` : '<span></span>';
-    return `<article class="entry s-${r.status}">
+    const isOpen = state.exp.has(r.id);
+    const actBtns = active ? `<button type="button" class="exp-toggle" data-expbtn="${r.id}" aria-expanded="${isOpen}" aria-controls="panel-${r.id}"><span>${t('expOptions')}</span>${chevIco}</button>
+      <div class="act-panel" id="panel-${r.id}"><div class="act-clip"><div class="act-btns">
+        <button type="button" class="btn btn-remind ${isRem ? 'on' : ''}" data-remind="${r.id}" aria-pressed="${isRem}">${bellIco}<span>${t(isRem ? 'remindedBtn' : 'remindBtn')}</span><span class="spark"></span></button>
+        <button type="button" class="btn btn-danger" data-cancel="${r.id}">${t('cancelBtn')}</button>
+      </div></div></div>` : '<span></span>';
+    return `<article class="entry s-${r.status}${active ? ' expandable' : ''}${active && isOpen ? ' open' : ''}" data-k="${r.id}"${active ? ` data-exp="${r.id}" title="${esc(t('expHint'))}"` : ''}>
       ${dateBlock(i.date)}
       <div class="bd"><h3>${esc(i.name)}${tag}</h3><p class="sub">${esc(i.subject)}</p>
         <dl class="facts"><div><dt>${t('lblTime')}</dt><dd>${i.start} – ${i.end}</dd></div>
@@ -957,18 +999,97 @@ function renderReqs() {
      <div>${state.focus || state.status !== 'All' ? t('noReqsStHint') : t('noReqsHint')}</div></div>`;
 }
 
+const chevIco = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+const REDUCED = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const EASE = 'cubic-bezier(.22,1,.36,1)';
+
+/* Restart the checkmark draw-in every time a confirmation opens */
+function replayDraw(el) { if (!el) return; el.classList.remove('play'); void el.offsetWidth; el.classList.add('play'); }
+
+/* Glide pills: one sliding indicator per [data-glide] group. The last position is remembered
+   by key, so groups that get re-rendered (sidebar chips) still glide from where they were. */
+const glideState = {};
+function syncGlides(instant) {
+  const calm = instant || REDUCED();
+  document.querySelectorAll('[data-glide]').forEach(c => {
+    const key = c.dataset.glide, line = c.dataset.glideType === 'line';
+    const act = c.querySelector(c.dataset.glideOn || '[aria-pressed="true"]');
+    let g = c.querySelector(':scope > .glide');
+    const cr = c.getBoundingClientRect();
+    if (!act || !cr.width) { if (g) g.style.opacity = '0'; return; }     // hidden or nothing selected
+    const ar = act.getBoundingClientRect();
+    const x = ar.left - cr.left - c.clientLeft, y = ar.top - cr.top - c.clientTop;
+    const geo = line ? { x, y:ar.bottom - cr.top - c.clientTop - 3, w:ar.width, h:3 } : { x, y, w:ar.width, h:ar.height };
+    const old = glideState[key], isNew = !g;
+    if (isNew) {
+      g = document.createElement('span');
+      g.className = 'glide' + (line ? ' line' : c.dataset.glideTone === 'gold' ? ' gold' : '');
+      g.setAttribute('aria-hidden', 'true'); c.prepend(g);
+    }
+    c.classList.add('glide-on');
+    const put = o => { g.style.width = o.w + 'px'; g.style.height = o.h + 'px'; g.style.transform = `translate(${o.x}px,${o.y}px)`; };
+    const moved = old && (old.x !== geo.x || old.y !== geo.y || old.w !== geo.w || old.h !== geo.h);
+    if (!calm && moved) {
+      if (isNew) { g.style.transition = 'none'; put(old); void g.offsetWidth; }
+      g.style.transition = ''; put(geo);
+    } else { g.style.transition = 'none'; put(geo); }
+    g.style.opacity = '1';
+    glideState[key] = geo;
+  });
+}
+
+/* List <-> Card: FLIP (first, last, invert, play) */
+function setView(v) {
+  if (state.view[state.tab] === v) return;
+  const list = $(state.tab === 'slots' ? 'slotList' : 'reqList');
+  const first = new Map([...list.querySelectorAll('.entry[data-k]')].map(e => [e.dataset.k, e.getBoundingClientRect()]));
+  state.view[state.tab] = v;
+  renderMain();
+  if (REDUCED() || !first.size) return;
+  list.querySelectorAll('.entry[data-k]').forEach(el => {
+    const a = first.get(el.dataset.k); if (!a || !el.animate) return;
+    const b = el.getBoundingClientRect(); if (!b.width || !b.height) return;
+    const dx = a.left - b.left, dy = a.top - b.top, sx = a.width / b.width, sy = a.height / b.height;
+    el.animate([
+      { transformOrigin:'0 0', transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`, opacity:.5 },
+      { transformOrigin:'0 0', transform:'translate(0,0) scale(1,1)', opacity:1 }
+    ], { duration:340, easing:EASE });
+  });
+}
+
+/* My Requests: reveal / hide the action panel */
+function toggleExpand(row) {
+  if (!row) return;
+  const id = row.dataset.exp || row.dataset.k, on = !row.classList.contains('open');
+  row.classList.toggle('open', on);
+  on ? state.exp.add(id) : state.exp.delete(id);
+  const btn = row.querySelector('.exp-toggle'); if (btn) btn.setAttribute('aria-expanded', on);
+}
+
 const renderMain = () => {
   renderChrome(); state.tab === 'slots' ? renderSlots() : renderReqs();
   document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === state.view[state.tab]));
+  syncGlides();
 };
 const render = () => { renderSide(); renderMain(); };
 
 function setTab(x) {
+  const changed = state.tab !== x;
   state.tab = x;
   Object.keys(state.open).forEach(k => state.open[k] = false); state.open[x === 'slots' ? 'mode' : 'status'] = true;
   $('tab-slots').setAttribute('aria-selected', x === 'slots'); $('tab-reqs').setAttribute('aria-selected', x === 'reqs');
   $('view-slots').hidden = x !== 'slots'; $('view-reqs').hidden = x !== 'reqs';
   render();
+  if (changed) playTabSwitch(x === 'reqs' ? 1 : -1, x);
+}
+function playTabSwitch(dir, x) {
+  if (REDUCED()) return;
+  const v = $(x === 'slots' ? 'view-slots' : 'view-reqs');
+  if (v.animate) v.animate([{ opacity:0, transform:`translateX(${dir * 32}px)` }, { opacity:1, transform:'translateX(0)' }], { duration:340, easing:EASE, fill:'backwards' });
+  [['heroH', 0], ['heroD', 70]].forEach(([id, delay]) => {
+    const el = $(id);
+    if (el.animate) el.animate([{ opacity:0, transform:'translateY(10px)' }, { opacity:1, transform:'translateY(0)' }], { duration:320, delay, easing:EASE, fill:'backwards' });
+  });
 }
 function clearFilters() {
   if (state.tab === 'slots') {
@@ -989,6 +1110,7 @@ function applyLang() {
   if ($('bookOv').classList.contains('open')) paintBooking();
   if ($('reqOv').classList.contains('open')) paintReq();
   if ($('confOv').classList.contains('open')) paintConf();
+  syncGlides();
 }
 function setLang(l) { lang = l; try { localStorage.setItem(LANG_KEY, l); } catch {} applyLang(); }
 
@@ -1008,7 +1130,7 @@ function closeOv(id) {
   $(id).classList.remove('open');
   if (id === 'bookOv') state.conflict = null;
   if (id === 'confOv') { stopHold($('confYes')); state.conf = null; }
-  if (id === 'bookedOkOv') clearBookedTimer();
+  if (id === 'bookedOkOv') { clearBookedTimer(); const d = $(id).querySelector('.draw-ok'); if (d) d.classList.remove('play'); }
 }
 const closeAll = () => { ['bookOv','bookedOkOv','reqOv','reqOkOv','confOv'].forEach(closeOv); toggleInfoMenu(false); render(); };
 
@@ -1021,6 +1143,7 @@ function showBookedOkPopup(s) {
     <div><span>${t('lblMode')}</span><b>${t('mode.' + s.mode)}</b></div>`;
   clearBookedTimer();
   openOv('bookedOkOv');
+  replayDraw($('bookedOkOv').querySelector('.draw-ok'));
   const closeBtn = $('bookedOkClose');
   void closeBtn.offsetWidth;
   closeBtn.classList.add('counting');
@@ -1076,7 +1199,7 @@ function submitBooking() {
   const slots = getSlots(), s = slots.find(x => x.id === state.bookId);
   if ($('sim').checked) {
     if (s) { s.status = 'Booked'; write(K.slots, slots); }
-    showConflict('cSim'); renderSide(); renderChrome(); return;
+    showConflict('cSim'); renderSide(); renderChrome(); syncGlides(true); return;
   }
   if (!s || s.status !== 'Open') { showConflict('cGone'); return; }
   const clash = clashFor(s.date, s.startTime, s.endTime);
@@ -1125,12 +1248,13 @@ function paintReq() {
   document.querySelectorAll('[data-rqmode]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.rqmode === state.rq.mode); b.textContent = t('mode.' + b.dataset.rqmode); });
   const list = state.rq.type === 'Counselor' ? T[lang].subjCou : [...new Set(getSlots().filter(s => s.type !== 'Counseling').map(s => s.subject))].sort();
   $('subjList').innerHTML = list.map(x => `<option value="${esc(x)}">`).join('');
+  syncGlides();
 }
 function openReq() {
   state.rq = { type:'Lecturer', mode:'Online' };
   ['rqDate','rqTime','rqSubject','rqReason'].forEach(id => { $(id).value = ''; $(id).classList.remove('bad'); });
   $('rqDate').min = today(); $('rqErr').classList.remove('show');
-  paintReq(); openOv('reqOv'); setTimeout(() => $('rqDate').focus(), 50);
+  paintReq(); openOv('reqOv'); syncGlides(true); setTimeout(() => $('rqDate').focus(), 50);
 }
 function submitReq() {
   const date = $('rqDate').value, time = $('rqTime').value, subject = $('rqSubject').value.trim(), reason = $('rqReason').value.trim();
@@ -1158,6 +1282,7 @@ function paintConf() {
   $('confYes').textContent = t(c.yes);
   $('confNo').textContent = t(c.no);
   $('confYes').classList.toggle('btn-hold', !!c.hold);
+  $('confYes').classList.toggle('btn-pulse', !c.hold);
   $('confHoldHint').hidden = !c.hold;
   $('confHoldHint').textContent = t('cfHoldHint');
   $('confReasonWrap').hidden = !c.requireReason;
@@ -1270,14 +1395,18 @@ $('logoutBtn').onclick = () => { localStorage.removeItem(K.session); location.hr
 
 document.addEventListener('click', e => {
   if (!e.target.closest('#infoWrap')) toggleInfoMenu(false);
+  const row = e.target.closest('.entry[data-exp]');
+  if (row && !e.target.closest('a, button, input, textarea, label, .act-panel') && !String(window.getSelection()).length) { toggleExpand(row); return; }
   const b = e.target.closest('button, .overlay'); if (!b) return;
   const d = b.dataset;
   if (d.lang) setLang(d.lang);
-  else if (d.view) { state.view[state.tab] = d.view; renderMain(); }
+  else if (d.view) setView(d.view);
+  else if (d.expbtn) toggleExpand(b.closest('.entry'));
   else if (d.acc) {
     const was = state.open[d.acc];
     Object.keys(state.open).forEach(k => state.open[k] = false); state.open[d.acc] = !was;
     document.querySelectorAll('.acc[data-accwrap]').forEach(w => { const on = !!state.open[w.dataset.accwrap]; w.classList.toggle('open', on); w.querySelector('.acc-h').setAttribute('aria-expanded', on); });
+    syncGlides(true);
   }
   else if (d.mode) { state.mode = d.mode; render(); }
   else if (d.subj) {
@@ -1288,7 +1417,7 @@ document.addEventListener('click', e => {
   }
   else if (d.tod) { state.tod = state.tod === d.tod ? null : d.tod; render(); }
   else if (d.day) { state.date = state.date === d.day ? null : d.day; render(); }
-  else if (d.calnav) { const c = state.cal, n = new Date(c.y, c.m + Number(d.calnav), 1); state.cal = { y:n.getFullYear(), m:n.getMonth() }; renderSide(); }
+  else if (d.calnav) { const c = state.cal, n = new Date(c.y, c.m + Number(d.calnav), 1); state.cal = { y:n.getFullYear(), m:n.getMonth() }; renderSide(); syncGlides(true); }
   else if (d.status) { state.status = d.status; state.focus = null; render(); }
   else if (d.focus) { state.focus = state.focus === d.focus ? null : d.focus; state.status = 'All'; render(); }
   else if ('coun' in d) {
@@ -1331,6 +1460,9 @@ $('topic').addEventListener('keydown', e => { if (e.key === 'Enter') submitBooki
 $('topic').addEventListener('input', () => { $('topic').classList.remove('bad'); $('topicErr').classList.remove('show'); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
 
+let glideRaf = 0;
+window.addEventListener('resize', () => { cancelAnimationFrame(glideRaf); glideRaf = requestAnimationFrame(() => syncGlides(true)); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => syncGlides(true));
 applyLang();
 </script>
 </body>
