@@ -713,6 +713,33 @@ footer{
   background: #ffedaa;
   color: #09183d;
 }
+
+.register-link {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.register-link a {
+  color: var(--royal);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.register-link a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+.dark-mode .register-link {
+  color: #cbd9f2;
+}
+
+.dark-mode .register-link a {
+  color: #fff7db;
+}
+
 </style>
 </head>
 <body>
@@ -814,6 +841,12 @@ footer{
         <div class="err-box" id="errBox" role="alert"></div>
 
         <button type="submit" class="btn-submit" id="submitBtn">Sign In as Student</button>
+
+        <p class="register-link">
+          Don't have an account?
+          <a href="register.html">Create an account</a>
+        </p>
+
       </form>
 
       <div class="demo-sec">
