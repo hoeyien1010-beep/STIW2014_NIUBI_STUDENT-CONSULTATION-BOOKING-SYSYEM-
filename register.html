@@ -4,128 +4,283 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Create Account – Consultation Desk</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;700;800&family=Libre+Franklin:wght@400;500;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+
 <style>
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  background: #020817;
-  font-family: Arial, sans-serif;
-  color: #fff;
-}
-.register-card {
-  width: min(430px, 90%);
-  background: #071936;
-  padding: 28px;
-  border-radius: 14px;
-  border-top: 5px solid #f5b700;
-}
-h1 { color: #fff7db; margin-top: 0; }
-label {
-  display: block;
-  margin-top: 13px;
-  margin-bottom: 5px;
-  font-weight: bold;
-}
-input, select {
-  width: 100%;
-  padding: 11px;
-  box-sizing: border-box;
-  border-radius: 7px;
-  border: 1px solid #5575ad;
-  background: #030d24;
-  color: white;
-}
-button {
-  width: 100%;
-  margin-top: 20px;
-  padding: 12px;
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f9fbfd;color:#102042;font:15px/1.6 'Fira Sans',sans-serif}header{background:#04142c;color:#fff;border-bottom:2px solid #f5b700}.bar{max-width:1200px;margin:auto;padding:14px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:14px;margin-right:auto}.brand img{height:44px;width:52px;object-fit:contain}.brand h1{margin:0;font:700 21px Merriweather}.brand p{margin:2px 0;color:#a4b8cc;font-size:12.5px}.actions{display:flex;gap:14px;align-items:center}.langs{display:flex;gap:4px;padding:3px;background:#0f265c;border:1px solid #d1d5db;border-radius:999px}.langs button,
+.reset,
+#mode {
   border: 0;
-  border-radius: 8px;
-  background: #fff7db;
-  color: #09183d;
-  font-weight: bold;
+  border-radius: 999px;
+  padding: 5px 13px;
+  background: transparent;
+  color: #fff;
+  font-family: 'Libre Franklin', sans-serif;
+  font-weight: 700;
   cursor: pointer;
 }
-button:hover { background: #ffedaa; }
-.message { margin-top: 14px; color: #ffb4b4; }
-.back { display: block; margin-top: 16px; color: #fff7db; }
+
+.langs .on{background:#fff7db;color:#09183d}.reset{border:1px solid #d1d5db;border-radius:7px;background:#0f265c}.page{min-height:calc(100vh - 76px);display:grid;place-items:center;padding:30px 16px}.card{width:min(430px,100%);background:#fff;padding:28px;border-radius:14px;border-top:5px solid #0f265c;box-shadow:0 16px 40px #0f265c1a}h2{margin-top:0;color:#0f265c;font-family:Merriweather}label{
+  display:block;
+  margin:12px 0 5px;
+  font-family:'Libre Franklin',sans-serif;
+  font-weight:700;
+  color:#0f265c;
+}
+input,
+select,
+button.submit,
+.back{
+  font-family:'Libre Franklin',sans-serif;
+}
+
+input,
+select{
+  width:100%;
+  padding:11px;
+  border:1px solid #d8e2f3;
+  border-radius:7px;
+  background:#fff;
+  color:#102042;
+}
+button.submit{
+  width:100%;
+  margin-top:20px;
+  padding:12px;
+  border:0;
+  border-radius:8px;
+  background:#fff7db;
+  color:#09183d;
+  font-family:'Libre Franklin',sans-serif;
+  font-weight:800;
+  cursor:pointer;
+}
+.back{display:block;margin-top:15px;text-align:center;color:#1d4ed8}.msg{margin-top:12px;color:#b91c1c;font-weight:600}.dark{background:#020817;color:#fff}.dark .card{background:#071936;border-color:#f5b700}.dark h2,.dark label{color:#fff7db}.dark input,.dark select{background:#030d24;color:#fff;border-color:#5575ad}.dark .back{color:#fff7db}
+#mode {
+  transition: .2s;
+}
+
+#mode.selected {
+  background: #fff7db;
+  color: #09183d;
+}
+
+#mode:hover {
+  background: #ffedaa;
+  color: #09183d;
+}
+
+.dark #mode.selected {
+  background: #fff7db;
+  color: #09183d;
+}
+
+.password-rules {
+  margin-top: 8px;
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #b91c1c;
+}
+
+.password-rules .valid {
+  color: #15803d;
+}
+
+.dark .password-rules {
+  color: #fca5a5;
+}
+
+.dark .password-rules .valid {
+  color: #86efac;
+}
+
+
 </style>
 </head>
 <body>
+<header><div class="bar"><div class="brand"><img src="uum-logo.png" alt="Universiti Utara Malaysia Logo"><div><h1>Consultation Desk</h1><p id="sub">Academic consultation booking</p></div></div><div class="actions"><div class="langs"><button id="en" class="on">EN</button><button id="bm">BM</button><button id="mode">🌓</button></div><button class="reset" id="reset">Reset Demo Data</button></div></div></header>
+<main class="page"><section class="card"><h2 id="title">Create an Account</h2><form id="form"><label id="rl">Account Type</label><select id="role" required>
+  <option id="studentOption" value="student">Student</option>
+  <option id="lecturerOption" value="lecturer">Lecturer</option>
+</select>
+<label id="nl">Full Name</label><input id="name" required><label id="il">Student or Staff ID</label><input id="uid" required><label id="el">Email Address</label><input id="email" type="email" required><label id="pl">Password</label>
+<input id="pw" type="password" required aria-describedby="passwordRules">
 
-<section class="register-card">
-  <h1>Create an Account</h1>
+<div id="passwordRules" class="password-rules">
+  <div id="ruleLength">✖ At least 8 characters</div>
+<div id="ruleNumbers">✖ At least 2 numbers</div>
+<div id="ruleSymbol">✖ At least 1 symbol</div>
 
-  <form id="registerForm">
-    <label for="role">Account Type</label>
-    <select id="role" required>
-      <option value="student">Student</option>
-      <option value="lecturer">Lecturer</option>
-    </select>
-
-    <label for="name">Full Name</label>
-    <input id="name" required>
-
-    <label for="userId">Student or Staff ID</label>
-    <input id="userId" required>
-
-    <label for="email">Email Address</label>
-    <input id="email" type="email" required>
-
-    <label for="password">Password</label>
-    <input id="password" type="password" minlength="8" required>
-
-    <label for="confirmPassword">Confirm Password</label>
-    <input id="confirmPassword" type="password" required>
-
-    <button type="submit">Create Account</button>
-    <div class="message" id="message"></div>
-  </form>
-
-  <a class="back" href="index.html">Back to Sign In</a>
-</section>
-
+</div>
+<label id="cl">Confirm Password</label><input id="cpw" type="password" required><button class="submit" id="submit">Create Account</button><div class="msg" id="msg"></div></form><a class="back" id="back" href="index.html">Back to Sign In</a></section></main>
 <script>
-const form = document.getElementById('registerForm');
-const message = document.getElementById('message');
+const T={en:{sub:'Academic consultation booking',title:'Create an Account',rl:'Account Type',nl:'Full Name',il:'Student or Staff ID',el:'Email Address',pl:'Password',cl:'Confirm Password',submit:'Create Account',back:'Back to Sign In',reset:'Reset Demo Data',bad:'Password needs 8 characters, 2 numbers, and 1 symbol.',match:'Passwords do not match.',used:'This ID already has an account.',ok:'Account created successfully.',
+studentOption:'Student',
+lecturerOption:'Lecturer',
+ruleLength:'At least 8 characters',
+ruleNumbers:'At least 2 numbers',
+ruleSymbol:'At least 1 symbol'
+},bm:{sub:'Tempahan konsultasi akademik',title:'Cipta Akaun',rl:'Jenis Akaun',nl:'Nama Penuh',il:'No. Pelajar atau ID Staf',el:'Alamat Emel',pl:'Kata Laluan',cl:'Sahkan Kata Laluan',submit:'Cipta Akaun',back:'Kembali ke Log Masuk',reset:'Set Semula Data Demo',bad:'Kata laluan perlu 8 aksara, 2 nombor dan 1 simbol.',match:'Kata laluan tidak sepadan.',used:'ID ini telah mempunyai akaun.',ok:'Akaun berjaya dicipta.',
+studentOption:'Pelajar',
+lecturerOption:'Pensyarah',
+ruleLength:'Sekurang-kurangnya 8 aksara',
+ruleNumbers:'Sekurang-kurangnya 2 nombor',
+ruleSymbol:'Sekurang-kurangnya 1 simbol'
+}};let lang='en';
+const enBtn = document.getElementById('en');
+const bmBtn = document.getElementById('bm');
+const modeBtn = document.getElementById('mode');
+const resetBtn = document.getElementById('reset');
+const form = document.getElementById('form');
+const passwordInput = document.getElementById('pw');
+const message = document.getElementById('msg');
 
-form.addEventListener('submit', function(event) {
+function updateRule(id, isValid, ruleText) {
+  const rule = document.getElementById(id);
+  rule.classList.toggle('valid', isValid);
+  rule.textContent = `${isValid ? '✔' : '✖'} ${ruleText}`;
+}
+
+function updatePasswordRules() {
+  const t = T[lang];
+  const password = passwordInput.value;
+
+  updateRule('ruleLength', password.length >= 8, t.ruleLength);
+  updateRule(
+    'ruleNumbers',
+    (password.match(/\d/g) || []).length >= 2,
+    t.ruleNumbers
+  );
+  updateRule(
+    'ruleSymbol',
+    /[^A-Za-z0-9\s]/.test(password),
+    t.ruleSymbol
+  );
+}
+
+function updateText() {
+  const t = T[lang];
+
+  document.getElementById('sub').textContent = t.sub;
+  document.getElementById('title').textContent = t.title;
+  document.getElementById('rl').textContent = t.rl;
+  document.getElementById('nl').textContent = t.nl;
+  document.getElementById('il').textContent = t.il;
+  document.getElementById('el').textContent = t.el;
+  document.getElementById('pl').textContent = t.pl;
+  document.getElementById('cl').textContent = t.cl;
+  document.getElementById('submit').textContent = t.submit;
+  document.getElementById('back').textContent = t.back;
+  resetBtn.textContent = t.reset;
+
+  document.getElementById('studentOption').textContent = t.studentOption;
+  document.getElementById('lecturerOption').textContent = t.lecturerOption;
+
+  updatePasswordRules();
+}
+
+function updateModeButton() {
+  const isDark = document.body.classList.contains('dark');
+
+  modeBtn.textContent = isDark ? '☀️' : '🌓';
+  modeBtn.classList.toggle('selected', isDark);
+  modeBtn.setAttribute('aria-pressed', isDark);
+  modeBtn.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+}
+
+enBtn.addEventListener('click', () => {
+  lang = 'en';
+  enBtn.classList.add('on');
+  bmBtn.classList.remove('on');
+  updateText();
+});
+
+bmBtn.addEventListener('click', () => {
+  lang = 'bm';
+  bmBtn.classList.add('on');
+  enBtn.classList.remove('on');
+  updateText();
+});
+
+modeBtn.addEventListener('click', () => {
+  document.body.classList.toggle('dark');
+
+  localStorage.setItem(
+    'cb_darkMode',
+    document.body.classList.contains('dark') ? 'true' : 'false'
+  );
+
+  updateModeButton();
+});
+
+resetBtn.addEventListener('click', () => {
+  localStorage.removeItem('cb_users');
+  localStorage.removeItem('cb_slots');
+  localStorage.removeItem('cb_requests');
+  localStorage.removeItem('cb_session');
+
+  alert(T[lang].reset);
+});
+
+passwordInput.addEventListener('input', updatePasswordRules);
+
+form.addEventListener('submit', (event) => {
   event.preventDefault();
 
+  const t = T[lang];
+  const id = document.getElementById('uid').value.trim().toUpperCase();
+  const password = passwordInput.value;
+  const confirmPassword = document.getElementById('cpw').value;
   const role = document.getElementById('role').value;
   const name = document.getElementById('name').value.trim();
-  const id = document.getElementById('userId').value.trim().toUpperCase();
   const email = document.getElementById('email').value.trim();
-  const password = document.getElementById('password').value;
-  const confirmPassword = document.getElementById('confirmPassword').value;
-
   const users = JSON.parse(localStorage.getItem('cb_users') || '[]');
 
   if (users.some(user => user.id.toUpperCase() === id)) {
-    message.textContent = 'This ID already has an account.';
+    message.textContent = t.used;
     return;
   }
 
-  if (password.length < 8 ||
-      (password.match(/\d/g) || []).length < 2 ||
-      !/[^A-Za-z0-9\s]/.test(password)) {
-    message.textContent = 'Password needs 8 characters, 2 numbers, and 1 symbol.';
+  const validPassword =
+    password.length >= 8 &&
+    (password.match(/\d/g) || []).length >= 2 &&
+    /[^A-Za-z0-9\s]/.test(password);
+
+  if (!validPassword) {
+    message.textContent = t.bad;
     return;
   }
 
   if (password !== confirmPassword) {
-    message.textContent = 'Passwords do not match.';
+    message.textContent = t.match;
     return;
   }
 
-  users.push({ id, password, role, name, email });
+  users.push({
+    id,
+    password,
+    role,
+    name,
+    email
+  });
+
   localStorage.setItem('cb_users', JSON.stringify(users));
 
-  window.location.href = 'index.html';
-});
-</script>
+  message.style.color = '#86efac';
+  message.textContent = t.ok;
 
+  setTimeout(() => {
+    window.location.href = 'index.html';
+  }, 900);
+});
+
+if (localStorage.getItem('cb_darkMode') === 'true') {
+  document.body.classList.add('dark');
+}
+
+updateModeButton();
+updateText();
+</script>
 </body>
 </html>
