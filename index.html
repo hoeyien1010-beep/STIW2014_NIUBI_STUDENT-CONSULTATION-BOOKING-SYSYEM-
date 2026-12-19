@@ -362,7 +362,7 @@ header{
   border:0;
   border-radius:8px;
   padding:13px 16px;
-  background:var(--gold);
+  background:#FDE68A;
   color:var(--navy);
   font-weight:800;
   font-size:15.5px;
@@ -370,7 +370,7 @@ header{
   transition:.15s;
   box-shadow:0 4px 14px rgba(245,183,0,.32);
 }
-.btn-submit:hover{background:var(--gold-hover);transform:translateY(-1px)}
+.btn-submit:hover{background:#FDE68A;transform:translateY(-1px)}
 .btn-submit:active{transform:translateY(0)}
 
 .demo-sec{
@@ -444,7 +444,7 @@ footer{
 
 .dark-mode header {
   background: #09183d;
-  border-bottom: 4px solid #fff7db;
+  border-bottom: 2px solid #fff7db;
   color: #fff7db;
 }
 
@@ -599,17 +599,119 @@ footer{
   color: #09183d;
 }
 
-/* Matric / Student ID label */
-.dark-mode label {
-  color: #758291;
+/* Matric / Student ID label and Password label */
+.dark-mode #t-id-label,
+.dark-mode #t-pw-label {
+  color: white;
 }
 
-/* Input fields */
-.dark-mode input {
-  background: #fafbfc;
+/* Input fields for ID and Password with white text */
+.dark-mode input#userId,
+.dark-mode input#userPw {
+  color: white;
+  background: transparent;
+  border-color: white;
+}
+
+/* Demo section text color to white */
+.dark-mode .demo-sec p,
+.dark-mode .demo-pill b,
+.dark-mode .demo-pill small {
+  color: white;
+}
+
+/* Demo pill backgrounds and border adjusted for contrast */
+.dark-mode .demo-pill {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: white;
+}
+/* Dark mode: extra-dark navy colour update */
+.dark-mode {
+  background: #020817;
+  color: #ffffff;
+}
+.dark-mode .hero-wrap {
+  background: #020817;
+}
+.dark-mode .left-copy h2 {
+  color: #fff7db;
+}
+.dark-mode .left-copy .lead {
+  color: #cbd9f2;
+}
+.dark-mode .f-item {
+  background-color: #071936;
+  border-color: #142d59;
+  border-left-color: #f5b700;
+  color: #ffffff;
+}
+.dark-mode .f-item b {
+  color: #fff7db;
+}
+.dark-mode .f-item small {
+  color: #cbd9f2;
+}
+.dark-mode .login-card {
+  background-color: #071936;
+  border-color: #142d59;
+  border-top-color: #f5b700;
+}
+.dark-mode .role-tabs {
+  background: #030d24;
+  border-color: #1b3768;
+}
+.dark-mode .role-btn {
+  background: transparent;
+  color: #cbd9f2;
+}
+.dark-mode .role-btn.on {
+  background: #123b91;
+  color: #ffffff;
+}
+.dark-mode .field label {
+  color: #ffffff;
+}
+.dark-mode input#userId,
+.dark-mode input#userPw {
+  background: #030d24;
+  color: #ffffff;
+  border-color: #5575ad;
+}
+.dark-mode .toggle-pw {
+  color: #cbd9f2;
+}
+.dark-mode .demo-sec {
+  border-top-color: #1b3768;
+}
+.dark-mode .demo-sec p,
+.dark-mode .demo-pill b,
+.dark-mode .demo-pill small {
+  color: #ffffff;
+}
+.dark-mode .demo-pill {
+  background: #030d24;
+  border-color: #5575ad;
+}
+.dark-mode .demo-pill:hover {
+  background: #0a2453;
+  border-color: #f5b700;
+}
+.dark-mode footer {
+  background: #020817;
+  border-top-color: #142d59;
+  color: #cbd9f2;
+}
+.dark-mode .btn-submit {
+  background: #fff7db;
   color: #09183d;
-  border: 1.5px solid #d8e2f3;
-  border-radius: 8px;
+}
+.dark-mode .btn-submit:hover {
+  background: #ffedaa;
+  color: #09183d;
+}
+.dark-mode .role-btn.on:hover {
+  background: #ffedaa;
+  color: #09183d;
 }
 </style>
 </head>
@@ -703,7 +805,8 @@ footer{
         <div class="field">
           <label for="userPw" id="t-pw-label">Password</label>
           <div class="input-wrap">
-            <input type="password" id="userPw" value="1234" autocomplete="current-password" required />
+            <input type="password" id="userPw" value="Demo1234!" autocomplete="current-password" required minlength="8" />
+
             <button type="button" class="toggle-pw" id="togglePw"></button>
           </div>
         </div>
@@ -718,11 +821,12 @@ footer{
         <div class="demo-grid">
           <button type="button" class="demo-pill" id="fillStudent">
             <b>Aisyah Rahman (S1001)</b>
-            <small id="t-demo-s">Pass: 1234 · Student</small>
+            <small id="t-demo-s">Pass: Demo1234! · Student
+</small>
           </button>
           <button type="button" class="demo-pill" id="fillLecturer">
             <b>Dr. Aminah Hassan (L2001)</b>
-            <small id="t-demo-l">Pass: 1234 · Lecturer</small>
+            <small id="t-demo-l">Pass: Demo1234! · Lecturer</small>
           </button>
         </div>
       </div>
@@ -771,8 +875,8 @@ const I18N = {
     signStudent: 'Sign In as Student',
     signLecturer: 'Sign In as Lecturer',
     demoTitle: 'Quick demo fill (for testing):',
-    demoS: 'Pass: 1234 · Student',
-    demoL: 'Pass: 1234 · Lecturer',
+    demoS: 'Pass: Demo1234! · Student',
+    demoL: 'Pass: Demo1234! · Lecturer',
     errEmpty: 'Please enter both your ID and password.',
     errInvalid: 'Invalid ID, password, or role selected. Try the quick demo buttons below.',
     toastReset: 'Demo accounts, slots, and requests have been reset.',
@@ -800,8 +904,8 @@ const I18N = {
     signStudent: 'Log Masuk sebagai Pelajar',
     signLecturer: 'Log Masuk sebagai Pensyarah',
     demoTitle: 'Isian pantas demo (untuk ujian):',
-    demoS: 'Kata laluan: 1234 · Pelajar',
-    demoL: 'Kata laluan: 1234 · Pensyarah',
+    demoS: 'Kata laluan: Demo1234! · Pelajar',
+    demoL: 'Kata laluan: Demo1234! · Pensyarah',
     errEmpty: 'Sila masukkan ID dan kata laluan anda.',
     errInvalid: 'ID, kata laluan, atau peranan tidak sah. Cuba butang demo di bawah.',
     toastReset: 'Akaun, slot, dan permohonan demo telah ditetapkan semula.',
@@ -813,12 +917,12 @@ function seedDemoData(force = false) {
   if (!force && localStorage.getItem(KEYS.users)) return;
 
   const users = [
-    { id: 'S1001', password: '1234', role: 'student', name: 'Aisyah Rahman', program: 'BSc Computer Science' },
-    { id: 'S1002', password: '1234', role: 'student', name: 'Daniel Tan', program: 'BSc Information Technology' },
-    { id: 'L2001', password: '1234', role: 'lecturer', name: 'Dr. Aminah Hassan', dept: 'Software Engineering' },
-    { id: 'L2002', password: '1234', role: 'lecturer', name: 'Prof. Lim Wei Jie', dept: 'Data Science' },
-    { id: 'L2003', password: '1234', role: 'lecturer', name: 'Dr. Farid Ismail', dept: 'Web & Mobile Systems' },
-    { id: 'L2004', password: '1234', role: 'lecturer', name: 'Ms. Nurul Huda', dept: 'System Analysis & Design' }
+    { id: 'S1001', password: 'Demo1234!', role: 'student', name: 'Aisyah Rahman', program: 'BSc Computer Science' },
+    { id: 'S1002', password: 'Demo1234!', role: 'student', name: 'Daniel Tan', program: 'BSc Information Technology' },
+    { id: 'L2001', password: 'Demo1234!', role: 'lecturer', name: 'Dr. Aminah Hassan', dept: 'Software Engineering' },
+    { id: 'L2002', password: 'Demo1234!', role: 'lecturer', name: 'Prof. Lim Wei Jie', dept: 'Data Science' },
+    { id: 'L2003', password: 'Demo1234!', role: 'lecturer', name: 'Dr. Farid Ismail', dept: 'Web & Mobile Systems' },
+    { id: 'L2004', password: 'Demo1234!', role: 'lecturer', name: 'Ms. Nurul Huda', dept: 'System Analysis & Design' }
   ];
 
   const slots = [
@@ -892,25 +996,25 @@ function showToast(msg) {
 document.getElementById('role-student').addEventListener('click', () => {
   setRole('student');
   document.getElementById('userId').value = 'S1001';
-  document.getElementById('userPw').value = '1234';
+  document.getElementById('userPw').value = 'Demo1234!';
 });
 
 document.getElementById('role-lecturer').addEventListener('click', () => {
   setRole('lecturer');
   document.getElementById('userId').value = 'L2001';
-  document.getElementById('userPw').value = '1234';
+  document.getElementById('userPw').value = 'Demo1234!';
 });
 
 document.getElementById('fillStudent').addEventListener('click', () => {
   setRole('student');
   document.getElementById('userId').value = 'S1001';
-  document.getElementById('userPw').value = '1234';
+  document.getElementById('userPw').value = 'Demo1234!';
 });
 
 document.getElementById('fillLecturer').addEventListener('click', () => {
   setRole('lecturer');
   document.getElementById('userId').value = 'L2001';
-  document.getElementById('userPw').value = '1234';
+  document.getElementById('userPw').value = 'Demo1234!';
 });
 
 document.getElementById('togglePw').addEventListener('click', () => {
@@ -951,7 +1055,15 @@ document.getElementById('loginForm').addEventListener('submit', (e) => {
     errBox.classList.add('show');
     return;
   }
-
+  const hasEightCharacters = pwVal.length >= 8;
+  const hasTwoNumbers = (pwVal.match(/\d/g) || []).length >= 2;
+  const hasOneSymbol = /[^A-Za-z0-9\s]/.test(pwVal);
+  if (!hasEightCharacters || !hasTwoNumbers || !hasOneSymbol) {
+    errBox.textContent =
+      'Password must contain at least 8 characters, 2 numbers, and 1 symbol.';
+    errBox.classList.add('show');
+    return;
+  }
   const users = JSON.parse(localStorage.getItem(KEYS.users) || '[]');
   const matched = users.find(u => u.id.toUpperCase() === idVal && u.password === pwVal && u.role === selectedRole);
 
@@ -1004,3 +1116,5 @@ applyTranslations();
 </script>
 </body>
 </html>
+
+
