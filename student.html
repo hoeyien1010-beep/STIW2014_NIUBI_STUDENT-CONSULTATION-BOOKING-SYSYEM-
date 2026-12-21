@@ -15,7 +15,16 @@
   --sw:296px; --hh:76px;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans)}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans);transition:background .35s ease}
+body.home-bg{
+  background:
+    radial-gradient(620px 460px at 12% 18%, rgba(147,197,253,.52), transparent 68%),
+    radial-gradient(560px 420px at 88% 12%, rgba(253,224,71,.28), transparent 65%),
+    radial-gradient(700px 520px at 78% 84%, rgba(165,180,252,.42), transparent 70%),
+    radial-gradient(520px 380px at 22% 86%, rgba(186,230,253,.55), transparent 68%),
+    linear-gradient(145deg,#eef5ff 0%,#e6efff 48%,#f2f6ff 100%);
+  background-attachment:fixed;
+}
 button,input,textarea,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .btn{border:0;border-radius:3px;padding:9px 18px;font-weight:600;cursor:pointer;transition:background .15s,box-shadow .15s,transform .15s}
@@ -49,7 +58,8 @@ button,input,textarea,select{font:inherit;color:inherit}
 .lang{display:inline-flex;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:2px}
 .lang button{border:0;background:transparent;color:#fff;font-weight:700;font-size:13px;padding:4px 14px;border-radius:999px;cursor:pointer;transition:background .15s}
 .lang button:hover{background:rgba(255,255,255,.14)}.lang button[aria-pressed=true]{background:var(--gold);color:#2b1f00}
-.side{position:fixed;top:var(--hh);bottom:0;left:0;width:var(--sw);background:var(--side);color:#e6ebff;display:flex;flex-direction:column;border-right:4px solid var(--gold);z-index:20}
+.side{position:fixed;top:var(--hh);bottom:0;left:0;width:var(--sw);background:var(--side);color:#e6ebff;display:flex;flex-direction:column;border-right:4px solid var(--gold);z-index:20;transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .25s}
+body.home-bg .side{transform:translateX(-100%);opacity:0;pointer-events:none}
 .side-scroll{flex:1;overflow:auto;padding:6px 20px}
 .acc{border-bottom:1px solid rgba(255,255,255,.12)}
 .acc-h{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;padding:14px 0;font:700 16px var(--serif);cursor:pointer;text-align:left}
@@ -82,9 +92,11 @@ button,input,textarea,select{font:inherit;color:inherit}
 .btn-clear{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}.btn-clear:hover{background:rgba(255,255,255,.12);border-color:#fff}
 
 /* Main */
-.main{margin-left:var(--sw);padding-top:var(--hh);min-height:100vh;overflow-x:clip}
+.main{margin-left:var(--sw);padding-top:var(--hh);min-height:100vh;overflow-x:clip;transition:margin-left .3s cubic-bezier(.22,1,.36,1)}
+body.home-bg .main{margin-left:0}
 .content{max-width:960px;margin:0 auto;padding:0 28px}
-.nav{background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:25}
+body.home-bg .content{max-width:1160px}
+.nav{background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(213,225,245,.9);position:relative;z-index:25}
 .nav .content{display:flex;align-items:center;gap:30px}
 .nav-tabs{display:flex;gap:30px}
 .tab{border:0;background:none;padding:15px 0 12px;font:600 16px var(--sans);color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;display:flex;align-items:center;gap:8px;transition:color .15s,border-color .15s}
@@ -135,6 +147,129 @@ button,input,textarea,select{font:inherit;color:inherit}
 .om-txt p{margin:0;color:var(--ink);line-height:1.4}
 .om-txt small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
 .om-empty{padding:28px 16px;text-align:center;color:var(--muted);font-size:13.5px}
+
+/* ---------- HOME PAGE (Glassmorphism Dashboard) ---------- */
+.home-wrap{padding-top:30px;padding-bottom:24px}
+.home-welcome{margin:0 0 24px;font:700 clamp(26px,3.6vw,38px)/1.18 var(--serif);color:var(--navy);letter-spacing:-.4px}
+.dyn-u{
+  display:inline-block;
+  border-bottom:3px solid var(--gold);
+  padding:0 4px 2px;
+  color:var(--blue);
+}
+.home-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
+
+/* Transparent frosted glass card */
+.glass{
+  background:linear-gradient(145deg,rgba(255,255,255,.56),rgba(255,255,255,.30));
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  border:1.5px solid rgba(255,255,255,.78);
+  border-radius:26px;
+  box-shadow:
+    0 18px 42px rgba(33,40,87,.12),
+    inset 0 1px 0 rgba(255,255,255,.92),
+    inset 0 -1px 0 rgba(255,255,255,.35);
+}
+
+/* Display Update Carousel */
+.update-card{position:relative;padding:24px 66px 32px;min-height:224px;display:flex;align-items:center;overflow:hidden}
+.upd-viewport{width:100%;overflow:hidden}
+.upd-slide{display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:left;background:none;border:0;width:100%;padding:6px 4px;color:inherit;transition:transform .2s ease}
+.upd-slide:hover .upd-cta{transform:translateX(4px)}
+.upd-badge{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.2px;background:rgba(29,78,216,.12);color:var(--blue);border:1px solid rgba(29,78,216,.2)}
+.upd-badge.k-reminder{background:rgba(242,183,5,.22);color:#7a5600;border-color:rgba(242,183,5,.45)}
+.upd-badge.k-approved{background:rgba(21,128,61,.15);color:var(--green);border-color:rgba(21,128,61,.3)}
+.upd-badge.k-soon{background:rgba(99,102,241,.14);color:#4338ca;border-color:rgba(99,102,241,.28)}
+.upd-badge.k-open{background:rgba(14,165,233,.16);color:#0369a1;border-color:rgba(14,165,233,.3)}
+.upd-title{margin:4px 0 0;font:700 clamp(21px,2.4vw,26px)/1.22 var(--serif);color:var(--navy)}
+.upd-desc{margin:0;color:var(--muted);font-size:15px;max-width:52ch}
+.upd-meta{display:flex;flex-wrap:wrap;gap:14px;margin-top:4px;font-size:13.5px;font-weight:600;color:var(--navy)}
+.upd-cta{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:13.5px;font-weight:700;color:var(--blue);transition:transform .2s ease}
+.upd-arr{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:42px;height:42px;border-radius:12px;
+  border:1.5px solid rgba(255,255,255,.85);
+  background:rgba(255,255,255,.78);
+  color:var(--navy);display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 6px 16px rgba(33,40,87,.12);
+  transition:background .15s,transform .15s,box-shadow .15s;z-index:2;
+}
+.upd-arr:hover{background:#fff;transform:translateY(-50%) scale(1.06);box-shadow:0 10px 22px rgba(33,40,87,.18)}
+.upd-arr.prev{left:14px}.upd-arr.next{right:14px}
+.upd-dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center}
+.upd-dot{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:rgba(33,40,87,.22);cursor:pointer;transition:width .28s cubic-bezier(.22,1,.36,1),background .2s}
+.upd-dot.on{width:24px;background:var(--blue)}
+.upd-bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--gold));border-radius:0 3px 3px 0}
+.upd-bar.run{animation:updProgress 3s linear forwards}
+.update-card:hover .upd-bar.run{animation-play-state:paused}
+@keyframes updProgress{from{width:0}to{width:100%}}
+
+/* Request Progress */
+.home-sec-h{margin:26px 0 14px;font:700 18px var(--sans);color:var(--navy)}
+.prog-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:center}
+.prog-card{
+  position:relative;
+  border:1.5px solid rgba(255,255,255,.65);
+  border-radius:999px;
+  padding:26px 20px;
+  background:linear-gradient(155deg,#ffd33d,#f2b705);
+  color:#2b1f00;
+  cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  box-shadow:0 10px 24px rgba(138,98,0,.18),inset 0 2px 0 rgba(255,255,255,.65);
+  transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s cubic-bezier(.22,1,.36,1),filter .2s;
+  transform-origin:center;
+}
+.prog-card:hover,.prog-card:focus-visible{
+  transform:scale(1.1);
+  z-index:3;
+  box-shadow:0 18px 36px rgba(138,98,0,.28),inset 0 2px 0 rgba(255,255,255,.85);
+}
+.prog-card b{font:700 19px var(--sans);letter-spacing:-.2px}
+.prog-card small{font-size:13px;font-weight:600;color:rgba(43,31,0,.72)}
+.prog-dot{
+  position:absolute;top:12px;right:18px;
+  width:18px;height:18px;border-radius:50%;
+  background:var(--red);border:2.5px solid #fff;
+  box-shadow:0 3px 10px rgba(185,28,28,.45);
+  animation:badgePulse 1.8s infinite;
+}
+.prog-dot[hidden]{display:none}
+
+/* Schedule Column (Glass Calendar + Event Box) */
+.sched-col .home-sec-h{margin-top:0}
+.hcal-box{padding:20px 18px 18px}
+.hcal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.hcal-head b{font:700 16px var(--serif);color:var(--navy)}
+.hcal-head button{
+  width:30px;height:30px;border-radius:10px;border:1px solid rgba(255,255,255,.85);
+  background:rgba(255,255,255,.68);color:var(--navy);font-weight:700;cursor:pointer;
+  transition:background .15s,color .15s;
+}
+.hcal-head button:hover{background:var(--navy);color:#fff}
+.hcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.hcal-wd{font-size:11.5px;font-weight:700;color:var(--muted);padding:4px 0}
+.hcal-d{
+  position:relative;height:36px;border-radius:10px;border:1.5px solid transparent;
+  background:transparent;color:var(--navy);font-size:13.5px;font-weight:600;cursor:pointer;
+  transition:background .15s,border-color .15s,transform .15s;
+}
+.hcal-d:hover{background:rgba(255,255,255,.72)}
+.hcal-d.today{border-color:var(--gold);color:var(--gold-d);font-weight:700}
+.hcal-d.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hcal-d i{
+  position:absolute;bottom:4px;left:50%;transform:translateX(-50%);
+  width:6px;height:6px;border-radius:50%;background:var(--green);
+}
+.hcal-d.sel i{background:var(--gold)}
+
+.hcal-date-lbl{margin:16px 0 8px;font:700 14.5px var(--sans);color:var(--navy)}
+.hevent-box{padding:14px 18px;border-radius:20px;display:grid;gap:8px}
+.hevent-item{padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.58);border-left:4px solid var(--green);font-size:13.5px}
+.hevent-item b{display:block;color:var(--navy)}
+.hevent-item small{color:var(--muted);display:block;margin-top:2px}
+.hevent-empty{margin:0;font-size:13.5px;color:var(--muted);font-style:italic}
 
 .hero{display:grid;grid-template-columns:1fr 240px;gap:36px;padding-top:30px;padding-bottom:22px;align-items:end}
 .hero h2{margin:0 0 10px;font:700 clamp(28px,4vw,42px)/1.08 var(--serif);color:var(--navy);letter-spacing:-.4px}
@@ -222,6 +357,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .empty{padding:54px 20px;text-align:center;color:var(--muted)}
 .empty h3{margin:0 0 6px;font:700 22px var(--serif);color:var(--navy)}
 .foot{max-width:960px;margin:34px auto 50px;padding:16px 28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+body.home-bg .foot{max-width:1160px;border-top-color:rgba(33,40,87,.12)}
 
 /* Card view */
 .list.cards{background:none;border:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
@@ -377,14 +513,21 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
 @media(max-width:1180px){
   .mast{gap:12px;padding:0 16px}.mast-r{gap:10px}.brand p,.user small{display:none}
 }
+@media(max-width:960px){
+  .home-grid{grid-template-columns:1fr}
+}
 @media(max-width:900px){
   .mast{position:static;height:auto;flex-wrap:wrap;padding:12px 16px}
   .side{position:static;width:auto;border-right:0;border-bottom:4px solid var(--gold)}
+  body.home-bg .side{display:none}
   .side-scroll{max-height:none}.main{margin-left:0;padding-top:0;min-height:0}
   .hero{grid-template-columns:1fr;gap:20px}
 }
 @media(max-width:620px){
   .nav .content{gap:12px;flex-wrap:wrap;padding-top:4px;padding-bottom:8px}
+  .nav-tabs{gap:18px}
+  .prog-row{grid-template-columns:1fr}
+  .update-card{padding:20px 46px 32px}
   .entry{grid-template-columns:66px 1fr;gap:16px;padding:18px}
   .act{grid-column:1/-1;flex-direction:column;align-items:stretch}
   .dt b{font-size:32px}.lock,.two{grid-template-columns:1fr}.content{padding:0 16px}
@@ -395,7 +538,7 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
 }
 </style>
 </head>
-<body>
+<body class="home-bg">
 
 <header class="mast">
   <div class="brand"><div class="mark">C</div><div><h1 data-i18n="brand"></h1><p data-i18n="brandSub"></p></div></div>
@@ -419,10 +562,11 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
   <nav class="nav">
     <div class="content">
       <div class="nav-tabs" role="tablist" data-glide="nav" data-glide-type="line" data-glide-on="[aria-selected='true']">
-        <button class="tab" role="tab" id="tab-slots" aria-selected="true"><span data-i18n="tabSlots"></span><span class="count" id="cSlots">0</span></button>
+        <button class="tab" role="tab" id="tab-home" aria-selected="true"><span data-i18n="tabHome"></span></button>
+        <button class="tab" role="tab" id="tab-slots" aria-selected="false"><span data-i18n="tabSlots"></span><span class="count" id="cSlots">0</span></button>
         <button class="tab" role="tab" id="tab-reqs" aria-selected="false"><span data-i18n="tabReqs"></span><span class="count" id="cReqs">0</span></button>
       </div>
-      <!-- Origin-aware Information / Updates menu directly below Reset Demo Data -->
+      <!-- Origin-aware Information / Updates menu -->
       <div class="info-wrap" id="infoWrap">
         <button type="button" class="info-btn" id="infoBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="infoMenu">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
@@ -443,7 +587,53 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
     </div>
   </nav>
 
-  <section class="content hero">
+  <!-- HOME PAGE -->
+  <section class="content home-wrap" id="view-home">
+    <h2 class="home-welcome"><span data-i18n="welcomeBack"></span>, <span class="dyn-u" id="homeName">Student</span></h2>
+    <div class="home-grid">
+      <div>
+        <div class="glass update-card" id="updCard" aria-live="polite">
+          <button type="button" class="upd-arr prev" id="updPrev" data-i18n-aria="prevSlide">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <div class="upd-viewport" id="updViewport"></div>
+          <button type="button" class="upd-arr next" id="updNext" data-i18n-aria="nextSlide">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <div class="upd-dots" id="updDots"></div>
+          <div class="upd-bar" id="updBar"></div>
+        </div>
+
+        <h3 class="home-sec-h" data-i18n="reqProgress"></h3>
+        <div class="prog-row">
+          <button type="button" class="prog-card" data-jump="Pending">
+            <span class="prog-dot" id="dotPending" hidden></span>
+            <b data-i18n="st.Pending"></b>
+            <small id="cntPending">0</small>
+          </button>
+          <button type="button" class="prog-card" data-jump="Approved">
+            <span class="prog-dot" id="dotApproved" hidden></span>
+            <b data-i18n="st.Approved"></b>
+            <small id="cntApproved">0</small>
+          </button>
+          <button type="button" class="prog-card" data-jump="Rejected">
+            <span class="prog-dot" id="dotRejected" hidden></span>
+            <b data-i18n="st.Rejected"></b>
+            <small id="cntRejected">0</small>
+          </button>
+        </div>
+      </div>
+
+      <aside class="sched-col">
+        <h3 class="home-sec-h" data-i18n="schedule"></h3>
+        <div class="glass hcal-box" id="homeCal"></div>
+        <p class="hcal-date-lbl"><span class="dyn-u" id="homeSelDate"></span></p>
+        <div class="glass hevent-box" id="homeEvents"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="content hero" id="heroBar" hidden>
     <div><h2 id="heroH"></h2><p id="heroD"></p></div>
     <aside class="glance">
       <h3 data-i18n="glance"></h3>
@@ -455,8 +645,8 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
     </aside>
   </section>
 
-  <main class="content">
-    <section id="view-slots">
+  <main class="content" id="mainWrap" hidden>
+    <section id="view-slots" hidden>
       <div class="toolbar">
         <div class="search">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -589,7 +779,17 @@ const T = {
 en:{
   title:'Student Dashboard – Consultation Booking', brand:'Consultation Desk', brandSub:'Academic consultation booking', student:'Student',
   langLabel:'Language', reset:'Reset Demo Data', logout:'Log Out', close:'Close', viewLabel:'View', viewList:'List', viewCard:'Card',
-  tabSlots:'Available Slots', tabReqs:'My Requests',
+  tabHome:'Home', tabSlots:'Available Slots', tabReqs:'My Requests',
+  welcomeBack:'Welcome back', reqProgress:'Request Progress', schedule:'Schedule',
+  prevSlide:'Previous update', nextSlide:'Next update',
+  reqCount:'{n} request(s)', noEventDay:'No approved consultation on this day.',
+  uTagReminder:'Reminder', uTagApproved:'Approved Consultation', uTagSoon:'Next Few Days', uTagOpen:'New Slot Open',
+  uCtaReqs:'View in My Requests', uCtaSlots:'Browse Available Slots',
+  uEmptyTitle:'All caught up!', uEmptyDesc:'No new updates right now. Browse open consultation slots to book your next session.',
+  uSoonTitle:'{n} with {l}', uSoonDesc:'Coming up in the next few days — book early before it fills up.',
+  uOpenTitle:'Open slot: {s}', uOpenDesc:'Available with {l}. Click to view and reserve your slot.',
+  uAppTitle:'Confirmed with {l}', uAppDesc:'Your approved {s} consultation is scheduled.',
+  uRemTitle:'Reminder: {s}', uRemDesc:'You set a reminder for your session with {l}.',
   infoBtn:'Updates', infoTitle:'Activity & Updates', markRead:'Mark all read', clearInfo:'Clear', infoEmpty:'No updates yet. Bookings, approvals, cancellations, and reminders will appear here.',
   heroSlotsH:'Find a consultation hour', heroSlotsD:'Browse open slots from lecturers and counselors, or request a time that suits you.',
   heroReqsH:'Your bookings', heroReqsD:'Track each request, find your room or meeting link once approved, and cancel if your plans change.',
@@ -653,7 +853,17 @@ en:{
 bm:{
   title:'Papan Pemuka Pelajar – Tempahan Konsultasi', brand:'Meja Konsultasi', brandSub:'Tempahan konsultasi akademik', student:'Pelajar',
   langLabel:'Bahasa', reset:'Set Semula Data Demo', logout:'Log Keluar', close:'Tutup', viewLabel:'Paparan', viewList:'Senarai', viewCard:'Kad',
-  tabSlots:'Slot Tersedia', tabReqs:'Permohonan Saya',
+  tabHome:'Utama', tabSlots:'Slot Tersedia', tabReqs:'Permohonan Saya',
+  welcomeBack:'Selamat kembali', reqProgress:'Kemajuan Permohonan', schedule:'Jadual',
+  prevSlide:'Kemas kini sebelumnya', nextSlide:'Kemas kini seterusnya',
+  reqCount:'{n} permohonan', noEventDay:'Tiada konsultasi yang diluluskan pada hari ini.',
+  uTagReminder:'Peringatan', uTagApproved:'Konsultasi Diluluskan', uTagSoon:'Beberapa Hari Lagi', uTagOpen:'Slot Baharu Dibuka',
+  uCtaReqs:'Lihat di Permohonan Saya', uCtaSlots:'Layari Slot Tersedia',
+  uEmptyTitle:'Tiada kemas kini baharu', uEmptyDesc:'Layari slot konsultasi yang dibuka untuk menempah sesi seterusnya.',
+  uSoonTitle:'{n} bersama {l}', uSoonDesc:'Akan datang dalam beberapa hari lagi — tempah awal sebelum penuh.',
+  uOpenTitle:'Slot dibuka: {s}', uOpenDesc:'Tersedia bersama {l}. Klik untuk melihat dan menempah slot anda.',
+  uAppTitle:'Disahkan bersama {l}', uAppDesc:'Konsultasi {s} anda yang diluluskan telah dijadualkan.',
+  uRemTitle:'Peringatan: {s}', uRemDesc:'Anda menetapkan peringatan untuk sesi bersama {l}.',
   infoBtn:'Kemas Kini', infoTitle:'Aktiviti & Kemas Kini', markRead:'Tanda dibaca', clearInfo:'Kosongkan', infoEmpty:'Tiada kemas kini lagi. Tempahan, kelulusan, pembatalan dan peringatan akan dipaparkan di sini.',
   heroSlotsH:'Cari waktu konsultasi', heroSlotsD:'Layari slot terbuka daripada pensyarah dan kaunselor, atau mohon masa yang sesuai dengan anda.',
   heroReqsH:'Tempahan anda', heroReqsD:'Jejaki setiap permohonan, dapatkan bilik atau pautan mesyuarat selepas diluluskan, dan batalkan jika rancangan anda berubah.',
@@ -814,6 +1024,7 @@ function addUpdate(type, key, params = {}) {
   list.unshift({ id:'u' + Date.now() + Math.random().toString(16).slice(2,5), type, key, params, ts:Date.now(), read:false });
   write(K.updates, list.slice(0, 30));
   renderInfoMenu();
+  if (state.tab === 'home') renderHomeProgress();
 }
 
 function renderInfoMenu() {
@@ -854,10 +1065,161 @@ function copyText(text) {
 }
 
 const now0 = new Date();
-const state = { tab:'slots', q:'', mode:'All', subjects:[], tod:null, time:'', date:null, counsel:false, counselSubj:null,
+const TAB_ORDER = ['home','slots','reqs'];
+const state = {
+  tab:'home', q:'', mode:'All', subjects:[], tod:null, time:'', date:null, counsel:false, counselSubj:null,
   status:'All', focus:null, cal:{ y:now0.getFullYear(), m:now0.getMonth() },
+  homeCal:{ y:now0.getFullYear(), m:now0.getMonth() }, homeDate:today(),
+  updIdx:0, updSlides:[],
   open:{ mode:true, subject:false, coun:false, time:false, cal:false, status:false, focus:false },
-  view:{ slots:'list', reqs:'list' }, exp:new Set(), bookId:null, conflict:null, conf:null, rq:{ type:'Lecturer', mode:'Online' } };
+  view:{ slots:'list', reqs:'list' }, exp:new Set(), bookId:null, conflict:null, conf:null, rq:{ type:'Lecturer', mode:'Online' }
+};
+
+/* ---------- HOME PAGE LOGIC ---------- */
+let updTimer = null, updPaused = false;
+function buildHomeSlides() {
+  const slides = [];
+  const td = today(), soonLimit = iso(3);
+  const rems = getReminders();
+  const mine = myReqs();
+  const openSlots = scope().sort(sortSlots);
+
+  // 1. Reminders
+  mine.filter(r => rems.includes(r.id) && (r.status === 'Pending' || r.status === 'Approved')).forEach(r => {
+    const i = info(r);
+    slides.push({
+      kind:'reminder', tag:t('uTagReminder'),
+      title:t('uRemTitle', { s:i.subject }),
+      desc:t('uRemDesc', { l:i.name }),
+      meta:`${fmtDate(i.date)} · ${i.start} – ${i.end} · ${t('mode.'+i.mode)}`,
+      cta:t('uCtaReqs'), action:() => { state.status = r.status; state.focus = null; setTab('reqs'); }
+    });
+  });
+
+  // 2. Approved consultations
+  mine.filter(r => r.status === 'Approved').map(r => ({ r, i:info(r) })).sort((a,b) => (a.i.date+a.i.start).localeCompare(b.i.date+b.i.start)).slice(0,2).forEach(({ i }) => {
+    slides.push({
+      kind:'approved', tag:t('uTagApproved'),
+      title:t('uAppTitle', { l:i.name }),
+      desc:t('uAppDesc', { s:i.subject }),
+      meta:`${fmtDate(i.date)} · ${i.start} – ${i.end} · ${t('mode.'+i.mode)}`,
+      cta:t('uCtaReqs'), action:() => { state.status = 'Approved'; state.focus = null; setTab('reqs'); }
+    });
+  });
+
+  // 3. Slots in the next few days
+  openSlots.filter(s => s.date >= td && s.date <= soonLimit).slice(0,2).forEach(s => {
+    slides.push({
+      kind:'soon', tag:t('uTagSoon'),
+      title:t('uSoonTitle', { n:s.subject, l:s.lecturerName }),
+      desc:t('uSoonDesc'),
+      meta:`${fmtDate(s.date)} · ${s.startTime} – ${s.endTime} · ${t('mode.'+s.mode)}`,
+      cta:t('uCtaSlots'), action:() => setTab('slots')
+    });
+  });
+
+  // 4. New Slot Open
+  openSlots.filter(s => s.date > soonLimit).slice(0,1).concat(openSlots.slice(0,1)).slice(0,1).forEach(s => {
+    slides.push({
+      kind:'open', tag:t('uTagOpen'),
+      title:t('uOpenTitle', { s:s.subject }),
+      desc:t('uOpenDesc', { l:s.lecturerName }),
+      meta:`${fmtDate(s.date)} · ${s.startTime} – ${s.endTime} · ${t('mode.'+s.mode)}`,
+      cta:t('uCtaSlots'), action:() => setTab('slots')
+    });
+  });
+
+  if (!slides.length) {
+    slides.push({
+      kind:'open', tag:t('uTagOpen'),
+      title:t('uEmptyTitle'), desc:t('uEmptyDesc'), meta:'',
+      cta:t('uCtaSlots'), action:() => setTab('slots')
+    });
+  }
+  return slides;
+}
+
+function restartUpdTimer() {
+  if (updTimer) { clearInterval(updTimer); updTimer = null; }
+  const bar = $('updBar');
+  if (bar) { bar.classList.remove('run'); void bar.offsetWidth; if (!REDUCED() && state.tab === 'home' && state.updSlides.length > 1) bar.classList.add('run'); }
+  if (state.tab !== 'home' || state.updSlides.length <= 1) return;
+  updTimer = setInterval(() => {
+    if (!updPaused && state.tab === 'home') stepSlide(1);
+  }, 3000);
+}
+
+function renderUpdSlide(dir = 0) {
+  const slides = state.updSlides;
+  if (!slides.length) return;
+  const s = slides[state.updIdx % slides.length];
+  const vp = $('updViewport');
+  vp.innerHTML = `<button type="button" class="upd-slide" id="updSlideBtn">
+    <span class="upd-badge k-${s.kind}">${esc(s.tag)}</span>
+    <h3 class="upd-title">${esc(s.title)}</h3>
+    <p class="upd-desc">${esc(s.desc)}</p>
+    ${s.meta ? `<div class="upd-meta">${esc(s.meta)}</div>` : ''}
+    <span class="upd-cta">${esc(s.cta)} →</span>
+  </button>`;
+  if (dir && !REDUCED() && vp.animate) {
+    vp.animate([{ opacity:0, transform:`translateX(${dir * 26}px)` }, { opacity:1, transform:'translateX(0)' }], { duration:320, easing:EASE });
+  }
+  $('updSlideBtn').onclick = () => s.action && s.action();
+  $('updDots').innerHTML = slides.map((_, i) => `<button type="button" class="upd-dot ${i === state.updIdx ? 'on' : ''}" data-upddot="${i}" aria-label="${i+1}"></button>`).join('');
+  restartUpdTimer();
+}
+
+function stepSlide(dir) {
+  if (!state.updSlides.length) return;
+  state.updIdx = (state.updIdx + dir + state.updSlides.length) % state.updSlides.length;
+  renderUpdSlide(dir);
+}
+
+function renderHomeProgress() {
+  const mine = myReqs(), upds = getUpdates();
+  const hasUnread = types => upds.some(u => !u.read && types.includes(u.type));
+  $('cntPending').textContent = t('reqCount', { n:mine.filter(r => r.status === 'Pending').length });
+  $('cntApproved').textContent = t('reqCount', { n:mine.filter(r => r.status === 'Approved').length });
+  $('cntRejected').textContent = t('reqCount', { n:mine.filter(r => r.status === 'Rejected').length });
+  $('dotPending').hidden = !hasUnread(['Booked']);
+  $('dotApproved').hidden = !hasUnread(['Approved']);
+  $('dotRejected').hidden = !hasUnread(['Rejected']);
+}
+
+function renderHomeCal() {
+  const { y, m } = state.homeCal;
+  const first = new Date(y, m, 1), off = (first.getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
+  const approved = myReqs().filter(r => r.status === 'Approved').map(r => ({ r, i:info(r) }));
+  const dotDates = new Set(approved.map(x => x.i.date).filter(Boolean));
+  const td = today();
+
+  let h = `<div class="hcal-head"><button type="button" data-hcalnav="-1" aria-label="${t('calPrev')}">&lt;</button><b>${first.toLocaleDateString(loc(), { month:'long', year:'numeric' })}</b><button type="button" data-hcalnav="1" aria-label="${t('calNext')}">&gt;</button></div><div class="hcal-grid">`;
+  for (let i = 0; i < 7; i++) h += `<span class="hcal-wd">${new Date(2024, 0, 1 + i).toLocaleDateString(loc(), { weekday:'narrow' })}</span>`;
+  for (let i = 0; i < off; i++) h += '<span></span>';
+  for (let d = 1; d <= days; d++) {
+    const k = ymd(new Date(y, m, d));
+    h += `<button type="button" class="hcal-d${k === td ? ' today' : ''}${k === state.homeDate ? ' sel' : ''}" data-hday="${k}">${d}${dotDates.has(k) ? '<i></i>' : ''}</button>`;
+  }
+  $('homeCal').innerHTML = h + '</div>';
+
+  $('homeSelDate').textContent = fmtDate(state.homeDate);
+  const dayEvs = approved.filter(x => x.i.date === state.homeDate).sort((a,b) => a.i.start.localeCompare(b.i.start));
+  $('homeEvents').innerHTML = dayEvs.length ? dayEvs.map(({ i }) => `
+    <div class="hevent-item">
+      <b>${esc(i.subject)}</b>
+      <small>${esc(i.name)} · ${i.start} – ${i.end}</small>
+      <small>${t('mode.'+i.mode)}${i.room ? ' · ' + esc(i.room) : ''}</small>
+    </div>`).join('') : `<p class="hevent-empty">${t('noEventDay')}</p>`;
+}
+
+function renderHome() {
+  $('homeName').textContent = me().name;
+  state.updSlides = buildHomeSlides();
+  if (state.updIdx >= state.updSlides.length) state.updIdx = 0;
+  renderUpdSlide(0);
+  renderHomeProgress();
+  renderHomeCal();
+}
 
 const scope = () => getSlots().filter(s => s.status === 'Open');
 const pool = () => scope().filter(s => {
@@ -901,6 +1263,7 @@ function calHTML() {
 }
 
 function renderSide() {
+  if (state.tab === 'home') return;
   const body = $('sideBody'), sc = body.scrollTop, act = $('sideAct');
   if (state.tab === 'slots') {
     const sl = pool(), acadSlots = scope().filter(s => s.type !== 'Counseling');
@@ -938,8 +1301,10 @@ function renderChrome() {
   $('cSlots').textContent = open; $('cReqs').textContent = mine.length; $('vOpen').textContent = open;
   $('vPending').textContent = mine.filter(r => r.status === 'Pending').length;
   $('vApproved').textContent = mine.filter(r => r.status === 'Approved').length;
-  const k = state.tab === 'slots' ? 'Slots' : 'Reqs';
-  $('heroH').textContent = t('hero' + k + 'H'); $('heroD').textContent = t('hero' + k + 'D');
+  if (state.tab !== 'home') {
+    const k = state.tab === 'slots' ? 'Slots' : 'Reqs';
+    $('heroH').textContent = t('hero' + k + 'H'); $('heroD').textContent = t('hero' + k + 'D');
+  }
   renderInfoMenu();
 }
 
@@ -1006,8 +1371,7 @@ const EASE = 'cubic-bezier(.22,1,.36,1)';
 /* Restart the checkmark draw-in every time a confirmation opens */
 function replayDraw(el) { if (!el) return; el.classList.remove('play'); void el.offsetWidth; el.classList.add('play'); }
 
-/* Glide pills: one sliding indicator per [data-glide] group. The last position is remembered
-   by key, so groups that get re-rendered (sidebar chips) still glide from where they were. */
+/* Glide pills: one sliding indicator per [data-glide] group. */
 const glideState = {};
 function syncGlides(instant) {
   const calm = instant || REDUCED();
@@ -1016,7 +1380,7 @@ function syncGlides(instant) {
     const act = c.querySelector(c.dataset.glideOn || '[aria-pressed="true"]');
     let g = c.querySelector(':scope > .glide');
     const cr = c.getBoundingClientRect();
-    if (!act || !cr.width) { if (g) g.style.opacity = '0'; return; }     // hidden or nothing selected
+    if (!act || !cr.width) { if (g) g.style.opacity = '0'; return; }
     const ar = act.getBoundingClientRect();
     const x = ar.left - cr.left - c.clientLeft, y = ar.top - cr.top - c.clientTop;
     const geo = line ? { x, y:ar.bottom - cr.top - c.clientTop - 3, w:ar.width, h:3 } : { x, y, w:ar.width, h:ar.height };
@@ -1040,7 +1404,7 @@ function syncGlides(instant) {
 
 /* List <-> Card: FLIP (first, last, invert, play) */
 function setView(v) {
-  if (state.view[state.tab] === v) return;
+  if (state.tab === 'home' || state.view[state.tab] === v) return;
   const list = $(state.tab === 'slots' ? 'slotList' : 'reqList');
   const first = new Map([...list.querySelectorAll('.entry[data-k]')].map(e => [e.dataset.k, e.getBoundingClientRect()]));
   state.view[state.tab] = v;
@@ -1067,29 +1431,46 @@ function toggleExpand(row) {
 }
 
 const renderMain = () => {
-  renderChrome(); state.tab === 'slots' ? renderSlots() : renderReqs();
-  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === state.view[state.tab]));
+  renderChrome();
+  const isHome = state.tab === 'home';
+  document.body.classList.toggle('home-bg', isHome);
+  $('view-home').hidden = !isHome;
+  $('heroBar').hidden = isHome;
+  $('mainWrap').hidden = isHome;
+  $('view-slots').hidden = state.tab !== 'slots';
+  $('view-reqs').hidden = state.tab !== 'reqs';
+  if (isHome) renderHome();
+  else {
+    state.tab === 'slots' ? renderSlots() : renderReqs();
+    document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === state.view[state.tab]));
+  }
   syncGlides();
 };
 const render = () => { renderSide(); renderMain(); };
 
 function setTab(x) {
+  const prevIdx = TAB_ORDER.indexOf(state.tab), nextIdx = TAB_ORDER.indexOf(x);
   const changed = state.tab !== x;
   state.tab = x;
-  Object.keys(state.open).forEach(k => state.open[k] = false); state.open[x === 'slots' ? 'mode' : 'status'] = true;
-  $('tab-slots').setAttribute('aria-selected', x === 'slots'); $('tab-reqs').setAttribute('aria-selected', x === 'reqs');
-  $('view-slots').hidden = x !== 'slots'; $('view-reqs').hidden = x !== 'reqs';
+  if (x !== 'home') {
+    Object.keys(state.open).forEach(k => state.open[k] = false);
+    state.open[x === 'slots' ? 'mode' : 'status'] = true;
+  }
+  TAB_ORDER.forEach(k => $('tab-' + k).setAttribute('aria-selected', x === k));
   render();
-  if (changed) playTabSwitch(x === 'reqs' ? 1 : -1, x);
+  if (x !== 'home' && updTimer) { clearInterval(updTimer); updTimer = null; }
+  if (changed) playTabSwitch(nextIdx >= prevIdx ? 1 : -1, x);
 }
 function playTabSwitch(dir, x) {
   if (REDUCED()) return;
-  const v = $(x === 'slots' ? 'view-slots' : 'view-reqs');
+  const v = $(x === 'home' ? 'view-home' : x === 'slots' ? 'view-slots' : 'view-reqs');
   if (v.animate) v.animate([{ opacity:0, transform:`translateX(${dir * 32}px)` }, { opacity:1, transform:'translateX(0)' }], { duration:340, easing:EASE, fill:'backwards' });
-  [['heroH', 0], ['heroD', 70]].forEach(([id, delay]) => {
-    const el = $(id);
-    if (el.animate) el.animate([{ opacity:0, transform:'translateY(10px)' }, { opacity:1, transform:'translateY(0)' }], { duration:320, delay, easing:EASE, fill:'backwards' });
-  });
+  if (x !== 'home') {
+    [['heroH', 0], ['heroD', 70]].forEach(([id, delay]) => {
+      const el = $(id);
+      if (el.animate) el.animate([{ opacity:0, transform:'translateY(10px)' }, { opacity:1, transform:'translateY(0)' }], { duration:320, delay, easing:EASE, fill:'backwards' });
+    });
+  }
 }
 function clearFilters() {
   if (state.tab === 'slots') {
@@ -1364,8 +1745,14 @@ function cancelRequest(id) {
   });
 }
 
+$('tab-home').onclick = () => setTab('home');
 $('tab-slots').onclick = () => setTab('slots');
 $('tab-reqs').onclick = () => setTab('reqs');
+$('updPrev').onclick = e => { e.stopPropagation(); stepSlide(-1); };
+$('updNext').onclick = e => { e.stopPropagation(); stepSlide(1); };
+$('updCard').addEventListener('mouseenter', () => { updPaused = true; });
+$('updCard').addEventListener('mouseleave', () => { updPaused = false; });
+
 $('infoBtn').onclick = e => { e.stopPropagation(); toggleInfoMenu(); };
 $('bookedOkClose').onclick = () => closeOv('bookedOkOv');
 $('markReadBtn').onclick = e => {
@@ -1373,18 +1760,20 @@ $('markReadBtn').onclick = e => {
   const list = getUpdates().map(u => ({ ...u, read:true }));
   write(K.updates, list);
   renderInfoMenu();
+  if (state.tab === 'home') renderHomeProgress();
 };
 $('clearInfoBtn').onclick = e => {
   e.stopPropagation();
   write(K.updates, []);
   renderInfoMenu();
+  if (state.tab === 'home') renderHomeProgress();
 };
 $('q').addEventListener('input', e => { state.q = e.target.value; renderSlots(); });
 $('resetBtn').onclick = () => confirmBox({
   title:'cfResetT', text:'cfResetX', yes:'cfResetY', no:'cfResetN',
   onYes() {
     seed();
-    Object.assign(state, { q:'', mode:'All', subjects:[], tod:null, time:'', date:null, counsel:false, counselSubj:null, status:'All', focus:null });
+    Object.assign(state, { q:'', mode:'All', subjects:[], tod:null, time:'', date:null, counsel:false, counselSubj:null, status:'All', focus:null, homeDate:today() });
     $('q').value = '';
     addUpdate('Reminder', 'uReset');
     toast(t('tReset'));
@@ -1401,6 +1790,22 @@ document.addEventListener('click', e => {
   const d = b.dataset;
   if (d.lang) setLang(d.lang);
   else if (d.view) setView(d.view);
+  else if (d.jump) {
+    // Mark unread updates for that section as read when jumping in
+    const types = d.jump === 'Pending' ? ['Booked'] : [d.jump];
+    const upds = getUpdates().map(u => types.includes(u.type) ? { ...u, read:true } : u);
+    write(K.updates, upds);
+    state.status = d.jump; state.focus = null; setTab('reqs');
+  }
+  else if (d.upddot !== undefined) {
+    const idx = Number(d.upddot), dir = idx >= state.updIdx ? 1 : -1;
+    state.updIdx = idx; renderUpdSlide(dir);
+  }
+  else if (d.hcalnav) {
+    const c = state.homeCal, n = new Date(c.y, c.m + Number(d.hcalnav), 1);
+    state.homeCal = { y:n.getFullYear(), m:n.getMonth() }; renderHomeCal();
+  }
+  else if (d.hday) { state.homeDate = d.hday; renderHomeCal(); }
   else if (d.expbtn) toggleExpand(b.closest('.entry'));
   else if (d.acc) {
     const was = state.open[d.acc];
