@@ -172,107 +172,160 @@ body.home-bg .content{max-width:1160px}
     inset 0 -1px 0 rgba(255,255,255,.35);
 }
 
-/* Display Update Carousel (LOCKED height + distinct boxless topic color) */
+/* Display Update Carousel: locked 320px, layered glass background themed per category */
 .update-card{
   --ucol:#0369a1;
-  --ucol-glow:rgba(14,165,233,.20);
+  --ucol-rgb:3,105,161;
+  --ucol-glow:rgba(14,165,233,.21);
   position:relative;
-  height:262px;
-  min-height:262px;
-  max-height:262px;
-  padding:22px 72px 34px;
+  height:320px;
+  min-height:320px;
+  max-height:320px;
+  contain:inline-size;            /* width comes from the column, never from the slide text: no overflow on phones */
+  padding:28px 76px 46px;
   display:flex;
   align-items:stretch;
   overflow:hidden;
-  border-radius:28px;
-  transition:box-shadow .28s ease,border-color .28s ease;
+  border-radius:30px;
+  background:linear-gradient(135deg,rgba(255,255,255,.80) 0%,rgba(255,255,255,.52) 46%,rgba(255,255,255,.70) 100%);
+  border:1.5px solid rgba(255,255,255,.9);
+  box-shadow:
+    0 26px 54px rgba(33,40,87,.13),
+    0 6px 16px rgba(33,40,87,.06),
+    0 0 0 1px rgba(var(--ucol-rgb),.10),
+    inset 0 1.5px 0 rgba(255,255,255,.98),
+    inset 0 -22px 38px -26px rgba(var(--ucol-rgb),.22);
+  transition:box-shadow .3s ease,border-color .3s ease;
 }
 .update-card:hover{
-  border-color:rgba(255,255,255,.95);
+  border-color:#fff;
   box-shadow:
-    0 22px 48px rgba(33,40,87,.16),
-    inset 0 1px 0 rgba(255,255,255,.98);
+    0 34px 64px rgba(33,40,87,.18),
+    0 10px 22px rgba(33,40,87,.08),
+    0 0 0 1px rgba(var(--ucol-rgb),.18),
+    inset 0 1.5px 0 #fff,
+    inset 0 -22px 38px -22px rgba(var(--ucol-rgb),.30);
 }
+.update-card[data-kind="reminder"]{--ucol:#b45309;--ucol-rgb:180,83,9;--ucol-glow:rgba(245,158,11,.22)}
+.update-card[data-kind="approved"]{--ucol:#15803d;--ucol-rgb:21,128,61;--ucol-glow:rgba(22,163,74,.20)}
+.update-card[data-kind="soon"]{--ucol:#6d28d9;--ucol-rgb:109,40,217;--ucol-glow:rgba(124,58,237,.19)}
+.update-card[data-kind="open"]{--ucol:#0369a1;--ucol-rgb:3,105,161;--ucol-glow:rgba(14,165,233,.21)}
+
+/* background layers, all strictly behind .upd-viewport (z-index:1) */
 .update-card::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
   background:
-    radial-gradient(360px 210px at 14% 0%, var(--ucol-glow), transparent 72%),
-    radial-gradient(280px 180px at 96% 100%, rgba(255,255,255,.45), transparent 70%);
-  transition:background .35s ease;
+    radial-gradient(480px 260px at 6% -10%, rgba(var(--ucol-rgb),.22), transparent 70%),
+    radial-gradient(400px 250px at 104% 112%, var(--ucol-glow), transparent 68%),
+    radial-gradient(240px 150px at 60% 6%, rgba(255,255,255,.60), transparent 72%);
 }
-.update-card[data-kind="reminder"]{--ucol:#b45309;--ucol-glow:rgba(245,158,11,.22)}
-.update-card[data-kind="approved"]{--ucol:#15803d;--ucol-glow:rgba(22,163,74,.20)}
-.update-card[data-kind="soon"]{--ucol:#6d28d9;--ucol-glow:rgba(124,58,237,.19)}
-.update-card[data-kind="open"]{--ucol:#0369a1;--ucol-glow:rgba(14,165,233,.21)}
+.update-card::after{
+  content:"";position:absolute;top:0;right:0;bottom:0;width:58%;z-index:0;pointer-events:none;
+  background-image:radial-gradient(rgba(var(--ucol-rgb),.20) 1.3px,transparent 1.7px);
+  background-size:17px 17px;
+  -webkit-mask-image:linear-gradient(115deg,transparent 28%,#000 100%);
+  mask-image:linear-gradient(115deg,transparent 28%,#000 100%);
+}
+.upd-bg{position:absolute;inset:0;z-index:0;pointer-events:none;color:var(--ucol);transition:color .5s ease}
+.upd-bg svg{display:block;width:100%;height:100%}
+.upd-bg .wm{opacity:0;transition:opacity .5s ease}
+.update-card[data-kind="reminder"] .wm-reminder,
+.update-card[data-kind="approved"] .wm-approved,
+.update-card[data-kind="soon"] .wm-soon,
+.update-card[data-kind="open"] .wm-open{opacity:.15}
+.upd-bg .ring{transform-box:fill-box;transform-origin:center;animation:updSpin 70s linear infinite}
+.upd-bg .wave1{animation:updWave 11s ease-in-out infinite alternate}
+.upd-bg .wave2{animation:updWave 15s ease-in-out -4s infinite alternate-reverse}
+.update-card.swap::before,.update-card.swap .upd-bg{animation:updBgIn .65s ease both}
+@keyframes updSpin{to{transform:rotate(360deg)}}
+@keyframes updWave{from{transform:translateX(-22px)}to{transform:translateX(22px)}}
+@keyframes updBgIn{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  /* the global * rule does not reach pseudo-elements, so cover the card's layers explicitly */
+  .update-card::before,.update-card::after,.update-card .upd-bg,.update-card .upd-bg *{animation:none!important;transition:none!important}
+}
 
 .upd-viewport{position:relative;z-index:1;width:100%;height:100%;overflow:hidden;display:flex}
 .upd-slide{
-  display:flex;flex-direction:column;justify-content:space-between;
+  display:flex;flex-direction:column;justify-content:space-between;gap:14px;
   height:100%;width:100%;
-  cursor:pointer;text-align:left;background:none;border:0;padding:2px 0;color:inherit;
+  cursor:pointer;text-align:left;background:none;border:0;padding:0;color:inherit;
 }
-.upd-slide:hover .upd-cta{transform:translateX(5px)}
-.upd-top{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+.upd-slide:hover .upd-cta{transform:translateX(6px)}
+.upd-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
 /* Big bold topic with NO box, distinct color per update type */
 .upd-topic{
   margin:0;
-  font:700 clamp(24px,2.8vw,31px)/1.12 var(--serif);
-  letter-spacing:-.4px;
+  font:700 clamp(26px,3vw,34px)/1.1 var(--serif);
+  letter-spacing:-.5px;
   color:var(--ucol);
+  text-shadow:0 1px 0 rgba(255,255,255,.75);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   transition:color .28s ease;
 }
 .upd-idx{
   flex:none;
-  font-size:12.5px;font-weight:700;letter-spacing:.6px;
-  color:rgba(33,40,87,.45);
+  padding:3px 11px;border-radius:999px;
+  background:rgba(255,255,255,.68);
+  border:1px solid rgba(var(--ucol-rgb),.20);
+  font-size:12px;font-weight:700;letter-spacing:.6px;
+  color:rgba(33,40,87,.78);
   font-variant-numeric:tabular-nums;
 }
-.upd-info{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:6px 0}
+.upd-info{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:9px;padding:4px 0}
 .upd-title{
   margin:0;
-  font:700 18.5px/1.28 var(--sans);
+  font:700 20px/1.3 var(--sans);
   color:var(--navy);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .upd-desc{
   margin:0;
-  color:var(--muted);
-  font-size:14.5px;line-height:1.45;
+  color:#44547a;
+  font-size:15px;line-height:1.5;
   max-width:56ch;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
-.upd-meta{
-  display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:4px;
-  font-size:13px;font-weight:600;color:var(--navy);
+.upd-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.upd-m{
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  padding:5px 12px;border-radius:999px;
+  background:rgba(255,255,255,.68);
+  border:1px solid rgba(var(--ucol-rgb),.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+  font-size:12.5px;font-weight:700;color:var(--navy);
 }
-.upd-m{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .upd-m svg{color:var(--ucol);flex:none}
-.upd-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:22px}
+.upd-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:22px;
+  padding-top:12px;border-top:1px solid rgba(var(--ucol-rgb),.16);
+}
 .upd-cta{
   display:inline-flex;align-items:center;gap:5px;
-  font-size:13.5px;font-weight:700;color:var(--ucol);
+  font-size:14px;font-weight:700;color:var(--ucol);
   transition:transform .22s cubic-bezier(.22,1,.36,1);
 }
 .upd-arr{
   position:absolute;top:50%;transform:translateY(-50%);
-  width:42px;height:42px;border-radius:14px;
-  border:1.5px solid rgba(255,255,255,.9);
-  background:rgba(255,255,255,.82);
+  width:44px;height:44px;border-radius:15px;
+  border:1.5px solid rgba(255,255,255,.95);
+  background:linear-gradient(150deg,rgba(255,255,255,.96),rgba(255,255,255,.66));
   color:var(--navy);display:grid;place-items:center;cursor:pointer;
-  box-shadow:0 6px 16px rgba(33,40,87,.12);
-  transition:background .15s,transform .15s,box-shadow .15s,opacity .15s;z-index:2;
+  box-shadow:0 8px 18px rgba(33,40,87,.13),0 0 0 1px rgba(var(--ucol-rgb),.12),inset 0 1px 0 #fff;
+  transition:background .15s,color .15s,transform .15s,box-shadow .2s,opacity .15s;z-index:2;
 }
-.upd-arr:hover:not(:disabled){background:#fff;transform:translateY(-50%) scale(1.07);box-shadow:0 10px 22px rgba(33,40,87,.18)}
+.upd-arr:hover:not(:disabled){
+  color:var(--ucol);background:#fff;transform:translateY(-50%) scale(1.08);
+  box-shadow:0 12px 26px rgba(33,40,87,.20),0 0 0 4px rgba(var(--ucol-rgb),.14),inset 0 1px 0 #fff;
+}
+.upd-arr:active:not(:disabled){transform:translateY(-50%) scale(.97)}
 .upd-arr:disabled{opacity:.3;cursor:default}
-.upd-arr.prev{left:15px}.upd-arr.next{right:15px}
-.upd-dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;z-index:2}
-.upd-dot{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:rgba(33,40,87,.22);cursor:pointer;transition:width .28s cubic-bezier(.22,1,.36,1),background .2s}
-.upd-dot.on{width:24px;background:var(--ucol)}
-.upd-bar{position:absolute;left:0;bottom:0;height:3.5px;width:0;background:linear-gradient(90deg,var(--ucol),var(--gold));border-radius:0 3px 3px 0;z-index:2}
+.upd-arr.prev{left:16px}.upd-arr.next{right:16px}
+.upd-dots{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;z-index:2}
+.upd-dot{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:rgba(33,40,87,.24);cursor:pointer;transition:width .28s cubic-bezier(.22,1,.36,1),background .2s,box-shadow .2s}
+.upd-dot:hover{background:rgba(33,40,87,.42)}
+.upd-dot.on{width:26px;background:var(--ucol);box-shadow:0 0 0 3px rgba(var(--ucol-rgb),.16)}
+.upd-bar{position:absolute;left:0;bottom:0;height:3.5px;width:0;background:linear-gradient(90deg,var(--ucol),var(--gold));border-radius:0 3px 3px 0;box-shadow:0 0 10px rgba(var(--ucol-rgb),.45);z-index:2}
 .upd-bar.run{animation:updProgress 6s linear forwards}
 .update-card:hover .upd-bar.run{animation-play-state:paused}
 @keyframes updProgress{from{width:0}to{width:100%}}
@@ -601,9 +654,18 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
   .nav .content{gap:12px;flex-wrap:wrap;padding-top:4px;padding-bottom:8px}
   .nav-tabs{gap:18px}
   .prog-row{grid-template-columns:1fr}
-  .update-card{height:296px;min-height:296px;max-height:296px;padding:20px 52px 36px}
-  .upd-arr{width:34px;height:34px;border-radius:10px}
-  .upd-arr.prev{left:10px}.upd-arr.next{right:10px}
+  .update-card{height:320px;min-height:320px;max-height:320px;padding:20px 46px 38px;border-radius:26px}
+  .upd-arr{width:34px;height:34px;border-radius:11px}
+  .upd-arr.prev{left:8px}.upd-arr.next{right:8px}
+  .upd-slide{gap:8px}
+  .upd-topic{font-size:24px}
+  .upd-idx{font-size:11.5px;padding:2px 8px}
+  .upd-info{gap:6px}
+  .upd-title{font-size:17px}
+  .upd-desc{font-size:14px;line-height:1.42}
+  .upd-meta{gap:6px;margin-top:4px}
+  .upd-m{padding:3px 9px;font-size:12px;gap:5px}
+  .upd-foot{padding-top:8px}
   .entry{grid-template-columns:66px 1fr;gap:16px;padding:18px}
   .act{grid-column:1/-1;flex-direction:column;align-items:stretch}
   .dt b{font-size:32px}.lock,.two{grid-template-columns:1fr}.content{padding:0 16px}
@@ -669,6 +731,23 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
     <div class="home-grid">
       <div>
         <div class="glass update-card" id="updCard" data-kind="open" aria-live="polite">
+          <div class="upd-bg" aria-hidden="true">
+            <svg viewBox="0 0 700 320" preserveAspectRatio="xMaxYMid slice" focusable="false">
+              <defs>
+                <linearGradient id="updGa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".26"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient>
+                <linearGradient id="updGb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".16"/><stop offset="1" stop-color="currentColor" stop-opacity=".04"/></linearGradient>
+              </defs>
+              <circle cx="612" cy="34" r="164" fill="url(#updGa)"/>
+              <circle class="ring" cx="612" cy="34" r="118" fill="none" stroke="currentColor" stroke-opacity=".32" stroke-width="1.6" stroke-dasharray="2 11" stroke-linecap="round"/>
+              <circle cx="612" cy="34" r="76" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="1.3"/>
+              <path class="wave1" d="M-60 252 C 70 214, 200 292, 350 254 S 590 214, 760 250 V330 H-60 Z" fill="url(#updGb)"/>
+              <path class="wave2" d="M-60 282 C 90 248, 230 318, 400 284 S 640 252, 760 278 V330 H-60 Z" fill="currentColor" fill-opacity=".09"/>
+              <g class="wm wm-reminder" transform="translate(528 96) scale(6.2)" fill="none" stroke="currentColor" stroke-width=".3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></g>
+              <g class="wm wm-approved" transform="translate(528 96) scale(6.2)" fill="none" stroke="currentColor" stroke-width=".3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></g>
+              <g class="wm wm-soon" transform="translate(528 96) scale(6.2)" fill="none" stroke="currentColor" stroke-width=".3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g>
+              <g class="wm wm-open" transform="translate(528 96) scale(6.2)" fill="none" stroke="currentColor" stroke-width=".3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></g>
+            </svg>
+          </div>
           <button type="button" class="upd-arr prev" id="updPrev" data-i18n-aria="prevSlide">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
           </button>
@@ -1169,55 +1248,55 @@ function scheduleUpd(ms) {
 }
 
 function buildHomeSlides() {
-  const slides = [];
-  const td = today(), soonLimit = iso(3);
+  const slides = [], seen = new Set();
+  /* one slide per data-kind: any later item of a kind already used is dropped */
+  const add = sl => { if (seen.has(sl.kind)) return; seen.add(sl.kind); slides.push(sl); };
+  const d0 = new Date(), td = today(), soonLimit = iso(3);
+  const nowHM = String(d0.getHours()).padStart(2, '0') + ':' + String(d0.getMinutes()).padStart(2, '0');
+  const upcoming = (date, end) => !!date && (date > td || (date === td && end >= nowHM));
   const rems = getReminders();
-  const mine = myReqs();
-  const openSlots = scope().sort(sortSlots);
+  const live = myReqs().map(r => ({ r, i:info(r) })).filter(x => upcoming(x.i.date, x.i.end));
+  const byWhen = (a, b) => (a.i.date + a.i.start).localeCompare(b.i.date + b.i.start);
+  const openSlots = scope().sort(sortSlots).filter(s => upcoming(s.date, s.endTime));
 
-  // 1. Reminders
-  mine.filter(r => rems.includes(r.id) && (r.status === 'Pending' || r.status === 'Approved')).forEach(r => {
-    const i = info(r);
-    slides.push({
-      kind:'reminder', tag:t('uTagReminder'),
-      title:t('uRemTitle', { s:i.subject }),
-      desc:t('uRemDesc', { l:i.name }),
-      date:fmtDate(i.date), time:`${i.start} – ${i.end}`, modeLabel:t('mode.'+i.mode),
-      cta:t('uCtaReqs'), action:() => { state.status = r.status; state.focus = null; setTab('reqs'); }
-    });
+  // 1. Reminder: soonest upcoming reminded request (Pending or Approved)
+  const rem = live.filter(x => rems.includes(x.r.id) && (x.r.status === 'Pending' || x.r.status === 'Approved')).sort(byWhen)[0];
+  if (rem) add({
+    kind:'reminder', tag:t('uTagReminder'),
+    title:t('uRemTitle', { s:rem.i.subject }),
+    desc:t('uRemDesc', { l:rem.i.name }),
+    date:fmtDate(rem.i.date), time:`${rem.i.start} – ${rem.i.end}`, modeLabel:t('mode.' + rem.i.mode),
+    cta:t('uCtaReqs'), action:() => { state.status = rem.r.status; state.focus = null; setTab('reqs'); }
   });
 
-  // 2. Approved consultations
-  mine.filter(r => r.status === 'Approved').map(r => ({ r, i:info(r) })).sort((a,b) => (a.i.date+a.i.start).localeCompare(b.i.date+b.i.start)).slice(0,2).forEach(({ i }) => {
-    slides.push({
-      kind:'approved', tag:t('uTagApproved'),
-      title:t('uAppTitle', { l:i.name }),
-      desc:t('uAppDesc', { s:i.subject }),
-      date:fmtDate(i.date), time:`${i.start} – ${i.end}`, modeLabel:t('mode.'+i.mode),
-      cta:t('uCtaReqs'), action:() => { state.status = 'Approved'; state.focus = null; setTab('reqs'); }
-    });
+  // 2. Approved: soonest upcoming approved consultation
+  const app = live.filter(x => x.r.status === 'Approved').sort(byWhen)[0];
+  if (app) add({
+    kind:'approved', tag:t('uTagApproved'),
+    title:t('uAppTitle', { l:app.i.name }),
+    desc:t('uAppDesc', { s:app.i.subject }),
+    date:fmtDate(app.i.date), time:`${app.i.start} – ${app.i.end}`, modeLabel:t('mode.' + app.i.mode),
+    cta:t('uCtaReqs'), action:() => { state.status = 'Approved'; state.focus = null; setTab('reqs'); }
   });
 
-  // 3. Slots in the next few days
-  openSlots.filter(s => s.date >= td && s.date <= soonLimit).slice(0,2).forEach(s => {
-    slides.push({
-      kind:'soon', tag:t('uTagSoon'),
-      title:t('uSoonTitle', { n:s.subject, l:s.lecturerName }),
-      desc:t('uSoonDesc'),
-      date:fmtDate(s.date), time:`${s.startTime} – ${s.endTime}`, modeLabel:t('mode.'+s.mode),
-      cta:t('uCtaSlots'), action:() => setTab('slots')
-    });
+  // 3. Soon: soonest open slot within the next 3 days
+  const soonSlot = openSlots.find(sl => sl.date <= soonLimit);
+  if (soonSlot) add({
+    kind:'soon', tag:t('uTagSoon'),
+    title:t('uSoonTitle', { n:soonSlot.subject, l:soonSlot.lecturerName }),
+    desc:t('uSoonDesc'),
+    date:fmtDate(soonSlot.date), time:`${soonSlot.startTime} – ${soonSlot.endTime}`, modeLabel:t('mode.' + soonSlot.mode),
+    cta:t('uCtaSlots'), action:() => setTab('slots')
   });
 
-  // 4. New Slot Open
-  openSlots.filter(s => s.date > soonLimit).slice(0,1).concat(openSlots.slice(0,1)).slice(0,1).forEach(s => {
-    slides.push({
-      kind:'open', tag:t('uTagOpen'),
-      title:t('uOpenTitle', { s:s.subject }),
-      desc:t('uOpenDesc', { l:s.lecturerName }),
-      date:fmtDate(s.date), time:`${s.startTime} – ${s.endTime}`, modeLabel:t('mode.'+s.mode),
-      cta:t('uCtaSlots'), action:() => setTab('slots')
-    });
+  // 4. Open: one open slot, preferably after the 3-day window and never the same slot as "soon"
+  const openSlot = openSlots.find(sl => sl.date > soonLimit) || openSlots.find(sl => !soonSlot || sl.id !== soonSlot.id);
+  if (openSlot) add({
+    kind:'open', tag:t('uTagOpen'),
+    title:t('uOpenTitle', { s:openSlot.subject }),
+    desc:t('uOpenDesc', { l:openSlot.lecturerName }),
+    date:fmtDate(openSlot.date), time:`${openSlot.startTime} – ${openSlot.endTime}`, modeLabel:t('mode.' + openSlot.mode),
+    cta:t('uCtaSlots'), action:() => setTab('slots')
   });
 
   if (!slides.length) {
@@ -1248,7 +1327,9 @@ function renderUpdSlide(dir = 0) {
   const idx = state.updIdx % slides.length;
   const s = slides[idx];
   const card = $('updCard');
+  const prevKind = card.dataset.kind;
   card.dataset.kind = s.kind;
+  if (prevKind !== s.kind) { card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap'); }
   const multi = slides.length > 1;
   $('updPrev').disabled = !multi;
   $('updNext').disabled = !multi;
