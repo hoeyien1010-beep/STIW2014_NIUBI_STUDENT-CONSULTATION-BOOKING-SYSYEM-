@@ -15,6 +15,7 @@
   --sw:296px; --hh:76px;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans);transition:background .35s ease}
 body.home-bg{
   background:
@@ -112,7 +113,6 @@ body.home-bg .content{max-width:1160px}
 .info-btn svg{color:var(--blue);flex:none}
 .info-badge{background:var(--red);color:#fff;border-radius:999px;font-size:11px;font-weight:700;min-width:19px;height:19px;padding:0 5px;display:inline-grid;place-items:center;line-height:1}
 .info-badge.pulse{animation:badgePulse 1.6s infinite}
-.info-badge[hidden]{display:none}
 @keyframes badgePulse{
   0%{transform:scale(1);box-shadow:0 0 0 0 rgba(185,28,28,.65)}
   60%{transform:scale(1.12);box-shadow:0 0 0 7px rgba(185,28,28,0)}
@@ -172,70 +172,145 @@ body.home-bg .content{max-width:1160px}
     inset 0 -1px 0 rgba(255,255,255,.35);
 }
 
-/* Display Update Carousel */
-.update-card{position:relative;padding:24px 66px 32px;min-height:224px;display:flex;align-items:center;overflow:hidden}
-.upd-viewport{width:100%;overflow:hidden}
-.upd-slide{display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:left;background:none;border:0;width:100%;padding:6px 4px;color:inherit;transition:transform .2s ease}
-.upd-slide:hover .upd-cta{transform:translateX(4px)}
-.upd-badge{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.2px;background:rgba(29,78,216,.12);color:var(--blue);border:1px solid rgba(29,78,216,.2)}
-.upd-badge.k-reminder{background:rgba(242,183,5,.22);color:#7a5600;border-color:rgba(242,183,5,.45)}
-.upd-badge.k-approved{background:rgba(21,128,61,.15);color:var(--green);border-color:rgba(21,128,61,.3)}
-.upd-badge.k-soon{background:rgba(99,102,241,.14);color:#4338ca;border-color:rgba(99,102,241,.28)}
-.upd-badge.k-open{background:rgba(14,165,233,.16);color:#0369a1;border-color:rgba(14,165,233,.3)}
-.upd-title{margin:4px 0 0;font:700 clamp(21px,2.4vw,26px)/1.22 var(--serif);color:var(--navy)}
-.upd-desc{margin:0;color:var(--muted);font-size:15px;max-width:52ch}
-.upd-meta{display:flex;flex-wrap:wrap;gap:14px;margin-top:4px;font-size:13.5px;font-weight:600;color:var(--navy)}
-.upd-cta{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:13.5px;font-weight:700;color:var(--blue);transition:transform .2s ease}
+/* Display Update Carousel (LOCKED height + distinct boxless topic color) */
+.update-card{
+  --ucol:#0369a1;
+  --ucol-glow:rgba(14,165,233,.20);
+  position:relative;
+  height:262px;
+  min-height:262px;
+  max-height:262px;
+  padding:22px 72px 34px;
+  display:flex;
+  align-items:stretch;
+  overflow:hidden;
+  border-radius:28px;
+  transition:box-shadow .28s ease,border-color .28s ease;
+}
+.update-card:hover{
+  border-color:rgba(255,255,255,.95);
+  box-shadow:
+    0 22px 48px rgba(33,40,87,.16),
+    inset 0 1px 0 rgba(255,255,255,.98);
+}
+.update-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(360px 210px at 14% 0%, var(--ucol-glow), transparent 72%),
+    radial-gradient(280px 180px at 96% 100%, rgba(255,255,255,.45), transparent 70%);
+  transition:background .35s ease;
+}
+.update-card[data-kind="reminder"]{--ucol:#b45309;--ucol-glow:rgba(245,158,11,.22)}
+.update-card[data-kind="approved"]{--ucol:#15803d;--ucol-glow:rgba(22,163,74,.20)}
+.update-card[data-kind="soon"]{--ucol:#6d28d9;--ucol-glow:rgba(124,58,237,.19)}
+.update-card[data-kind="open"]{--ucol:#0369a1;--ucol-glow:rgba(14,165,233,.21)}
+
+.upd-viewport{position:relative;z-index:1;width:100%;height:100%;overflow:hidden;display:flex}
+.upd-slide{
+  display:flex;flex-direction:column;justify-content:space-between;
+  height:100%;width:100%;
+  cursor:pointer;text-align:left;background:none;border:0;padding:2px 0;color:inherit;
+}
+.upd-slide:hover .upd-cta{transform:translateX(5px)}
+.upd-top{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+/* Big bold topic with NO box, distinct color per update type */
+.upd-topic{
+  margin:0;
+  font:700 clamp(24px,2.8vw,31px)/1.12 var(--serif);
+  letter-spacing:-.4px;
+  color:var(--ucol);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:color .28s ease;
+}
+.upd-idx{
+  flex:none;
+  font-size:12.5px;font-weight:700;letter-spacing:.6px;
+  color:rgba(33,40,87,.45);
+  font-variant-numeric:tabular-nums;
+}
+.upd-info{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:6px 0}
+.upd-title{
+  margin:0;
+  font:700 18.5px/1.28 var(--sans);
+  color:var(--navy);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.upd-desc{
+  margin:0;
+  color:var(--muted);
+  font-size:14.5px;line-height:1.45;
+  max-width:56ch;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.upd-meta{
+  display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:4px;
+  font-size:13px;font-weight:600;color:var(--navy);
+}
+.upd-m{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.upd-m svg{color:var(--ucol);flex:none}
+.upd-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:22px}
+.upd-cta{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:13.5px;font-weight:700;color:var(--ucol);
+  transition:transform .22s cubic-bezier(.22,1,.36,1);
+}
 .upd-arr{
   position:absolute;top:50%;transform:translateY(-50%);
-  width:42px;height:42px;border-radius:12px;
-  border:1.5px solid rgba(255,255,255,.85);
-  background:rgba(255,255,255,.78);
+  width:42px;height:42px;border-radius:14px;
+  border:1.5px solid rgba(255,255,255,.9);
+  background:rgba(255,255,255,.82);
   color:var(--navy);display:grid;place-items:center;cursor:pointer;
   box-shadow:0 6px 16px rgba(33,40,87,.12);
-  transition:background .15s,transform .15s,box-shadow .15s;z-index:2;
+  transition:background .15s,transform .15s,box-shadow .15s,opacity .15s;z-index:2;
 }
-.upd-arr:hover{background:#fff;transform:translateY(-50%) scale(1.06);box-shadow:0 10px 22px rgba(33,40,87,.18)}
-.upd-arr.prev{left:14px}.upd-arr.next{right:14px}
-.upd-dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center}
+.upd-arr:hover:not(:disabled){background:#fff;transform:translateY(-50%) scale(1.07);box-shadow:0 10px 22px rgba(33,40,87,.18)}
+.upd-arr:disabled{opacity:.3;cursor:default}
+.upd-arr.prev{left:15px}.upd-arr.next{right:15px}
+.upd-dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;z-index:2}
 .upd-dot{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:rgba(33,40,87,.22);cursor:pointer;transition:width .28s cubic-bezier(.22,1,.36,1),background .2s}
-.upd-dot.on{width:24px;background:var(--blue)}
-.upd-bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--gold));border-radius:0 3px 3px 0}
-.upd-bar.run{animation:updProgress 3s linear forwards}
+.upd-dot.on{width:24px;background:var(--ucol)}
+.upd-bar{position:absolute;left:0;bottom:0;height:3.5px;width:0;background:linear-gradient(90deg,var(--ucol),var(--gold));border-radius:0 3px 3px 0;z-index:2}
+.upd-bar.run{animation:updProgress 6s linear forwards}
 .update-card:hover .upd-bar.run{animation-play-state:paused}
 @keyframes updProgress{from{width:0}to{width:100%}}
 
-/* Request Progress */
+/* Request Progress (2/3 height, half-opacity glass gold, red dot top-right, no count text) */
 .home-sec-h{margin:26px 0 14px;font:700 18px var(--sans);color:var(--navy)}
 .prog-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:center}
 .prog-card{
   position:relative;
-  border:1.5px solid rgba(255,255,255,.65);
+  height:66px;
+  border:1.5px solid rgba(255,255,255,.72);
   border-radius:999px;
-  padding:26px 20px;
-  background:linear-gradient(155deg,#ffd33d,#f2b705);
+  padding:0 22px;
+  background:linear-gradient(155deg,rgba(255,211,61,.5),rgba(242,183,5,.5));
+  backdrop-filter:blur(14px) saturate(135%);
+  -webkit-backdrop-filter:blur(14px) saturate(135%);
   color:#2b1f00;
   cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  box-shadow:0 10px 24px rgba(138,98,0,.18),inset 0 2px 0 rgba(255,255,255,.65);
-  transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s cubic-bezier(.22,1,.36,1),filter .2s;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 22px rgba(138,98,0,.12),inset 0 1px 0 rgba(255,255,255,.78);
+  transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s cubic-bezier(.22,1,.36,1),border-color .2s;
   transform-origin:center;
 }
 .prog-card:hover,.prog-card:focus-visible{
-  transform:scale(1.1);
+  transform:scale(1.09);
   z-index:3;
-  box-shadow:0 18px 36px rgba(138,98,0,.28),inset 0 2px 0 rgba(255,255,255,.85);
+  border-color:rgba(255,255,255,.95);
+  box-shadow:0 18px 34px rgba(138,98,0,.22),inset 0 1px 0 rgba(255,255,255,.92);
 }
-.prog-card b{font:700 19px var(--sans);letter-spacing:-.2px}
-.prog-card small{font-size:13px;font-weight:600;color:rgba(43,31,0,.72)}
+.prog-card b{font:700 17.5px var(--sans);letter-spacing:-.2px}
 .prog-dot{
-  position:absolute;top:12px;right:18px;
-  width:18px;height:18px;border-radius:50%;
+  position:absolute;top:-4px;right:12px;
+  width:16px;height:16px;border-radius:50%;
   background:var(--red);border:2.5px solid #fff;
   box-shadow:0 3px 10px rgba(185,28,28,.45);
   animation:badgePulse 1.8s infinite;
+  z-index:2;
 }
-.prog-dot[hidden]{display:none}
 
 /* Schedule Column (Glass Calendar + Event Box) */
 .sched-col .home-sec-h{margin-top:0}
@@ -439,7 +514,6 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
 .m-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
 
 /* Cancel Reason & 2s Hold-to-Confirm */
-#confReasonWrap[hidden],#confHoldHint[hidden]{display:none}
 .hold-hint{font-size:13px;color:var(--muted);margin:14px 0 -10px;text-align:right}
 .btn-hold{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;z-index:0}
 .btn-hold::before{
@@ -527,7 +601,9 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
   .nav .content{gap:12px;flex-wrap:wrap;padding-top:4px;padding-bottom:8px}
   .nav-tabs{gap:18px}
   .prog-row{grid-template-columns:1fr}
-  .update-card{padding:20px 46px 32px}
+  .update-card{height:296px;min-height:296px;max-height:296px;padding:20px 52px 36px}
+  .upd-arr{width:34px;height:34px;border-radius:10px}
+  .upd-arr.prev{left:10px}.upd-arr.next{right:10px}
   .entry{grid-template-columns:66px 1fr;gap:16px;padding:18px}
   .act{grid-column:1/-1;flex-direction:column;align-items:stretch}
   .dt b{font-size:32px}.lock,.two{grid-template-columns:1fr}.content{padding:0 16px}
@@ -592,7 +668,7 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
     <h2 class="home-welcome"><span data-i18n="welcomeBack"></span>, <span class="dyn-u" id="homeName">Student</span></h2>
     <div class="home-grid">
       <div>
-        <div class="glass update-card" id="updCard" aria-live="polite">
+        <div class="glass update-card" id="updCard" data-kind="open" aria-live="polite">
           <button type="button" class="upd-arr prev" id="updPrev" data-i18n-aria="prevSlide">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
           </button>
@@ -609,17 +685,14 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
           <button type="button" class="prog-card" data-jump="Pending">
             <span class="prog-dot" id="dotPending" hidden></span>
             <b data-i18n="st.Pending"></b>
-            <small id="cntPending">0</small>
           </button>
           <button type="button" class="prog-card" data-jump="Approved">
             <span class="prog-dot" id="dotApproved" hidden></span>
             <b data-i18n="st.Approved"></b>
-            <small id="cntApproved">0</small>
           </button>
           <button type="button" class="prog-card" data-jump="Rejected">
             <span class="prog-dot" id="dotRejected" hidden></span>
             <b data-i18n="st.Rejected"></b>
-            <small id="cntRejected">0</small>
           </button>
         </div>
       </div>
@@ -782,7 +855,7 @@ en:{
   tabHome:'Home', tabSlots:'Available Slots', tabReqs:'My Requests',
   welcomeBack:'Welcome back', reqProgress:'Request Progress', schedule:'Schedule',
   prevSlide:'Previous update', nextSlide:'Next update',
-  reqCount:'{n} request(s)', noEventDay:'No approved consultation on this day.',
+  noEventDay:'No approved consultation on this day.',
   uTagReminder:'Reminder', uTagApproved:'Approved Consultation', uTagSoon:'Next Few Days', uTagOpen:'New Slot Open',
   uCtaReqs:'View in My Requests', uCtaSlots:'Browse Available Slots',
   uEmptyTitle:'All caught up!', uEmptyDesc:'No new updates right now. Browse open consultation slots to book your next session.',
@@ -856,7 +929,7 @@ bm:{
   tabHome:'Utama', tabSlots:'Slot Tersedia', tabReqs:'Permohonan Saya',
   welcomeBack:'Selamat kembali', reqProgress:'Kemajuan Permohonan', schedule:'Jadual',
   prevSlide:'Kemas kini sebelumnya', nextSlide:'Kemas kini seterusnya',
-  reqCount:'{n} permohonan', noEventDay:'Tiada konsultasi yang diluluskan pada hari ini.',
+  noEventDay:'Tiada konsultasi yang diluluskan pada hari ini.',
   uTagReminder:'Peringatan', uTagApproved:'Konsultasi Diluluskan', uTagSoon:'Beberapa Hari Lagi', uTagOpen:'Slot Baharu Dibuka',
   uCtaReqs:'Lihat di Permohonan Saya', uCtaSlots:'Layari Slot Tersedia',
   uEmptyTitle:'Tiada kemas kini baharu', uEmptyDesc:'Layari slot konsultasi yang dibuka untuk menempah sesi seterusnya.',
@@ -1008,6 +1081,9 @@ const sortSlots = (a,b) => (a.date+a.startTime).localeCompare(b.date+b.startTime
 const modeTxt = m => `<span class="mode ${m==='Online'?'m-online':''}">${t('mode.'+m)}</span>`;
 const lockIco = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const bellIco = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
+const calMiniIco = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
+const clkMiniIco = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const pinMiniIco = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
 
 function info(r) {
   const s = r.slotId && slotById(r.slotId);
@@ -1076,7 +1152,22 @@ const state = {
 };
 
 /* ---------- HOME PAGE LOGIC ---------- */
-let updTimer = null, updPaused = false;
+const UPD_MS = 6000;
+let updTimer = null, updPaused = false, updStart = 0, updRem = UPD_MS;
+
+function clearUpdTimer() {
+  if (updTimer) { clearTimeout(updTimer); updTimer = null; }
+}
+function scheduleUpd(ms) {
+  clearUpdTimer();
+  if (state.tab !== 'home' || state.updSlides.length <= 1) return;
+  updRem = ms;
+  updStart = Date.now();
+  if (!updPaused) {
+    updTimer = setTimeout(() => stepSlide(1), ms);
+  }
+}
+
 function buildHomeSlides() {
   const slides = [];
   const td = today(), soonLimit = iso(3);
@@ -1091,7 +1182,7 @@ function buildHomeSlides() {
       kind:'reminder', tag:t('uTagReminder'),
       title:t('uRemTitle', { s:i.subject }),
       desc:t('uRemDesc', { l:i.name }),
-      meta:`${fmtDate(i.date)} · ${i.start} – ${i.end} · ${t('mode.'+i.mode)}`,
+      date:fmtDate(i.date), time:`${i.start} – ${i.end}`, modeLabel:t('mode.'+i.mode),
       cta:t('uCtaReqs'), action:() => { state.status = r.status; state.focus = null; setTab('reqs'); }
     });
   });
@@ -1102,7 +1193,7 @@ function buildHomeSlides() {
       kind:'approved', tag:t('uTagApproved'),
       title:t('uAppTitle', { l:i.name }),
       desc:t('uAppDesc', { s:i.subject }),
-      meta:`${fmtDate(i.date)} · ${i.start} – ${i.end} · ${t('mode.'+i.mode)}`,
+      date:fmtDate(i.date), time:`${i.start} – ${i.end}`, modeLabel:t('mode.'+i.mode),
       cta:t('uCtaReqs'), action:() => { state.status = 'Approved'; state.focus = null; setTab('reqs'); }
     });
   });
@@ -1113,7 +1204,7 @@ function buildHomeSlides() {
       kind:'soon', tag:t('uTagSoon'),
       title:t('uSoonTitle', { n:s.subject, l:s.lecturerName }),
       desc:t('uSoonDesc'),
-      meta:`${fmtDate(s.date)} · ${s.startTime} – ${s.endTime} · ${t('mode.'+s.mode)}`,
+      date:fmtDate(s.date), time:`${s.startTime} – ${s.endTime}`, modeLabel:t('mode.'+s.mode),
       cta:t('uCtaSlots'), action:() => setTab('slots')
     });
   });
@@ -1124,7 +1215,7 @@ function buildHomeSlides() {
       kind:'open', tag:t('uTagOpen'),
       title:t('uOpenTitle', { s:s.subject }),
       desc:t('uOpenDesc', { l:s.lecturerName }),
-      meta:`${fmtDate(s.date)} · ${s.startTime} – ${s.endTime} · ${t('mode.'+s.mode)}`,
+      date:fmtDate(s.date), time:`${s.startTime} – ${s.endTime}`, modeLabel:t('mode.'+s.mode),
       cta:t('uCtaSlots'), action:() => setTab('slots')
     });
   });
@@ -1132,7 +1223,8 @@ function buildHomeSlides() {
   if (!slides.length) {
     slides.push({
       kind:'open', tag:t('uTagOpen'),
-      title:t('uEmptyTitle'), desc:t('uEmptyDesc'), meta:'',
+      title:t('uEmptyTitle'), desc:t('uEmptyDesc'),
+      date:'', time:'', modeLabel:'',
       cta:t('uCtaSlots'), action:() => setTab('slots')
     });
   }
@@ -1140,47 +1232,66 @@ function buildHomeSlides() {
 }
 
 function restartUpdTimer() {
-  if (updTimer) { clearInterval(updTimer); updTimer = null; }
   const bar = $('updBar');
-  if (bar) { bar.classList.remove('run'); void bar.offsetWidth; if (!REDUCED() && state.tab === 'home' && state.updSlides.length > 1) bar.classList.add('run'); }
-  if (state.tab !== 'home' || state.updSlides.length <= 1) return;
-  updTimer = setInterval(() => {
-    if (!updPaused && state.tab === 'home') stepSlide(1);
-  }, 3000);
+  if (bar) {
+    bar.classList.remove('run');
+    void bar.offsetWidth;
+    if (!REDUCED() && state.tab === 'home' && state.updSlides.length > 1) bar.classList.add('run');
+  }
+  updPaused = $('updCard') ? $('updCard').matches(':hover') : false;
+  scheduleUpd(UPD_MS);
 }
 
 function renderUpdSlide(dir = 0) {
   const slides = state.updSlides;
   if (!slides.length) return;
-  const s = slides[state.updIdx % slides.length];
+  const idx = state.updIdx % slides.length;
+  const s = slides[idx];
+  const card = $('updCard');
+  card.dataset.kind = s.kind;
+  const multi = slides.length > 1;
+  $('updPrev').disabled = !multi;
+  $('updNext').disabled = !multi;
+
+  const metaHTML = s.date ? `
+    <div class="upd-meta">
+      <span class="upd-m">${calMiniIco}${esc(s.date)}</span>
+      <span class="upd-m">${clkMiniIco}${esc(s.time)}</span>
+      <span class="upd-m">${pinMiniIco}${esc(s.modeLabel)}</span>
+    </div>` : '';
+
   const vp = $('updViewport');
   vp.innerHTML = `<button type="button" class="upd-slide" id="updSlideBtn">
-    <span class="upd-badge k-${s.kind}">${esc(s.tag)}</span>
-    <h3 class="upd-title">${esc(s.title)}</h3>
-    <p class="upd-desc">${esc(s.desc)}</p>
-    ${s.meta ? `<div class="upd-meta">${esc(s.meta)}</div>` : ''}
-    <span class="upd-cta">${esc(s.cta)} →</span>
+    <div class="upd-top">
+      <h3 class="upd-topic">${esc(s.tag)}</h3>
+      ${multi ? `<span class="upd-idx">${String(idx+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}</span>` : ''}
+    </div>
+    <div class="upd-info">
+      <p class="upd-title">${esc(s.title)}</p>
+      <p class="upd-desc">${esc(s.desc)}</p>
+      ${metaHTML}
+    </div>
+    <div class="upd-foot">
+      <span class="upd-cta">${esc(s.cta)} →</span>
+    </div>
   </button>`;
   if (dir && !REDUCED() && vp.animate) {
-    vp.animate([{ opacity:0, transform:`translateX(${dir * 26}px)` }, { opacity:1, transform:'translateX(0)' }], { duration:320, easing:EASE });
+    vp.animate([{ opacity:0, transform:`translateX(${dir * 26}px)` }, { opacity:1, transform:'translateX(0)' }], { duration:340, easing:EASE });
   }
   $('updSlideBtn').onclick = () => s.action && s.action();
-  $('updDots').innerHTML = slides.map((_, i) => `<button type="button" class="upd-dot ${i === state.updIdx ? 'on' : ''}" data-upddot="${i}" aria-label="${i+1}"></button>`).join('');
+  $('updDots').innerHTML = multi ? slides.map((_, i) => `<button type="button" class="upd-dot ${i === idx ? 'on' : ''}" data-upddot="${i}" aria-label="${i+1}"></button>`).join('') : '';
   restartUpdTimer();
 }
 
 function stepSlide(dir) {
-  if (!state.updSlides.length) return;
+  if (state.updSlides.length <= 1) return;
   state.updIdx = (state.updIdx + dir + state.updSlides.length) % state.updSlides.length;
   renderUpdSlide(dir);
 }
 
 function renderHomeProgress() {
-  const mine = myReqs(), upds = getUpdates();
+  const upds = getUpdates();
   const hasUnread = types => upds.some(u => !u.read && types.includes(u.type));
-  $('cntPending').textContent = t('reqCount', { n:mine.filter(r => r.status === 'Pending').length });
-  $('cntApproved').textContent = t('reqCount', { n:mine.filter(r => r.status === 'Approved').length });
-  $('cntRejected').textContent = t('reqCount', { n:mine.filter(r => r.status === 'Rejected').length });
   $('dotPending').hidden = !hasUnread(['Booked']);
   $('dotApproved').hidden = !hasUnread(['Approved']);
   $('dotRejected').hidden = !hasUnread(['Rejected']);
@@ -1455,10 +1566,10 @@ function setTab(x) {
   if (x !== 'home') {
     Object.keys(state.open).forEach(k => state.open[k] = false);
     state.open[x === 'slots' ? 'mode' : 'status'] = true;
+    clearUpdTimer();
   }
   TAB_ORDER.forEach(k => $('tab-' + k).setAttribute('aria-selected', x === k));
   render();
-  if (x !== 'home' && updTimer) { clearInterval(updTimer); updTimer = null; }
   if (changed) playTabSwitch(nextIdx >= prevIdx ? 1 : -1, x);
 }
 function playTabSwitch(dir, x) {
@@ -1750,8 +1861,18 @@ $('tab-slots').onclick = () => setTab('slots');
 $('tab-reqs').onclick = () => setTab('reqs');
 $('updPrev').onclick = e => { e.stopPropagation(); stepSlide(-1); };
 $('updNext').onclick = e => { e.stopPropagation(); stepSlide(1); };
-$('updCard').addEventListener('mouseenter', () => { updPaused = true; });
-$('updCard').addEventListener('mouseleave', () => { updPaused = false; });
+$('updCard').addEventListener('mouseenter', () => {
+  if (updPaused) return;
+  updPaused = true;
+  const elapsed = Date.now() - updStart;
+  updRem = Math.max(200, updRem - elapsed);
+  clearUpdTimer();
+});
+$('updCard').addEventListener('mouseleave', () => {
+  if (!updPaused) return;
+  updPaused = false;
+  scheduleUpd(updRem);
+});
 
 $('infoBtn').onclick = e => { e.stopPropagation(); toggleInfoMenu(); };
 $('bookedOkClose').onclick = () => closeOv('bookedOkOv');
@@ -1791,7 +1912,6 @@ document.addEventListener('click', e => {
   if (d.lang) setLang(d.lang);
   else if (d.view) setView(d.view);
   else if (d.jump) {
-    // Mark unread updates for that section as read when jumping in
     const types = d.jump === 'Pending' ? ['Booked'] : [d.jump];
     const upds = getUpdates().map(u => types.includes(u.type) ? { ...u, read:true } : u);
     write(K.updates, upds);
