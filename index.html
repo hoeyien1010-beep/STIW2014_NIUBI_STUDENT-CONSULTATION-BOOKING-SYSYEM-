@@ -6,6 +6,7 @@
 <title>Consultation Desk – Academic Consultation Portal</title>
 <!-- Google Fonts Merriweather (Serif) and Fira Sans -->
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans&family=Merriweather&display=swap" rel="stylesheet" />
+
 <style>
 :root{
   --navy:#0f265c;
@@ -405,6 +406,24 @@ header{
 .demo-pill b{display:block;font-size:12.5px;color:var(--navy);line-height:1.25}
 .demo-pill small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
 
+/* Password animation visibility in dark mode */
+.dark-mode .password-ghost {
+  color: #ffffff;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.35);
+}
+
+.dark-mode .input-wrap.password-rejected input {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  caret-color: transparent;
+}
+
+.dark-mode .input-wrap.password-rejected .password-ghost {
+  color: #ffffff;
+  opacity: 1;
+  z-index: 10;
+}
+
 footer{
   background:#fff;
   border-top:1px solid var(--line);
@@ -736,8 +755,81 @@ footer{
   color: #cbd9f2;
 }
 
+.dark-mode .password-ghost {
+  color: #ffffff;
+}
+
 .dark-mode .register-link a {
   color: #fff7db;
+}
+/* Password rejected animation */
+.input-wrap.password-rejected {
+  overflow: visible;
+}
+
+.input-wrap.password-rejected {
+  overflow: visible;
+}
+
+.input-wrap {
+  position: relative;
+  overflow: visible;
+}
+
+.password-ghost {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  z-index: 10;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  pointer-events: none;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+
+.input-wrap.password-rejected input {
+  color: transparent;
+  caret-color: transparent;
+}
+
+.input-wrap.password-rejected .password-ghost {
+  animation: throwTypedPassword 1.2s ease-out forwards;
+}
+
+@keyframes throwTypedPassword {
+  0% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+
+  25% {
+    opacity: 1;
+    transform: translateY(-210%) scale(1.1);
+  }
+
+  45% {
+    opacity: 1;
+    transform: translateY(0) scale(0.95);
+  }
+
+  58% {
+    opacity: 1;
+    transform: translateY(-100%) scale(1);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(-15%) scale(0.9);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(150px, -300%) scale(0.5) rotate(25deg);
+  }
 }
 
 </style>
@@ -829,14 +921,22 @@ footer{
           </div>
         </div>
 
-        <div class="field">
-          <label for="userPw" id="t-pw-label">Password</label>
-          <div class="input-wrap">
-            <input type="password" id="userPw" value="Demo1234!" autocomplete="current-password" required minlength="8" />
+            <div class="field">
+  <label for="userPw" id="t-pw-label">Password</label>
+  <div class="input-wrap">
+    <input
+      type="password"
+      id="userPw"
+      value="Demo1234!"
+      autocomplete="current-password"
+      required
+      minlength="8"
+    />
+    <span class="password-ghost" id="passwordGhost"></span>
+    <button type="button" class="toggle-pw" id="togglePw"></button>
+  </div>
+</div>
 
-            <button type="button" class="toggle-pw" id="togglePw"></button>
-          </div>
-        </div>
 
         <div class="err-box" id="errBox" role="alert"></div>
 
@@ -1075,6 +1175,31 @@ document.getElementById('resetBtn').addEventListener('click', () => {
   localStorage.removeItem(KEYS.session);
   showToast(I18N[lang].toastReset);
 });
+function rejectPassword(message) {
+  const passwordInput = document.getElementById('userPw');
+  const inputWrap = passwordInput.closest('.input-wrap');
+  const passwordGhost = document.getElementById('passwordGhost');
+  const errBox = document.getElementById('errBox');
+
+  errBox.textContent = message;
+  errBox.classList.add('show');
+
+  // Display the actual number of typed password characters
+  passwordGhost.textContent = '•'.repeat(passwordInput.value.length);
+
+  inputWrap.classList.remove('password-rejected');
+  void inputWrap.offsetWidth;
+  inputWrap.classList.add('password-rejected');
+
+  setTimeout(() => {
+    passwordInput.value = '';
+    passwordGhost.textContent = '';
+    inputWrap.classList.remove('password-rejected');
+    passwordInput.focus();
+  }, 1200);
+}
+
+
 
 document.getElementById('loginForm').addEventListener('submit', (e) => {
   e.preventDefault();
@@ -1092,19 +1217,20 @@ document.getElementById('loginForm').addEventListener('submit', (e) => {
   const hasTwoNumbers = (pwVal.match(/\d/g) || []).length >= 2;
   const hasOneSymbol = /[^A-Za-z0-9\s]/.test(pwVal);
   if (!hasEightCharacters || !hasTwoNumbers || !hasOneSymbol) {
-    errBox.textContent =
-      'Password must contain at least 8 characters, 2 numbers, and 1 symbol.';
-    errBox.classList.add('show');
-    return;
-  }
+  rejectPassword(
+    'Password must contain at least 8 characters, 2 numbers, and 1 symbol.'
+  );
+  return;
+}
+
   const users = JSON.parse(localStorage.getItem(KEYS.users) || '[]');
   const matched = users.find(u => u.id.toUpperCase() === idVal && u.password === pwVal && u.role === selectedRole);
 
   if (!matched) {
-    errBox.textContent = t.errInvalid;
-    errBox.classList.add('show');
-    return;
-  }
+  rejectPassword(t.errInvalid);
+  return;
+}
+
 
   errBox.classList.remove('show');
   localStorage.setItem(KEYS.session, JSON.stringify({
