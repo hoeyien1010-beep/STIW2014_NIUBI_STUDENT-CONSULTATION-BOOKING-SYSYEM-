@@ -10,105 +10,173 @@
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f9fbfd;color:#102042;font:15px/1.6 'Fira Sans',sans-serif}header{background:#04142c;color:#fff;border-bottom:2px solid #f5b700}.bar{max-width:1200px;margin:auto;padding:14px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:14px;margin-right:auto}.brand img{height:44px;width:52px;object-fit:contain}.brand h1{margin:0;font:700 21px Merriweather}.brand p{margin:2px 0;color:#a4b8cc;font-size:12.5px}.actions{display:flex;gap:14px;align-items:center}.langs{display:flex;gap:4px;padding:3px;background:#0f265c;border:1px solid #d1d5db;border-radius:999px}.langs button,
 .reset,
 #mode {
-  border: 0;
-  border-radius: 999px;
-  padding: 5px 13px;
-  background: transparent;
-  color: #fff;
-  font-family: 'Libre Franklin', sans-serif;
-  font-weight: 700;
-  cursor: pointer;
+border: 0;
+border-radius: 999px;
+padding: 5px 13px;
+background: transparent;
+color: #fff;
+font-family: 'Libre Franklin', sans-serif;
+font-weight: 700;
+cursor: pointer;
 }
 
 .langs .on{background:#fff7db;color:#09183d}.reset{border:1px solid #d1d5db;border-radius:7px;background:#0f265c}.page{min-height:calc(100vh - 76px);display:grid;place-items:center;padding:30px 16px}.card{width:min(430px,100%);background:#fff;padding:28px;border-radius:14px;border-top:5px solid #0f265c;box-shadow:0 16px 40px #0f265c1a}h2{margin-top:0;color:#0f265c;font-family:Merriweather}label{
-  display:block;
-  margin:12px 0 5px;
-  font-family:'Libre Franklin',sans-serif;
-  font-weight:700;
-  color:#0f265c;
+display:block;
+margin:12px 0 5px;
+font-family:'Libre Franklin',sans-serif;
+font-weight:700;
+color:#0f265c;
 }
 input,
 select,
 button.submit,
 .back{
-  font-family:'Libre Franklin',sans-serif;
+font-family:'Libre Franklin',sans-serif;
 }
 
 input,
 select{
-  width:100%;
-  padding:11px;
-  border:1px solid #d8e2f3;
-  border-radius:7px;
-  background:#fff;
-  color:#102042;
+width:100%;
+padding:11px;
+border:1px solid #d8e2f3;
+border-radius:7px;
+background:#fff;
+color:#102042;
 }
 button.submit{
-  width:100%;
-  margin-top:20px;
-  padding:12px;
-  border:0;
-  border-radius:8px;
-  background:#fff7db;
-  color:#09183d;
-  font-family:'Libre Franklin',sans-serif;
-  font-weight:800;
-  cursor:pointer;
+width:100%;
+margin-top:20px;
+padding:12px;
+border:0;
+border-radius:8px;
+background:#fff7db;
+color:#09183d;
+font-family:'Libre Franklin',sans-serif;
+font-weight:800;
+cursor:pointer;
 }
 .back{display:block;margin-top:15px;text-align:center;color:#1d4ed8}.msg{margin-top:12px;color:#b91c1c;font-weight:600}.dark{background:#020817;color:#fff}.dark .card{background:#071936;border-color:#f5b700}.dark h2,.dark label{color:#fff7db}.dark input,.dark select{background:#030d24;color:#fff;border-color:#5575ad}.dark .back{color:#fff7db}
 #mode {
-  transition: .2s;
+transition: .2s;
 }
 
 #mode.selected {
-  background: #fff7db;
-  color: #09183d;
+background: #fff7db;
+color: #09183d;
 }
 
 #mode:hover {
-  background: #ffedaa;
-  color: #09183d;
+background: #ffedaa;
+color: #09183d;
 }
 
 .dark #mode.selected {
-  background: #fff7db;
-  color: #09183d;
+background: #fff7db;
+color: #09183d;
 }
 
 .password-rules {
-  margin-top: 8px;
-  font-family: 'Libre Franklin', sans-serif;
-  font-size: 12px;
-  line-height: 1.8;
-  color: #b91c1c;
+margin-top: 8px;
+font-family: 'Libre Franklin', sans-serif;
+font-size: 12px;
+line-height: 1.8;
+color: #b91c1c;
 }
 
 .password-rules .valid {
-  color: #15803d;
+color: #15803d;
 }
 
 .dark .password-rules {
-  color: #fca5a5;
+color: #fca5a5;
 }
 
 .dark .password-rules .valid {
-  color: #86efac;
+color: #86efac;
 }
 
+.password-wrap {
+  position: relative;
+  overflow: visible;
+}
+
+.password-ghost {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  z-index: 5;
+  color: #102042;
+  font-size: 15px;
+  letter-spacing: 2px;
+  pointer-events: none;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+.password-wrap.throwing #pw {
+  color: transparent;
+  caret-color: transparent;
+}
+
+.password-wrap.throwing .password-ghost {
+  animation: throwPasswordBall 1.2s ease-out forwards;
+}
+
+@keyframes throwPasswordBall {
+  0% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+
+  20% {
+    opacity: 1;
+    transform: translateY(-210%) rotate(-8deg) scale(1.1);
+  }
+
+  40% {
+    opacity: 1;
+    transform: translateY(5%) rotate(8deg) scale(.95);
+  }
+
+  55% {
+    opacity: 1;
+    transform: translateY(-105%) rotate(-6deg) scale(1);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(-10%) rotate(5deg) scale(.9);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(150px, -300%) rotate(25deg) scale(.5);
+  }
+}
+
+/* Keep the animated password visible in dark mode */
+.dark .password-ghost {
+  color: #ffffff;
+}
 
 </style>
 </head>
 <body>
 <header><div class="bar"><div class="brand"><img src="uum-logo.png" alt="Universiti Utara Malaysia Logo"><div><h1>Consultation Desk</h1><p id="sub">Academic consultation booking</p></div></div><div class="actions"><div class="langs"><button id="en" class="on">EN</button><button id="bm">BM</button><button id="mode">🌓</button></div><button class="reset" id="reset">Reset Demo Data</button></div></div></header>
 <main class="page"><section class="card"><h2 id="title">Create an Account</h2><form id="form"><label id="rl">Account Type</label><select id="role" required>
-  <option id="studentOption" value="student">Student</option>
-  <option id="lecturerOption" value="lecturer">Lecturer</option>
+<option id="studentOption" value="student">Student</option>
+<option id="lecturerOption" value="lecturer">Lecturer</option>
 </select>
 <label id="nl">Full Name</label><input id="name" required><label id="il">Student or Staff ID</label><input id="uid" required><label id="el">Email Address</label><input id="email" type="email" required><label id="pl">Password</label>
-<input id="pw" type="password" required aria-describedby="passwordRules">
+
+<div class="password-wrap">
+  <input id="pw" type="password" required aria-describedby="passwordRules">
+  <span id="passwordGhost" class="password-ghost"></span>
+</div>
+
 
 <div id="passwordRules" class="password-rules">
-  <div id="ruleLength">✖ At least 8 characters</div>
+<div id="ruleLength">✖ At least 8 characters</div>
 <div id="ruleNumbers">✖ At least 2 numbers</div>
 <div id="ruleSymbol">✖ At least 1 symbol</div>
 
@@ -137,146 +205,172 @@ const passwordInput = document.getElementById('pw');
 const message = document.getElementById('msg');
 
 function updateRule(id, isValid, ruleText) {
-  const rule = document.getElementById(id);
-  rule.classList.toggle('valid', isValid);
-  rule.textContent = `${isValid ? '✔' : '✖'} ${ruleText}`;
+const rule = document.getElementById(id);
+rule.classList.toggle('valid', isValid);
+rule.textContent = `${isValid ? '✔' : '✖'} ${ruleText}`;
 }
 
 function updatePasswordRules() {
-  const t = T[lang];
-  const password = passwordInput.value;
+const t = T[lang];
+const password = passwordInput.value;
 
-  updateRule('ruleLength', password.length >= 8, t.ruleLength);
-  updateRule(
-    'ruleNumbers',
-    (password.match(/\d/g) || []).length >= 2,
-    t.ruleNumbers
-  );
-  updateRule(
-    'ruleSymbol',
-    /[^A-Za-z0-9\s]/.test(password),
-    t.ruleSymbol
-  );
+updateRule('ruleLength', password.length >= 8, t.ruleLength);
+updateRule(
+'ruleNumbers',
+(password.match(/\d/g) || []).length >= 2,
+t.ruleNumbers
+);
+updateRule(
+'ruleSymbol',
+/[^A-Za-z0-9\s]/.test(password),
+t.ruleSymbol
+);
 }
 
 function updateText() {
-  const t = T[lang];
+const t = T[lang];
 
-  document.getElementById('sub').textContent = t.sub;
-  document.getElementById('title').textContent = t.title;
-  document.getElementById('rl').textContent = t.rl;
-  document.getElementById('nl').textContent = t.nl;
-  document.getElementById('il').textContent = t.il;
-  document.getElementById('el').textContent = t.el;
-  document.getElementById('pl').textContent = t.pl;
-  document.getElementById('cl').textContent = t.cl;
-  document.getElementById('submit').textContent = t.submit;
-  document.getElementById('back').textContent = t.back;
-  resetBtn.textContent = t.reset;
+document.getElementById('sub').textContent = t.sub;
+document.getElementById('title').textContent = t.title;
+document.getElementById('rl').textContent = t.rl;
+document.getElementById('nl').textContent = t.nl;
+document.getElementById('il').textContent = t.il;
+document.getElementById('el').textContent = t.el;
+document.getElementById('pl').textContent = t.pl;
+document.getElementById('cl').textContent = t.cl;
+document.getElementById('submit').textContent = t.submit;
+document.getElementById('back').textContent = t.back;
+resetBtn.textContent = t.reset;
 
-  document.getElementById('studentOption').textContent = t.studentOption;
-  document.getElementById('lecturerOption').textContent = t.lecturerOption;
+document.getElementById('studentOption').textContent = t.studentOption;
+document.getElementById('lecturerOption').textContent = t.lecturerOption;
 
-  updatePasswordRules();
+updatePasswordRules();
 }
 
 function updateModeButton() {
-  const isDark = document.body.classList.contains('dark');
+const isDark = document.body.classList.contains('dark');
 
-  modeBtn.textContent = isDark ? '☀️' : '🌓';
-  modeBtn.classList.toggle('selected', isDark);
-  modeBtn.setAttribute('aria-pressed', isDark);
-  modeBtn.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+modeBtn.textContent = isDark ? '☀️' : '🌓';
+modeBtn.classList.toggle('selected', isDark);
+modeBtn.setAttribute('aria-pressed', isDark);
+modeBtn.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
 }
 
 enBtn.addEventListener('click', () => {
-  lang = 'en';
-  enBtn.classList.add('on');
-  bmBtn.classList.remove('on');
-  updateText();
+lang = 'en';
+enBtn.classList.add('on');
+bmBtn.classList.remove('on');
+updateText();
 });
 
 bmBtn.addEventListener('click', () => {
-  lang = 'bm';
-  bmBtn.classList.add('on');
-  enBtn.classList.remove('on');
-  updateText();
+lang = 'bm';
+bmBtn.classList.add('on');
+enBtn.classList.remove('on');
+updateText();
 });
 
 modeBtn.addEventListener('click', () => {
-  document.body.classList.toggle('dark');
+document.body.classList.toggle('dark');
 
-  localStorage.setItem(
-    'cb_darkMode',
-    document.body.classList.contains('dark') ? 'true' : 'false'
-  );
+localStorage.setItem(
+'cb_darkMode',
+document.body.classList.contains('dark') ? 'true' : 'false'
+);
 
-  updateModeButton();
+updateModeButton();
 });
 
 resetBtn.addEventListener('click', () => {
-  localStorage.removeItem('cb_users');
-  localStorage.removeItem('cb_slots');
-  localStorage.removeItem('cb_requests');
-  localStorage.removeItem('cb_session');
+localStorage.removeItem('cb_users');
+localStorage.removeItem('cb_slots');
+localStorage.removeItem('cb_requests');
+localStorage.removeItem('cb_session');
 
-  alert(T[lang].reset);
+alert(T[lang].reset);
 });
 
 passwordInput.addEventListener('input', updatePasswordRules);
 
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
+function rejectPassword(messageText) {
+  const passwordWrap = document.querySelector('.password-wrap');
+  const ghost = document.getElementById('passwordGhost');
 
-  const t = T[lang];
-  const id = document.getElementById('uid').value.trim().toUpperCase();
-  const password = passwordInput.value;
-  const confirmPassword = document.getElementById('cpw').value;
-  const role = document.getElementById('role').value;
-  const name = document.getElementById('name').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const users = JSON.parse(localStorage.getItem('cb_users') || '[]');
+  message.textContent = messageText;
+  message.style.color = '#b91c1c';
 
-  if (users.some(user => user.id.toUpperCase() === id)) {
-    message.textContent = t.used;
-    return;
-  }
+  // Display dots representing the typed password
+  ghost.textContent = '•'.repeat(passwordInput.value.length);
 
-  const validPassword =
-    password.length >= 8 &&
-    (password.match(/\d/g) || []).length >= 2 &&
-    /[^A-Za-z0-9\s]/.test(password);
+  passwordWrap.classList.remove('throwing');
 
-  if (!validPassword) {
-    message.textContent = t.bad;
-    return;
-  }
+  // Restart the animation every time
+  void passwordWrap.offsetWidth;
 
-  if (password !== confirmPassword) {
-    message.textContent = t.match;
-    return;
-  }
-
-  users.push({
-    id,
-    password,
-    role,
-    name,
-    email
-  });
-
-  localStorage.setItem('cb_users', JSON.stringify(users));
-
-  message.style.color = '#86efac';
-  message.textContent = t.ok;
+  passwordWrap.classList.add('throwing');
 
   setTimeout(() => {
-    window.location.href = 'index.html';
-  }, 900);
+    passwordInput.value = '';
+    ghost.textContent = '';
+    passwordWrap.classList.remove('throwing');
+    passwordInput.focus();
+    updatePasswordRules();
+  }, 1200);
+}
+
+form.addEventListener('submit', (event) => {
+event.preventDefault();
+
+const t = T[lang];
+const id = document.getElementById('uid').value.trim().toUpperCase();
+const password = passwordInput.value;
+const confirmPassword = document.getElementById('cpw').value;
+const role = document.getElementById('role').value;
+const name = document.getElementById('name').value.trim();
+const email = document.getElementById('email').value.trim();
+const users = JSON.parse(localStorage.getItem('cb_users') || '[]');
+
+if (users.some(user => user.id.toUpperCase() === id)) {
+message.textContent = t.used;
+return;
+}
+
+const validPassword =
+password.length >= 8 &&
+(password.match(/\d/g) || []).length >= 2 &&
+/[^A-Za-z0-9\s]/.test(password);
+
+if (!validPassword) {
+  rejectPassword(t.bad);
+  return;
+}
+
+if (password !== confirmPassword) {
+  rejectPassword(t.match);
+  return;
+}
+
+users.push({
+id,
+password,
+role,
+name,
+email
+});
+
+localStorage.setItem('cb_users', JSON.stringify(users));
+
+message.style.color = '#86efac';
+message.textContent = t.ok;
+
+setTimeout(() => {
+window.location.href = 'index.html';
+}, 900);
 });
 
 if (localStorage.getItem('cb_darkMode') === 'true') {
-  document.body.classList.add('dark');
+document.body.classList.add('dark');
 }
 
 updateModeButton();
