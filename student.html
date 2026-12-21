@@ -181,7 +181,7 @@ body.home-bg .content{max-width:1160px}
   height:320px;
   min-height:320px;
   max-height:320px;
-  contain:inline-size;            /* width comes from the column, never from the slide text: no overflow on phones */
+  contain:inline-size;
   padding:28px 76px 46px;
   display:flex;
   align-items:stretch;
@@ -232,7 +232,7 @@ body.home-bg .content{max-width:1160px}
 .update-card[data-kind="reminder"] .wm-reminder,
 .update-card[data-kind="approved"] .wm-approved,
 .update-card[data-kind="soon"] .wm-soon,
-.update-card[data-kind="open"] .wm-open{opacity:.15}
+.update-card[data-kind="open"] .wm-open{opacity:.24}
 .upd-bg .ring{transform-box:fill-box;transform-origin:center;animation:updSpin 70s linear infinite}
 .upd-bg .wave1{animation:updWave 11s ease-in-out infinite alternate}
 .upd-bg .wave2{animation:updWave 15s ease-in-out -4s infinite alternate-reverse}
@@ -241,7 +241,6 @@ body.home-bg .content{max-width:1160px}
 @keyframes updWave{from{transform:translateX(-22px)}to{transform:translateX(22px)}}
 @keyframes updBgIn{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){
-  /* the global * rule does not reach pseudo-elements, so cover the card's layers explicitly */
   .update-card::before,.update-card::after,.update-card .upd-bg,.update-card .upd-bg *{animation:none!important;transition:none!important}
 }
 
@@ -253,7 +252,6 @@ body.home-bg .content{max-width:1160px}
 }
 .upd-slide:hover .upd-cta{transform:translateX(6px)}
 .upd-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
-/* Big bold topic with NO box, distinct color per update type */
 .upd-topic{
   margin:0;
   font:700 clamp(26px,3vw,34px)/1.1 var(--serif);
@@ -330,30 +328,44 @@ body.home-bg .content{max-width:1160px}
 .update-card:hover .upd-bar.run{animation-play-state:paused}
 @keyframes updProgress{from{width:0}to{width:100%}}
 
-/* Request Progress (2/3 height, half-opacity glass gold, red dot top-right, no count text) */
+/* Request Progress (transparent frosted glass, red dot top-right) */
 .home-sec-h{margin:26px 0 14px;font:700 18px var(--sans);color:var(--navy)}
 .prog-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:center}
 .prog-card{
+  --pcol-rgb:33,40,87;
   position:relative;
   height:66px;
-  border:1.5px solid rgba(255,255,255,.72);
+  border:1.5px solid rgba(255,255,255,.84);
   border-radius:999px;
   padding:0 22px;
-  background:linear-gradient(155deg,rgba(255,211,61,.5),rgba(242,183,5,.5));
-  backdrop-filter:blur(14px) saturate(135%);
-  -webkit-backdrop-filter:blur(14px) saturate(135%);
-  color:#2b1f00;
+  background:linear-gradient(180deg,rgba(255,255,255,.48) 0%,rgba(255,255,255,.12) 52%,rgba(255,255,255,.22) 100%);
+  backdrop-filter:blur(18px) saturate(150%);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  color:var(--navy);
   cursor:pointer;
   display:flex;align-items:center;justify-content:center;
-  box-shadow:0 10px 22px rgba(138,98,0,.12),inset 0 1px 0 rgba(255,255,255,.78);
-  transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s cubic-bezier(.22,1,.36,1),border-color .2s;
+  box-shadow:
+    0 12px 26px rgba(33,40,87,.10),
+    0 2px 6px rgba(33,40,87,.05),
+    inset 0 1.5px 0 rgba(255,255,255,.94),
+    inset 0 -1px 0 rgba(255,255,255,.40);
+  transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s cubic-bezier(.22,1,.36,1),border-color .2s,background .22s,color .2s;
   transform-origin:center;
 }
+.prog-card[data-jump="Pending"]{--pcol-rgb:180,83,9}
+.prog-card[data-jump="Approved"]{--pcol-rgb:21,128,61}
+.prog-card[data-jump="Rejected"]{--pcol-rgb:185,28,28}
 .prog-card:hover,.prog-card:focus-visible{
   transform:scale(1.09);
   z-index:3;
-  border-color:rgba(255,255,255,.95);
-  box-shadow:0 18px 34px rgba(138,98,0,.22),inset 0 1px 0 rgba(255,255,255,.92);
+  border-color:rgba(255,255,255,.98);
+  color:rgb(var(--pcol-rgb));
+  background:linear-gradient(180deg,rgba(255,255,255,.64) 0%,rgba(var(--pcol-rgb),.08) 56%,rgba(255,255,255,.32) 100%);
+  box-shadow:
+    0 18px 34px rgba(var(--pcol-rgb),.18),
+    0 4px 10px rgba(33,40,87,.08),
+    inset 0 1.5px 0 #fff,
+    inset 0 -1px 0 rgba(255,255,255,.62);
 }
 .prog-card b{font:700 17.5px var(--sans);letter-spacing:-.2px}
 .prog-dot{
@@ -365,7 +377,7 @@ body.home-bg .content{max-width:1160px}
   z-index:2;
 }
 
-/* Schedule Column (Glass Calendar + Event Box) */
+/* Schedule Column (Glass Calendar + Liquid Date Slide + Event Box) */
 .sched-col .home-sec-h{margin-top:0}
 .hcal-box{padding:20px 18px 18px}
 .hcal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
@@ -376,19 +388,42 @@ body.home-bg .content{max-width:1160px}
   transition:background .15s,color .15s;
 }
 .hcal-head button:hover{background:var(--navy);color:#fff}
-.hcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.hcal-grid{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.hcal-liquid,.hcal-liquid-trail{
+  position:absolute;top:0;left:0;
+  border-radius:10px;
+  pointer-events:none;
+  z-index:0;
+  opacity:0;
+  will-change:transform,width,height,border-radius,opacity;
+}
+.hcal-liquid{
+  background:linear-gradient(145deg,#2b3570 0%,var(--navy) 58%,#1d4ed8 100%);
+  box-shadow:
+    0 8px 18px rgba(33,40,87,.30),
+    inset 0 1.5px 0 rgba(255,255,255,.32),
+    inset 0 -2px 4px rgba(13,27,62,.35);
+}
+.hcal-liquid-trail{
+  background:linear-gradient(145deg,rgba(29,78,216,.48),rgba(33,40,87,.60));
+  filter:blur(1.5px);
+}
 .hcal-wd{font-size:11.5px;font-weight:700;color:var(--muted);padding:4px 0}
 .hcal-d{
-  position:relative;height:36px;border-radius:10px;border:1.5px solid transparent;
+  position:relative;z-index:1;height:36px;border-radius:10px;border:1.5px solid transparent;
   background:transparent;color:var(--navy);font-size:13.5px;font-weight:600;cursor:pointer;
-  transition:background .15s,border-color .15s,transform .15s;
+  transition:background .15s,border-color .15s,color .26s ease,transform .15s;
 }
 .hcal-d:hover{background:rgba(255,255,255,.72)}
 .hcal-d.today{border-color:var(--gold);color:var(--gold-d);font-weight:700}
 .hcal-d.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hcal-grid.has-liquid .hcal-d.sel,
+.hcal-grid.has-liquid .hcal-d.sel:hover{background:transparent;border-color:transparent;color:#fff}
+.hcal-grid.has-liquid .hcal-d.sel.today{border-color:rgba(242,183,5,.85)}
 .hcal-d i{
   position:absolute;bottom:4px;left:50%;transform:translateX(-50%);
   width:6px;height:6px;border-radius:50%;background:var(--green);
+  transition:background .25s ease;
 }
 .hcal-d.sel i{background:var(--gold)}
 
@@ -590,8 +625,8 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
 /* Verification checkmark animation */
 .verify-wrap{width:76px;height:76px;margin:0 auto}
 .verify-svg{width:76px;height:76px;display:block}
-.verify-circle{stroke:var(--green);stroke-width:3.5;fill:var(--green-s);stroke-dasharray:214;stroke-dashoffset:214;stroke-linecap:round}
-.verify-check{stroke:var(--green);stroke-width:4.5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:52;stroke-dashoffset:52}
+.verify-circle{stroke:var(--green);stroke-width:4.2;fill:var(--green-s);stroke-dasharray:214;stroke-dashoffset:214;stroke-linecap:round}
+.verify-check{stroke:var(--green);stroke-width:5.2;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:52;stroke-dashoffset:52}
 .draw-ok.play .verify-circle,.draw-ok.play .toast-circle{animation:strokeDraw .55s cubic-bezier(.65,0,.45,1) forwards}
 .draw-ok.play .verify-check,.draw-ok.play .toast-check{animation:strokeDraw .35s cubic-bezier(.65,0,.45,1) .5s forwards}
 @keyframes strokeDraw{to{stroke-dashoffset:0}}
@@ -631,8 +666,8 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
 #toasts{position:fixed;right:18px;bottom:18px;display:grid;gap:10px;z-index:80}
 .toast{display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;padding:12px 16px;border-left:5px solid var(--gold);box-shadow:0 10px 28px rgba(0,0,0,.3);max-width:350px;font-size:14.5px;animation:pop .25s}
 .toast-ico{flex:none}
-.toast-circle{fill:none;stroke:#86efac;stroke-width:2;stroke-linecap:round;stroke-dasharray:63;stroke-dashoffset:63}
-.toast-check{fill:none;stroke:#86efac;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:16;stroke-dashoffset:16}
+.toast-circle{fill:none;stroke:#86efac;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:63;stroke-dashoffset:63}
+.toast-check{fill:none;stroke:#86efac;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:16;stroke-dashoffset:16}
 .toast.err{background:#7f1d1d;border-left-color:#fca5a5}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -707,7 +742,7 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
       <!-- Origin-aware Information / Updates menu -->
       <div class="info-wrap" id="infoWrap">
         <button type="button" class="info-btn" id="infoBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="infoMenu">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
           <span data-i18n="infoBtn"></span>
           <span class="info-badge" id="infoBadge" hidden>0</span>
         </button>
@@ -738,22 +773,22 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
                 <linearGradient id="updGb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".16"/><stop offset="1" stop-color="currentColor" stop-opacity=".04"/></linearGradient>
               </defs>
               <circle cx="612" cy="34" r="164" fill="url(#updGa)"/>
-              <circle class="ring" cx="612" cy="34" r="118" fill="none" stroke="currentColor" stroke-opacity=".32" stroke-width="1.6" stroke-dasharray="2 11" stroke-linecap="round"/>
-              <circle cx="612" cy="34" r="76" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="1.3"/>
+              <circle class="ring" cx="612" cy="34" r="118" fill="none" stroke="currentColor" stroke-opacity=".38" stroke-width="2" stroke-dasharray="2 11" stroke-linecap="round"/>
+              <circle cx="612" cy="34" r="76" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="1.8"/>
               <path class="wave1" d="M-60 252 C 70 214, 200 292, 350 254 S 590 214, 760 250 V330 H-60 Z" fill="url(#updGb)"/>
               <path class="wave2" d="M-60 282 C 90 248, 230 318, 400 284 S 640 252, 760 278 V330 H-60 Z" fill="currentColor" fill-opacity=".09"/>
-              <g class="wm wm-reminder" transform="translate(528 96) scale(6.2)" fill="none" stroke="currentColor" stroke-width=".3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></g>
-              <g class="wm wm-approved" transform="translate(528 96) scale(6.2)" fill="none" stroke="currentColor" stroke-width=".3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></g>
-              <g class="wm wm-soon" transform="translate(528 96) scale(6.2)" fill="none" stroke="currentColor" stroke-width=".3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g>
-              <g class="wm wm-open" transform="translate(528 96) scale(6.2)" fill="none" stroke="currentColor" stroke-width=".3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></g>
+              <g class="wm wm-reminder" transform="translate(528 96) scale(6.2)" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9Z" fill="currentColor" fill-opacity=".12"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" fill="none"/></g>
+              <g class="wm wm-approved" transform="translate(528 96) scale(6.2)" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity=".12"/><path d="m9 12 2 2 4-4" fill="none"/></g>
+              <g class="wm wm-soon" transform="translate(528 96) scale(6.2)" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity=".12"/><path d="M12 6v6l4 2" fill="none"/></g>
+              <g class="wm wm-open" transform="translate(528 96) scale(6.2)" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" fill="currentColor" fill-opacity=".12"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4" fill="none"/></g>
             </svg>
           </div>
           <button type="button" class="upd-arr prev" id="updPrev" data-i18n-aria="prevSlide">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
           </button>
           <div class="upd-viewport" id="updViewport"></div>
           <button type="button" class="upd-arr next" id="updNext" data-i18n-aria="nextSlide">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
           </button>
           <div class="upd-dots" id="updDots"></div>
           <div class="upd-bar" id="updBar"></div>
@@ -801,15 +836,15 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
     <section id="view-slots" hidden>
       <div class="toolbar">
         <div class="search">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input id="q" type="search" data-i18n-ph="searchPh" data-i18n-aria="searchPh">
         </div>
       </div>
-      <div class="showrow"><p class="showing" id="showSlots"></p><div class="vsw" role="group" data-glide="vsw-slots" data-i18n-aria="viewLabel"><button type="button" data-view="list" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-i18n="viewList"></span></button><button type="button" data-view="card" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-i18n="viewCard"></span></button></div></div>
+      <div class="showrow"><p class="showing" id="showSlots"></p><div class="vsw" role="group" data-glide="vsw-slots" data-i18n-aria="viewLabel"><button type="button" data-view="list" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-i18n="viewList"></span></button><button type="button" data-view="card" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-i18n="viewCard"></span></button></div></div>
       <div class="list" id="slotList"></div>
     </section>
     <section id="view-reqs" hidden>
-      <div class="showrow"><p class="showing" id="showReqs"></p><div class="vsw" role="group" data-glide="vsw-reqs" data-i18n-aria="viewLabel"><button type="button" data-view="list" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-i18n="viewList"></span></button><button type="button" data-view="card" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-i18n="viewCard"></span></button></div></div>
+      <div class="showrow"><p class="showing" id="showReqs"></p><div class="vsw" role="group" data-glide="vsw-reqs" data-i18n-aria="viewLabel"><button type="button" data-view="list" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-i18n="viewList"></span></button><button type="button" data-view="card" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-i18n="viewCard"></span></button></div></div>
       <div class="list" id="reqList"></div>
     </section>
   </main>
@@ -894,7 +929,7 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
   <div class="modal sm" role="dialog" aria-modal="true" aria-labelledby="reqOkTitle">
     <div class="ok-modal">
       <div class="send-wrap" aria-hidden="true">
-        <svg class="send-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="send-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M22 2 11 13" fill="#bae6fd"/>
           <path d="M22 2 15 22l-4-9-9-4 20-7Z" fill="#bae6fd"/>
         </svg>
@@ -1158,11 +1193,11 @@ const toMin = x => { const [h,m] = x.split(':').map(Number); return h*60+m; };
 const fromMin = n => { n = Math.min(n, 1439); return String(Math.floor(n/60)).padStart(2,'0') + ':' + String(n%60).padStart(2,'0'); };
 const sortSlots = (a,b) => (a.date+a.startTime).localeCompare(b.date+b.startTime);
 const modeTxt = m => `<span class="mode ${m==='Online'?'m-online':''}">${t('mode.'+m)}</span>`;
-const lockIco = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-const bellIco = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
-const calMiniIco = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
-const clkMiniIco = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
-const pinMiniIco = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+const lockIco = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const bellIco = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9Z" fill="currentColor" fill-opacity=".14"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
+const calMiniIco = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
+const clkMiniIco = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const pinMiniIco = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
 
 function info(r) {
   const s = r.slotId && slotById(r.slotId);
@@ -1249,7 +1284,6 @@ function scheduleUpd(ms) {
 
 function buildHomeSlides() {
   const slides = [], seen = new Set();
-  /* one slide per data-kind: any later item of a kind already used is dropped */
   const add = sl => { if (seen.has(sl.kind)) return; seen.add(sl.kind); slides.push(sl); };
   const d0 = new Date(), td = today(), soonLimit = iso(3);
   const nowHM = String(d0.getHours()).padStart(2, '0') + ':' + String(d0.getMinutes()).padStart(2, '0');
@@ -1259,7 +1293,6 @@ function buildHomeSlides() {
   const byWhen = (a, b) => (a.i.date + a.i.start).localeCompare(b.i.date + b.i.start);
   const openSlots = scope().sort(sortSlots).filter(s => upcoming(s.date, s.endTime));
 
-  // 1. Reminder: soonest upcoming reminded request (Pending or Approved)
   const rem = live.filter(x => rems.includes(x.r.id) && (x.r.status === 'Pending' || x.r.status === 'Approved')).sort(byWhen)[0];
   if (rem) add({
     kind:'reminder', tag:t('uTagReminder'),
@@ -1269,7 +1302,6 @@ function buildHomeSlides() {
     cta:t('uCtaReqs'), action:() => { state.status = rem.r.status; state.focus = null; setTab('reqs'); }
   });
 
-  // 2. Approved: soonest upcoming approved consultation
   const app = live.filter(x => x.r.status === 'Approved').sort(byWhen)[0];
   if (app) add({
     kind:'approved', tag:t('uTagApproved'),
@@ -1279,7 +1311,6 @@ function buildHomeSlides() {
     cta:t('uCtaReqs'), action:() => { state.status = 'Approved'; state.focus = null; setTab('reqs'); }
   });
 
-  // 3. Soon: soonest open slot within the next 3 days
   const soonSlot = openSlots.find(sl => sl.date <= soonLimit);
   if (soonSlot) add({
     kind:'soon', tag:t('uTagSoon'),
@@ -1289,7 +1320,6 @@ function buildHomeSlides() {
     cta:t('uCtaSlots'), action:() => setTab('slots')
   });
 
-  // 4. Open: one open slot, preferably after the 3-day window and never the same slot as "soon"
   const openSlot = openSlots.find(sl => sl.date > soonLimit) || openSlots.find(sl => !soonSlot || sl.id !== soonSlot.id);
   if (openSlot) add({
     kind:'open', tag:t('uTagOpen'),
@@ -1378,24 +1408,86 @@ function renderHomeProgress() {
   $('dotRejected').hidden = !hasUnread(['Rejected']);
 }
 
-function renderHomeCal() {
-  const { y, m } = state.homeCal;
-  const first = new Date(y, m, 1), off = (first.getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
-  const approved = myReqs().filter(r => r.status === 'Approved').map(r => ({ r, i:info(r) }));
-  const dotDates = new Set(approved.map(x => x.i.date).filter(Boolean));
-  const td = today();
-
-  let h = `<div class="hcal-head"><button type="button" data-hcalnav="-1" aria-label="${t('calPrev')}">&lt;</button><b>${first.toLocaleDateString(loc(), { month:'long', year:'numeric' })}</b><button type="button" data-hcalnav="1" aria-label="${t('calNext')}">&gt;</button></div><div class="hcal-grid">`;
-  for (let i = 0; i < 7; i++) h += `<span class="hcal-wd">${new Date(2024, 0, 1 + i).toLocaleDateString(loc(), { weekday:'narrow' })}</span>`;
-  for (let i = 0; i < off; i++) h += '<span></span>';
-  for (let d = 1; d <= days; d++) {
-    const k = ymd(new Date(y, m, d));
-    h += `<button type="button" class="hcal-d${k === td ? ' today' : ''}${k === state.homeDate ? ' sel' : ''}" data-hday="${k}">${d}${dotDates.has(k) ? '<i></i>' : ''}</button>`;
+/* ---------- SCHEDULE LIQUID DATE SLIDE ---------- */
+let hcalAnims = [];
+function stopHcalAnims() {
+  hcalAnims.forEach(a => { try { a.cancel(); } catch {} });
+  hcalAnims = [];
+}
+function gridRelRect(grid, el) {
+  const gr = grid.getBoundingClientRect(), r = el.getBoundingClientRect();
+  return { x:r.left - gr.left - grid.clientLeft, y:r.top - gr.top - grid.clientTop, w:r.width, h:r.height };
+}
+function putBox(el, b) {
+  el.style.width = b.w + 'px'; el.style.height = b.h + 'px';
+  el.style.transform = `translate(${b.x}px,${b.y}px)`;
+}
+function syncHcalLiquid(fadeIn = false) {
+  const grid = $('homeCal').querySelector('.hcal-grid');
+  if (!grid) return;
+  const blob = grid.querySelector('.hcal-liquid'), trail = grid.querySelector('.hcal-liquid-trail'), sel = grid.querySelector('.hcal-d.sel');
+  stopHcalAnims();
+  if (!blob || !trail || !sel) { grid.classList.remove('has-liquid'); if (blob) blob.style.opacity = '0'; if (trail) trail.style.opacity = '0'; return; }
+  const to = gridRelRect(grid, sel);
+  putBox(blob, to); putBox(trail, to);
+  blob.style.borderRadius = '10px'; blob.style.opacity = '1'; trail.style.opacity = '0';
+  grid.classList.add('has-liquid');
+  if (fadeIn && !REDUCED() && blob.animate) {
+    const a = blob.animate([{ opacity:0, transform:`translate(${to.x}px,${to.y}px) scale(.72)` }, { opacity:1, transform:`translate(${to.x}px,${to.y}px) scale(1)` }], { duration:260, easing:EASE });
+    hcalAnims = [a]; a.onfinish = () => { if (hcalAnims[0] === a) hcalAnims = []; };
   }
-  $('homeCal').innerHTML = h + '</div>';
+}
+function liquidFrame(from, to, pLead, pTrail, radius, squash = 0) {
+  const dx = to.x - from.x, dy = to.y - from.y;
+  const w0 = from.w + (to.w - from.w) * pLead, h0 = from.h + (to.h - from.h) * pLead;
+  const xA = from.x + dx * pTrail, xB = from.x + dx * pLead, yA = from.y + dy * pTrail, yB = from.y + dy * pLead;
+  let x = Math.min(xA, xB), w = Math.abs(xB - xA) + w0, y = Math.min(yA, yB), h = Math.abs(yB - yA) + h0;
+  const maxW = w0 + Math.min(Math.abs(xB - xA), w0 * 1.45), maxH = h0 + Math.min(Math.abs(yB - yA), h0 * 1.15);
+  if (w > maxW) { if (dx >= 0) x = (x + w) - maxW; w = maxW; }
+  if (h > maxH) { if (dy >= 0) y = (y + h) - maxH; h = maxH; }
+  if (squash > 0) {
+    const s = Math.min(1, Math.hypot(dx, dy) / (w0 * 3)) * squash, sq = 4.5 * s;
+    if (Math.abs(dx) >= Math.abs(dy)) { y += sq * 0.5; h = Math.max(20, h - sq); }
+    else { x += sq * 0.5; w = Math.max(20, w - sq); }
+  }
+  return { transform:`translate(${x}px,${y}px)`, width:`${w}px`, height:`${h}px`, borderRadius:radius };
+}
+function moveHcalLiquid(fromBtn, toBtn) {
+  const grid = $('homeCal').querySelector('.hcal-grid');
+  if (!grid || !toBtn) return;
+  const blob = grid.querySelector('.hcal-liquid'), trail = grid.querySelector('.hcal-liquid-trail');
+  if (!blob || !trail || !fromBtn || REDUCED() || !blob.animate) { syncHcalLiquid(true); return; }
+  const from = hcalAnims.length ? gridRelRect(grid, blob) : gridRelRect(grid, fromBtn);
+  const to = gridRelRect(grid, toBtn);
+  stopHcalAnims();
+  const dx = to.x - from.x, dy = to.y - from.y;
+  const dur = Math.min(540, Math.max(360, 320 + Math.hypot(dx, dy) * 0.65));
+  grid.classList.add('has-liquid');
+  putBox(blob, to); blob.style.borderRadius = '10px'; blob.style.opacity = '1';
+  putBox(trail, to); trail.style.opacity = '0';
+  const wW = Math.abs(dx) >= Math.abs(dy) ? 3.5 : -2, wH = Math.abs(dx) >= Math.abs(dy) ? -2.5 : 3.5;
+  const mainAnim = blob.animate([
+    { ...liquidFrame(from, to, 0, 0, '10px', 0), offset:0 },
+    { ...liquidFrame(from, to, 0.68, 0.14, '18px', 1), offset:0.32 },
+    { ...liquidFrame(from, to, 1.0, 0.60, '16px', 0.55), offset:0.64 },
+    { transform:`translate(${to.x - wW/2}px,${to.y - wH/2}px)`, width:`${to.w + wW}px`, height:`${to.h + wH}px`, borderRadius:'12px', offset:0.84 },
+    { transform:`translate(${to.x}px,${to.y}px)`, width:`${to.w}px`, height:`${to.h}px`, borderRadius:'10px', offset:1 }
+  ], { duration:dur, easing:'cubic-bezier(.22,1,.36,1)' });
+  const trailAnim = trail.animate([
+    { ...liquidFrame(from, to, 0, 0, '12px', 0), opacity:.72, offset:0 },
+    { ...liquidFrame(from, to, 0.45, 0.04, '20px', 1), opacity:.58, offset:0.36 },
+    { ...liquidFrame(from, to, 0.94, 0.42, '18px', 0.55), opacity:.26, offset:0.72 },
+    { transform:`translate(${to.x}px,${to.y}px)`, width:`${to.w}px`, height:`${to.h}px`, borderRadius:'10px', opacity:0, offset:1 }
+  ], { duration:dur + 70, easing:'cubic-bezier(.22,1,.36,1)' });
+  const btnAnim = toBtn.animate([{ transform:'scale(.88)' }, { transform:'scale(1.06)' }, { transform:'scale(1)' }], { duration:320, easing:EASE });
+  hcalAnims = [mainAnim, trailAnim, btnAnim];
+  trailAnim.onfinish = () => { if (hcalAnims[1] === trailAnim) hcalAnims = []; };
+}
 
+function renderHomeEvents() {
   $('homeSelDate').textContent = fmtDate(state.homeDate);
-  const dayEvs = approved.filter(x => x.i.date === state.homeDate).sort((a,b) => a.i.start.localeCompare(b.i.start));
+  const dayEvs = myReqs().filter(r => r.status === 'Approved').map(r => ({ r, i:info(r) }))
+    .filter(x => x.i.date === state.homeDate).sort((a,c) => a.i.start.localeCompare(c.i.start));
   $('homeEvents').innerHTML = dayEvs.length ? dayEvs.map(({ i }) => `
     <div class="hevent-item">
       <b>${esc(i.subject)}</b>
@@ -1404,8 +1496,26 @@ function renderHomeCal() {
     </div>`).join('') : `<p class="hevent-empty">${t('noEventDay')}</p>`;
 }
 
+function renderHomeCal() {
+  const { y, m } = state.homeCal, first = new Date(y, m, 1), lead = (first.getDay()+6)%7;
+  const days = new Date(y, m+1, 0).getDate(), td = today();
+  const approvedDates = new Set(myReqs().filter(r => r.status === 'Approved').map(r => info(r).date).filter(Boolean));
+  const wds = Array.from({ length:7 }, (_, i) => new Date(2024, 0, 1+i).toLocaleDateString(loc(), { weekday:'short' }).slice(0,2));
+  let g = '<span class="hcal-liquid-trail" aria-hidden="true"></span><span class="hcal-liquid" aria-hidden="true"></span>';
+  g += wds.map(w => `<span class="hcal-wd">${w}</span>`).join('') + '<span></span>'.repeat(lead);
+  for (let d = 1; d <= days; d++) {
+    const dt = ymd(new Date(y, m, d));
+    g += `<button type="button" class="hcal-d ${dt===td?'today':''} ${dt===state.homeDate?'sel':''}" data-hday="${dt}">${d}${approvedDates.has(dt)?'<i></i>':''}</button>`;
+  }
+  const ml = first.toLocaleDateString(loc(), { month:'long', year:'numeric' });
+  $('homeCal').innerHTML = `<div class="hcal-head"><button type="button" data-hcal="-1" aria-label="${t('calPrev')}">‹</button><b>${ml}</b><button type="button" data-hcal="1" aria-label="${t('calNext')}">›</button></div><div class="hcal-grid">${g}</div>`;
+  renderHomeEvents();
+  syncHcalLiquid(false);
+}
+
 function renderHome() {
-  $('homeName').textContent = me().name;
+  const u = me();
+  $('homeName').textContent = u.name;
   state.updSlides = buildHomeSlides();
   if (state.updIdx >= state.updSlides.length) state.updIdx = 0;
   renderUpdSlide(0);
@@ -1413,663 +1523,592 @@ function renderHome() {
   renderHomeCal();
 }
 
-const scope = () => getSlots().filter(s => s.status === 'Open');
-const pool = () => scope().filter(s => {
-  if (!state.counsel) return true;
-  if (s.type !== 'Counseling') return false;
-  return !state.counselSubj || s.subject === state.counselSubj;
-});
-function filtered() {
-  const q = state.q.trim().toLowerCase();
-  return pool().filter(s => (state.mode === 'All' || s.mode === state.mode)
-    && (!state.subjects.length || state.subjects.includes(s.subject))
-    && (!state.tod || (state.tod === 'morning' ? toMin(s.startTime) < 720 : toMin(s.startTime) >= 720))
-    && (!state.time || toMin(s.startTime) >= toMin(state.time))
-    && (!state.date || s.date === state.date)
-    && (!q || s.lecturerName.toLowerCase().includes(q) || s.subject.toLowerCase().includes(q))).sort(sortSlots);
+/* ---------- Sidebar ---------- */
+function acc(id, title, on, body) {
+  return `<div class="acc ${state.open[id]?'open':''}"><button type="button" class="acc-h" data-acc="${id}" aria-expanded="${!!state.open[id]}"><span class="chev">›</span>${title}${on?'<span class="ind"></span>':''}</button><div class="acc-b">${body}</div></div>`;
 }
-function filteredReqs() {
-  const td = today();
-  return myReqs().sort((a,b) => b.createdAt - a.createdAt).filter(r => {
-    if (state.focus === 'approved') return r.status === 'Approved' && (info(r).date || '') >= td;
-    if (state.focus === 'rejected') return r.status === 'Rejected';
-    return state.status === 'All' || r.status === state.status;
-  });
-}
-
-const acc = (id, titleKey, body, on) => `<div class="acc ${state.open[id] ? 'open' : ''}" data-accwrap="${id}">
-  <button class="acc-h" data-acc="${id}" aria-expanded="${!!state.open[id]}"><span class="chev">&gt;</span><span>${t(titleKey)}</span><i class="ind" id="ind-${id}" ${on ? '' : 'hidden'}></i></button>
-  <div class="acc-b">${body}</div></div>`;
-
 function calHTML() {
-  const { y, m } = state.cal, first = new Date(y, m, 1), off = (first.getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
-  const dots = new Set(pool().map(s => s.date)), td = today();
-  let h = `<div class="cal-h"><button data-calnav="-1" aria-label="${t('calPrev')}">&lt;</button><b>${first.toLocaleDateString(loc(), { month:'long', year:'numeric' })}</b><button data-calnav="1" aria-label="${t('calNext')}">&gt;</button></div><div class="cal-g">`;
-  for (let i = 0; i < 7; i++) h += `<span class="wd">${new Date(2024, 0, 1 + i).toLocaleDateString(loc(), { weekday:'narrow' })}</span>`;
-  for (let i = 0; i < off; i++) h += '<span></span>';
+  const { y, m } = state.cal, first = new Date(y, m, 1), lead = (first.getDay()+6)%7;
+  const days = new Date(y, m+1, 0).getDate(), td = today();
+  const have = new Set(scope().map(s => s.date));
+  const wds = Array.from({ length:7 }, (_, i) => new Date(2024, 0, 1+i).toLocaleDateString(loc(), { weekday:'short' }).slice(0,2));
+  let g = wds.map(w => `<span class="wd">${w}</span>`).join('') + '<span></span>'.repeat(lead);
   for (let d = 1; d <= days; d++) {
-    const k = ymd(new Date(y, m, d));
-    h += `<button class="cd${k === td ? ' today' : ''}${k === state.date ? ' sel' : ''}" data-day="${k}">${d}${dots.has(k) ? '<i></i>' : ''}</button>`;
+    const dt = ymd(new Date(y, m, d));
+    g += `<button type="button" class="cd ${dt===td?'today':''} ${dt===state.date?'sel':''}" data-day="${dt}">${d}${have.has(dt)?'<i></i>':''}</button>`;
   }
-  return h + '</div>' + (state.date ? `<p class="hint-s">${t('calPick', { d:fmtDate(state.date) })}</p>` : '');
+  const ml = first.toLocaleDateString(loc(), { month:'long', year:'numeric' });
+  return `<div class="cal-h"><button type="button" data-cal="-1" aria-label="${t('calPrev')}">‹</button><b>${ml}</b><button type="button" data-cal="1" aria-label="${t('calNext')}">›</button></div><div class="cal-g">${g}</div>${state.date?`<p class="hint-s">${t('calPick',{d:fmtDate(state.date)})}</p>`:''}`;
 }
-
 function renderSide() {
   if (state.tab === 'home') return;
-  const body = $('sideBody'), sc = body.scrollTop, act = $('sideAct');
   if (state.tab === 'slots') {
-    const sl = pool(), acadSlots = scope().filter(s => s.type !== 'Counseling');
-    const subs = [...new Set(acadSlots.map(s => s.subject))].sort();
-    const modes = ['All','Online','Face-to-Face'].map(m => `<button class="sc ${state.mode === m ? 'on' : ''}" data-mode="${m}">${t('mode.' + m)}<small>${m === 'All' ? sl.length : sl.filter(s => s.mode === m).length}</small></button>`).join('');
-    const subj = subs.length ? subs.map(x => `<button class="sc ${state.subjects.includes(x) ? 'on' : ''}" data-subj="${esc(x)}">${esc(x)}</button>`).join('') : `<p class="none">${t('noSubj')}</p>`;
-    const time = `<div class="sc-row" data-glide="tod" data-glide-tone="gold" data-glide-on=".sc.on"><button class="sc ${state.tod === 'morning' ? 'on' : ''}" data-tod="morning">${t('todM')}</button><button class="sc ${state.tod === 'afternoon' ? 'on' : ''}" data-tod="afternoon">${t('todA')}</button></div>
-      <label class="lbl" for="customTime">${t('customTime')}</label><input type="time" id="customTime" value="${esc(state.time)}">`;
-    const counSlots = scope().filter(s => s.type === 'Counseling');
-    const counSubs = [...new Set(counSlots.map(s => s.subject))].sort();
-    const counChips = counSubs.map(x => `<button class="sc ${state.counsel && state.counselSubj === x ? 'on' : ''}" data-counsub="${esc(x)}">${esc(x)}</button>`).join('');
-    const coun = `<div class="sc-row"><button class="sc ${state.counsel && !state.counselSubj ? 'on' : ''}" data-coun>${t('counChip')}<small>${counSlots.length}</small></button>${counChips}</div><p class="hint-s">${t('counHint')}</p>`;
-    body.innerHTML = acc('mode','accMode',`<div class="sc-row" data-glide="mode" data-glide-tone="gold" data-glide-on=".sc.on">${modes}</div>`, state.mode !== 'All')
-      + acc('subject','accSubject',`<div class="sc-row">${subj}</div>`, state.subjects.length)
-      + acc('coun','accCoun',coun, state.counsel)
-      + acc('time','accTime',time, state.tod || state.time)
-      + acc('cal','accCal',calHTML(), state.date)
-      + `<div class="acc"><button class="acc-h" data-reqslot><span class="chev">&gt;</span><span>${t('reqSlot')}</span></button></div>`;
-    act.innerHTML = `<button class="btn btn-clear" data-clear>${t('clear')}</button>`;
+    const open = scope();
+    const subjects = [...new Set(open.map(s => s.subject))].sort();
+    const couSubj = [...new Set(getSlots().filter(s => s.status==='Open' && s.type==='Counseling').map(s => s.subject))].sort();
+    $('sideBody').innerHTML =
+      acc('mode', t('accMode'), state.mode!=='All', `<div class="sc-row" data-glide="mode" data-glide-type="gold" data-glide-on=".sc.on">${['All','Online','Face-to-Face'].map(m=>`<button type="button" class="sc ${state.mode===m?'on':''}" data-mode="${m}">${t('mode.'+m)}</button>`).join('')}</div>`) +
+      acc('subject', t('accSubject'), state.subjects.length>0, subjects.length?`<div class="sc-row">${subjects.map(s=>`<button type="button" class="sc ${state.subjects.includes(s)?'on':''}" data-subj="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:`<p class="none">${t('noSubj')}</p>`) +
+      acc('coun', t('accCoun'), state.counsel, `<div class="sc-row"><button type="button" class="sc ${state.counsel&&!state.counselSubj?'on':''}" data-counsel="1">${t('counChip')}</button>${couSubj.map(s=>`<button type="button" class="sc ${state.counselSubj===s?'on':''}" data-csubj="${esc(s)}">${esc(s)}</button>`).join('')}</div><p class="hint-s">${t('counHint')}</p>`) +
+      acc('time', t('accTime'), !!(state.tod||state.time), `<div class="sc-row"><button type="button" class="sc ${state.tod==='M'?'on':''}" data-tod="M">${t('todM')}</button><button type="button" class="sc ${state.tod==='A'?'on':''}" data-tod="A">${t('todA')}</button></div><label class="lbl" for="fTime">${t('customTime')}</label><input type="time" id="fTime" value="${state.time}">`) +
+      acc('cal', t('accCal'), !!state.date, calHTML());
+    $('sideAct').innerHTML = `<button type="button" class="btn btn-gold" id="reqBtn">${t('reqSlot')}</button><button type="button" class="btn btn-clear" id="clrBtn">${t('clear')}</button>`;
   } else {
-    const mine = myReqs(), td = today();
-    const sts = ['All','Pending','Approved','Rejected','Canceled'].map(s => `<button class="sc ${!state.focus && state.status === s ? 'on' : ''}" data-status="${s}">${t('st.' + s)}<small>${s === 'All' ? mine.length : mine.filter(r => r.status === s).length}</small></button>`).join('');
-    const nA = mine.filter(r => r.status === 'Approved' && (info(r).date || '') >= td).length, nR = mine.filter(r => r.status === 'Rejected').length;
-    const foc = `<div class="sc-row"><button class="sc ${state.focus === 'approved' ? 'on' : ''}" data-focus="approved">${t('focusApproved')}<small>${nA}</small></button><button class="sc ${state.focus === 'rejected' ? 'on' : ''}" data-focus="rejected">${t('focusRejected')}<small>${nR}</small></button></div>`;
-    body.innerHTML = acc('status','accStatus',`<div class="sc-row" data-glide="status" data-glide-tone="gold" data-glide-on=".sc.on">${sts}</div>`, !state.focus && state.status !== 'All') + acc('focus','accFocus',foc, state.focus);
-    act.innerHTML = `<button class="btn btn-clear" data-clear>${t('clear')}</button>`;
+    const reqs = myReqs(), cnt = k => k==='All' ? reqs.length : reqs.filter(r => r.status===k).length;
+    $('sideBody').innerHTML =
+      acc('status', t('accStatus'), state.status!=='All', `<div class="sc-row" data-glide="status" data-glide-type="gold" data-glide-on=".sc.on">${['All','Pending','Approved','Rejected','Canceled'].map(s=>`<button type="button" class="sc ${state.status===s?'on':''}" data-status="${s}">${t('st.'+s)}<small>${cnt(s)}</small></button>`).join('')}</div>`) +
+      acc('focus', t('accFocus'), !!state.focus, `<div class="sc-row"><button type="button" class="sc ${state.focus==='approved'?'on':''}" data-focus="approved">${t('focusApproved')}</button><button type="button" class="sc ${state.focus==='rejected'?'on':''}" data-focus="rejected">${t('focusRejected')}</button></div>`);
+    $('sideAct').innerHTML = `<button type="button" class="btn btn-clear" id="clrBtn">${t('clear')}</button>`;
   }
-  body.scrollTop = sc;
 }
 
-function renderChrome() {
-  const u = me(), mine = myReqs();
-  $('uname').textContent = u.name; $('uid').textContent = t('student') + ' ' + u.id; $('avatar').textContent = initials(u.name);
-  const open = scope().length;
-  $('cSlots').textContent = open; $('cReqs').textContent = mine.length; $('vOpen').textContent = open;
-  $('vPending').textContent = mine.filter(r => r.status === 'Pending').length;
-  $('vApproved').textContent = mine.filter(r => r.status === 'Approved').length;
-  if (state.tab !== 'home') {
-    const k = state.tab === 'slots' ? 'Slots' : 'Reqs';
-    $('heroH').textContent = t('hero' + k + 'H'); $('heroD').textContent = t('hero' + k + 'D');
-  }
-  renderInfoMenu();
-}
-
-function renderSlots() {
-  const list = filtered();
-  $('slotList').className = 'list' + (state.view.slots === 'card' ? ' cards' : '');
-  $('showSlots').textContent = t('showing', { n:list.length, m:scope().length });
-  $('slotList').innerHTML = list.length ? list.map(s => `
-    <article class="entry" data-k="${s.id}">
-      ${dateBlock(s.date)}
-      <div class="bd"><h3>${esc(s.lecturerName)}${s.type === 'Counseling' ? `<span class="tag">${t('tagCoun')}</span>` : ''}</h3><p class="sub">${esc(s.subject)}</p>
-        <dl class="facts"><div><dt>${t('lblTime')}</dt><dd>${s.startTime} – ${s.endTime}</dd></div>
-        <div><dt>${t('lblMode')}</dt><dd>${modeTxt(s.mode)}</dd></div></dl></div>
-      <div class="act"><span></span><button class="btn btn-gold" data-book="${s.id}">${t('bookBtn')}</button></div>
-    </article>`).join('')
-  : `<div class="empty"><h3>${t('noSlots')}</h3><div>${scope().length ? t('noSlotsFilter') : t('noSlotsAll')}</div></div>`;
-}
-
-function renderReqs() {
-  const list = filteredReqs();
-  const rems = getReminders();
-  $('reqList').className = 'list' + (state.view.reqs === 'card' ? ' cards' : '');
-  $('showReqs').textContent = t('showingReq', { n:list.length, m:myReqs().length });
-  const lab = state.focus ? t(state.focus === 'approved' ? 'focusApproved' : 'focusRejected') : t('st.' + state.status);
-  $('reqList').innerHTML = list.length ? list.map(r => {
-    const i = info(r); let note = '';
-    if (r.status === 'Approved') {
-      note = i.mode === 'Online'
-        ? `<div class="note ok"><span><b>${t('meetLink')}:</b> ${i.link ? `<a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${esc(i.link)}</a>` : esc(t('roomTbc'))}</span>${i.link ? `<button class="btn btn-blue" data-copy="${esc(i.link)}">${t('copyLink')}</button>` : ''}</div>`
-        : `<div class="note ok"><span><b>${t('room')}:</b> ${esc(i.room || t('roomTbc'))}</span></div>`;
-    } else if (r.status === 'Rejected') {
-      note = `<div class="note no"><span><b>${t('reason')}:</b> ${esc(r.rejectionReason || t('noReason'))}</span></div>`;
-    } else if (r.status === 'Canceled' && r.cancelReason) {
-      note = `<div class="note no"><span><b>${t('cancelReason')}:</b> ${esc(r.cancelReason)}</span></div>`;
-    }
-    const active = r.status === 'Pending' || r.status === 'Approved';
-    const isRem = rems.includes(r.id);
-    const tag = i.custom ? `<span class="tag">${t('tagCustom')}</span>` : i.counsel ? `<span class="tag">${t('tagCoun')}</span>` : '';
-    const isOpen = state.exp.has(r.id);
-    const actBtns = active ? `<button type="button" class="exp-toggle" data-expbtn="${r.id}" aria-expanded="${isOpen}" aria-controls="panel-${r.id}"><span>${t('expOptions')}</span>${chevIco}</button>
-      <div class="act-panel" id="panel-${r.id}"><div class="act-clip"><div class="act-btns">
-        <button type="button" class="btn btn-remind ${isRem ? 'on' : ''}" data-remind="${r.id}" aria-pressed="${isRem}">${bellIco}<span>${t(isRem ? 'remindedBtn' : 'remindBtn')}</span><span class="spark"></span></button>
-        <button type="button" class="btn btn-danger" data-cancel="${r.id}">${t('cancelBtn')}</button>
-      </div></div></div>` : '<span></span>';
-    return `<article class="entry s-${r.status}${active ? ' expandable' : ''}${active && isOpen ? ' open' : ''}" data-k="${r.id}"${active ? ` data-exp="${r.id}" title="${esc(t('expHint'))}"` : ''}>
-      ${dateBlock(i.date)}
-      <div class="bd"><h3>${esc(i.name)}${tag}</h3><p class="sub">${esc(i.subject)}</p>
-        <dl class="facts"><div><dt>${t('lblTime')}</dt><dd>${i.start} – ${i.end}</dd></div>
-        <div><dt>${t('lblMode')}</dt><dd>${modeTxt(i.mode)}</dd></div></dl>
-        <p class="topic"><span>${t('topic')}</span>${esc(r.topic)}</p>
-        ${note}
-        <div class="when">${t('requested', { t:fmtStamp(r.createdAt) })}</div></div>
-      <div class="act"><span class="stamp">${t('st.' + r.status)}</span>${actBtns}</div>
-    </article>`;
-  }).join('')
-  : `<div class="empty"><h3>${state.focus || state.status !== 'All' ? t('noReqsSt', { s:lab.toLowerCase() }) : t('noReqs')}</h3>
-     <div>${state.focus || state.status !== 'All' ? t('noReqsStHint') : t('noReqsHint')}</div></div>`;
-}
-
-const chevIco = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-const REDUCED = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+/* ---------- Motion: shared easing, glide pills, stagger ---------- */
 const EASE = 'cubic-bezier(.22,1,.36,1)';
-
-/* Restart the checkmark draw-in every time a confirmation opens */
-function replayDraw(el) { if (!el) return; el.classList.remove('play'); void el.offsetWidth; el.classList.add('play'); }
-
-/* Glide pills: one sliding indicator per [data-glide] group. */
-const glideState = {};
+const REDUCED = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+const glidePos = new Map();
 function syncGlides(instant) {
-  const calm = instant || REDUCED();
-  document.querySelectorAll('[data-glide]').forEach(c => {
-    const key = c.dataset.glide, line = c.dataset.glideType === 'line';
-    const act = c.querySelector(c.dataset.glideOn || '[aria-pressed="true"]');
-    let g = c.querySelector(':scope > .glide');
-    const cr = c.getBoundingClientRect();
-    if (!act || !cr.width) { if (g) g.style.opacity = '0'; return; }
-    const ar = act.getBoundingClientRect();
-    const x = ar.left - cr.left - c.clientLeft, y = ar.top - cr.top - c.clientTop;
-    const geo = line ? { x, y:ar.bottom - cr.top - c.clientTop - 3, w:ar.width, h:3 } : { x, y, w:ar.width, h:ar.height };
-    const old = glideState[key], isNew = !g;
-    if (isNew) {
-      g = document.createElement('span');
-      g.className = 'glide' + (line ? ' line' : c.dataset.glideTone === 'gold' ? ' gold' : '');
-      g.setAttribute('aria-hidden', 'true'); c.prepend(g);
-    }
-    c.classList.add('glide-on');
-    const put = o => { g.style.width = o.w + 'px'; g.style.height = o.h + 'px'; g.style.transform = `translate(${o.x}px,${o.y}px)`; };
-    const moved = old && (old.x !== geo.x || old.y !== geo.y || old.w !== geo.w || old.h !== geo.h);
-    if (!calm && moved) {
-      if (isNew) { g.style.transition = 'none'; put(old); void g.offsetWidth; }
-      g.style.transition = ''; put(geo);
-    } else { g.style.transition = 'none'; put(geo); }
-    g.style.opacity = '1';
-    glideState[key] = geo;
+  document.querySelectorAll('[data-glide]').forEach(box => {
+    const key = box.dataset.glide, type = box.dataset.glideType || 'navy';
+    const sel = box.dataset.glideOn || '[aria-pressed="true"]';
+    const active = box.querySelector(sel);
+    if (active && active.closest('[data-glide]') !== box) return;
+    let g = box.querySelector(':scope > .glide');
+    if (!active || !box.offsetWidth) { if (g) g.style.opacity = '0'; return; }
+    if (!g) { g = document.createElement('span'); g.className = 'glide' + (type==='gold'?' gold':type==='line'?' line':''); g.setAttribute('aria-hidden','true'); box.prepend(g); }
+    box.classList.add('glide-on');
+    const br = box.getBoundingClientRect(), r = active.getBoundingClientRect();
+    const x = r.left - br.left - box.clientLeft, y = r.top - br.top - box.clientTop, w = r.width, h = r.height;
+    const isLine = type === 'line', lh = 3;
+    const to = isLine ? { x, y:y+h-lh, w, h:lh, rad:'3px 3px 0 0' } : { x, y, w, h, rad:getComputedStyle(active).borderRadius };
+    const put = p => { g.style.transform = `translate(${p.x}px,${p.y}px)`; g.style.width = p.w+'px'; g.style.height = p.h+'px'; g.style.borderRadius = p.rad; g.style.opacity = '1'; };
+    const prev = glidePos.get(key);
+    const same = prev && Math.abs(prev.x-to.x)<.5 && Math.abs(prev.y-to.y)<.5 && Math.abs(prev.w-to.w)<.5 && Math.abs(prev.h-to.h)<.5;
+    if (!prev || instant || same || REDUCED()) { g.style.transition = 'none'; put(to); void g.offsetWidth; g.style.transition = ''; }
+    else { g.style.transition = 'none'; put(prev); void g.offsetWidth; g.style.transition = ''; put(to); }
+    glidePos.set(key, to);
   });
 }
-
-/* List <-> Card: FLIP (first, last, invert, play) */
-function setView(v) {
-  if (state.tab === 'home' || state.view[state.tab] === v) return;
-  const list = $(state.tab === 'slots' ? 'slotList' : 'reqList');
-  const first = new Map([...list.querySelectorAll('.entry[data-k]')].map(e => [e.dataset.k, e.getBoundingClientRect()]));
-  state.view[state.tab] = v;
-  renderMain();
-  if (REDUCED() || !first.size) return;
-  list.querySelectorAll('.entry[data-k]').forEach(el => {
-    const a = first.get(el.dataset.k); if (!a || !el.animate) return;
-    const b = el.getBoundingClientRect(); if (!b.width || !b.height) return;
-    const dx = a.left - b.left, dy = a.top - b.top, sx = a.width / b.width, sy = a.height / b.height;
-    el.animate([
-      { transformOrigin:'0 0', transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`, opacity:.5 },
-      { transformOrigin:'0 0', transform:'translate(0,0) scale(1,1)', opacity:1 }
-    ], { duration:340, easing:EASE });
+function staggerIn(box, sel) {
+  if (REDUCED() || !box.animate) return;
+  box.querySelectorAll(sel).forEach((el, i) => {
+    if (i > 12) return;
+    el.animate([{ opacity:0, transform:'translateY(14px)' }, { opacity:1, transform:'translateY(0)' }],
+      { duration:380, delay:i*38, easing:EASE, fill:'backwards' });
   });
 }
-
-/* My Requests: reveal / hide the action panel */
-function toggleExpand(row) {
-  if (!row) return;
-  const id = row.dataset.exp || row.dataset.k, on = !row.classList.contains('open');
-  row.classList.toggle('open', on);
-  on ? state.exp.add(id) : state.exp.delete(id);
-  const btn = row.querySelector('.exp-toggle'); if (btn) btn.setAttribute('aria-expanded', on);
+const lastN = {};
+function countUp(el, n) {
+  const from = lastN[el.id]; lastN[el.id] = n;
+  if (from === undefined || from === n || REDUCED()) { el.textContent = n; return; }
+  const t0 = performance.now();
+  const tick = now => { const p = Math.min(1, (now-t0)/360); el.textContent = Math.round(from + (n-from)*(1-Math.pow(1-p,3))); if (p < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
 }
 
-const renderMain = () => {
-  renderChrome();
-  const isHome = state.tab === 'home';
-  document.body.classList.toggle('home-bg', isHome);
-  $('view-home').hidden = !isHome;
-  $('heroBar').hidden = isHome;
-  $('mainWrap').hidden = isHome;
-  $('view-slots').hidden = state.tab !== 'slots';
-  $('view-reqs').hidden = state.tab !== 'reqs';
-  if (isHome) renderHome();
-  else {
-    state.tab === 'slots' ? renderSlots() : renderReqs();
-    document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === state.view[state.tab]));
-  }
-  syncGlides();
-};
-const render = () => { renderSide(); renderMain(); };
-
-function setTab(x) {
-  const prevIdx = TAB_ORDER.indexOf(state.tab), nextIdx = TAB_ORDER.indexOf(x);
-  const changed = state.tab !== x;
-  state.tab = x;
-  if (x !== 'home') {
-    Object.keys(state.open).forEach(k => state.open[k] = false);
-    state.open[x === 'slots' ? 'mode' : 'status'] = true;
-    clearUpdTimer();
-  }
-  TAB_ORDER.forEach(k => $('tab-' + k).setAttribute('aria-selected', x === k));
-  render();
-  if (changed) playTabSwitch(nextIdx >= prevIdx ? 1 : -1, x);
-}
-function playTabSwitch(dir, x) {
-  if (REDUCED()) return;
-  const v = $(x === 'home' ? 'view-home' : x === 'slots' ? 'view-slots' : 'view-reqs');
-  if (v.animate) v.animate([{ opacity:0, transform:`translateX(${dir * 32}px)` }, { opacity:1, transform:'translateX(0)' }], { duration:340, easing:EASE, fill:'backwards' });
-  if (x !== 'home') {
-    [['heroH', 0], ['heroD', 70]].forEach(([id, delay]) => {
-      const el = $(id);
-      if (el.animate) el.animate([{ opacity:0, transform:'translateY(10px)' }, { opacity:1, transform:'translateY(0)' }], { duration:320, delay, easing:EASE, fill:'backwards' });
-    });
-  }
-}
-function clearFilters() {
-  if (state.tab === 'slots') {
-    Object.assign(state, { q:'', mode:'All', subjects:[], tod:null, time:'', date:null, counsel:false, counselSubj:null, cal:{ y:now0.getFullYear(), m:now0.getMonth() } });
-    $('q').value = '';
-  } else { state.status = 'All'; state.focus = null; }
-  render();
-}
-
-function applyLang() {
+/* ---------- Lists ---------- */
+function applyI18n() {
   document.documentElement.lang = lang === 'bm' ? 'ms' : 'en';
   document.title = t('title');
   document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
   document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = t(el.dataset.i18nPh));
   document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
-  render();
-  if ($('bookOv').classList.contains('open')) paintBooking();
-  if ($('reqOv').classList.contains('open')) paintReq();
-  if ($('confOv').classList.contains('open')) paintConf();
+  document.querySelectorAll('[data-rqmode]').forEach(b => b.textContent = t('mode.'+b.dataset.rqmode));
+}
+const scope = () => getSlots().filter(s => s.status==='Open' && (state.counsel ? s.type==='Counseling' : s.type!=='Counseling'));
+function filteredSlots() {
+  const q = state.q.trim().toLowerCase(), all = scope().sort(sortSlots);
+  return { all, list: all.filter(s => {
+    if (q && !(s.lecturerName+' '+s.subject).toLowerCase().includes(q)) return false;
+    if (state.mode!=='All' && s.mode!==state.mode) return false;
+    if (state.subjects.length && !state.subjects.includes(s.subject)) return false;
+    if (state.counselSubj && s.subject!==state.counselSubj) return false;
+    if (state.date && s.date!==state.date) return false;
+    if (state.time) { if (s.startTime < state.time) return false; }
+    else if (state.tod==='M' && s.startTime >= '12:00') return false;
+    else if (state.tod==='A' && s.startTime < '12:00') return false;
+    return true;
+  })};
+}
+const filtered = () => state.q || state.mode!=='All' || state.subjects.length || state.tod || state.time || state.date || state.counsel;
+function renderSlots() {
+  const { all, list } = filteredSlots();
+  $('showSlots').textContent = t('showing', { n:list.length, m:all.length });
+  $('slotList').classList.toggle('cards', state.view.slots === 'card');
+  $('slotList').innerHTML = list.length ? list.map(s => `
+    <article class="entry">
+      ${dateBlock(s.date)}
+      <div class="bd">
+        <h3>${esc(s.subject)}${s.type==='Counseling'?`<span class="tag">${t('tagCoun')}</span>`:''}</h3>
+        <p class="sub">${esc(s.lecturerName)}</p>
+        <dl class="facts"><div><dt>${t('lblTime')}</dt><dd>${s.startTime} – ${s.endTime}</dd></div><div><dt>${t('lblMode')}</dt><dd>${modeTxt(s.mode)}</dd></div></dl>
+      </div>
+      <div class="act"><span></span><button class="btn btn-gold" data-book="${s.id}">${t('bookBtn')}</button></div>
+    </article>`).join('')
+    : `<div class="empty"><h3>${t('noSlots')}</h3><p>${t(filtered()?'noSlotsFilter':'noSlotsAll')}</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${filtered()?`<button class="btn btn-line" id="eClear">${t('clear')}</button>`:''}<button class="btn btn-gold" id="eReq">${t('reqSlot')}</button></div></div>`;
+  staggerIn($('slotList'), '.entry');
+}
+function renderReqs() {
+  const all = myReqs().sort((a,b) => b.createdAt - a.createdAt), td = today();
+  const list = all.filter(r => {
+    if (state.focus==='approved') return r.status==='Approved' && (info(r).date||'') >= td;
+    if (state.focus==='rejected') return r.status==='Rejected';
+    return state.status==='All' || r.status===state.status;
+  });
+  const rems = getReminders();
+  $('showReqs').textContent = t('showingReq', { n:list.length, m:all.length });
+  $('reqList').classList.toggle('cards', state.view.reqs === 'card');
+  $('reqList').innerHTML = list.length ? list.map(r => {
+    const i = info(r);
+    const active = r.status==='Pending' || r.status==='Approved';
+    const isOpen = active && state.exp.has(r.id);
+    const isRem = rems.includes(r.id);
+    let note = '';
+    if (r.status==='Approved') note = i.mode==='Online'
+      ? (i.link ? `<div class="note ok"><b>${t('meetLink')}:</b> <a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.link)}</a> <button class="btn btn-line" data-copy="${esc(i.link)}">${t('copyLink')}</button></div>` : `<div class="note ok"><b>${t('meetLink')}:</b> ${t('roomTbc')}</div>`)
+      : `<div class="note ok"><b>${t('room')}:</b> ${esc(i.room||t('roomTbc'))}</div>`;
+    if (r.status==='Rejected') note = `<div class="note no"><b>${t('reason')}:</b> ${esc(r.rejectionReason||t('noReason'))}</div>`;
+    if (r.status==='Canceled' && r.cancelReason) note = `<div class="note no"><b>${t('cancelReason')}:</b> ${esc(r.cancelReason)}</div>`;
+    const chevIco = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+    const act = active
+      ? `<button type="button" class="exp-toggle" data-exp="${r.id}" aria-expanded="${isOpen}" aria-controls="act-${r.id}"><span>${t('expOptions')}</span>${chevIco}</button>
+         <div class="act-panel" id="act-${r.id}"><div class="act-clip"><div class="act-btns">
+           <button type="button" class="btn btn-remind ${isRem?'on':''}" data-remind="${r.id}" aria-pressed="${isRem}">${bellIco}<span>${t(isRem?'remindedBtn':'remindBtn')}</span><span class="spark" aria-hidden="true"></span></button>
+           <button type="button" class="btn btn-danger" data-cancel="${r.id}">${t('cancelBtn')}</button>
+         </div></div></div>` : '';
+    return `<article class="entry s-${r.status}${active?' expandable':''}${isOpen?' open':''}"${active?` data-row="${r.id}" title="${t('expHint')}"`:''}>
+      ${dateBlock(i.date)}
+      <div class="bd">
+        <h3>${esc(i.subject)}${i.counsel?`<span class="tag">${t('tagCoun')}</span>`:''}${i.custom?`<span class="tag">${t('tagCustom')}</span>`:''}</h3>
+        <p class="sub">${esc(i.name)}</p>
+        <dl class="facts"><div><dt>${t('lblTime')}</dt><dd>${i.start} – ${i.end}</dd></div><div><dt>${t('lblMode')}</dt><dd>${modeTxt(i.mode)}</dd></div></dl>
+        <p class="topic"><span>${t('topic')}:</span>${esc(r.topic)}</p>
+        ${note}
+        <p class="when">${t('requested',{t:fmtStamp(r.createdAt)})}</p>
+      </div>
+      <div class="act"><span class="stamp">${t('st.'+r.status)}</span>${act}</div>
+    </article>`;
+  }).join('')
+    : `<div class="empty"><h3>${t(all.length?'noReqsSt':'noReqs',{s:t('st.'+state.status).toLowerCase()})}</h3><p>${t(all.length?'noReqsStHint':'noReqsHint')}</p></div>`;
+  staggerIn($('reqList'), '.entry');
+}
+
+function render(slideView) {
+  const isHome = state.tab === 'home';
+  document.body.classList.toggle('home-bg', isHome);
+  const u = me();
+  $('uname').textContent = u.name; $('uid').textContent = `${u.id} · ${t('student')}`; $('avatar').textContent = initials(u.name);
+  const openN = getSlots().filter(s => s.status==='Open').length, reqs = myReqs();
+  countUp($('cSlots'), openN); countUp($('cReqs'), reqs.length);
+  countUp($('vOpen'), openN);
+  countUp($('vPending'), reqs.filter(r => r.status==='Pending').length);
+  countUp($('vApproved'), reqs.filter(r => r.status==='Approved').length);
+  $('tab-home').setAttribute('aria-selected', isHome);
+  $('tab-slots').setAttribute('aria-selected', state.tab==='slots');
+  $('tab-reqs').setAttribute('aria-selected', state.tab==='reqs');
+  $('view-home').hidden = !isHome;
+  $('heroBar').hidden = isHome;
+  $('mainWrap').hidden = isHome;
+  $('view-slots').hidden = state.tab !== 'slots';
+  $('view-reqs').hidden = state.tab !== 'reqs';
+
+  renderInfoMenu();
+
+  if (isHome) {
+    renderHome();
+  } else {
+    clearUpdTimer();
+    $('heroH').textContent = t(state.tab==='slots'?'heroSlotsH':'heroReqsH');
+    $('heroD').textContent = t(state.tab==='slots'?'heroSlotsD':'heroReqsD');
+    renderSide();
+    document.querySelectorAll('.vsw button').forEach(b => {
+      const k = b.closest('#view-slots') ? 'slots' : 'reqs';
+      b.setAttribute('aria-pressed', b.dataset.view === state.view[k]);
+    });
+    if (state.tab === 'slots') renderSlots(); else renderReqs();
+    if (slideView && !REDUCED()) {
+      const cur = $('view-'+state.tab), dir = slideView.dir || 1;
+      cur.animate && cur.animate([{ opacity:0, transform:`translateX(${dir*24}px)` }, { opacity:1, transform:'translateX(0)' }], { duration:320, easing:EASE });
+    }
+  }
   syncGlides();
 }
-function setLang(l) { lang = l; try { localStorage.setItem(LANG_KEY, l); } catch {} applyLang(); }
 
-let holdTimer = null;
-let bookedAutoTimer = null;
-function stopHold(btn, label) {
-  if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
-  if (btn) { btn.classList.remove('holding', 'done'); if (label) btn.textContent = label; }
-}
-function clearBookedTimer() {
-  if (bookedAutoTimer) { clearTimeout(bookedAutoTimer); bookedAutoTimer = null; }
-  $('bookedOkClose').classList.remove('counting');
+function setTab(tab) {
+  if (state.tab === tab) return;
+  const dir = TAB_ORDER.indexOf(tab) > TAB_ORDER.indexOf(state.tab) ? 1 : -1;
+  state.tab = tab;
+  toggleInfoMenu(false);
+  render({ dir });
+  window.scrollTo({ top:0, behavior: REDUCED() ? 'auto' : 'smooth' });
 }
 
+/* ---------- Modals ---------- */
 const openOv = id => $(id).classList.add('open');
-function closeOv(id) {
-  $(id).classList.remove('open');
-  if (id === 'bookOv') state.conflict = null;
-  if (id === 'confOv') { stopHold($('confYes')); state.conf = null; }
-  if (id === 'bookedOkOv') { clearBookedTimer(); const d = $(id).querySelector('.draw-ok'); if (d) d.classList.remove('play'); }
-}
-const closeAll = () => { ['bookOv','bookedOkOv','reqOv','reqOkOv','confOv'].forEach(closeOv); toggleInfoMenu(false); render(); };
+const closeOv = id => $(id).classList.remove('open');
 
-function showBookedOkPopup(s) {
+let okCloseTimer = null;
+function stopOkTimer() {
+  if (okCloseTimer) { clearTimeout(okCloseTimer); okCloseTimer = null; }
+  const btn = $('bookedOkClose');
+  if (btn) btn.classList.remove('counting');
+}
+function showBookedOk(s, topic) {
   $('bookedOkInfo').innerHTML = `
     <div><span>${t('lblLecturer')}</span><b>${esc(s.lecturerName)}</b></div>
     <div><span>${t('lblSubject')}</span><b>${esc(s.subject)}</b></div>
     <div><span>${t('lblDate')}</span><b>${fmtDate(s.date)}</b></div>
     <div><span>${t('lblTime')}</span><b>${s.startTime} – ${s.endTime}</b></div>
-    <div><span>${t('lblMode')}</span><b>${t('mode.' + s.mode)}</b></div>`;
-  clearBookedTimer();
+    <div><span>${t('topic')}</span><b>${esc(topic)}</b></div>`;
+  const wrap = $('bookedOkOv').querySelector('.draw-ok');
+  wrap.classList.remove('play'); void wrap.offsetWidth; wrap.classList.add('play');
+  const btn = $('bookedOkClose');
+  btn.classList.remove('counting'); void btn.offsetWidth; btn.classList.add('counting');
+  stopOkTimer();
+  btn.classList.add('counting');
   openOv('bookedOkOv');
-  replayDraw($('bookedOkOv').querySelector('.draw-ok'));
-  const closeBtn = $('bookedOkClose');
-  void closeBtn.offsetWidth;
-  closeBtn.classList.add('counting');
-  bookedAutoTimer = setTimeout(() => {
-    bookedAutoTimer = null;
-    closeOv('bookedOkOv');
-  }, 3000);
+  btn.focus();
+  okCloseTimer = setTimeout(() => { stopOkTimer(); closeOv('bookedOkOv'); }, 3000);
 }
 
-function showReqOkPopup(r) {
+function showReqOk(req) {
   $('reqOkInfo').innerHTML = `
-    <div><span>${t('rqType')}</span><b>${t(r.targetType === 'Counselor' ? 'typeCounselor' : 'typeLecturer')}</b></div>
-    <div><span>${t('lblSubject')}</span><b>${esc(r.subject)}</b></div>
-    <div><span>${t('lblDate')}</span><b>${fmtDate(r.date)}</b></div>
-    <div><span>${t('lblTime')}</span><b>${r.startTime} – ${r.endTime}</b></div>
-    <div><span>${t('lblMode')}</span><b>${t('mode.' + r.mode)}</b></div>`;
+    <div><span>${t('lblSubject')}</span><b>${esc(req.subject)}</b></div>
+    <div><span>${t('lblDate')}</span><b>${fmtDate(req.date)}</b></div>
+    <div><span>${t('lblTime')}</span><b>${req.startTime} – ${req.endTime}</b></div>
+    <div><span>${t('lblMode')}</span><b>${t('mode.'+req.mode)}</b></div>`;
   openOv('reqOkOv');
 }
 
-function paintBooking() {
-  const s = slotById(state.bookId); if (!s) return;
-  $('summary').innerHTML = `<div class="t">${lockIco} ${t('lockTitle')}</div>
-    <div><small>${t('lblLecturer')}</small><b>${esc(s.lecturerName)}</b></div><div><small>${t('lblSubject')}</small><b>${esc(s.subject)}</b></div>
-    <div><small>${t('lblDate')}</small><b>${fmtDate(s.date)}</b></div><div><small>${t('lblTime')}</small><b>${s.startTime} – ${s.endTime}</b></div>
-    <div><small>${t('lblMode')}</small><b>${t('mode.' + s.mode)}</b></div>`;
-  $('sugg').innerHTML = T[lang].sugg.map(x => `<button type="button" class="chip" data-sugg="${esc(x)}">${esc(x)}</button>`).join('');
-  paintConflict();
-}
-function paintConflict() {
-  const c = state.conflict, box = $('conflict');
-  if (!c) { box.classList.remove('show'); return; }
-  box.innerHTML = `<b>${t('failed')}</b> ${t(c.key, c.p)}`;
-  $('bookCancel').dataset.i18n = 'backSlots'; $('bookCancel').textContent = t('backSlots');
-}
-function openBooking(slotId) {
-  const s = slotById(slotId);
-  if (!s || s.status !== 'Open') { toast(t('tGone'), true); render(); return; }
-  state.bookId = slotId; state.conflict = null;
+function openBook(id) {
+  const s = slotById(id); if (!s || s.status !== 'Open') { toast(t('tGone'), true); return render(); }
+  state.bookId = id; state.conflict = null;
+  $('summary').innerHTML = `<div class="t">${lockIco}${t('lockTitle')}</div><div><small>${t('lblLecturer')}</small><b>${esc(s.lecturerName)}</b></div><div><small>${t('lblSubject')}</small><b>${esc(s.subject)}</b></div><div><small>${t('lblDate')}</small><b>${fmtDate(s.date)}</b></div><div><small>${t('lblTime')}</small><b>${s.startTime} – ${s.endTime}</b></div><div><small>${t('lblMode')}</small><b>${modeTxt(s.mode)}</b></div>`;
+  $('sugg').innerHTML = t('sugg').map(x => `<button type="button" class="chip" data-sugg="${esc(x)}">${esc(x)}</button>`).join('');
   $('topic').value = ''; $('topic').classList.remove('bad'); $('topicErr').classList.remove('show');
-  $('conflict').classList.remove('show'); $('sim').checked = false; $('bookSubmit').disabled = false;
-  $('bookCancel').dataset.i18n = 'cancel'; $('bookCancel').textContent = t('cancel');
-  paintBooking(); openOv('bookOv'); setTimeout(() => $('topic').focus(), 50);
+  $('sim').checked = false; $('conflict').classList.remove('show');
+  $('bookSubmit').disabled = false; $('bookCancel').textContent = t('cancel');
+  openOv('bookOv'); $('topic').focus();
 }
-function showConflict(key, p) {
-  state.conflict = { key, p };
-  const box = $('conflict'); box.classList.remove('show'); void box.offsetWidth; box.classList.add('show');
-  paintConflict(); $('bookSubmit').disabled = true;
+function showConflict(msg, gone) {
+  $('conflict').innerHTML = `<b>${t('failed')}</b> ${esc(msg)}`; $('conflict').classList.add('show');
+  if (gone) { $('bookSubmit').disabled = true; $('bookCancel').textContent = t('backSlots'); }
 }
-function submitBooking() {
-  if ($('bookSubmit').disabled) return;
+function submitBook() {
+  const s = slotById(state.bookId); if (!s) return;
   const topic = $('topic').value.trim();
-  if (!topic) { $('topic').classList.add('bad'); $('topicErr').classList.add('show'); $('topic').focus(); return; }
-  const slots = getSlots(), s = slots.find(x => x.id === state.bookId);
-  if ($('sim').checked) {
-    if (s) { s.status = 'Booked'; write(K.slots, slots); }
-    showConflict('cSim'); renderSide(); renderChrome(); syncGlides(true); return;
-  }
-  if (!s || s.status !== 'Open') { showConflict('cGone'); return; }
-  const clash = clashFor(s.date, s.startTime, s.endTime);
-  if (clash) { showConflict('cClash', { n:esc(clash.name), s:clash.start, e:clash.end }); return; }
-  s.status = 'Booked'; write(K.slots, slots);
-  const reqs = getReqs();
-  reqs.push({ id:'r' + Date.now(), slotId:s.id, studentId:me().id, studentName:me().name, topic, status:'Pending', rejectionReason:'', createdAt:Date.now() });
+  if (!topic) { $('topic').classList.add('bad'); $('topicErr').classList.add('show'); return $('topic').focus(); }
+  const slots = getSlots(), idx = slots.findIndex(x => x.id === state.bookId);
+  if ($('sim').checked) { slots[idx].status = 'Booked'; write(K.slots, slots); render(); return showConflict(t('cSim'), true); }
+  if (idx < 0 || slots[idx].status !== 'Open') { render(); return showConflict(t('cGone'), true); }
+  const cl = clashFor(s.date, s.startTime, s.endTime);
+  if (cl) return showConflict(t('cClash', { n:cl.name, s:cl.start, e:cl.end }), false);
+  slots[idx].status = 'Booked'; write(K.slots, slots);
+  const reqs = getReqs(), u = me();
+  reqs.push({ id:'r'+Date.now(), slotId:s.id, studentId:u.id, studentName:u.name, topic, status:'Pending', rejectionReason:'', createdAt:Date.now() });
   write(K.reqs, reqs);
   addUpdate('Booked', 'uBooked', { n:s.lecturerName, s:s.subject, d:fmtDate(s.date) });
-  closeOv('bookOv');
-  render();
-  showBookedOkPopup(s);
+  closeOv('bookOv'); render();
+  showBookedOk(s, topic);
+}
+
+function openReq() {
+  state.rq = { type:state.counsel?'Counselor':'Lecturer', mode:'Online' };
+  $('rqDate').min = today(); $('rqDate').value = iso(1); $('rqTime').value = '10:00';
+  $('rqSubject').value = ''; $('rqReason').value = ''; $('rqErr').classList.remove('show');
+  syncRq(); openOv('reqOv'); syncGlides(true);
+}
+function syncRq() {
+  document.querySelectorAll('[data-rqtype]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rqtype === state.rq.type));
+  document.querySelectorAll('[data-rqmode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rqmode === state.rq.mode));
+  const list = state.rq.type==='Counselor' ? t('subjCou') : [...new Set(getSlots().filter(s => s.type!=='Counseling').map(s => s.subject))].sort();
+  $('subjList').innerHTML = list.map(s => `<option value="${esc(s)}">`).join('');
+  syncGlides();
+}
+function sendReq() {
+  const date = $('rqDate').value, time = $('rqTime').value, subject = $('rqSubject').value.trim(), reason = $('rqReason').value.trim();
+  const past = !date || !time || new Date(`${date}T${time}`) < new Date();
+  if (past || !subject || !reason) { $('rqErr').textContent = t('rqErr'); $('rqErr').classList.add('show'); return; }
+  const end = fromMin(toMin(time)+60), cl = clashFor(date, time, end);
+  if (cl) { $('rqErr').textContent = t('cClash',{n:cl.name,s:cl.start,e:cl.end}); $('rqErr').classList.add('show'); return; }
+  const u = me(), req = { id:'r'+Date.now(), slotId:null, studentId:u.id, studentName:u.name, targetType:state.rq.type, date, startTime:time, endTime:end, mode:state.rq.mode, subject, topic:reason, status:'Pending', rejectionReason:'', createdAt:Date.now() };
+  const reqs = getReqs(); reqs.push(req); write(K.reqs, reqs);
+  addUpdate('Booked', 'uCustom', { s:subject, d:fmtDate(date) });
+  closeOv('reqOv'); render();
+  showReqOk(req);
+}
+
+let holdTimer = null, holdActive = false;
+function cancelHold() {
+  if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+  holdActive = false;
+  const b = $('confYes');
+  if (b && state.conf && state.conf.hold) {
+    b.classList.remove('holding', 'done');
+    b.textContent = state.conf.yes;
+  }
+}
+function ask(o) {
+  state.conf = o;
+  cancelHold();
+  $('confTitle').textContent = o.title;
+  $('confText').innerHTML = o.text;
+  $('confNo').textContent = o.no;
+  const yes = $('confYes');
+  yes.textContent = o.yes;
+  yes.classList.toggle('btn-hold', !!o.hold);
+  yes.classList.remove('holding', 'done');
+  $('confHoldHint').hidden = !o.hold;
+  $('confHoldHint').textContent = o.hold ? t('cfHoldHint') : '';
+  const rw = $('confReasonWrap');
+  rw.hidden = !o.requireReason;
+  if (o.requireReason) {
+    $('confReasonLbl').textContent = t('cfReasonLbl');
+    $('confReason').placeholder = t('cfReasonPh');
+    $('confReason').value = '';
+    $('confReason').classList.remove('bad');
+    $('confReasonErr').textContent = t('cfReasonErr');
+    $('confReasonErr').classList.remove('show');
+  }
+  openOv('confOv');
+}
+function validateReason() {
+  if (state.conf && state.conf.requireReason) {
+    const val = $('confReason').value.trim();
+    if (!val) {
+      $('confReason').classList.add('bad');
+      $('confReasonErr').classList.add('show');
+      $('confReason').focus();
+      return false;
+    }
+    $('confReason').classList.remove('bad');
+    $('confReasonErr').classList.remove('show');
+  }
+  return true;
+}
+function startHold(e) {
+  if (!state.conf || !state.conf.hold || holdActive) return;
+  if (e.type === 'pointerdown' && e.button !== 0) return;
+  if (!validateReason()) return;
+  holdActive = true;
+  const b = $('confYes');
+  b.classList.remove('holding'); void b.offsetWidth; b.classList.add('holding');
+  b.textContent = t('cfHolding');
+  holdTimer = setTimeout(() => {
+    holdTimer = null;
+    holdActive = false;
+    b.classList.add('done');
+    const fn = state.conf && state.conf.fn;
+    const reason = (state.conf && state.conf.requireReason) ? $('confReason').value.trim() : '';
+    closeOv('confOv');
+    if (fn) fn(reason);
+  }, 2000);
+}
+function doCancel(id, cancelReason = '') {
+  const reqs = getReqs(), r = reqs.find(x => x.id === id); if (!r) return;
+  const inf = info(r);
+  r.status = 'Canceled';
+  if (cancelReason) r.cancelReason = cancelReason;
+  write(K.reqs, reqs);
+  if (r.slotId) { const slots = getSlots(), s = slots.find(x => x.id === r.slotId); if (s) { s.status = 'Open'; write(K.slots, slots); } }
+  write(K.reminders, getReminders().filter(x => x !== id));
+  addUpdate('Canceled', 'uCanceled', { n:inf.name, s:inf.subject, d:fmtDate(inf.date) });
+  toast(t('tCanceled')); render();
 }
 
 function toggleReminder(id, btn) {
-  const r = getReqs().find(x => x.id === id);
-  if (!r) return;
-  const i = info(r);
+  const req = myReqs().find(x => x.id === id); if (!req) return;
+  const inf = info(req);
   let rems = getReminders();
-  const wasOn = rems.includes(id);
-  if (wasOn) {
+  const isOn = rems.includes(id);
+  if (isOn) {
     rems = rems.filter(x => x !== id);
     write(K.reminders, rems);
-    btn.classList.remove('on');
-    btn.setAttribute('aria-pressed', 'false');
-    btn.querySelector('span').textContent = t('remindBtn');
-    toast(t('tRemindOff', { n:i.name }));
-    addUpdate('Reminder', 'uRemindOff', { n:i.name, s:i.subject });
+    addUpdate('Reminder', 'uRemindOff', { n:inf.name, s:inf.subject });
+    toast(t('tRemindOff', { n:inf.name }));
   } else {
     rems.push(id);
     write(K.reminders, rems);
-    btn.classList.add('on');
-    btn.setAttribute('aria-pressed', 'true');
-    btn.querySelector('span').textContent = t('remindedBtn');
-    toast(t('tRemindOn', { n:i.name }));
-    addUpdate('Reminder', 'uRemindOn', { n:i.name, s:i.subject, d:i.date ? fmtDate(i.date) : '' });
+    addUpdate('Reminder', 'uRemindOn', { n:inf.name, s:inf.subject, d:fmtDate(inf.date) });
+    toast(t('tRemindOn', { n:inf.name }));
   }
+  const nowOn = !isOn;
+  btn.classList.toggle('on', nowOn);
+  btn.setAttribute('aria-pressed', nowOn);
+  const sp = btn.querySelector('span');
+  if (sp) sp.textContent = t(nowOn ? 'remindedBtn' : 'remindBtn');
   btn.classList.remove('bling');
   void btn.offsetWidth;
   btn.classList.add('bling');
   setTimeout(() => btn.classList.remove('bling'), 700);
 }
 
-function paintReq() {
-  document.querySelectorAll('[data-rqtype]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rqtype === state.rq.type));
-  document.querySelectorAll('[data-rqmode]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.rqmode === state.rq.mode); b.textContent = t('mode.' + b.dataset.rqmode); });
-  const list = state.rq.type === 'Counselor' ? T[lang].subjCou : [...new Set(getSlots().filter(s => s.type !== 'Counseling').map(s => s.subject))].sort();
-  $('subjList').innerHTML = list.map(x => `<option value="${esc(x)}">`).join('');
-  syncGlides();
-}
-function openReq() {
-  state.rq = { type:'Lecturer', mode:'Online' };
-  ['rqDate','rqTime','rqSubject','rqReason'].forEach(id => { $(id).value = ''; $(id).classList.remove('bad'); });
-  $('rqDate').min = today(); $('rqErr').classList.remove('show');
-  paintReq(); openOv('reqOv'); syncGlides(true); setTimeout(() => $('rqDate').focus(), 50);
-}
-function submitReq() {
-  const date = $('rqDate').value, time = $('rqTime').value, subject = $('rqSubject').value.trim(), reason = $('rqReason').value.trim();
-  const past = date && time && new Date(date + 'T' + time) < new Date();
-  const bad = { rqDate:!date || date < today(), rqTime:!time || past, rqSubject:!subject, rqReason:!reason };
-  Object.keys(bad).forEach(id => $(id).classList.toggle('bad', bad[id]));
-  if (Object.values(bad).some(Boolean)) { const a = $('rqErr'); a.classList.remove('show'); void a.offsetWidth; a.classList.add('show'); return; }
-  const end = fromMin(toMin(time) + 60), clash = clashFor(date, time, end);
-  if (clash) { toast(t('cClash', { n:clash.name, s:clash.start, e:clash.end }), true); return; }
-  const newReq = { id:'r' + Date.now(), slotId:null, custom:true, targetType:state.rq.type, lecturerName:'', studentId:me().id, studentName:me().name,
-    date, startTime:time, endTime:end, mode:state.rq.mode, subject, topic:reason, status:'Pending', rejectionReason:'', createdAt:Date.now() };
-  const reqs = getReqs();
-  reqs.push(newReq);
-  write(K.reqs, reqs);
-  addUpdate('Booked', 'uCustom', { s:subject, d:fmtDate(date) });
-  closeOv('reqOv'); state.status = 'All'; state.focus = null;
-  setTab('reqs');
-  showReqOkPopup(newReq);
-}
-
-function paintConf() {
-  const c = state.conf; if (!c) return;
-  $('confTitle').textContent = t(c.title);
-  $('confText').innerHTML = t(c.text, c.p);
-  $('confYes').textContent = t(c.yes);
-  $('confNo').textContent = t(c.no);
-  $('confYes').classList.toggle('btn-hold', !!c.hold);
-  $('confYes').classList.toggle('btn-pulse', !c.hold);
-  $('confHoldHint').hidden = !c.hold;
-  $('confHoldHint').textContent = t('cfHoldHint');
-  $('confReasonWrap').hidden = !c.requireReason;
-  $('confReasonLbl').textContent = t('cfReasonLbl');
-  $('confReason').placeholder = t('cfReasonPh');
-  $('confReasonErr').textContent = t('cfReasonErr');
-}
-function confirmBox(c) {
-  state.conf = c;
-  const yesBtn = $('confYes'), reasonEl = $('confReason'), errEl = $('confReasonErr');
-  stopHold(yesBtn);
-  reasonEl.value = ''; reasonEl.classList.remove('bad'); errEl.classList.remove('show');
-  paintConf();
-
-  yesBtn.onclick = null;
-  yesBtn.onpointerdown = null;
-  yesBtn.onpointerup = null;
-  yesBtn.onpointerleave = null;
-  yesBtn.onpointercancel = null;
-  yesBtn.onkeydown = null;
-  yesBtn.onkeyup = null;
-
-  if (c.hold) {
-    const checkReason = () => {
-      if (!c.requireReason) return true;
-      const val = reasonEl.value.trim();
-      if (!val) {
-        reasonEl.classList.add('bad'); errEl.classList.add('show'); reasonEl.focus();
-        return false;
-      }
-      return true;
-    };
-    const startHold = e => {
-      if (e.type === 'pointerdown' && e.button !== 0) return;
-      if (holdTimer) return;
-      if (!checkReason()) return;
-      e.preventDefault();
-      yesBtn.classList.add('holding');
-      yesBtn.textContent = t('cfHolding');
-      holdTimer = setTimeout(() => {
-        holdTimer = null;
-        yesBtn.classList.remove('holding');
-        yesBtn.classList.add('done');
-        const reason = c.requireReason ? reasonEl.value.trim() : '';
-        closeOv('confOv');
-        c.onYes(reason);
-      }, 2000);
-    };
-    const cancelHold = () => stopHold(yesBtn, t(c.yes));
-    yesBtn.onpointerdown = startHold;
-    yesBtn.onpointerup = cancelHold;
-    yesBtn.onpointerleave = cancelHold;
-    yesBtn.onpointercancel = cancelHold;
-    yesBtn.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') startHold(e); };
-    yesBtn.onkeyup = e => { if (e.key === ' ' || e.key === 'Enter') cancelHold(); };
-  } else {
-    yesBtn.onclick = () => { closeOv('confOv'); c.onYes(); };
-  }
-
-  openOv('confOv');
-  (c.requireReason ? reasonEl : $('confNo')).focus();
-}
-function cancelRequest(id) {
-  const reqs = getReqs(), r = reqs.find(x => x.id === id); if (!r) return;
-  const i = info(r);
-  const isApproved = r.status === 'Approved';
-  confirmBox({
-    title:'cfCancelT', text:'cfCancelX', p:{ n:esc(i.name), d:i.date ? fmtDate(i.date) : '' },
-    yes:'cfCancelY', no:'cfCancelN', hold:true, requireReason:isApproved,
-    onYes(reason) {
-      r.status = 'Canceled';
-      if (isApproved && reason) r.cancelReason = reason;
-      write(K.reqs, reqs);
-      write(K.reminders, getReminders().filter(x => x !== id));
-      if (r.slotId) { const slots = getSlots(), sl = slots.find(x => x.id === r.slotId); if (sl) { sl.status = 'Open'; write(K.slots, slots); } }
-      addUpdate('Canceled', 'uCanceled', { n:i.name, s:i.subject, d:i.date ? fmtDate(i.date) : '' });
-      toast(t('tCanceled')); render();
-    }
-  });
-}
-
-$('tab-home').onclick = () => setTab('home');
-$('tab-slots').onclick = () => setTab('slots');
-$('tab-reqs').onclick = () => setTab('reqs');
-$('updPrev').onclick = e => { e.stopPropagation(); stepSlide(-1); };
-$('updNext').onclick = e => { e.stopPropagation(); stepSlide(1); };
+/* ---------- Events ---------- */
+$('updPrev').onclick = () => stepSlide(-1);
+$('updNext').onclick = () => stepSlide(1);
 $('updCard').addEventListener('mouseenter', () => {
   if (updPaused) return;
   updPaused = true;
-  const elapsed = Date.now() - updStart;
-  updRem = Math.max(200, updRem - elapsed);
-  clearUpdTimer();
+  if (updTimer) {
+    updRem = Math.max(0, updRem - (Date.now() - updStart));
+    clearTimeout(updTimer);
+    updTimer = null;
+  }
 });
 $('updCard').addEventListener('mouseleave', () => {
   if (!updPaused) return;
   updPaused = false;
-  scheduleUpd(updRem);
+  if (state.tab === 'home' && state.updSlides.length > 1) {
+    updStart = Date.now();
+    updTimer = setTimeout(() => stepSlide(1), updRem > 80 ? updRem : UPD_MS);
+  }
 });
 
 $('infoBtn').onclick = e => { e.stopPropagation(); toggleInfoMenu(); };
-$('bookedOkClose').onclick = () => closeOv('bookedOkOv');
-$('markReadBtn').onclick = e => {
-  e.stopPropagation();
-  const list = getUpdates().map(u => ({ ...u, read:true }));
-  write(K.updates, list);
+$('markReadBtn').onclick = () => {
+  write(K.updates, getUpdates().map(u => ({ ...u, read:true })));
   renderInfoMenu();
   if (state.tab === 'home') renderHomeProgress();
 };
-$('clearInfoBtn').onclick = e => {
-  e.stopPropagation();
+$('clearInfoBtn').onclick = () => {
   write(K.updates, []);
   renderInfoMenu();
   if (state.tab === 'home') renderHomeProgress();
 };
-$('q').addEventListener('input', e => { state.q = e.target.value; renderSlots(); });
-$('resetBtn').onclick = () => confirmBox({
-  title:'cfResetT', text:'cfResetX', yes:'cfResetY', no:'cfResetN',
-  onYes() {
-    seed();
-    Object.assign(state, { q:'', mode:'All', subjects:[], tod:null, time:'', date:null, counsel:false, counselSubj:null, status:'All', focus:null, homeDate:today() });
-    $('q').value = '';
-    addUpdate('Reminder', 'uReset');
-    toast(t('tReset'));
-    render();
-  }
-});
-$('logoutBtn').onclick = () => { localStorage.removeItem(K.session); location.href = 'index.html'; };
+
+const holdBtn = $('confYes');
+holdBtn.addEventListener('pointerdown', startHold);
+holdBtn.addEventListener('pointerup', cancelHold);
+holdBtn.addEventListener('pointerleave', cancelHold);
+holdBtn.addEventListener('pointercancel', cancelHold);
+holdBtn.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) startHold(e); });
+holdBtn.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') cancelHold(); });
+holdBtn.onclick = e => {
+  if (state.conf && state.conf.hold) { e.preventDefault(); return; }
+  if (!validateReason()) return;
+  const fn = state.conf && state.conf.fn; closeOv('confOv'); if (fn) fn();
+};
 
 document.addEventListener('click', e => {
   if (!e.target.closest('#infoWrap')) toggleInfoMenu(false);
-  const row = e.target.closest('.entry[data-exp]');
-  if (row && !e.target.closest('a, button, input, textarea, label, .act-panel') && !String(window.getSelection()).length) { toggleExpand(row); return; }
-  const b = e.target.closest('button, .overlay'); if (!b) return;
-  const d = b.dataset;
-  if (d.lang) setLang(d.lang);
-  else if (d.view) setView(d.view);
+
+  const b = e.target.closest('button'), d = b && b.dataset;
+  if (b && d.close !== undefined) {
+    const ov = b.closest('.overlay');
+    if (ov.id === 'bookedOkOv') stopOkTimer();
+    if (ov.id === 'confOv') cancelHold();
+    return ov.classList.remove('open');
+  }
+  if (!b) {
+    const row = e.target.closest('[data-row]');
+    if (row && !e.target.closest('a,button,input,textarea,select') && !String(getSelection())) {
+      const id = row.dataset.row, open = state.exp.has(id);
+      if (open) state.exp.delete(id); else state.exp.add(id);
+      row.classList.toggle('open', !open);
+      row.querySelector('[data-exp]')?.setAttribute('aria-expanded', !open);
+    }
+    return;
+  }
+
+  if (d.upddot !== undefined) {
+    const target = Number(d.upddot);
+    const dir = target >= state.updIdx ? 1 : -1;
+    state.updIdx = target;
+    renderUpdSlide(dir);
+  }
   else if (d.jump) {
-    const types = d.jump === 'Pending' ? ['Booked'] : [d.jump];
-    const upds = getUpdates().map(u => types.includes(u.type) ? { ...u, read:true } : u);
-    write(K.updates, upds);
+    write(K.updates, getUpdates().map(u => {
+      const match = (d.jump === 'Pending' && u.type === 'Booked') || u.type === d.jump;
+      return match ? { ...u, read:true } : u;
+    }));
     state.status = d.jump; state.focus = null; setTab('reqs');
   }
-  else if (d.upddot !== undefined) {
-    const idx = Number(d.upddot), dir = idx >= state.updIdx ? 1 : -1;
-    state.updIdx = idx; renderUpdSlide(dir);
+  else if (d.hcal) { state.homeCal.m += +d.hcal; renderHomeCal(); }
+  else if (d.hday) {
+    const prevBtn = $('homeCal').querySelector('.hcal-d.sel');
+    state.homeDate = d.hday;
+    if (prevBtn && prevBtn !== b) {
+      prevBtn.classList.remove('sel');
+      b.classList.add('sel');
+      moveHcalLiquid(prevBtn, b);
+      renderHomeEvents();
+    } else if (!prevBtn) {
+      b.classList.add('sel');
+      syncHcalLiquid(true);
+      renderHomeEvents();
+    }
   }
-  else if (d.hcalnav) {
-    const c = state.homeCal, n = new Date(c.y, c.m + Number(d.hcalnav), 1);
-    state.homeCal = { y:n.getFullYear(), m:n.getMonth() }; renderHomeCal();
-  }
-  else if (d.hday) { state.homeDate = d.hday; renderHomeCal(); }
-  else if (d.expbtn) toggleExpand(b.closest('.entry'));
-  else if (d.acc) {
-    const was = state.open[d.acc];
-    Object.keys(state.open).forEach(k => state.open[k] = false); state.open[d.acc] = !was;
-    document.querySelectorAll('.acc[data-accwrap]').forEach(w => { const on = !!state.open[w.dataset.accwrap]; w.classList.toggle('open', on); w.querySelector('.acc-h').setAttribute('aria-expanded', on); });
-    syncGlides(true);
-  }
+  else if (d.lang) { lang = d.lang; localStorage.setItem(LANG_KEY, lang); applyI18n(); render(); }
+  else if (d.acc) { state.open[d.acc] = !state.open[d.acc]; renderSide(); syncGlides(true); }
   else if (d.mode) { state.mode = d.mode; render(); }
-  else if (d.subj) {
-    state.counsel = false;
-    state.counselSubj = null;
-    state.subjects = state.subjects.includes(d.subj) ? state.subjects.filter(x => x !== d.subj) : state.subjects.concat(d.subj);
-    render();
-  }
-  else if (d.tod) { state.tod = state.tod === d.tod ? null : d.tod; render(); }
-  else if (d.day) { state.date = state.date === d.day ? null : d.day; render(); }
-  else if (d.calnav) { const c = state.cal, n = new Date(c.y, c.m + Number(d.calnav), 1); state.cal = { y:n.getFullYear(), m:n.getMonth() }; renderSide(); syncGlides(true); }
+  else if (d.subj) { const i = state.subjects.indexOf(d.subj); if (i>=0) state.subjects.splice(i,1); else state.subjects.push(d.subj); render(); }
+  else if (d.counsel) { state.counsel = !(state.counsel && !state.counselSubj); state.counselSubj = null; state.subjects = []; render(); }
+  else if (d.csubj) { if (state.counselSubj === d.csubj) { state.counsel = false; state.counselSubj = null; } else { state.counsel = true; state.counselSubj = d.csubj; state.subjects = []; } render(); }
+  else if (d.tod) { state.tod = state.tod===d.tod ? null : d.tod; state.time = ''; render(); }
+  else if (d.cal) { state.cal.m += +d.cal; renderSide(); }
+  else if (d.day) { state.date = state.date===d.day ? null : d.day; render(); }
   else if (d.status) { state.status = d.status; state.focus = null; render(); }
-  else if (d.focus) { state.focus = state.focus === d.focus ? null : d.focus; state.status = 'All'; render(); }
-  else if ('coun' in d) {
-    const turningOn = !(state.counsel && !state.counselSubj);
-    state.counsel = turningOn;
-    state.counselSubj = null;
-    if (turningOn) state.subjects = [];
-    render();
-  }
-  else if (d.counsub) {
-    const same = state.counsel && state.counselSubj === d.counsub;
-    state.counsel = !same;
-    state.counselSubj = same ? null : d.counsub;
-    if (!same) state.subjects = [];
-    render();
-  }
-  else if ('clear' in d) clearFilters();
-  else if ('reqslot' in d) openReq();
-  else if (d.rqtype) { state.rq.type = d.rqtype; paintReq(); }
-  else if (d.rqmode) { state.rq.mode = d.rqmode; paintReq(); }
-  else if (d.book) openBooking(d.book);
-  else if (d.remind) toggleReminder(d.remind, b);
-  else if (d.cancel) cancelRequest(d.cancel);
-  else if (d.copy) copyText(d.copy);
+  else if (d.focus) { state.focus = state.focus===d.focus ? null : d.focus; render(); }
+  else if (d.view) { state.view[b.closest('#view-slots')?'slots':'reqs'] = d.view; render(); }
+  else if (d.book) openBook(d.book);
   else if (d.sugg) { $('topic').value = d.sugg; $('topic').classList.remove('bad'); $('topicErr').classList.remove('show'); $('topic').focus(); }
-  else if (b.id === 'bookSubmit') submitBooking();
-  else if (b.id === 'rqSend') submitReq();
-  else if (b.hasAttribute('data-close')) closeAll();
-  else if (b.classList.contains('overlay') && e.target === b) closeAll();
+  else if (d.rqtype) { state.rq.type = d.rqtype; syncRq(); }
+  else if (d.rqmode) { state.rq.mode = d.rqmode; syncRq(); }
+  else if (d.copy) copyText(d.copy);
+  else if (d.exp) { const open = state.exp.has(d.exp); if (open) state.exp.delete(d.exp); else state.exp.add(d.exp); const row = b.closest('.entry'); row.classList.toggle('open', !open); b.setAttribute('aria-expanded', !open); }
+  else if (d.remind) toggleReminder(d.remind, b);
+  else if (d.cancel) {
+    const r = getReqs().find(x => x.id === d.cancel);
+    if (!r) return;
+    const i = info(r);
+    ask({
+      title:t('cfCancelT'), text:t('cfCancelX',{n:esc(i.name),d:fmtDate(i.date)}),
+      yes:t('cfCancelY'), no:t('cfCancelN'), hold:true, requireReason:(r.status === 'Approved'),
+      fn:reason => doCancel(r.id, reason)
+    });
+  }
+  else if (b.id==='reqBtn' || b.id==='eReq') openReq();
+  else if (b.id==='clrBtn' || b.id==='eClear') { if (state.tab==='slots') { state.q=''; $('q').value=''; state.mode='All'; state.subjects=[]; state.tod=null; state.time=''; state.date=null; state.counsel=false; state.counselSubj=null; } else { state.status='All'; state.focus=null; } render(); }
 });
-document.addEventListener('change', e => {
-  if (e.target.id === 'customTime') {
-    state.time = e.target.value; renderMain();
-    $('ind-time').hidden = !(state.tod || state.time);
+document.addEventListener('change', e => { if (e.target.id === 'fTime') { state.time = e.target.value; state.tod = null; render(); } });
+$('bookedOkClose').onclick = () => { stopOkTimer(); closeOv('bookedOkOv'); };
+$('tab-home').onclick = () => setTab('home');
+$('tab-slots').onclick = () => setTab('slots');
+$('tab-reqs').onclick = () => setTab('reqs');
+$('q').oninput = e => { state.q = e.target.value; renderSlots(); };
+$('topic').oninput = e => { if (e.target.value.trim()) { e.target.classList.remove('bad'); $('topicErr').classList.remove('show'); } };
+$('topic').onkeydown = e => { if (e.key==='Enter' && !$('bookSubmit').disabled) submitBook(); };
+$('confReason').oninput = e => { if (e.target.value.trim()) { e.target.classList.remove('bad'); $('confReasonErr').classList.remove('show'); } };
+$('bookSubmit').onclick = submitBook;
+$('rqSend').onclick = sendReq;
+$('logoutBtn').onclick = () => { localStorage.removeItem(K.session); location.href = 'index.html'; };
+$('resetBtn').onclick = () => ask({
+  title:t('cfResetT'), text:t('cfResetX'), yes:t('cfResetY'), no:t('cfResetN'),
+  fn:() => {
+    seed();
+    Object.assign(state, { tab:'home', q:'', mode:'All', subjects:[], tod:null, time:'', date:null, counsel:false, counselSubj:null, status:'All', focus:null, updIdx:0, homeDate:today() });
+    $('q').value = ''; state.exp.clear();
+    addUpdate('Reset', 'uReset');
+    toast(t('tReset')); render();
   }
 });
-['rqDate','rqTime','rqSubject','rqReason'].forEach(id => $(id).addEventListener('input', () => $(id).classList.remove('bad')));
-$('confReason').addEventListener('input', () => { $('confReason').classList.remove('bad'); $('confReasonErr').classList.remove('show'); });
-$('topic').addEventListener('keydown', e => { if (e.key === 'Enter') submitBooking(); });
-$('topic').addEventListener('input', () => { $('topic').classList.remove('bad'); $('topicErr').classList.remove('show'); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
-
-let glideRaf = 0;
-window.addEventListener('resize', () => { cancelAnimationFrame(glideRaf); glideRaf = requestAnimationFrame(() => syncGlides(true)); });
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => syncGlides(true));
-applyLang();
+document.querySelectorAll('.overlay').forEach(o => o.addEventListener('click', e => {
+  if (e.target === o) {
+    if (o.id === 'bookedOkOv') stopOkTimer();
+    if (o.id === 'confOv') cancelHold();
+    o.classList.remove('open');
+  }
+}));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    toggleInfoMenu(false);
+    stopOkTimer();
+    cancelHold();
+    document.querySelectorAll('.overlay.open').forEach(o => o.classList.remove('open'));
+  }
+});
+addEventListener('resize', () => { syncGlides(true); syncHcalLiquid(false); });
+applyI18n(); render();
 </script>
 </body>
 </html>
