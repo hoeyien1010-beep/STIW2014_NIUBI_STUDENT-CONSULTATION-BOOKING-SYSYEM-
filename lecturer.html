@@ -168,6 +168,15 @@ button{font-family:inherit;cursor:pointer}
 .dp small{display:block;color:#4c5160;font-size:12px;word-break:break-all}
 .dp.none{background:#fff;color:#8a8f98;font-size:14px;padding:16px}
 .bmore{background:none;border:0;color:var(--blue);font:600 14px var(--sans);margin-top:6px;cursor:pointer}
+/* hover "sink" effect: cards look raised, then press down when the mouse is over them */
+.bc,.bs,.bnext,.bcal,.dp:not(.none){box-shadow:0 6px 0 rgba(28,31,38,.10),0 12px 22px rgba(28,31,38,.08);
+  transition:transform .18s ease,box-shadow .18s ease;will-change:transform}
+.bc:hover,.bs:hover,.bnext:hover,.bcal:hover,.dp:not(.none):hover{transform:translateY(5px) scale(.99);
+  box-shadow:0 1px 0 rgba(28,31,38,.10),inset 0 4px 10px rgba(28,31,38,.10)}
+.bc:active,.bs:active,.bnext:active,.dp:not(.none):active{transform:translateY(6px) scale(.98);box-shadow:inset 0 6px 14px rgba(28,31,38,.16)}
+.bc .arr,.bs .arr,.bnext .arr{transition:transform .18s ease,background .18s ease}
+.bc:hover .arr,.bs:hover .arr,.bnext:hover .arr{background:var(--gold);transform:translate(2px,-2px)}
+@media(prefers-reduced-motion:reduce){.bc,.bs,.bnext,.bcal,.dp,.arr{transition:none!important}.bc:hover,.bs:hover,.bnext:hover,.bcal:hover,.dp:hover{transform:none}}
 .wrap.ovw{padding-left:48px;padding-right:48px;max-width:none}
 .bc b{font-size:19px}
 @media(max-width:1200px){.bgrid{grid-template-columns:1fr}}
