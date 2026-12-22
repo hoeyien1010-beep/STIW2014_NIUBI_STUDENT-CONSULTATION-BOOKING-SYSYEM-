@@ -135,30 +135,214 @@ body.dark header{background:linear-gradient(135deg,#020817,#0d2d61)}
 .page{
   flex:1;
   position:relative;
-  overflow-x:clip;
-  display:grid;
-  place-items:center;
-  padding:34px 16px 44px;
+  isolation:isolate;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
   background:radial-gradient(circle at 18% 20%,var(--bg-glow) 0,transparent 38%),var(--bg);
 }
 
-.watermark-crest{
-  position:fixed;
-  left:-42px;
-  top:54%;
-  transform:translateY(-50%);
-  width:440px;
-  max-width:70vw;
-  opacity:var(--crest-opacity);
-  pointer-events:none;
-  user-select:none;
+/* Smooth S-shaped blue area on the RIGHT side */
+.page::before{
+  content:"";
+  position:absolute;
   z-index:0;
+  right:-18%;
+  top:-18%;
+  width:72%;
+  height:136%;
+  background:linear-gradient(
+    215deg,
+    #061b52 0%,
+    #0b4fbd 48%,
+    #1687ef 100%
+  );
+  border-radius:56% 44% 38% 62% / 42% 34% 66% 58%;
+  transform:rotate(7deg);
+  animation:sShapeWaveRight 9s ease-in-out infinite alternate;
+}
+
+@keyframes sShapeWaveRight{
+  0%{
+    border-radius:56% 44% 38% 62% / 42% 34% 66% 58%;
+    transform:rotate(7deg) translateX(0);
+  }
+  50%{
+    border-radius:45% 55% 55% 45% / 62% 42% 58% 38%;
+    transform:rotate(4deg) translateX(-18px);
+  }
+  100%{
+    border-radius:38% 62% 45% 55% / 36% 58% 42% 64%;
+    transform:rotate(8deg) translateX(12px);
+  }
+}
+
+/* Soft light moving along the right wave edge */
+.page::after{
+  content:"";
+  position:absolute;
+  z-index:1;
+  right:39%;
+  top:-12%;
+  width:48px;
+  height:124%;
+  opacity:.55;
+  filter:blur(8px);
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.72),
+    transparent
+  );
+  border-radius:50%;
+  transform:rotate(-10deg);
+  animation:waveGlowRight 6s ease-in-out infinite alternate;
+}
+
+@keyframes waveGlowRight{
+  from{transform:translateX(18px) rotate(-8deg)}
+  to{transform:translateX(-34px) rotate(8deg)}
+}
+
+.register-grid{
+  position:relative;
+  z-index:3;
+  width:100%;
+  max-width:1200px;
+  margin:auto;
+  padding:34px 24px 44px;
+  display:grid;
+  grid-template-columns:450px 1fr;
+  gap:56px;
+  align-items:center;
+}
+
+/* Right-side welcome copy */
+.right-copy{
+  position:relative;
+  z-index:3;
+  color:#ffffff;
+  padding:16px 8px 16px 28px;
+}
+
+.right-copy h2{
+  margin:0 0 18px;
+  font-family:'Fira Sans',sans-serif;
+  font-weight:800;
+  font-size:clamp(2.4rem,4.2vw,3.6rem);
+  line-height:1.1;
+  color:#ffffff;
+  letter-spacing:-0.5px;
+}
+
+.right-copy .welcome-line{
+  width:min(360px,100%);
+  height:2px;
+  background:rgba(7,25,54,.65);
+  margin:0 0 18px;
+  border-radius:2px;
+}
+
+.right-copy p{
+  margin:0;
+  font-family:'Fira Sans',sans-serif;
+  font-weight:700;
+  font-size:clamp(1.1rem,1.8vw,1.4rem);
+  color:#eaf4ff;
+}
+
+/* ===== Animated glass bubbles (RIGHT side) ===== */
+.page .bubble{
+  position:absolute;
+  z-index:2;
+  display:block;
+  pointer-events:none;
+  border:1px solid rgba(255,255,255,.48);
+  border-radius:50%;
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      rgba(255,255,255,.42),
+      rgba(255,255,255,.10) 42%,
+      rgba(255,255,255,.04) 72%
+    );
+  box-shadow:
+    inset 8px 8px 22px rgba(255,255,255,.18),
+    inset -8px -8px 20px rgba(0,45,130,.12),
+    0 8px 28px rgba(3,45,120,.16);
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
+}
+
+.page .bubble::before{
+  content:"";
+  position:absolute;
+  width:22%;
+  height:22%;
+  top:15%;
+  left:20%;
+  border-radius:50%;
+  background:rgba(255,255,255,.78);
+  filter:blur(1px);
+}
+
+.page .bubble::after{
+  content:"";
+  position:absolute;
+  width:9%;
+  height:9%;
+  top:34%;
+  left:43%;
+  border-radius:50%;
+  background:rgba(255,255,255,.42);
+}
+
+.bubble-one{right:5%;bottom:-4%;width:210px;height:210px;animation:bubbleFloatOne 13s ease-in-out infinite}
+.bubble-two{right:26%;bottom:6%;width:128px;height:128px;animation:bubbleFloatTwo 9s ease-in-out infinite}
+.bubble-three{right:3%;top:18%;width:120px;height:120px;animation:bubbleFloatThree 11s ease-in-out infinite}
+.bubble-four{right:20%;top:14%;width:32px;height:32px;animation:bubbleFloatFour 7s ease-in-out infinite}
+.bubble-five{right:38%;bottom:20%;width:24px;height:24px;animation:bubbleFloatFive 10s ease-in-out infinite}
+.bubble-six{right:34%;top:32%;width:20px;height:20px;animation:bubbleFloatSix 6s linear infinite}
+.bubble-seven{right:14%;top:42%;width:48px;height:48px;animation:bubbleFloatSeven 11s ease-in-out infinite}
+.bubble-eight{right:42%;top:22%;width:26px;height:26px;animation:bubbleFloatEight 8s ease-in-out infinite}
+
+@keyframes bubbleFloatOne{
+  0%,100%{transform:translate(0,0) rotate(0deg)}
+  50%{transform:translate(-22px,-18px) rotate(180deg)}
+}
+@keyframes bubbleFloatTwo{
+  0%,100%{transform:translate(0,0)}
+  50%{transform:translate(-26px,-22px)}
+}
+@keyframes bubbleFloatThree{
+  0%,100%{transform:translate(0,0) rotate(0deg)}
+  50%{transform:translate(-18px,20px) rotate(180deg)}
+}
+@keyframes bubbleFloatFour{
+  0%,100%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(-18px,-16px) scale(1.12)}
+}
+@keyframes bubbleFloatFive{
+  0%,100%{transform:translate(0,0)}
+  50%{transform:translate(-16px,-24px)}
+}
+@keyframes bubbleFloatSix{
+  from{transform:rotate(0deg) translateX(0)}
+  to{transform:rotate(360deg) translateX(-16px)}
+}
+@keyframes bubbleFloatSeven{
+  0%,100%{transform:translate(0,0) rotate(0deg)}
+  50%{transform:translate(16px,20px) rotate(180deg)}
+}
+@keyframes bubbleFloatEight{
+  0%,100%{transform:translate(0,0)}
+  50%{transform:translate(-14px,-15px)}
 }
 
 .card{
   position:relative;
-  z-index:1;
-  width:min(450px,100%);
+  z-index:3;
+  width:100%;
   background:var(--card);
   padding:30px 28px 26px;
   border-radius:16px;
@@ -190,7 +374,7 @@ body.dark .card-kicker{
   border-color:rgba(251,191,36,.35);
 }
 
-h2{margin:0 0 4px;color:var(--label);font:700 24px/1.25 'Merriweather',serif}
+.card h2{margin:0 0 4px;color:var(--label);font:700 24px/1.25 'Merriweather',serif}
 .card-lead{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
 
 label{
@@ -244,7 +428,6 @@ body.dark input:focus,body.dark select:focus{
 }
 .toggle-pw:hover{color:var(--label);background:rgba(37,99,235,.08)}
 
-/* Single clean outer box; no individual red boxes on rules */
 .password-rules{
   --pr-bg:#eef4ff;
   --pr-border:#bfd0ed;
@@ -395,6 +578,40 @@ button.submit:disabled{cursor:default;opacity:1}
   display:none;
 }
 #pwScreenBounceCanvas.active{display:block}
+
+/* Responsive */
+@media(max-width:920px){
+  .register-grid{
+    grid-template-columns:1fr;
+    gap:26px;
+    padding:28px 18px 40px;
+  }
+  .right-copy{
+    order:-1;
+    padding:12px 4px;
+    text-align:center;
+  }
+  .right-copy .welcome-line{
+    margin:0 auto 14px;
+  }
+  .page::before{
+    right:-20%;
+    top:-8%;
+    width:140%;
+    height:42%;
+    transform:rotate(3deg);
+  }
+  .page::after{display:none}
+  .bubble-one{width:120px;height:120px;right:-4%;bottom:auto;top:16%}
+  .bubble-two{width:70px;height:70px;right:78%;bottom:auto;top:14%}
+  .bubble-three{width:60px;height:60px;right:10%;top:4%}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .page::before,
+  .page::after,
+  .page .bubble{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -421,63 +638,75 @@ button.submit:disabled{cursor:default;opacity:1}
 </header>
 
 <main class="page">
-  <svg class="watermark-crest" viewBox="0 0 320 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M160 12 C188 45 235 64 282 70 L282 204 C282 292 226 346 160 368 C94 346 38 292 38 204 L38 70 C85 64 132 45 160 12 Z" fill="#f5b700"/>
-    <path d="M160 22 C186 52 230 70 273 76 L273 202 C273 284 221 335 160 356 C99 335 47 284 47 202 L47 76 C90 70 134 52 160 22 Z" fill="#253b95"/>
-    <path d="M160 40 L171 54 L171 174 L149 174 L149 54 Z" fill="#ffffff"/>
-    <path d="M138 66 L138 144 C138 176 116 196 86 196 L68 196 L64 176 L86 176 C106 176 118 164 118 144 L118 66 Z" fill="#ffffff"/>
-    <path d="M182 66 L202 66 L202 144 C202 164 214 176 234 176 L256 176 L252 196 L234 196 C204 196 182 176 182 144 Z" fill="#ffffff"/>
-  </svg>
+  <!-- Right-side floating glass bubbles -->
+  <span class="bubble bubble-one" aria-hidden="true"></span>
+  <span class="bubble bubble-two" aria-hidden="true"></span>
+  <span class="bubble bubble-three" aria-hidden="true"></span>
+  <span class="bubble bubble-four" aria-hidden="true"></span>
+  <span class="bubble bubble-five" aria-hidden="true"></span>
+  <span class="bubble bubble-six" aria-hidden="true"></span>
+  <span class="bubble bubble-seven" aria-hidden="true"></span>
+  <span class="bubble bubble-eight" aria-hidden="true"></span>
 
-  <section class="card" id="card">
-    <div class="card-kicker" id="kicker">UUM · SOC Portal</div>
-    <h2 id="title">Create an Account</h2>
-    <p class="card-lead" id="lead">Register your student or lecturer profile to book consultations.</p>
+  <div class="register-grid">
+    <!-- Left-side Create an Account Form -->
+    <section class="card" id="card">
+      <div class="card-kicker" id="kicker">UUM · SOC Portal</div>
+      <h2 id="title">Create an Account</h2>
+      <p class="card-lead" id="lead">Register your student or lecturer profile to book consultations.</p>
 
-    <form id="form" novalidate>
-      <div class="form-fields">
-        <label id="rl" for="role">Account Type</label>
-        <select id="role" required>
-          <option id="studentOption" value="student">Student</option>
-          <option id="lecturerOption" value="lecturer">Lecturer</option>
-        </select>
+      <form id="form" novalidate>
+        <div class="form-fields">
+          <label id="rl" for="role">Account Type</label>
+          <select id="role" required>
+            <option id="studentOption" value="student">Student</option>
+            <option id="lecturerOption" value="lecturer">Lecturer</option>
+          </select>
 
-        <label id="nl" for="name">Full Name</label>
-        <input id="name" autocomplete="name" required>
+          <label id="nl" for="name">Full Name</label>
+          <input id="name" autocomplete="name" required>
 
-        <label id="il" for="uid">Student or Staff ID</label>
-        <div class="input-wrap" id="uidWrap">
-          <input id="uid" placeholder="e.g. S1005 or L2005" required>
+          <label id="il" for="uid">Student or Staff ID</label>
+          <div class="input-wrap" id="uidWrap">
+            <input id="uid" placeholder="e.g. S1005 or L2005" required>
+          </div>
+
+          <label id="el" for="email">Email Address</label>
+          <input id="email" type="email" autocomplete="email" required>
+
+          <label id="pl" for="pw">Password</label>
+          <div class="input-wrap has-toggle" id="pwWrap">
+            <input id="pw" type="password" autocomplete="new-password" required aria-describedby="passwordRules">
+            <button type="button" class="toggle-pw" id="togglePw" aria-label="Toggle password visibility">👁️</button>
+          </div>
+
+          <div id="passwordRules" class="password-rules">
+            <div id="ruleLength" class="rule-item">✖ At least 8 characters</div>
+            <div id="ruleNumbers" class="rule-item">✖ At least 2 numbers</div>
+            <div id="ruleSymbol" class="rule-item">✖ At least 1 symbol</div>
+          </div>
+
+          <label id="cl" for="cpw">Confirm Password</label>
+          <div class="input-wrap has-toggle" id="cpwWrap">
+            <input id="cpw" type="password" autocomplete="new-password" required>
+            <button type="button" class="toggle-pw" id="toggleCpw" aria-label="Toggle confirm password visibility">👁️</button>
+          </div>
         </div>
 
-        <label id="el" for="email">Email Address</label>
-        <input id="email" type="email" autocomplete="email" required>
+        <button class="submit" id="submit">Create Account</button>
+        <div class="msg" id="msg" role="alert"></div>
+      </form>
 
-        <label id="pl" for="pw">Password</label>
-        <div class="input-wrap has-toggle" id="pwWrap">
-          <input id="pw" type="password" autocomplete="new-password" required aria-describedby="passwordRules">
-          <button type="button" class="toggle-pw" id="togglePw" aria-label="Toggle password visibility">👁️</button>
-        </div>
+      <a class="back" id="back" href="index.html">Back to Sign In</a>
+    </section>
 
-        <div id="passwordRules" class="password-rules">
-          <div id="ruleLength" class="rule-item">✖ At least 8 characters</div>
-          <div id="ruleNumbers" class="rule-item">✖ At least 2 numbers</div>
-          <div id="ruleSymbol" class="rule-item">✖ At least 1 symbol</div>
-        </div>
-
-        <label id="cl" for="cpw">Confirm Password</label>
-        <div class="input-wrap has-toggle" id="cpwWrap">
-          <input id="cpw" type="password" autocomplete="new-password" required>
-          <button type="button" class="toggle-pw" id="toggleCpw" aria-label="Toggle confirm password visibility">👁️</button>
-        </div>
-      </div>
-
-      <button class="submit" id="submit">Create Account</button>
-      <div class="msg" id="msg" role="alert"></div>
-    </form>
-
-    <a class="back" id="back" href="index.html">Back to Sign In</a>
-  </section>
+    <!-- Right-side Welcome Copy -->
+    <section class="right-copy" aria-label="Welcome message">
+      <h2 id="welcomeTitle">Hello Friend !</h2>
+      <div class="welcome-line" aria-hidden="true"></div>
+      <p id="welcomeSub">Your consultation starts here ....</p>
+    </section>
+  </div>
 </main>
 
 <script>
@@ -487,6 +716,8 @@ const T = {
     sub: 'Academic consultation booking',
     title: 'Create an Account',
     lead: 'Register your student or lecturer profile to book consultations.',
+    welcomeTitle: 'Hello Friend !',
+    welcomeSub: 'Your consultation starts here ....',
     rl: 'Account Type',
     nl: 'Full Name',
     il: 'Student or Staff ID',
@@ -515,6 +746,8 @@ const T = {
     sub: 'Tempahan konsultasi akademik',
     title: 'Cipta Akaun',
     lead: 'Daftar profil pelajar atau pensyarah untuk menempah konsultasi.',
+    welcomeTitle: 'Hai Kawan !',
+    welcomeSub: 'Konsultasi anda bermula di sini ....',
     rl: 'Jenis Akaun',
     nl: 'Nama Penuh',
     il: 'No. Pelajar atau ID Staf',
@@ -604,6 +837,8 @@ function updateText() {
   document.getElementById('sub').textContent = t.sub;
   document.getElementById('title').textContent = t.title;
   document.getElementById('lead').textContent = t.lead;
+  document.getElementById('welcomeTitle').textContent = t.welcomeTitle;
+  document.getElementById('welcomeSub').textContent = t.welcomeSub;
   document.getElementById('rl').textContent = t.rl;
   document.getElementById('nl').textContent = t.nl;
   document.getElementById('il').textContent = t.il;
@@ -852,7 +1087,6 @@ function playAccountCreatedAnimation(pwLength, onComplete) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   canvas.classList.add('active');
 
-  // Hide the real password text while the dots animate
   const pwWrap = passwordInput.closest('.input-wrap');
   if (pwWrap) pwWrap.classList.add('bouncing');
 
@@ -870,11 +1104,10 @@ function playAccountCreatedAnimation(pwLength, onComplete) {
   const ringCenterY = Math.max(150, btnRect.top - 115);
   const ringRadius = 56;
 
-  // Timeline (ms)
-  const phaseBounceEnd = 650;  // 1. Dots bounce upwards
-  const phaseQueueEnd  = 1300; // 2. Dots queue along a circle line
-  const phaseGreenEnd  = 1850; // 3. Circle line sweeps & turns green
-  const phaseCheckEnd  = 2450; // 4. Green circle + centered checkmark
+  const phaseBounceEnd = 650;
+  const phaseQueueEnd  = 1300;
+  const phaseGreenEnd  = 1850;
+  const phaseCheckEnd  = 2450;
 
   let switchedToCreated = false;
   const startTime = performance.now();
@@ -887,7 +1120,6 @@ function playAccountCreatedAnimation(pwLength, onComplete) {
     return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
   };
 
-  // Precompute staggered bounce peaks for each password dot
   const dots = Array.from({ length: dotCount }, (_, i) => {
     const u = dotCount > 1 ? i / (dotCount - 1) : 0.5;
     const startX = startLeft + (startRight - startLeft) * u;
@@ -903,12 +1135,10 @@ function playAccountCreatedAnimation(pwLength, onComplete) {
     const elapsed = now - startTime;
     ctx.clearRect(0, 0, viewW, viewH);
 
-    // Phase 3 & 4: Circle line turns green and draws smoothly
     if (elapsed >= phaseQueueEnd) {
       const greenT = Math.min(1, (elapsed - phaseQueueEnd) / (phaseGreenEnd - phaseQueueEnd));
       const easedGreen = easeOutCubic(greenT);
 
-      // Subtle green glow ring behind
       ctx.save();
       ctx.beginPath();
       ctx.arc(centerX, ringCenterY, ringRadius, -Math.PI * 0.5, -Math.PI * 0.5 + Math.PI * 2 * easedGreen);
@@ -921,7 +1151,6 @@ function playAccountCreatedAnimation(pwLength, onComplete) {
       ctx.restore();
     }
 
-    // Draw the bouncing / queued dots (fade out as the green ring completes)
     const dotFade = elapsed < phaseQueueEnd
       ? 1
       : Math.max(0, 1 - (elapsed - phaseQueueEnd) / ((phaseGreenEnd - phaseQueueEnd) * 0.85));
@@ -933,13 +1162,11 @@ function playAccountCreatedAnimation(pwLength, onComplete) {
         let y = d.startY;
 
         if (elapsed < phaseBounceEnd) {
-          // 1. Bounce upwards with elastic overshoot
           const t = Math.min(1, localElapsed / Math.max(1, phaseBounceEnd - d.delay));
           const b = easeOutBack(t);
           x = d.startX + (d.driftX - d.startX) * t;
           y = d.startY + (d.peakY - d.startY) * b;
         } else {
-          // 2. Queue neatly around the circle line
           const t = Math.min(1, (elapsed - phaseBounceEnd) / (phaseQueueEnd - phaseBounceEnd));
           const q = easeInOutCubic(t);
           x = d.driftX + (d.ringX - d.driftX) * q;
@@ -958,7 +1185,6 @@ function playAccountCreatedAnimation(pwLength, onComplete) {
       });
     }
 
-    // Phase 4: Switch button to "Account created" & draw centered checkmark
     if (elapsed >= phaseGreenEnd) {
       if (!switchedToCreated) {
         switchedToCreated = true;
@@ -969,7 +1195,6 @@ function playAccountCreatedAnimation(pwLength, onComplete) {
       const checkProgress = Math.min(1, (elapsed - phaseGreenEnd) / (phaseCheckEnd - phaseGreenEnd));
       const fillAlpha = easeOutCubic(Math.min(1, checkProgress * 1.4));
 
-      // Filled green circle behind the checkmark
       ctx.save();
       ctx.globalAlpha = fillAlpha;
       ctx.beginPath();
@@ -978,7 +1203,6 @@ function playAccountCreatedAnimation(pwLength, onComplete) {
       ctx.fill();
       ctx.restore();
 
-      // Optically centered white checkmark
       const p1 = { x: centerX - 23, y: ringCenterY - 2 };
       const p2 = { x: centerX - 6,  y: ringCenterY + 15 };
       const p3 = { x: centerX + 26, y: ringCenterY - 19 };
