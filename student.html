@@ -782,7 +782,7 @@ body.home-bg .foot{max-width:1160px;border-top-color:rgba(33,40,87,.12)}
 }
 .foot{border-top-color:rgba(33,40,87,.12)}
 
-.radial{position:relative;width:98px;height:150px;flex:none;align-self:flex-end}
+.radial{position:relative;width:106px;height:130px;flex:none;align-self:flex-end}
 .entry .radial button{position:absolute;top:50%;display:grid;place-items:center;padding:0;border-radius:50%;cursor:pointer;background:rgba(255,255,255,.65);border:1.5px solid rgba(255,255,255,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 16px rgba(33,40,87,.16),0 0 0 1px rgba(33,40,87,.08),inset 0 1px 0 #fff}
 .entry .radial .fab{right:0;width:46px;height:46px;margin-top:-23px;z-index:2;color:var(--navy)}
 .fab i{position:absolute;left:12px;top:20.5px;width:19px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .34s cubic-bezier(.34,1.56,.64,1),opacity .2s}
@@ -792,7 +792,7 @@ body.home-bg .foot{max-width:1160px;border-top-color:rgba(33,40,87,.12)}
   transition:transform .48s cubic-bezier(.34,1.56,.64,1) var(--d),opacity .22s var(--d),filter .32s var(--d),visibility 0s .5s,background .2s}
 .entry.open .radial .rad{opacity:1;visibility:visible;filter:none;transform:translate(var(--x),var(--y));transition-delay:var(--d),var(--d),var(--d),0s,0s}
 .rad svg{width:18px;height:18px}
-.r-top{--x:0px;--y:-54px;--d:0ms;color:var(--gold-d)}.r-left{--x:-54px;--y:0px;--d:45ms;color:var(--blue)}.r-bot{--x:0px;--y:54px;--d:90ms;color:var(--red)}
+.r-top{--x:-42px;--y:-42px;--d:0ms;color:var(--gold-d)}.r-left{--x:-60px;--y:0px;--d:45ms;color:var(--blue)}.r-bot{--x:-42px;--y:42px;--d:90ms;color:var(--red)}
 .entry .radial .rad:hover{background:#fff}
 .entry .radial .rad.on{background:linear-gradient(155deg,#ffdc54,#f2b705);border-color:rgba(138,98,0,.55);color:#2b1f00}
 .list.cards .act{flex-direction:row;align-items:center;justify-content:space-between}
@@ -866,7 +866,7 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
   transition:transform .18s ease-out;
 }
 .btn-hold.holding{color:#fff;border-color:var(--red)}
-.btn-hold.holding::before{transform:scaleX(1);transition:transform 2s linear}
+.btn-hold.holding::before{transform:scaleX(1);transition:transform 1.2s linear}
 .btn-hold.done{background:var(--red);color:#fff;border-color:var(--red)}
 
 /* Booking Verified & Request Sent Popups */
@@ -1008,6 +1008,17 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
 .send-ok{position:absolute;inset:4px;width:76px;height:76px;opacity:0;transform:scale(.4);transition:opacity .2s,transform .45s cubic-bezier(.34,1.56,.64,1)}
 .send-wrap.done{background:var(--green-s)}.send-wrap.done .plane3d,.send-wrap.done .plane-sh{opacity:0}.send-wrap.done .send-ok{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.verify-wrap::after,.send-wrap::after{animation:none!important}.x-wrap *{stroke-dashoffset:0!important}}
+.radial.solo{width:46px}
+.fab-del svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.fab-del svg *{transition:transform .42s cubic-bezier(.34,1.56,.64,1),stroke-dashoffset .35s ease .08s,opacity .2s}
+.fab-del .l2{transform-origin:12px 12px}.fab-del .l3{transform-origin:12px 17px}
+.fab-del .can{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.fab-del.armed .can{stroke-dashoffset:0;opacity:1}
+.fab-del.armed .l1{transform:translateY(-1px)}
+.fab-del.armed .l2{transform:translate(-2px,2px) rotate(90deg) scaleX(.36)}
+.fab-del.armed .l3{transform:translate(2px,-3px) rotate(90deg) scaleX(.36)}
+.entry .radial .fab-del.armed{color:#fff;background:linear-gradient(155deg,#ef4444,#b91c1c);border-color:#fecaca;animation:armWiggle .5s .3s}
+@keyframes armWiggle{30%{transform:rotate(-10deg)}65%{transform:rotate(8deg)}}
 </style>
 </head>
 <body class="home-bg">
@@ -1329,6 +1340,7 @@ en:{
   lblTime:'Time', lblMode:'Mode', lblLecturer:'Lecturer', lblSubject:'Subject', lblDate:'Date', topic:'Topic',
   meetLink:'Meeting link', copyLink:'Copy link', room:'Office room', roomTbc:'To be confirmed by lecturer',
   reason:'Lecturer’s reason', noReason:'No reason provided.', requested:'Requested {t}', cancelBtn:'Cancel booking',
+  delRejected:'Delete rejected request', uRemoved:'Removed the rejected request with {n} ({s}).', tRemoved:'Rejected request deleted.',
   failTitle:'Booking Failed', rqChips:['Assignment help','Exam preparation','Project guidance','Grade clarification','Concept revision','Career advice'],
   editBtn:'Edit', edTitle:'Request a change', edLocked:'Locked details', edLecturer:'Lecturer / Counselor', edSubject:'Subject', edDate:'New date', edTime:'New time', edEnds:'Ends at {e} (1 hour)', edMode:'Mode', edReason:'Reason for change', edSend:'Request Change',
   edNoReason:'Enter a reason for the change.', edPast:'Choose a date and time in the future.', edLate:'Start time must be 23:00 or earlier.', chgBadge:'Change requested', uChange:'Change requested for {s} with {n}: {d}, {h}.', tChange:'Change request sent.',
@@ -1355,8 +1367,8 @@ en:{
   tCanceled:'Booking canceled. The slot is open again in Available Slots.', tCopied:'Meeting link copied to clipboard',
   tCopyFail:'Copy failed. Select the link and copy it manually.', tReset:'Demo data restored.',
   cfCancelT:'Cancel this booking?', cfCancelX:'Cancel your consultation with <b>{n}</b> on {d}? Any reserved slot will become available to other students again.',
-  cfCancelY:'Hold to cancel (2s)', cfCancelN:'Keep booking', cfHolding:'Keep holding...',
-  cfHoldHint:'Press and hold the button for 2 seconds to confirm.',
+  cfCancelY:'Hold to cancel', cfCancelN:'Keep booking', cfHolding:'Keep holding...',
+  cfHoldHint:'Press and hold the button to confirm.',
   cfReasonLbl:'Reason for canceling (sent to lecturer)', cfReasonPh:'Briefly explain why you need to cancel this approved session',
   cfReasonErr:'Please enter a reason before canceling an approved booking.',
   cancelReason:'Your cancellation reason',
@@ -1406,6 +1418,7 @@ bm:{
   lblTime:'Masa', lblMode:'Mod', lblLecturer:'Pensyarah', lblSubject:'Subjek', lblDate:'Tarikh', topic:'Topik',
   meetLink:'Pautan mesyuarat', copyLink:'Salin pautan', room:'Bilik pejabat', roomTbc:'Akan disahkan oleh pensyarah',
   reason:'Sebab daripada pensyarah', noReason:'Tiada sebab diberikan.', requested:'Dimohon pada {t}', cancelBtn:'Batalkan tempahan',
+  delRejected:'Padam permohonan ditolak', uRemoved:'Permohonan ditolak dengan {n} ({s}) telah dipadam.', tRemoved:'Permohonan ditolak dipadam.',
   failTitle:'Tempahan Gagal', rqChips:['Bantuan tugasan','Persediaan peperiksaan','Bimbingan projek','Penjelasan gred','Ulang kaji konsep','Nasihat kerjaya'],
   editBtn:'Edit', edTitle:'Mohon perubahan', edLocked:'Butiran dikunci', edLecturer:'Pensyarah / Kaunselor', edSubject:'Subjek', edDate:'Tarikh baharu', edTime:'Masa baharu', edEnds:'Tamat pada {e} (1 jam)', edMode:'Mod', edReason:'Sebab perubahan', edSend:'Mohon Perubahan',
   edNoReason:'Masukkan sebab perubahan.', edPast:'Pilih tarikh dan masa akan datang.', edLate:'Masa mula mestilah 23:00 atau lebih awal.', chgBadge:'Perubahan dimohon', uChange:'Perubahan dimohon untuk {s} dengan {n}: {d}, {h}.', tChange:'Permohonan perubahan dihantar.',
@@ -1432,8 +1445,8 @@ bm:{
   tCanceled:'Tempahan dibatalkan. Slot dibuka semula dalam Slot Tersedia.', tCopied:'Pautan mesyuarat disalin ke papan klip',
   tCopyFail:'Penyalinan gagal. Pilih pautan dan salin secara manual.', tReset:'Data demo dipulihkan.',
   cfCancelT:'Batalkan tempahan ini?', cfCancelX:'Batalkan konsultasi anda dengan <b>{n}</b> pada {d}? Mana-mana slot yang ditempah akan tersedia semula untuk pelajar lain.',
-  cfCancelY:'Tahan untuk batal (2s)', cfCancelN:'Kekalkan tempahan', cfHolding:'Terus tahan...',
-  cfHoldHint:'Tekan dan tahan butang selama 2 saat untuk mengesahkan.',
+  cfCancelY:'Tahan untuk batal', cfCancelN:'Kekalkan tempahan', cfHolding:'Terus tahan...',
+  cfHoldHint:'Tekan dan tahan butang untuk mengesahkan.',
   cfReasonLbl:'Sebab pembatalan (dihantar kepada pensyarah)', cfReasonPh:'Terangkan secara ringkas mengapa anda perlu membatalkan sesi ini',
   cfReasonErr:'Sila masukkan sebab sebelum membatalkan tempahan yang telah diluluskan.',
   cancelReason:'Sebab pembatalan anda',
@@ -2026,7 +2039,8 @@ function renderReqs() {
           <button type="button" class="rad r-top btn-remind ${isRem?'on':''}" data-remind="${r.id}" aria-pressed="${isRem}" ${tip(isRem?'remindedBtn':'remindBtn')}>${bellIco}<span class="spark" aria-hidden="true"></span></button>
           <button type="button" class="rad r-left" data-edit="${r.id}" ${tip('editBtn')}>${ico('<path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4Z"/>')}</button>
           <button type="button" class="rad r-bot" data-cancel="${r.id}" ${tip('cancelBtn')}>${ico('<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/>')}</button>
-        </div>` : '';
+        </div>` : r.status === 'Rejected'
+      ? `<div class="radial solo"><button type="button" class="fab fab-del" data-arm="${r.id}" ${tip('expOptions')}><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/><path class="can" pathLength="1" d="M6 7l1.2 13h9.6L18 7M9 5V3h6v2"/></svg></button></div>` : '';
     return `<article class="entry s-${r.status}${isOpen?' open':''}" data-k="${r.id}">
       ${dateBlock(i.date)}
       <div class="bd">
@@ -2357,7 +2371,7 @@ function startHold(e) {
     const reason = (state.conf && state.conf.requireReason) ? $('confReason').value.trim() : '';
     closeOv('confOv');
     if (fn) fn(reason);
-  }, 2000);
+  }, 1200);
 }
 function doCancel(id, cancelReason = '') {
   const reqs = getReqs(), r = reqs.find(x => x.id === id); if (!r) return;
@@ -2410,7 +2424,7 @@ function buildFracture(w, h) {
   return { P, B, I, O, shards };
 }
 
-function shatterEntry(el, box) {
+function shatterEntry(el, box, gone) {
   const r = el.getBoundingClientRect(), w = r.width, h = r.height, cs = getComputedStyle(el);
   const F = buildFracture(w, h);
   const layer = document.createElement('div');
@@ -2491,7 +2505,7 @@ function shatterEntry(el, box) {
   });
 
   // the original row closes up while the pieces fall (only when it will leave the filtered list)
-  if (!(state.status === 'All' && !state.focus)) {
+  if (gone || !(state.status === 'All' && !state.focus)) {
     el.style.overflow = 'hidden';
     anims.push(el.animate(
       [{ height:h + 'px', paddingTop:cs.paddingTop, paddingBottom:cs.paddingBottom, borderTopWidth:cs.borderTopWidth, borderBottomWidth:cs.borderBottomWidth },
@@ -2502,15 +2516,15 @@ function shatterEntry(el, box) {
   return new Promise(res => setTimeout(res, 800));   // rows reflow now; shards keep falling above the page
 }
 
-function shatterThenCancel(id, reason) {
+function shatterThen(id, commit, gone) {
   const box = $('reqList');
   const el = state.tab === 'reqs' ? box.querySelector(`.entry[data-k="${CSS.escape(id)}"]`) : null;
-  if (!el || REDUCED() || !el.animate || shattering.has(id)) { doCancel(id, reason); return; }
+  if (!el || REDUCED() || !el.animate || shattering.has(id)) { commit(); return; }
   shattering.add(id);
-  shatterEntry(el, box).then(() => {
+  shatterEntry(el, box, gone).then(() => {
     shattering.delete(id);
     const first = new Map([...box.querySelectorAll('.entry')].filter(e => e !== el).map(e => [e.dataset.k, e.getBoundingClientRect()]));
-    doCancel(id, reason);                                   // state, localStorage, slot reopen, toast, render()
+    commit();                                              // state, localStorage, toast, render()
     box.querySelectorAll('.entry').forEach(e => e.getAnimations().forEach(a => a.cancel()));   // replace the generic stagger-in
     box.querySelectorAll('.entry').forEach(e => {
       if (e.dataset.k === id) {                             // the cancelled row settles back in as "Canceled"
@@ -2522,6 +2536,28 @@ function shatterThenCancel(id, reason) {
       }
     });
   });
+}
+
+function shatterThenCancel(id, reason) { shatterThen(id, () => doCancel(id, reason)); }
+let armedAt = 0;
+function disarm() {
+  document.querySelectorAll('.fab-del.armed').forEach(x => { x.classList.remove('armed'); x.title = t('expOptions'); x.setAttribute('aria-label', x.title); });
+}
+function pressRejected(btn) {
+  if (!btn.classList.contains('armed')) {
+    disarm(); armedAt = Date.now(); btn.classList.add('armed');
+    btn.title = t('delRejected'); btn.setAttribute('aria-label', btn.title);
+    return;
+  }
+  if (Date.now() - armedAt < 400) return;                 // a double-click must not delete
+  const id = btn.dataset.arm, r = myReqs().find(x => x.id === id);
+  if (!r || r.status !== 'Rejected') return;
+  const i = info(r);
+  shatterThen(id, () => {
+    write(K.reqs, getReqs().filter(x => x.id !== id));
+    addUpdate('Reset', 'uRemoved', { n:i.name, s:i.subject });
+    toast(t('tRemoved')); render();
+  }, true);
 }
 
 function toggleReminder(id, btn) {
@@ -2601,6 +2637,7 @@ document.addEventListener('click', e => {
   if (!e.target.closest('#infoWrap')) toggleInfoMenu(false);
 
   const b = e.target.closest('button'), d = b && b.dataset;
+  if (!e.target.closest('.fab-del')) disarm();
   if (b && d.close !== undefined) {
     const ov = b.closest('.overlay');
     if (ov.id === 'bookedOkOv') stopOkTimer();
@@ -2647,7 +2684,11 @@ document.addEventListener('click', e => {
     }
   }
   else if (d.lang) { lang = d.lang; localStorage.setItem(LANG_KEY, lang); applyI18n(); render(); }
-  else if (d.acc) { state.open[d.acc] = !state.open[d.acc]; renderSide(); syncGlides(true); }
+  else if (d.acc) {
+    const was = state.open[d.acc];
+    if (state.tab === 'slots') ['mode','subject','coun','time','cal'].forEach(k => state.open[k] = false);
+    state.open[d.acc] = !was; renderSide(); syncGlides(true);
+  }
   else if (d.mode) { state.mode = d.mode; render(); }
   else if (d.subj) { const i = state.subjects.indexOf(d.subj); if (i>=0) state.subjects.splice(i,1); else state.subjects.push(d.subj); render(); }
   else if (d.counsel) { state.counsel = !(state.counsel && !state.counselSubj); state.counselSubj = null; state.subjects = []; render(); }
@@ -2670,6 +2711,7 @@ document.addEventListener('click', e => {
   else if (d.rqmode) { state.rq.mode = d.rqmode; syncRq(); }
   else if (d.copy) copyText(d.copy);
   else if (d.exp) { const open = state.exp.has(d.exp); if (open) state.exp.delete(d.exp); else state.exp.add(d.exp); const row = b.closest('.entry'); row.classList.toggle('open', !open); b.setAttribute('aria-expanded', !open); }
+  else if (d.arm) pressRejected(b);
   else if (d.edit) openEdit(d.edit);
   else if (d.edmode) { editMode = d.edmode; syncEd(); }
   else if (d.remind) toggleReminder(d.remind, b);
@@ -2717,6 +2759,7 @@ document.querySelectorAll('.overlay').forEach(o => o.addEventListener('click', e
 }));
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
+    disarm();
     toggleInfoMenu(false);
     stopOkTimer();
     cancelHold();
