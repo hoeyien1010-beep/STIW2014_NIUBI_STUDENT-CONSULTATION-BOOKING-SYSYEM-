@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Consultation Desk – Academic Consultation Portal</title>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Sans&family=Merriweather&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
 
 <style>
 :root{
@@ -133,7 +133,8 @@ header{
 .hero-wrap{
   flex:1;
   position:relative;
-  overflow-x:clip;
+  isolation:isolate;
+  overflow:hidden;
   display:flex;
   align-items:center;
   background:radial-gradient(circle at 15% 30%, #dbeafe 0, transparent 32%), #f1f6ff;
@@ -155,7 +156,7 @@ header{
 
 .hero-grid{
   position:relative;
-  z-index:1;
+  z-index:3;
   width:100%;
   max-width:1200px;
   margin:auto;
@@ -196,7 +197,7 @@ header{
   font-weight:400;
   font-size:2.75rem;
   line-height:1.5;
-  color:var(--navy);
+  color:#ffffff;
   letter-spacing:-0.4px;
 }
 
@@ -214,6 +215,7 @@ header{
   font-size:16.5px;
   line-height:1.65;
   max-width:540px;
+  color:#d9edff;
 }
 
 .feature-list{display:grid;gap:12px;max-width:530px}
@@ -287,7 +289,7 @@ header{
   box-shadow:0 4px 10px rgba(15,38,92,.22);
 }
 
-.field{margin-bottom:16px}
+.field{margin-bottom:14px}
 .field label{
   display:block;
   font-weight:700;
@@ -320,21 +322,43 @@ header{
   box-shadow:0 0 0 3px rgba(29,78,216,.14);
 }
 
-/* Hide real input text & caret while full-screen elastic bounce runs */
+/* Forgot Password link row (right-aligned above Sign In button) */
+.forgot-row{
+  display:flex;
+  justify-content:flex-end;
+  margin:-4px 0 14px;
+}
+
+.forgot-link{
+  border:0;
+  background:transparent;
+  padding:2px 4px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--royal);
+  cursor:pointer;
+  text-decoration:none;
+  transition:color .15s ease;
+}
+
+.forgot-link:hover{
+  color:var(--gold-hover);
+  text-decoration:underline;
+}
+
 .input-wrap.bouncing input{
   color:transparent !important;
   -webkit-text-fill-color:transparent !important;
   caret-color:transparent !important;
 }
 
-/* Full-screen overlay canvas for upward ball-elastic bounces across the screen */
 #pwScreenBounceCanvas{
   position:fixed;
   inset:0;
   width:100vw;
   height:100vh;
   pointer-events:none;
-  z-index:999;
+  z-index:1200;
   display:none;
 }
 
@@ -465,7 +489,227 @@ footer{
   padding:11px 16px;border-radius:8px;
   border-left:5px solid var(--gold);
   box-shadow:var(--shadow);
-  font-size:13.5px;display:none;z-index:60;
+  font-size:13.5px;display:none;z-index:1300;
+}
+
+/* ===== Forgot Password Modal Overlay ===== */
+.fp-overlay{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:rgba(7,25,54,.62);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+
+.fp-overlay.open{
+  display:flex;
+}
+
+.fp-modal{
+  position:relative;
+  width:min(440px,100%);
+  background:#fff;
+  border:1px solid #d8e5f7;
+  border-top:5px solid var(--royal);
+  border-radius:16px;
+  padding:28px 26px 24px;
+  box-shadow:0 24px 60px rgba(7,25,54,.35);
+  transition:min-height .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+
+.fp-modal.animating{
+  min-height:330px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+}
+
+.fp-modal.animating .fp-body{
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .18s ease;
+}
+
+.fp-modal.state-success{
+  border-top-color:#22c55e;
+  box-shadow:0 24px 60px rgba(34,197,94,.28);
+}
+
+.fp-modal.state-error{
+  border-top-color:#ef4444;
+  box-shadow:0 24px 60px rgba(239,68,68,.28);
+}
+
+.fp-close{
+  position:absolute;
+  top:14px;
+  right:14px;
+  width:32px;
+  height:32px;
+  border:0;
+  border-radius:8px;
+  background:#edf4ff;
+  color:var(--navy);
+  font-size:18px;
+  font-weight:700;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  transition:.15s;
+}
+
+.fp-close:hover{
+  background:#dbeafe;
+}
+
+.fp-title{
+  margin:0 0 6px;
+  font:700 21px/1.25 var(--serif);
+  color:var(--navy);
+}
+
+.fp-sub{
+  margin:0 0 18px;
+  font-size:13.5px;
+  color:var(--muted);
+}
+
+.fp-channel-tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  background:#edf4ff;
+  border:1px solid #cbdcf5;
+  border-radius:10px;
+  padding:4px;
+  margin-bottom:16px;
+}
+
+.fp-tab{
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  padding:9px 10px;
+  border-radius:7px;
+  font-size:13.5px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.15s;
+}
+
+.fp-tab.on{
+  background:linear-gradient(135deg,#1d4ed8,#3b82f6);
+  color:#fff;
+  box-shadow:0 3px 10px rgba(29,78,216,.24);
+}
+
+.fp-input{
+  width:100%;
+  padding:11px 14px;
+  border:1.5px solid #b9cbea;
+  border-radius:8px;
+  font-size:14.5px;
+  background:#fff;
+  color:var(--ink);
+  margin-bottom:14px;
+}
+
+.fp-input:focus{
+  outline:0;
+  border-color:var(--royal);
+  box-shadow:0 0 0 3px rgba(29,78,216,.14);
+}
+
+.fp-otp-row{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:8px;
+  margin:14px 0 16px;
+}
+
+.fp-otp-box{
+  width:100%;
+  height:52px;
+  text-align:center;
+  font-size:21px;
+  font-weight:800;
+  border:1.5px solid #b9cbea;
+  border-radius:10px;
+  background:#f8fbff;
+  color:var(--navy);
+  transition:.15s;
+}
+
+.fp-otp-box:focus{
+  outline:0;
+  border-color:var(--royal);
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(37,99,235,.18);
+}
+
+.fp-otp-box.hidden-for-anim{
+  color:transparent !important;
+}
+
+.fp-demo-hint{
+  font-size:12.5px;
+  background:#fff7db;
+  border:1px solid #f0cf65;
+  color:#78350f;
+  padding:8px 11px;
+  border-radius:8px;
+  margin-bottom:12px;
+  text-align:center;
+  font-weight:600;
+}
+
+.fp-msg{
+  margin-top:12px;
+  font-size:13px;
+  font-weight:700;
+  border-radius:8px;
+  text-align:center;
+  min-height:18px;
+}
+
+.fp-msg.error{
+  padding:9px 12px;
+  background:#fee2e2;
+  border:1px solid #f5a3a3;
+  color:#b91c1c;
+}
+
+.fp-msg.success{
+  padding:9px 12px;
+  background:#dcfce7;
+  border:1px solid #86efac;
+  color:#15803d;
+}
+
+.fp-actions-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:12px;
+  font-size:13px;
+}
+
+.fp-link-btn{
+  border:0;
+  background:transparent;
+  color:var(--royal);
+  font-weight:700;
+  cursor:pointer;
+  padding:2px 4px;
+}
+
+.fp-link-btn:hover{
+  text-decoration:underline;
 }
 
 /* Dark Mode */
@@ -514,13 +758,8 @@ body.dark-mode{
   border:none;
 }
 
-.dark-mode .left-copy h2{
-  color:#fff7db;
-}
-
-.dark-mode .left-copy .lead{
-  color:#cbd9f2;
-}
+.dark-mode .left-copy h2{color:#fff7db}
+.dark-mode .left-copy .lead{color:#cbd9f2}
 
 .dark-mode .f-item{
   background-color:#071936;
@@ -532,32 +771,45 @@ body.dark-mode{
 .dark-mode .f-item b{color:#fff7db}
 .dark-mode .f-item small{color:#cbd9f2}
 
-.dark-mode .login-card{
+.dark-mode .login-card,
+.dark-mode .fp-modal{
   background:#081d3e;
   border-color:#1d477f;
   border-top-color:#fbbf24;
   box-shadow:0 20px 50px rgba(0, 0, 0, .45);
 }
 
-.dark-mode .role-tabs{
+.dark-mode .fp-title{color:#fff7db}
+.dark-mode .fp-sub{color:#cbd9f2}
+.dark-mode .fp-close{background:#0f265c;color:#fff7db}
+
+.dark-mode .role-tabs,
+.dark-mode .fp-channel-tabs{
   background:#030d24;
   border-color:#234a82;
 }
 
-.dark-mode .role-btn{color:#c7d8f5}
+.dark-mode .role-btn,
+.dark-mode .fp-tab{color:#c7d8f5}
 
-.dark-mode .role-btn.on{
+.dark-mode .role-btn.on,
+.dark-mode .fp-tab.on{
   background:linear-gradient(135deg, #2563eb, #1747a5);
   color:#ffffff;
 }
 
 .dark-mode .field label{color:#ffffff}
 
-.dark-mode .field input{
+.dark-mode .field input,
+.dark-mode .fp-input,
+.dark-mode .fp-otp-box{
   background:#030d24;
   color:#ffffff;
   border-color:#5278b5;
 }
+
+.dark-mode .forgot-link,
+.dark-mode .fp-link-btn{color:#fff7db}
 
 .dark-mode .toggle-pw{color:#cbd9f2}
 .dark-mode .demo-sec{border-top-color:#1b3768}
@@ -590,95 +842,7 @@ body.dark-mode{
   border-top-color:#1d477f;
 }
 
-@media(max-width:920px){
-  .hero-grid{grid-template-columns:1fr;gap:30px;padding-top:32px}
-  .left-copy h2{font-size:34px}
-  .watermark-crest{left:50%;transform:translate(-50%,-50%);width:420px;opacity:.14}
-}
-
-@media(max-width:480px){
-  .demo-grid{grid-template-columns:1fr}
-  .login-card{padding:22px 18px}
-}
-/* ===== Animated glass bubbles ===== */
-.hero-wrap{
-  isolation:isolate;
-  overflow:hidden;
-}
-
-.hero-grid{
-  z-index:3;
-}
-
-.hero-wrap .bubble{
-  position:absolute;
-  z-index:2;
-  display:block;
-  pointer-events:none;
-  border:1px solid rgba(37, 99, 235, .28);
-  border-radius:50%;
-  background:
-    radial-gradient(
-      circle at 30% 25%,
-      rgba(255,255,255,.72),
-      rgba(59,130,246,.16) 45%,
-      rgba(37,99,235,.06) 72%
-    );
-  box-shadow:
-    inset 8px 8px 22px rgba(255,255,255,.45),
-    inset -8px -8px 20px rgba(37,99,235,.12),
-    0 8px 28px rgba(15,38,92,.10);
-  backdrop-filter:blur(3px);
-  -webkit-backdrop-filter:blur(3px);
-}
-
-.hero-wrap .bubble::before{
-  content:"";
-  position:absolute;
-  width:22%;
-  height:22%;
-  top:15%;
-  left:20%;
-  border-radius:50%;
-  background:rgba(255,255,255,.85);
-  filter:blur(1px);
-}
-
-.hero-wrap .bubble::after{
-  content:"";
-  position:absolute;
-  width:9%;
-  height:9%;
-  top:34%;
-  left:43%;
-  border-radius:50%;
-  background:rgba(255,255,255,.55);
-}
-
-/* Dark mode bubble tint */
-.dark-mode .hero-wrap .bubble{
-  border-color:rgba(255,255,255,.42);
-  background:
-    radial-gradient(
-      circle at 30% 25%,
-      rgba(255,255,255,.35),
-      rgba(255,255,255,.08) 42%,
-      rgba(255,255,255,.03) 72%
-    );
-  box-shadow:
-    inset 8px 8px 22px rgba(255,255,255,.16),
-    inset -8px -8px 20px rgba(0,45,130,.14),
-    0 8px 28px rgba(3,45,120,.22);
-}
-
 /* ===== Premium animated left-side design ===== */
-
-.hero-wrap{
-  isolation:isolate;
-  overflow:hidden;
-}
-
-/* Smooth S-shaped blue area */
 .hero-wrap::before{
   content:"";
   position:absolute;
@@ -687,33 +851,18 @@ body.dark-mode{
   top:-18%;
   width:73%;
   height:136%;
-  background:linear-gradient(
-    145deg,
-    #061b52 0%,
-    #0b4fbd 48%,
-    #1687ef 100%
-  );
+  background:linear-gradient(145deg,#061b52 0%,#0b4fbd 48%,#1687ef 100%);
   border-radius:44% 56% 62% 38% / 34% 42% 58% 66%;
   transform:rotate(-7deg);
   animation:sShapeWave 9s ease-in-out infinite alternate;
 }
 
 @keyframes sShapeWave{
-  0%{
-    border-radius:44% 56% 62% 38% / 34% 42% 58% 66%;
-    transform:rotate(-7deg) translateX(0);
-  }
-  50%{
-    border-radius:55% 45% 45% 55% / 42% 62% 38% 58%;
-    transform:rotate(-4deg) translateX(18px);
-  }
-  100%{
-    border-radius:62% 38% 55% 45% / 58% 36% 64% 42%;
-    transform:rotate(-8deg) translateX(-12px);
-  }
+  0%{border-radius:44% 56% 62% 38% / 34% 42% 58% 66%;transform:rotate(-7deg) translateX(0)}
+  50%{border-radius:55% 45% 45% 55% / 42% 62% 38% 58%;transform:rotate(-4deg) translateX(18px)}
+  100%{border-radius:62% 38% 55% 45% / 58% 36% 64% 42%;transform:rotate(-8deg) translateX(-12px)}
 }
 
-/* Soft light moving along the wave edge */
 .hero-wrap::after{
   content:"";
   position:absolute;
@@ -724,12 +873,7 @@ body.dark-mode{
   height:124%;
   opacity:.55;
   filter:blur(8px);
-  background:linear-gradient(
-    90deg,
-    transparent,
-    rgba(255,255,255,.72),
-    transparent
-  );
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);
   border-radius:50%;
   transform:rotate(10deg);
   animation:waveGlow 6s ease-in-out infinite alternate;
@@ -740,36 +884,9 @@ body.dark-mode{
   to{transform:translateX(34px) rotate(-8deg)}
 }
 
-/* Keep the left content above the blue shape */
-.hero-grid{
-  z-index:3;
-}
-
-.left-copy{
-  position:relative;
-  z-index:3;
-}
-
-.left-copy h2{
-  color:#ffffff;
-}
-
-.left-copy .lead{
-  color:#d9edff;
-}
-
-/* Make the badge readable on the blue area */
-.left-copy .eyebrow{
-  background:rgba(255,255,255,.16);
-  color:#ffffff;
-  border-color:rgba(255,255,255,.5);
-}
-
-.left-copy .eyebrow span:first-child{
-  background:var(--gold);
-}
-
-/* ===== Animated bubbles ===== */
+.left-copy{position:relative;z-index:3}
+.left-copy .eyebrow{background:rgba(255,255,255,.16);color:#ffffff;border-color:rgba(255,255,255,.5)}
+.left-copy .eyebrow span:first-child{background:var(--gold)}
 
 .hero-wrap .bubble{
   position:absolute;
@@ -778,42 +895,17 @@ body.dark-mode{
   pointer-events:none;
   border:1px solid rgba(255,255,255,.48);
   border-radius:50%;
-  background:
-    radial-gradient(
-      circle at 30% 25%,
-      rgba(255,255,255,.42),
-      rgba(255,255,255,.10) 42%,
-      rgba(255,255,255,.04) 72%
-    );
-  box-shadow:
-    inset 8px 8px 22px rgba(255,255,255,.18),
-    inset -8px -8px 20px rgba(0,45,130,.12),
-    0 8px 28px rgba(3,45,120,.16);
+  background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.42),rgba(255,255,255,.10) 42%,rgba(255,255,255,.04) 72%);
+  box-shadow:inset 8px 8px 22px rgba(255,255,255,.18),inset -8px -8px 20px rgba(0,45,130,.12),0 8px 28px rgba(3,45,120,.16);
   backdrop-filter:blur(3px);
   -webkit-backdrop-filter:blur(3px);
 }
 
 .hero-wrap .bubble::before{
-  content:"";
-  position:absolute;
-  width:22%;
-  height:22%;
-  top:15%;
-  left:20%;
-  border-radius:50%;
-  background:rgba(255,255,255,.78);
-  filter:blur(1px);
+  content:"";position:absolute;width:22%;height:22%;top:15%;left:20%;border-radius:50%;background:rgba(255,255,255,.78);filter:blur(1px);
 }
-
 .hero-wrap .bubble::after{
-  content:"";
-  position:absolute;
-  width:9%;
-  height:9%;
-  top:34%;
-  left:43%;
-  border-radius:50%;
-  background:rgba(255,255,255,.42);
+  content:"";position:absolute;width:9%;height:9%;top:34%;left:43%;border-radius:50%;background:rgba(255,255,255,.42);
 }
 
 .bubble-one{left:7%;top:14%;width:128px;height:128px;animation:bubbleFloatOne 13s ease-in-out infinite}
@@ -825,58 +917,32 @@ body.dark-mode{
 .bubble-seven{left:15%;top:31%;width:48px;height:48px;animation:bubbleFloatSeven 11s ease-in-out infinite}
 .bubble-eight{left:42%;top:38%;width:24px;height:24px;animation:bubbleFloatEight 8s ease-in-out infinite}
 
-@keyframes bubbleFloatOne{
-  0%,100%{transform:translate(0,0) rotate(0deg)}
-  50%{transform:translate(24px,-20px) rotate(180deg)}
-}
-@keyframes bubbleFloatTwo{
-  0%,100%{transform:translate(0,0)}
-  50%{transform:translate(30px,-24px)}
-}
-@keyframes bubbleFloatThree{
-  from{transform:rotate(0deg) translateX(0)}
-  to{transform:rotate(360deg) translateX(22px)}
-}
-@keyframes bubbleFloatFour{
-  0%,100%{transform:translate(0,0) scale(1)}
-  50%{transform:translate(20px,-18px) scale(1.12)}
-}
-@keyframes bubbleFloatFive{
-  0%,100%{transform:translate(0,0)}
-  50%{transform:translate(18px,-25px)}
-}
-@keyframes bubbleFloatSix{
-  from{transform:rotate(0deg) translateX(0)}
-  to{transform:rotate(360deg) translateX(16px)}
-}
-@keyframes bubbleFloatSeven{
-  0%,100%{transform:translate(0,0) rotate(0deg)}
-  50%{transform:translate(-18px,22px) rotate(180deg)}
-}
-@keyframes bubbleFloatEight{
-  0%,100%{transform:translate(0,0)}
-  50%{transform:translate(16px,-15px)}
+@keyframes bubbleFloatOne{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(24px,-20px) rotate(180deg)}}
+@keyframes bubbleFloatTwo{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-24px)}}
+@keyframes bubbleFloatThree{from{transform:rotate(0deg) translateX(0)}to{transform:rotate(360deg) translateX(22px)}}
+@keyframes bubbleFloatFour{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20px,-18px) scale(1.12)}}
+@keyframes bubbleFloatFive{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,-25px)}}
+@keyframes bubbleFloatSix{from{transform:rotate(0deg) translateX(0)}to{transform:rotate(360deg) translateX(16px)}}
+@keyframes bubbleFloatSeven{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(-18px,22px) rotate(180deg)}}
+@keyframes bubbleFloatEight{0%,100%{transform:translate(0,0)}50%{transform:translate(16px,-15px)}}
+
+@media(max-width:920px){
+  .hero-grid{grid-template-columns:1fr;gap:30px;padding-top:32px}
+  .left-copy h2{font-size:34px}
+  .watermark-crest{left:50%;transform:translate(-50%,-50%);width:420px;opacity:.14}
+  .hero-wrap::before{left:-28%;top:-10%;width:130%;height:58%;transform:rotate(-4deg)}
+  .hero-wrap::after{display:none}
 }
 
-/* Responsive wave */
-@media(max-width:920px){
-  .hero-wrap::before{
-    left:-28%;
-    top:-10%;
-    width:130%;
-    height:58%;
-    transform:rotate(-4deg);
-  }
-  .hero-wrap::after{display:none}
-  .hero-wrap .bubble:nth-of-type(1){left:12%;top:8%}
-  .hero-wrap .bubble:nth-of-type(2){left:70%;bottom:auto;top:34%}
-  .hero-wrap .bubble:nth-of-type(3){left:82%;top:10%}
+@media(max-width:480px){
+  .demo-grid{grid-template-columns:1fr}
+  .login-card{padding:22px 18px}
+  .fp-otp-row{gap:6px}
+  .fp-otp-box{height:46px;font-size:18px}
 }
 
 @media(prefers-reduced-motion:reduce){
-  .hero-wrap::before,
-  .hero-wrap::after,
-  .hero-wrap .bubble{animation:none!important}
+  .hero-wrap::before,.hero-wrap::after,.hero-wrap .bubble{animation:none!important}
 }
 </style>
 </head>
@@ -906,13 +972,14 @@ body.dark-mode{
 
 <main class="hero-wrap">
   <span class="bubble bubble-one" aria-hidden="true"></span>
-<span class="bubble bubble-two" aria-hidden="true"></span>
-<span class="bubble bubble-three" aria-hidden="true"></span>
-<span class="bubble bubble-four" aria-hidden="true"></span>
-<span class="bubble bubble-five" aria-hidden="true"></span>
-<span class="bubble bubble-six" aria-hidden="true"></span>
-<span class="bubble bubble-seven" aria-hidden="true"></span>
-<span class="bubble bubble-eight" aria-hidden="true"></span>
+  <span class="bubble bubble-two" aria-hidden="true"></span>
+  <span class="bubble bubble-three" aria-hidden="true"></span>
+  <span class="bubble bubble-four" aria-hidden="true"></span>
+  <span class="bubble bubble-five" aria-hidden="true"></span>
+  <span class="bubble bubble-six" aria-hidden="true"></span>
+  <span class="bubble bubble-seven" aria-hidden="true"></span>
+  <span class="bubble bubble-eight" aria-hidden="true"></span>
+
   <svg class="watermark-crest" viewBox="0 0 320 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <path d="M160 12 C188 45 235 64 282 70 L282 204 C282 292 226 346 160 368 C94 346 38 292 38 204 L38 70 C85 64 132 45 160 12 Z" fill="#f5b700"/>
     <path d="M160 22 C186 52 230 70 273 76 L273 202 C273 284 221 335 160 356 C99 335 47 284 47 202 L47 76 C90 70 134 52 160 22 Z" fill="#253b95"/>
@@ -991,6 +1058,11 @@ body.dark-mode{
           </div>
         </div>
 
+        <!-- Forgot Password right-aligned above Sign In button -->
+        <div class="forgot-row">
+          <button type="button" class="forgot-link" id="openForgotBtn">Forgot Password?</button>
+        </div>
+
         <div class="err-box" id="errBox" role="alert"></div>
 
         <button type="submit" class="btn-submit" id="submitBtn">Sign In as Student</button>
@@ -1018,6 +1090,54 @@ body.dark-mode{
   </div>
 </main>
 
+<!-- ===== Forgot Password & 6-Digit OTP Modal ===== -->
+<div class="fp-overlay" id="fpOverlay" role="dialog" aria-modal="true" aria-labelledby="fpTitle">
+  <div class="fp-modal" id="fpModal">
+    <button type="button" class="fp-close" id="fpClose" aria-label="Close">×</button>
+
+    <div class="fp-body" id="fpBody">
+      <h3 class="fp-title" id="fpTitle">Reset Password</h3>
+      <p class="fp-sub" id="fpSub">Choose where to send your 6-digit verification code.</p>
+
+      <!-- Step 1: Choose Email or Phone -->
+      <div id="fpStepSend">
+        <div class="fp-channel-tabs" role="tablist">
+          <button type="button" class="fp-tab on" id="fpTabEmail" role="tab" aria-selected="true">📧 Email</button>
+          <button type="button" class="fp-tab" id="fpTabPhone" role="tab" aria-selected="false">📱 Phone Number</button>
+        </div>
+
+        <label for="fpContact" id="fpContactLabel" style="display:block;font-weight:700;font-size:13px;margin-bottom:6px;">Email Address</label>
+        <input type="email" id="fpContact" class="fp-input" placeholder="e.g. aisyah@student.uum.edu.my" />
+
+        <button type="button" class="btn-submit" id="fpSendBtn">Send 6-Digit OTP</button>
+      </div>
+
+      <!-- Step 2: Enter 6-Digit OTP -->
+      <div id="fpStepVerify" style="display:none;">
+        <div class="fp-demo-hint" id="fpDemoHint">Demo OTP: 123456</div>
+
+        <div class="fp-otp-row" id="fpOtpRow">
+          <input type="text" inputmode="numeric" maxlength="1" class="fp-otp-box" aria-label="Digit 1" />
+          <input type="text" inputmode="numeric" maxlength="1" class="fp-otp-box" aria-label="Digit 2" />
+          <input type="text" inputmode="numeric" maxlength="1" class="fp-otp-box" aria-label="Digit 3" />
+          <input type="text" inputmode="numeric" maxlength="1" class="fp-otp-box" aria-label="Digit 4" />
+          <input type="text" inputmode="numeric" maxlength="1" class="fp-otp-box" aria-label="Digit 5" />
+          <input type="text" inputmode="numeric" maxlength="1" class="fp-otp-box" aria-label="Digit 6" />
+        </div>
+
+        <button type="button" class="btn-submit" id="fpVerifyBtn">Verify OTP Code</button>
+
+        <div class="fp-actions-row">
+          <button type="button" class="fp-link-btn" id="fpChangeMethod">← Change email / phone</button>
+          <button type="button" class="fp-link-btn" id="fpResendBtn">Resend code</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="fp-msg" id="fpMsg" role="alert"></div>
+  </div>
+</div>
+
 <footer id="t-footer">
   Consultation Desk · Student-Lecturer Consultation Booking System
 </footer>
@@ -1035,6 +1155,10 @@ const KEYS = {
 let lang = 'en';
 let selectedRole = 'student';
 let bounceAnimFrame = null;
+
+// Forgot password state
+let fpChannel = 'email';
+let generatedOtp = '';
 
 const I18N = {
   en: {
@@ -1054,6 +1178,7 @@ const I18N = {
     idStudent: 'Matric / Student ID',
     idLecturer: 'Staff / Lecturer ID',
     pwLabel: 'Password',
+    forgot: 'Forgot Password?',
     show: '👁️',
     hide: '🙈',
     signStudent: 'Sign In as Student',
@@ -1086,6 +1211,7 @@ const I18N = {
     idStudent: 'No. Matrik / ID Pelajar',
     idLecturer: 'ID Staf / Pensyarah',
     pwLabel: 'Kata Laluan',
+    forgot: 'Lupa Kata Laluan?',
     show: '👁️',
     hide: '🙈',
     signStudent: 'Log Masuk sebagai Pelajar',
@@ -1168,6 +1294,7 @@ function applyTranslations() {
   document.getElementById('role-lecturer').textContent = '👩‍🏫 ' + t.roleLecturer;
   document.getElementById('t-id-label').textContent = selectedRole === 'student' ? t.idStudent : t.idLecturer;
   document.getElementById('t-pw-label').textContent = t.pwLabel;
+  document.getElementById('openForgotBtn').textContent = t.forgot;
   const pwInput = document.getElementById('userPw');
   document.getElementById('togglePw').textContent = pwInput.type === 'password' ? t.show : t.hide;
   document.getElementById('submitBtn').textContent = selectedRole === 'student' ? t.signStudent : t.signLecturer;
@@ -1182,7 +1309,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.style.display = 'block';
   clearTimeout(el._timer);
-  el._timer = setTimeout(() => { el.style.display = 'none'; }, 3000);
+  el._timer = setTimeout(() => { el.style.display = 'none'; }, 4000);
 }
 
 function isValidRoleId(idValue, role) {
@@ -1200,6 +1327,7 @@ function readStoredUsers() {
   }
 }
 
+/* ===== Elastic bounce animation for invalid login fields ===== */
 function triggerElasticFieldBounce(targetInput, message, options = {}) {
   const { clearValue = true, focusInput = true } = options;
   const inputWrap = targetInput.closest('.input-wrap');
@@ -1214,14 +1342,11 @@ function triggerElasticFieldBounce(targetInput, message, options = {}) {
     bounceAnimFrame = null;
   }
 
-  document.querySelectorAll('.input-wrap.bouncing').forEach((wrap) => {
-    wrap.classList.remove('bouncing');
-  });
+  document.querySelectorAll('.input-wrap.bouncing').forEach((wrap) => wrap.classList.remove('bouncing'));
 
   const dpr = window.devicePixelRatio || 1;
   const viewW = window.innerWidth;
   const viewH = window.innerHeight;
-
   canvas.width = Math.round(viewW * dpr);
   canvas.height = Math.round(viewH * dpr);
   canvas.style.width = viewW + 'px';
@@ -1242,19 +1367,12 @@ function triggerElasticFieldBounce(targetInput, message, options = {}) {
     const x0 = startX + i * stepX;
     const normalizedPos = count > 1 ? (i / (count - 1)) * 2 - 1 : 0;
     return {
-      x: x0,
-      y: centerY,
+      x: x0, y: centerY,
       vx: normalizedPos * (210 + Math.random() * 90) + (Math.random() - 0.5) * 70,
       vy: -(520 + Math.random() * 190),
-      baseRadius: 5.5,
-      scaleX: 1,
-      scaleY: 1,
-      alpha: 1,
-      rotation: 0,
-      vRot: (Math.random() - 0.5) * 10,
-      delay: i * 0.028,
-      launched: false,
-      bounces: 0,
+      baseRadius: 5.5, scaleX: 1, scaleY: 1, alpha: 1,
+      rotation: 0, vRot: (Math.random() - 0.5) * 10,
+      delay: i * 0.028, launched: false,
       color: isDark ? '#ffffff' : '#1d4ed8',
       glow: isDark ? 'rgba(251, 191, 36, 0.55)' : 'rgba(37, 99, 235, 0.35)'
     };
@@ -1276,30 +1394,6 @@ function triggerElasticFieldBounce(targetInput, message, options = {}) {
 
     ctx.clearRect(0, 0, viewW, viewH);
 
-    let cordOffset = 0;
-    if (elapsedSec < 0.16) {
-      cordOffset = Math.sin((elapsedSec / 0.16) * Math.PI) * 15;
-    } else if (elapsedSec < 0.42) {
-      const snap = (elapsedSec - 0.16) / 0.26;
-      cordOffset = -Math.sin(snap * Math.PI) * 12 * (1 - snap * 0.5);
-    }
-
-    const cordAlpha = Math.max(0, 1 - elapsedSec / 0.48);
-    if (cordAlpha > 0.01) {
-      ctx.save();
-      ctx.beginPath();
-      const cordY = rect.bottom - 5 + cordOffset;
-      const midX = rect.left + rect.width * 0.5;
-      ctx.moveTo(rect.left + 2, rect.bottom - 5);
-      ctx.quadraticCurveTo(midX, cordY + 12, rect.right - 2, rect.bottom - 5);
-      ctx.strokeStyle = isDark
-        ? `rgba(251, 113, 133, ${0.9 * cordAlpha})`
-        : `rgba(225, 29, 72, ${0.9 * cordAlpha})`;
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
-      ctx.restore();
-    }
-
     const gravity = 860;
     const restitution = 0.78;
 
@@ -1307,63 +1401,30 @@ function triggerElasticFieldBounce(targetInput, message, options = {}) {
       if (elapsedSec < b.delay) {
         ctx.save();
         ctx.beginPath();
-        ctx.arc(b.x, b.y + cordOffset * 0.4, b.baseRadius, 0, Math.PI * 2);
+        ctx.arc(b.x, b.y, b.baseRadius, 0, Math.PI * 2);
         ctx.fillStyle = b.color;
         ctx.fill();
         ctx.restore();
         return;
       }
-
-      if (!b.launched) {
-        b.launched = true;
-        b.y += cordOffset * 0.4;
-      }
-
+      if (!b.launched) b.launched = true;
       b.vy += gravity * dt;
       b.x += b.vx * dt;
       b.y += b.vy * dt;
       b.rotation += b.vRot * dt;
 
       const r = b.baseRadius * 1.45;
-      if (b.x - r < 8) {
-        b.x = 8 + r;
-        b.vx = Math.abs(b.vx) * restitution;
-        b.scaleX = 0.74;
-        b.scaleY = 1.28;
-        b.bounces++;
-      } else if (b.x + r > viewW - 8) {
-        b.x = viewW - 8 - r;
-        b.vx = -Math.abs(b.vx) * restitution;
-        b.scaleX = 0.74;
-        b.scaleY = 1.28;
-        b.bounces++;
-      }
-
-      if (b.y - r < 8) {
-        b.y = 8 + r;
-        b.vy = Math.abs(b.vy) * restitution;
-        b.scaleX = 1.28;
-        b.scaleY = 0.74;
-        b.bounces++;
-      }
-
-      if (b.y + r > viewH - 8) {
-        b.y = viewH - 8 - r;
-        b.vy = -Math.abs(b.vy) * restitution;
-        b.scaleX = 1.3;
-        b.scaleY = 0.72;
-        b.bounces++;
-      }
+      if (b.x - r < 8) { b.x = 8 + r; b.vx = Math.abs(b.vx) * restitution; b.scaleX = 0.74; b.scaleY = 1.28; }
+      else if (b.x + r > viewW - 8) { b.x = viewW - 8 - r; b.vx = -Math.abs(b.vx) * restitution; b.scaleX = 0.74; b.scaleY = 1.28; }
+      if (b.y - r < 8) { b.y = 8 + r; b.vy = Math.abs(b.vy) * restitution; b.scaleX = 1.28; b.scaleY = 0.74; }
+      if (b.y + r > viewH - 8) { b.y = viewH - 8 - r; b.vy = -Math.abs(b.vy) * restitution; b.scaleX = 1.3; b.scaleY = 0.72; }
 
       b.scaleX += (1 - b.scaleX) * Math.min(1, dt * 14);
       b.scaleY += (1 - b.scaleY) * Math.min(1, dt * 14);
 
       const growFactor = 1 + Math.min(0.85, elapsedSec * 0.65);
       const fadeStart = 0.65;
-      b.alpha = overallProgress > fadeStart
-        ? Math.max(0, 1 - (overallProgress - fadeStart) / (1 - fadeStart))
-        : 1;
-
+      b.alpha = overallProgress > fadeStart ? Math.max(0, 1 - (overallProgress - fadeStart) / (1 - fadeStart)) : 1;
       if (b.alpha <= 0.01) return;
 
       ctx.save();
@@ -1371,19 +1432,12 @@ function triggerElasticFieldBounce(targetInput, message, options = {}) {
       ctx.translate(b.x, b.y);
       ctx.rotate(b.rotation);
       ctx.scale(b.scaleX * growFactor, b.scaleY * growFactor);
-
       ctx.beginPath();
       ctx.arc(0, 0, b.baseRadius, 0, Math.PI * 2);
       ctx.fillStyle = b.color;
       ctx.shadowColor = b.glow;
       ctx.shadowBlur = 10;
       ctx.fill();
-
-      ctx.beginPath();
-      ctx.arc(-b.baseRadius * 0.3, -b.baseRadius * 0.3, b.baseRadius * 0.28, 0, Math.PI * 2);
-      ctx.fillStyle = isDark ? 'rgba(251, 191, 36, 0.85)' : 'rgba(255, 255, 255, 0.75)';
-      ctx.fill();
-
       ctx.restore();
     });
 
@@ -1402,16 +1456,335 @@ function triggerElasticFieldBounce(targetInput, message, options = {}) {
   bounceAnimFrame = requestAnimationFrame(step);
 }
 
-function rejectId(message) {
-  const idInput = document.getElementById('userId');
-  triggerElasticFieldBounce(idInput, message, { clearValue: true, focusInput: true });
+/* ===== OTP Result Animation (SUCCESS = Green ✓ | WRONG = Red ✕) ===== */
+function playOtpResultAnimation(isSuccess, messageText, onComplete) {
+  const canvas = document.getElementById('pwScreenBounceCanvas');
+  const modal = document.getElementById('fpModal');
+  const otpRow = document.getElementById('fpOtpRow');
+  const otpBoxes = Array.from(otpRow.querySelectorAll('.fp-otp-box'));
+  const fpMsg = document.getElementById('fpMsg');
+
+  if (bounceAnimFrame) {
+    cancelAnimationFrame(bounceAnimFrame);
+    bounceAnimFrame = null;
+  }
+
+  const dpr = window.devicePixelRatio || 1;
+  const viewW = window.innerWidth;
+  const viewH = window.innerHeight;
+  canvas.width = Math.round(viewW * dpr);
+  canvas.height = Math.round(viewH * dpr);
+  canvas.style.width = viewW + 'px';
+  canvas.style.height = viewH + 'px';
+
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  canvas.classList.add('active');
+
+  const rowRect = otpRow.getBoundingClientRect();
+  const modalRect = modal.getBoundingClientRect();
+
+  // Hide digits while dots animate
+  otpBoxes.forEach((b) => b.classList.add('hidden-for-anim'));
+
+  modal.classList.remove('state-success', 'state-error');
+  modal.classList.add('animating', isSuccess ? 'state-success' : 'state-error');
+  fpMsg.className = 'fp-msg';
+  fpMsg.textContent = '';
+
+  const isDark = document.body.classList.contains('dark-mode');
+  const accentColor = isSuccess ? '#22c55e' : '#ef4444';
+  const accentGlow = isSuccess ? 'rgba(34, 197, 94, 0.55)' : 'rgba(239, 68, 68, 0.55)';
+  const dotColor = isDark ? '#ffffff' : '#1d4ed8';
+
+  const centerX = modalRect.left + modalRect.width * 0.5;
+  const ringCenterY = modalRect.top + modalRect.height * 0.43;
+  const ringRadius = 56;
+  const dotCount = 12;
+
+  const phaseBounceEnd = 650;
+  const phaseQueueEnd  = 1280;
+  const phaseRingEnd   = 1820;
+  const phaseIconEnd   = 2450;
+
+  let showedMsg = false;
+  const startTime = performance.now();
+
+  const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+  const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const easeOutBack = (t) => {
+    const c1 = 1.70158;
+    const c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  };
+
+  const dots = Array.from({ length: dotCount }, (_, i) => {
+    const u = dotCount > 1 ? i / (dotCount - 1) : 0.5;
+    const startX = rowRect.left + 20 + (rowRect.width - 40) * u;
+    const startY = rowRect.top + rowRect.height * 0.5;
+    const peakY = ringCenterY - 82 - Math.sin(u * Math.PI) * 48;
+    const driftX = startX + (u - 0.5) * 36;
+    const angle = -Math.PI * 0.5 + u * Math.PI * 2 * ((dotCount - 1) / dotCount);
+    const ringX = centerX + Math.cos(angle) * ringRadius;
+    const ringY = ringCenterY + Math.sin(angle) * ringRadius;
+    return { startX, startY, peakY, driftX, ringX, ringY, delay: i * 16 };
+  });
+
+  function step(now) {
+    const elapsed = now - startTime;
+    ctx.clearRect(0, 0, viewW, viewH);
+
+    // Phase 3: Ring sweeps in green (success) or red (wrong)
+    if (elapsed >= phaseQueueEnd) {
+      const ringT = Math.min(1, (elapsed - phaseQueueEnd) / (phaseRingEnd - phaseQueueEnd));
+      const eased = easeOutCubic(ringT);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(centerX, ringCenterY, ringRadius, -Math.PI * 0.5, -Math.PI * 0.5 + Math.PI * 2 * eased);
+      ctx.strokeStyle = accentColor;
+      ctx.lineWidth = 5.5;
+      ctx.lineCap = 'round';
+      ctx.shadowColor = accentGlow;
+      ctx.shadowBlur = 18;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Phase 1 & 2: Bouncing & queuing dots
+    const dotFade = elapsed < phaseQueueEnd
+      ? 1
+      : Math.max(0, 1 - (elapsed - phaseQueueEnd) / ((phaseRingEnd - phaseQueueEnd) * 0.85));
+
+    if (dotFade > 0.01) {
+      dots.forEach((d) => {
+        const localElapsed = Math.max(0, elapsed - d.delay);
+        let x = d.startX;
+        let y = d.startY;
+
+        if (elapsed < phaseBounceEnd) {
+          const t = Math.min(1, localElapsed / Math.max(1, phaseBounceEnd - d.delay));
+          const b = easeOutBack(t);
+          x = d.startX + (d.driftX - d.startX) * t;
+          y = d.startY + (d.peakY - d.startY) * b;
+        } else {
+          const t = Math.min(1, (elapsed - phaseBounceEnd) / (phaseQueueEnd - phaseBounceEnd));
+          const q = easeInOutCubic(t);
+          x = d.driftX + (d.ringX - d.driftX) * q;
+          y = d.peakY + (d.ringY - d.peakY) * q;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = dotFade;
+        ctx.beginPath();
+        ctx.arc(x, y, 5.2, 0, Math.PI * 2);
+        ctx.fillStyle = elapsed >= phaseQueueEnd ? accentColor : dotColor;
+        ctx.shadowColor = elapsed >= phaseQueueEnd ? accentGlow : 'rgba(37, 99, 235, 0.35)';
+        ctx.shadowBlur = 8;
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+
+    // Phase 4: Filled circle + white Checkmark (success) or white X (wrong)
+    if (elapsed >= phaseRingEnd) {
+      if (!showedMsg) {
+        showedMsg = true;
+        fpMsg.className = 'fp-msg ' + (isSuccess ? 'success' : 'error');
+        fpMsg.textContent = messageText;
+      }
+
+      const iconT = Math.min(1, (elapsed - phaseRingEnd) / (phaseIconEnd - phaseRingEnd));
+      const fillAlpha = easeOutCubic(Math.min(1, iconT * 1.4));
+
+      ctx.save();
+      ctx.globalAlpha = fillAlpha;
+      ctx.beginPath();
+      ctx.arc(centerX, ringCenterY, ringRadius - 2, 0, Math.PI * 2);
+      ctx.fillStyle = accentColor;
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 8;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      if (isSuccess) {
+        // White Checkmark
+        const p1 = { x: centerX - 23, y: ringCenterY - 2 };
+        const p2 = { x: centerX - 6,  y: ringCenterY + 15 };
+        const p3 = { x: centerX + 26, y: ringCenterY - 19 };
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        if (iconT < 0.45) {
+          const k = iconT / 0.45;
+          ctx.lineTo(p1.x + (p2.x - p1.x) * k, p1.y + (p2.y - p1.y) * k);
+        } else {
+          const k = (iconT - 0.45) / 0.55;
+          ctx.lineTo(p2.x, p2.y);
+          ctx.lineTo(p2.x + (p3.x - p2.x) * k, p2.y + (p3.y - p2.y) * k);
+        }
+        ctx.stroke();
+      } else {
+        // White X (Cross)
+        const s = 21;
+        // First stroke: top-left to bottom-right
+        ctx.beginPath();
+        const k1 = Math.min(1, iconT / 0.5);
+        ctx.moveTo(centerX - s, ringCenterY - s);
+        ctx.lineTo(centerX - s + s * 2 * k1, ringCenterY - s + s * 2 * k1);
+        ctx.stroke();
+        // Second stroke: top-right to bottom-left
+        if (iconT > 0.5) {
+          const k2 = Math.min(1, (iconT - 0.5) / 0.5);
+          ctx.beginPath();
+          ctx.moveTo(centerX + s, ringCenterY - s);
+          ctx.lineTo(centerX + s - s * 2 * k2, ringCenterY - s + s * 2 * k2);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    if (elapsed < phaseIconEnd) {
+      bounceAnimFrame = requestAnimationFrame(step);
+    } else {
+      bounceAnimFrame = null;
+      setTimeout(() => {
+        ctx.clearRect(0, 0, viewW, viewH);
+        canvas.classList.remove('active');
+        modal.classList.remove('animating', 'state-success', 'state-error');
+        otpBoxes.forEach((b) => b.classList.remove('hidden-for-anim'));
+        if (typeof onComplete === 'function') onComplete();
+      }, 650);
+    }
+  }
+
+  bounceAnimFrame = requestAnimationFrame(step);
 }
 
-function rejectPassword(message) {
-  const pwInput = document.getElementById('userPw');
-  triggerElasticFieldBounce(pwInput, message, { clearValue: true, focusInput: true });
+/* ===== Forgot Password Modal Logic ===== */
+const fpOverlay = document.getElementById('fpOverlay');
+const fpTabEmail = document.getElementById('fpTabEmail');
+const fpTabPhone = document.getElementById('fpTabPhone');
+const fpContact = document.getElementById('fpContact');
+const fpContactLabel = document.getElementById('fpContactLabel');
+const fpStepSend = document.getElementById('fpStepSend');
+const fpStepVerify = document.getElementById('fpStepVerify');
+const fpMsg = document.getElementById('fpMsg');
+const fpDemoHint = document.getElementById('fpDemoHint');
+const fpSub = document.getElementById('fpSub');
+const otpInputs = Array.from(document.querySelectorAll('.fp-otp-box'));
+
+function setFpChannel(channel) {
+  fpChannel = channel;
+  const isEmail = channel === 'email';
+  fpTabEmail.classList.toggle('on', isEmail);
+  fpTabEmail.setAttribute('aria-selected', isEmail);
+  fpTabPhone.classList.toggle('on', !isEmail);
+  fpTabPhone.setAttribute('aria-selected', !isEmail);
+  fpContactLabel.textContent = isEmail ? 'Email Address' : 'Phone Number';
+  fpContact.type = isEmail ? 'email' : 'tel';
+  fpContact.placeholder = isEmail ? 'e.g. aisyah@student.uum.edu.my' : 'e.g. +6012-3456789';
+  fpContact.value = '';
+  fpMsg.className = 'fp-msg';
+  fpMsg.textContent = '';
 }
 
+function sendNewOtp() {
+  const contact = fpContact.value.trim();
+  if (!contact) {
+    fpMsg.className = 'fp-msg error';
+    fpMsg.textContent = fpChannel === 'email'
+      ? 'Please enter your email address.'
+      : 'Please enter your phone number.';
+    fpContact.focus();
+    return;
+  }
+
+  generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+  fpDemoHint.textContent = `Demo OTP sent to ${contact}: ${generatedOtp}`;
+  fpSub.textContent = `Enter the 6-digit code sent to your ${fpChannel === 'email' ? 'email' : 'phone'}.`;
+  fpStepSend.style.display = 'none';
+  fpStepVerify.style.display = 'block';
+  fpMsg.className = 'fp-msg';
+  fpMsg.textContent = '';
+  otpInputs.forEach((inp) => { inp.value = ''; });
+  otpInputs[0].focus();
+  showToast(`Verification code (${generatedOtp}) sent via ${fpChannel === 'email' ? 'Email' : 'SMS'}.`);
+}
+
+function openForgotModal() {
+  fpOverlay.classList.add('open');
+  fpStepSend.style.display = 'block';
+  fpStepVerify.style.display = 'none';
+  fpSub.textContent = 'Choose where to send your 6-digit verification code.';
+  fpMsg.className = 'fp-msg';
+  fpMsg.textContent = '';
+  setFpChannel('email');
+}
+
+function closeForgotModal() {
+  fpOverlay.classList.remove('open');
+}
+
+document.getElementById('openForgotBtn').addEventListener('click', openForgotModal);
+document.getElementById('fpClose').addEventListener('click', closeForgotModal);
+fpOverlay.addEventListener('click', (e) => { if (e.target === fpOverlay) closeForgotModal(); });
+fpTabEmail.addEventListener('click', () => setFpChannel('email'));
+fpTabPhone.addEventListener('click', () => setFpChannel('phone'));
+document.getElementById('fpSendBtn').addEventListener('click', sendNewOtp);
+document.getElementById('fpResendBtn').addEventListener('click', sendNewOtp);
+document.getElementById('fpChangeMethod').addEventListener('click', () => {
+  fpStepVerify.style.display = 'none';
+  fpStepSend.style.display = 'block';
+  fpSub.textContent = 'Choose where to send your 6-digit verification code.';
+  fpMsg.className = 'fp-msg';
+  fpMsg.textContent = '';
+});
+
+// Auto-advance & paste support for 6 OTP boxes
+otpInputs.forEach((inp, idx) => {
+  inp.addEventListener('input', () => {
+    inp.value = inp.value.replace(/\D/g, '').slice(0, 1);
+    if (inp.value && idx < otpInputs.length - 1) otpInputs[idx + 1].focus();
+  });
+  inp.addEventListener('keydown', (e) => {
+    if (e.key === 'Backspace' && !inp.value && idx > 0) otpInputs[idx - 1].focus();
+  });
+  inp.addEventListener('paste', (e) => {
+    const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+    if (!pasted) return;
+    e.preventDefault();
+    pasted.split('').forEach((ch, i) => { if (otpInputs[i]) otpInputs[i].value = ch; });
+    const nextIdx = Math.min(pasted.length, otpInputs.length - 1);
+    otpInputs[nextIdx].focus();
+  });
+});
+
+document.getElementById('fpVerifyBtn').addEventListener('click', () => {
+  const entered = otpInputs.map((i) => i.value.trim()).join('');
+  if (entered.length < 6) {
+    fpMsg.className = 'fp-msg error';
+    fpMsg.textContent = 'Please enter all 6 digits of the OTP code.';
+    return;
+  }
+
+  if (entered === generatedOtp) {
+    playOtpResultAnimation(true, 'OTP verified successfully! You may now sign in.', () => {
+      closeForgotModal();
+      showToast('Identity verified! Please sign in with your updated password.');
+    });
+  } else {
+    playOtpResultAnimation(false, 'Incorrect OTP code. Please check and try again.', () => {
+      otpInputs.forEach((inp) => { inp.value = ''; });
+      otpInputs[0].focus();
+    });
+  }
+});
+
+/* ===== Existing Login Logic ===== */
 document.getElementById('role-student').addEventListener('click', () => {
   setRole('student');
   document.getElementById('userId').value = 'S1001';
@@ -1476,7 +1849,7 @@ document.getElementById('loginForm').addEventListener('submit', (e) => {
   }
 
   if (!isValidRoleId(idVal, selectedRole)) {
-    rejectId(selectedRole === 'student' ? t.errIdStudent : t.errIdLecturer);
+    triggerElasticFieldBounce(document.getElementById('userId'), selectedRole === 'student' ? t.errIdStudent : t.errIdLecturer);
     return;
   }
 
@@ -1484,7 +1857,7 @@ document.getElementById('loginForm').addEventListener('submit', (e) => {
   const hasTwoNumbers = (pwVal.match(/\d/g) || []).length >= 2;
   const hasOneSymbol = /[^A-Za-z0-9\s]/.test(pwVal);
   if (!hasEightCharacters || !hasTwoNumbers || !hasOneSymbol) {
-    rejectPassword(t.errPolicy);
+    triggerElasticFieldBounce(document.getElementById('userPw'), t.errPolicy);
     return;
   }
 
@@ -1496,12 +1869,11 @@ document.getElementById('loginForm').addEventListener('submit', (e) => {
   });
 
   if (!matched) {
-    rejectPassword(t.errInvalid);
+    triggerElasticFieldBounce(document.getElementById('userPw'), t.errInvalid);
     return;
   }
 
   const normalizedRole = normalizeRole(matched.role);
-
   errBox.classList.remove('show');
   localStorage.setItem(KEYS.session, JSON.stringify({
     id: String(matched.id).trim().toUpperCase(),
@@ -1515,7 +1887,6 @@ document.getElementById('loginForm').addEventListener('submit', (e) => {
 });
 
 const darkModeClass = 'dark-mode';
-
 function toggleDarkMode() {
   document.body.classList.toggle(darkModeClass);
   const isDark = document.body.classList.contains(darkModeClass);
@@ -1527,16 +1898,11 @@ function toggleDarkMode() {
 
 document.getElementById('mode-toggle').addEventListener('click', toggleDarkMode);
 
-const savedDark = localStorage.getItem('cb_darkMode');
-if (savedDark === 'true') {
+if (localStorage.getItem('cb_darkMode') === 'true') {
   document.body.classList.add(darkModeClass);
   const btn = document.getElementById('mode-toggle');
   btn.textContent = '☀️';
   btn.setAttribute('aria-pressed', true);
-} else {
-  const btn = document.getElementById('mode-toggle');
-  btn.textContent = '🌓';
-  btn.setAttribute('aria-pressed', false);
 }
 
 seedDemoData(false);
