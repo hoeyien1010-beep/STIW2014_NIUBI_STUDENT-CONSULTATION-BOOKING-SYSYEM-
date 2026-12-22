@@ -553,18 +553,6 @@ body.home-bg .foot{max-width:1160px;border-top-color:rgba(33,40,87,.12)}
 .entry.expandable{cursor:pointer}
 .entry.open{background:#f7faff;box-shadow:inset 4px 0 0 var(--gold)}
 .list.cards .entry.open{background:#fff;box-shadow:0 10px 24px rgba(33,40,87,.14)}
-.exp-toggle{display:inline-flex;align-items:center;gap:6px;align-self:flex-end;background:none;border:0;padding:2px;color:var(--muted);font-size:12.5px;font-weight:600;cursor:pointer;transition:color .15s}
-.exp-toggle svg{transition:transform .32s cubic-bezier(.22,1,.36,1)}
-.entry.expandable:hover .exp-toggle,.exp-toggle:hover{color:var(--blue)}
-.entry.expandable:not(.open):hover .exp-toggle svg{transform:translateY(2px)}
-.entry.open .exp-toggle svg{transform:rotate(180deg)}
-.list.cards .exp-toggle{align-self:flex-start}
-.act-panel{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .34s cubic-bezier(.22,1,.36,1),opacity .26s ease}
-.entry.open .act-panel{grid-template-rows:1fr;opacity:1}
-.act-clip{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .34s}
-.entry.open .act-clip{visibility:visible;transition-delay:0s}
-.act-btns{padding:6px;transform:translateY(-8px);transition:transform .34s cubic-bezier(.22,1,.36,1)}
-.entry.open .act-btns{transform:none}
 
 /* ---------- GLASS SYSTEM: Available Slots + My Requests (same concept as Home) ---------- */
 
@@ -747,7 +735,6 @@ body.home-bg .foot{max-width:1160px;border-top-color:rgba(33,40,87,.12)}
 .entry .btn-remind:hover{background:rgba(255,243,196,.85);border-color:var(--gold)}
 .entry .btn-remind.on{background:linear-gradient(155deg,#ffdc54,#f2b705);border-color:rgba(138,98,0,.55);color:#2b1f00}
 .btn-remind.bling::after{border-radius:999px}
-.exp-toggle{border-radius:999px;padding:3px 8px}
 
 /* card view: every card is its own glass tile with a status-tinted edge */
 .list.cards{
@@ -795,6 +782,26 @@ body.home-bg .foot{max-width:1160px;border-top-color:rgba(33,40,87,.12)}
 }
 .foot{border-top-color:rgba(33,40,87,.12)}
 
+.radial{position:relative;width:98px;height:150px;flex:none;align-self:flex-end}
+.entry .radial button{position:absolute;top:50%;display:grid;place-items:center;padding:0;border-radius:50%;cursor:pointer;background:rgba(255,255,255,.65);border:1.5px solid rgba(255,255,255,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 16px rgba(33,40,87,.16),0 0 0 1px rgba(33,40,87,.08),inset 0 1px 0 #fff}
+.entry .radial .fab{right:0;width:46px;height:46px;margin-top:-23px;z-index:2;color:var(--navy)}
+.fab i{position:absolute;left:12px;top:20.5px;width:19px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .34s cubic-bezier(.34,1.56,.64,1),opacity .2s}
+.fab i:nth-child(1){transform:translateY(-6px)}.fab i:nth-child(3){transform:translateY(6px)}
+.entry.open .fab i:nth-child(1){transform:rotate(45deg)}.entry.open .fab i:nth-child(2){opacity:0;transform:scaleX(0)}.entry.open .fab i:nth-child(3){transform:rotate(-45deg)}
+.entry .radial .rad{right:3px;width:40px;height:40px;margin-top:-20px;opacity:0;visibility:hidden;filter:blur(6px);transform:scale(.35);
+  transition:transform .48s cubic-bezier(.34,1.56,.64,1) var(--d),opacity .22s var(--d),filter .32s var(--d),visibility 0s .5s,background .2s}
+.entry.open .radial .rad{opacity:1;visibility:visible;filter:none;transform:translate(var(--x),var(--y));transition-delay:var(--d),var(--d),var(--d),0s,0s}
+.rad svg{width:18px;height:18px}
+.r-top{--x:0px;--y:-54px;--d:0ms;color:var(--gold-d)}.r-left{--x:-54px;--y:0px;--d:45ms;color:var(--blue)}.r-bot{--x:0px;--y:54px;--d:90ms;color:var(--red)}
+.entry .radial .rad:hover{background:#fff}
+.entry .radial .rad.on{background:linear-gradient(155deg,#ffdc54,#f2b705);border-color:rgba(138,98,0,.55);color:#2b1f00}
+.list.cards .act{flex-direction:row;align-items:center;justify-content:space-between}
+.list.cards .act .stamp{align-self:center}
+@media(max-width:620px){.entry .act{flex-direction:row;align-items:center;justify-content:space-between}.radial{align-self:center}}
+.note.chg{background:rgba(255,243,196,.6);border-left:3px solid var(--gold);overflow-wrap:anywhere}
+.modal.glass{background:rgba(255,255,255,.84);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:24px;border:1px solid #fff;border-top:5px solid var(--gold)}
+.shatter-layer .shard{will-change:transform,opacity}
+.shatter-layer .entry *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transition:none!important;animation:none!important}
 /* broken glass: shards cloned from the card, flung outward when a cancel is confirmed */
 .shatter-layer{position:fixed;z-index:70;pointer-events:none;contain:layout}
 .shatter-layer .shard{position:absolute}
@@ -1191,6 +1198,25 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
   </div>
 </div>
 
+<div class="overlay" id="editOv">
+  <div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="edTitle">
+    <div class="m-head"><h2 id="edTitle" data-i18n="edTitle"></h2><button class="x" data-close data-i18n-aria="close">×</button></div>
+    <div class="m-body">
+      <div class="lock" id="edLock"></div>
+      <div class="two">
+        <div><label class="f" for="edDate" data-i18n="edDate"></label><input type="date" id="edDate"></div>
+        <div><label class="f" for="edTime" data-i18n="edTime"></label><input type="time" id="edTime"><small id="edEnd"></small></div>
+      </div>
+      <label class="f" data-i18n="edMode"></label>
+      <div class="seg" data-glide="edMode"><button type="button" data-edmode="Online"></button><button type="button" data-edmode="Face-to-Face"></button></div>
+      <label class="f" for="edReason"><span data-i18n="edReason"></span> <span style="color:var(--red)">*</span></label>
+      <textarea id="edReason" maxlength="300"></textarea>
+      <div class="err" id="edErr" role="alert"></div>
+      <div class="m-foot"><button class="btn btn-line" data-close data-i18n="close"></button><button class="btn btn-blue btn-pulse" id="edSend" data-i18n="edSend"></button></div>
+    </div>
+  </div>
+</div>
+
 <!-- Confirm modal -->
 <div class="overlay" id="confOv">
   <div class="modal sm" role="alertdialog" aria-modal="true" aria-labelledby="confTitle">
@@ -1246,6 +1272,8 @@ en:{
   lblTime:'Time', lblMode:'Mode', lblLecturer:'Lecturer', lblSubject:'Subject', lblDate:'Date', topic:'Topic',
   meetLink:'Meeting link', copyLink:'Copy link', room:'Office room', roomTbc:'To be confirmed by lecturer',
   reason:'Lecturer’s reason', noReason:'No reason provided.', requested:'Requested {t}', cancelBtn:'Cancel booking',
+  editBtn:'Edit', edTitle:'Request a change', edLocked:'Locked details', edLecturer:'Lecturer / Counselor', edSubject:'Subject', edDate:'New date', edTime:'New time', edEnds:'Ends at {e} (1 hour)', edMode:'Mode', edReason:'Reason for change', edSend:'Request Change',
+  edNoReason:'Enter a reason for the change.', edPast:'Choose a date and time in the future.', edLate:'Start time must be 23:00 or earlier.', chgBadge:'Change requested', uChange:'Change requested for {s} with {n}: {d}, {h}.', tChange:'Change request sent.',
   expOptions:'Options', expHint:'Click to show options', remindBtn:'Remind me', remindedBtn:'Reminded',
   tRemindOn:'Reminder set for your session with {n}.', tRemindOff:'Reminder turned off for {n}.',
   bookTitle:'Book consultation slot', lockTitle:'Slot details (locked)', topicLabel:'Consultation topic',
@@ -1320,6 +1348,8 @@ bm:{
   lblTime:'Masa', lblMode:'Mod', lblLecturer:'Pensyarah', lblSubject:'Subjek', lblDate:'Tarikh', topic:'Topik',
   meetLink:'Pautan mesyuarat', copyLink:'Salin pautan', room:'Bilik pejabat', roomTbc:'Akan disahkan oleh pensyarah',
   reason:'Sebab daripada pensyarah', noReason:'Tiada sebab diberikan.', requested:'Dimohon pada {t}', cancelBtn:'Batalkan tempahan',
+  editBtn:'Edit', edTitle:'Mohon perubahan', edLocked:'Butiran dikunci', edLecturer:'Pensyarah / Kaunselor', edSubject:'Subjek', edDate:'Tarikh baharu', edTime:'Masa baharu', edEnds:'Tamat pada {e} (1 jam)', edMode:'Mod', edReason:'Sebab perubahan', edSend:'Mohon Perubahan',
+  edNoReason:'Masukkan sebab perubahan.', edPast:'Pilih tarikh dan masa akan datang.', edLate:'Masa mula mestilah 23:00 atau lebih awal.', chgBadge:'Perubahan dimohon', uChange:'Perubahan dimohon untuk {s} dengan {n}: {d}, {h}.', tChange:'Permohonan perubahan dihantar.',
   expOptions:'Pilihan', expHint:'Klik untuk lihat pilihan', remindBtn:'Ingatkan saya', remindedBtn:'Diingatkan',
   tRemindOn:'Peringatan ditetapkan untuk sesi dengan {n}.', tRemindOff:'Peringatan dimatikan untuk {n}.',
   bookTitle:'Tempah slot konsultasi', lockTitle:'Butiran slot (dikunci)', topicLabel:'Topik konsultasi',
@@ -1918,14 +1948,18 @@ function renderReqs() {
       : `<div class="note ok"><b>${t('room')}:</b> ${esc(i.room||t('roomTbc'))}</div>`;
     if (r.status==='Rejected') note = `<div class="note no"><b>${t('reason')}:</b> ${esc(r.rejectionReason||t('noReason'))}</div>`;
     if (r.status==='Canceled' && r.cancelReason) note = `<div class="note no"><b>${t('cancelReason')}:</b> ${esc(r.cancelReason)}</div>`;
-    const chevIco = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+    const c = active && r.changeRequest;
+    if (c) note += `<div class="note chg"><b>${t('chgBadge')}:</b> ${fmtDate(c.date)}, ${c.startTime} – ${c.endTime}, ${t('mode.'+c.mode)}<br>${esc(c.reason)}</div>`;
+    const tip = k => `aria-label="${t(k)}" title="${t(k)}"`;
+    const ico = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
     const act = active
-      ? `<button type="button" class="exp-toggle" data-exp="${r.id}" aria-expanded="${isOpen}" aria-controls="act-${r.id}"><span>${t('expOptions')}</span>${chevIco}</button>
-         <div class="act-panel" id="act-${r.id}"><div class="act-clip"><div class="act-btns">
-           <button type="button" class="btn btn-remind ${isRem?'on':''}" data-remind="${r.id}" aria-pressed="${isRem}">${bellIco}<span>${t(isRem?'remindedBtn':'remindBtn')}</span><span class="spark" aria-hidden="true"></span></button>
-           <button type="button" class="btn btn-danger" data-cancel="${r.id}">${t('cancelBtn')}</button>
-         </div></div></div>` : '';
-    return `<article class="entry s-${r.status}${active?' expandable':''}${isOpen?' open':''}" data-k="${r.id}"${active?` data-row="${r.id}" title="${t('expHint')}"`:''}>
+      ? `<div class="radial" id="act-${r.id}">
+          <button type="button" class="fab" data-exp="${r.id}" aria-expanded="${isOpen}" aria-controls="act-${r.id}" ${tip('expOptions')}><i></i><i></i><i></i></button>
+          <button type="button" class="rad r-top btn-remind ${isRem?'on':''}" data-remind="${r.id}" aria-pressed="${isRem}" ${tip(isRem?'remindedBtn':'remindBtn')}>${bellIco}<span class="spark" aria-hidden="true"></span></button>
+          <button type="button" class="rad r-left" data-edit="${r.id}" ${tip('editBtn')}>${ico('<path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4Z"/>')}</button>
+          <button type="button" class="rad r-bot" data-cancel="${r.id}" ${tip('cancelBtn')}>${ico('<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/>')}</button>
+        </div>` : '';
+    return `<article class="entry s-${r.status}${isOpen?' open':''}" data-k="${r.id}">
       ${dateBlock(i.date)}
       <div class="bd">
         <h3>${esc(i.subject)}${i.counsel?`<span class="tag">${t('tagCoun')}</span>`:''}${i.custom?`<span class="tag">${t('tagCustom')}</span>`:''}</h3>
@@ -2087,6 +2121,44 @@ function sendReq() {
   showReqOk(req);
 }
 
+let editId = null, editMode = 'Online';
+const isActive = r => r.status === 'Pending' || r.status === 'Approved';
+function syncEd() {
+  document.querySelectorAll('[data-edmode]').forEach(b => { b.textContent = t('mode.' + b.dataset.edmode); b.setAttribute('aria-pressed', b.dataset.edmode === editMode); });
+  const v = $('edTime').value;
+  $('edEnd').textContent = v ? t('edEnds', { e:fromMin(toMin(v) + 60) }) : '';
+  syncGlides();
+}
+function openEdit(id) {
+  const r = myReqs().find(x => x.id === id); if (!r || !isActive(r)) return;
+  const i = info(r), c = r.changeRequest || { date:i.date, startTime:i.start, mode:i.mode };
+  editId = id; editMode = c.mode;
+  $('edLock').innerHTML = `<div class="t">${lockIco} ${t('edLocked')}</div><div><small>${t('edLecturer')}</small><b>${esc(i.name)}</b></div><div><small>${t('edSubject')}</small><b>${esc(i.subject)}</b></div>`;
+  $('edDate').min = today(); $('edDate').value = c.date || ''; $('edTime').value = c.startTime || ''; $('edReason').value = '';
+  $('edErr').classList.remove('show');
+  openOv('editOv'); syncEd(); syncGlides(true);
+}
+function sendEdit() {
+  const reqs = getReqs(), r = reqs.find(x => x.id === editId); if (!r || !isActive(r)) return closeOv('editOv');
+  const date = $('edDate').value, time = $('edTime').value, reason = $('edReason').value.trim();
+  const fail = m => { $('edErr').textContent = m; $('edErr').classList.add('show'); };
+  if (!reason) return fail(t('edNoReason'));
+  if (!date || !time || new Date(`${date}T${time}`) < new Date()) return fail(t('edPast'));
+  if (toMin(time) > 1380) return fail(t('edLate'));
+  const end = fromMin(toMin(time) + 60);
+  const cl = myReqs().filter(o => o.id !== r.id && isActive(o))
+    .flatMap(o => { const i = info(o), c = o.changeRequest; return c ? [i, { ...i, date:c.date, start:c.startTime, end:c.endTime }] : [i]; })
+    .find(o => o.date === date && toMin(o.start) < toMin(end) && toMin(time) < toMin(o.end));
+  if (cl) return fail(t('cClash', { n:cl.name, s:cl.start, e:cl.end }));
+  r.changeRequest = { date, startTime:time, endTime:end, mode:editMode, reason, requestedAt:Date.now() };
+  write(K.reqs, reqs);
+  const i = info(r);
+  addUpdate('Booked', 'uChange', { n:i.name, s:i.subject, d:fmtDate(date), h:`${time} – ${end}` });
+  closeOv('editOv'); render(); toast(t('tChange'));
+}
+$('edSend').onclick = sendEdit;
+$('edTime').oninput = syncEd;
+
 let holdTimer = null, holdActive = false;
 function cancelHold() {
   if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
@@ -2172,8 +2244,12 @@ const shattering = new Set();
 function buildFracture(w, h) {
   const TAU = Math.PI * 2, norm = a => ((a % TAU) + TAU) % TAU;
   const P = { x:w * (.36 + Math.random() * .28), y:h * (.32 + Math.random() * .36) };
-  const K = 9, step = TAU / K, base = Math.random() * step;
-  const angs = Array.from({ length:K }, (_, i) => base + i * step + (Math.random() - .5) * step * .55);
+  const K = w < 520 ? 11 : 14, per = 2 * (w + h), start = Math.random() * per;
+  const angs = Array.from({ length:K }, (_, i) => {
+    let d = (start + (i + (Math.random() - .5) * .5) * per / K + per) % per, x, y;
+    if (d < w) { x = d; y = 0; } else if ((d -= w) < h) { x = w; y = d; } else if ((d -= h) < w) { x = w - d; y = h; } else { x = 0; y = h - (d - w); }
+    return Math.atan2(y - P.y, x - P.x);
+  });
   const hit = a => {
     const dx = Math.cos(a), dy = Math.sin(a);
     const tx = dx > 0 ? (w - P.x) / dx : dx < 0 ? -P.x / dx : Infinity;
@@ -2182,7 +2258,8 @@ function buildFracture(w, h) {
     return { x:P.x + dx * tt, y:P.y + dy * tt };
   };
   const B = angs.map(hit);
-  const I = B.map(b => { const r = .26 + Math.random() * .26; return { x:P.x + (b.x - P.x) * r, y:P.y + (b.y - P.y) * r }; });
+  const ring = f => B.map(b => { const r = f * (.8 + Math.random() * .4); return { x:P.x + (b.x - P.x) * r, y:P.y + (b.y - P.y) * r }; });
+  const I = ring(.24), O = ring(.6);
   const corners = [{ x:0, y:0 }, { x:w, y:0 }, { x:w, y:h }, { x:0, y:h }].map(c => ({ ...c, a:norm(Math.atan2(c.y - P.y, c.x - P.x)) }));
   const between = (a0, a1) => {
     const s0 = norm(a0), e0 = norm(a1);
@@ -2191,10 +2268,12 @@ function buildFracture(w, h) {
   const shards = [];
   for (let i = 0; i < K; i++) {
     const j = (i + 1) % K;
-    shards.push([P, I[i], I[j]]);                                                        // inner wedge
-    shards.push([I[i], B[i], ...between(angs[i], angs[j]), B[j], I[j]]);                 // outer piece (keeps card corners)
+    shards.push([P, I[i], I[j]]);
+    if (Math.random() < .5) shards.push([I[i], O[i], O[j]], [I[i], O[j], I[j]]);
+    else shards.push([I[i], O[i], I[j]], [I[j], O[i], O[j]]);
+    shards.push([O[i], B[i], ...between(angs[i], angs[j]), B[j], O[j]]);
   }
-  return { P, B, I, shards };
+  return { P, B, I, O, shards };
 }
 
 function shatterEntry(el, box) {
@@ -2230,7 +2309,7 @@ function shatterEntry(el, box) {
     const f = document.createElement('i'); f.className = 'facet';
     f.style.background = `linear-gradient(${Math.round(Math.random() * 360)}deg,rgba(255,255,255,${(.12 + Math.random() * .34).toFixed(2)}),rgba(255,255,255,0) 58%)`;
     inner.appendChild(f); outer.appendChild(inner); layer.appendChild(outer);
-    return { outer, c };
+    return { outer, c, by };
   });
 
   // fracture lines: jagged rays from the impact point + one ring
@@ -2246,7 +2325,7 @@ function shatterEntry(el, box) {
     const pt = t => { const o = (Math.random() - .5) * 9; return `${f1(F.P.x + dx * t + nx * o)} ${f1(F.P.y + dy * t + ny * o)}`; };
     d += `M${f1(F.P.x)} ${f1(F.P.y)}L${pt(.34)}L${pt(.68)}L${f1(b.x)} ${f1(b.y)}`;
   });
-  d += 'M' + F.I.map(p => `${f1(p.x)} ${f1(p.y)}`).join('L') + 'Z';
+  [F.I, F.O].forEach(R => d += 'M' + R.map(p => `${f1(p.x)} ${f1(p.y)}`).join('L') + 'Z');
   ['crk-dark', 'crk-lite'].forEach(cls => { const pth = document.createElementNS(ns, 'path'); pth.setAttribute('d', d); pth.setAttribute('class', cls); g.appendChild(pth); });
   svg.appendChild(g); layer.appendChild(svg);
 
@@ -2264,17 +2343,17 @@ function shatterEntry(el, box) {
   anims.push(g.animate([{ transform:'scale(.12)', opacity:0 }, { transform:'scale(1)', opacity:1 }], { duration:110, easing:'cubic-bezier(.2,.8,.3,1)', fill:'forwards' }));
   anims.push(svg.animate([{ opacity:1 }, { opacity:0 }], { delay:110, duration:260, easing:'ease-in', fill:'forwards' }));
 
-  // phase 2 (110ms+): shards fly outward, spin, drop and fade
-  shards.forEach(({ outer, c }) => {
-    const dist = Math.hypot(c.x - F.P.x, c.y - F.P.y);
-    const dir = dist > 1 ? { x:(c.x - F.P.x) / dist, y:(c.y - F.P.y) / dist } : { x:Math.random() - .5, y:-1 };
-    const M = 70 + Math.random() * 120 + (1 - Math.min(dist / maxD, 1)) * 50;
-    const dx = dir.x * M, dy = dir.y * M * .8 - 8, fall = 120 + Math.random() * 130, rot = (Math.random() - .5) * 150;
-    anims.push(outer.animate([
-      { transform:'translate(0,0) rotate(0deg) scale(1)', opacity:1, offset:0 },
-      { transform:`translate(${dx * .72}px,${dy * .72}px) rotate(${rot * .55}deg) scale(1)`, opacity:1, offset:.38 },
-      { transform:`translate(${dx}px,${dy + fall}px) rotate(${rot}deg) scale(.9)`, opacity:0, offset:1 }
-    ], { duration:640 + Math.random() * 70, delay:110 + (dist / maxD) * 45, easing:'cubic-bezier(.25,.55,.35,1)', fill:'both' }));
+  // phase 2: small outward burst, then gravity carries each piece to the bottom of the viewport
+  shards.forEach(({ outer, c, by }) => {
+    const dist = Math.hypot(c.x - F.P.x, c.y - F.P.y) || 1;
+    const T = 1.1 + Math.random() * .3, burst = 50 + Math.random() * 110;
+    const vx = (c.x - F.P.x) / dist * burst, vy = (c.y - F.P.y) / dist * burst - 50 - Math.random() * 90;
+    const drop = Math.max(360, innerHeight - r.top - by + 60), grav = 2 * (drop - vy * T) / (T * T), spin = (Math.random() - .5) * 320;
+    const frames = Array.from({ length:25 }, (_, n) => {
+      const p = n / 24, s = p * T, y = vy * s + grav * s * s / 2;
+      return { transform:`translate(${vx * s * (1 - .25 * p)}px,${y}px) rotate(${spin * s}deg)`, opacity:Math.min(1, Math.max(0, (1 - y / drop) / .2)) };
+    });
+    anims.push(outer.animate(frames, { duration:T * 1000, delay:90 + Math.random() * 30 + dist * .08, easing:'linear', fill:'both' }));
   });
 
   // the original row closes up while the pieces fall (only when it will leave the filtered list)
@@ -2285,9 +2364,8 @@ function shatterEntry(el, box) {
        { height:'0px', paddingTop:'0px', paddingBottom:'0px', borderTopWidth:'0px', borderBottomWidth:'0px' }],
       { duration:480, delay:300, easing:'cubic-bezier(.65,0,.35,1)', fill:'forwards' }));
   }
-  const done = Promise.allSettled(anims.map(a => a.finished));
-  const cap = new Promise(res => setTimeout(res, 1100));          // safety net for very slow devices
-  return Promise.race([done, cap]).then(() => layer.remove());
+  Promise.race([Promise.allSettled(anims.map(a => a.finished)), new Promise(res => setTimeout(res, 2200))]).then(() => layer.remove());
+  return new Promise(res => setTimeout(res, 800));   // rows reflow now; shards keep falling above the page
 }
 
 function shatterThenCancel(id, reason) {
@@ -2331,8 +2409,8 @@ function toggleReminder(id, btn) {
   const nowOn = !isOn;
   btn.classList.toggle('on', nowOn);
   btn.setAttribute('aria-pressed', nowOn);
-  const sp = btn.querySelector('span');
-  if (sp) sp.textContent = t(nowOn ? 'remindedBtn' : 'remindBtn');
+  btn.title = t(nowOn ? 'remindedBtn' : 'remindBtn');
+  btn.setAttribute('aria-label', btn.title);
   btn.classList.remove('bling');
   void btn.offsetWidth;
   btn.classList.add('bling');
@@ -2452,6 +2530,8 @@ document.addEventListener('click', e => {
   else if (d.rqmode) { state.rq.mode = d.rqmode; syncRq(); }
   else if (d.copy) copyText(d.copy);
   else if (d.exp) { const open = state.exp.has(d.exp); if (open) state.exp.delete(d.exp); else state.exp.add(d.exp); const row = b.closest('.entry'); row.classList.toggle('open', !open); b.setAttribute('aria-expanded', !open); }
+  else if (d.edit) openEdit(d.edit);
+  else if (d.edmode) { editMode = d.edmode; syncEd(); }
   else if (d.remind) toggleReminder(d.remind, b);
   else if (d.cancel) {
     const r = getReqs().find(x => x.id === d.cancel);
