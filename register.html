@@ -4,36 +4,319 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Create Account – Consultation Desk</title>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;700;800&family=Libre+Franklin:wght@400;500;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&family=Libre+Franklin:wght@500;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
+:root{
+  --navy:#102a56;
+  --navy-deep:#071936;
+  --royal:#2563eb;
+  --gold:#fbbf24;
+  --gold-hover:#f59e0b;
+  --gold-soft:#fff7db;
+  --bg:#f1f6ff;
+  --bg-glow:#dbeafe;
+  --card:#ffffff;
+  --card-border:#d8e5f7;
+  --input-bg:#ffffff;
+  --input-border:#b9cbea;
+  --text:#102042;
+  --muted:#5b6d8b;
+  --label:#0f265c;
+  --link:#1d4ed8;
+  --err:#b91c1c;
+  --err-bg:#fee2e2;
+  --err-border:#f5a3a3;
+  --ok:#15803d;
+  --ok-bg:#dcfce7;
+  --ok-border:#86efac;
+  --shadow:0 18px 45px rgba(16,42,86,.12);
+  --crest-opacity:.14;
+}
+
+body.dark{
+  --bg:#020817;
+  --bg-glow:#123b78;
+  --card:#081d3e;
+  --card-border:#1d477f;
+  --input-bg:#030d24;
+  --input-border:#4b6fa8;
+  --text:#eef4ff;
+  --muted:#b7c8e6;
+  --label:#fff7db;
+  --link:#fff7db;
+  --err:#fca5a5;
+  --err-bg:rgba(185,28,28,.22);
+  --err-border:rgba(248,113,113,.45);
+  --ok:#86efac;
+  --ok-bg:rgba(21,128,61,.22);
+  --ok-border:rgba(134,239,172,.45);
+  --shadow:0 22px 55px rgba(0,0,0,.48);
+  --crest-opacity:.09;
+}
+
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#f9fbfd;color:#102042;font:15px/1.6 'Fira Sans',sans-serif}
-header{background:#04142c;color:#fff;border-bottom:2px solid #f5b700}
-.bar{max-width:1200px;margin:auto;padding:14px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:var(--bg);
+  color:var(--text);
+  font:15px/1.6 'Fira Sans',sans-serif;
+  transition:background-color .25s ease,color .25s ease;
+}
+
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+header{
+  background:linear-gradient(135deg,#061633,#16479a);
+  color:#fff;
+  border-bottom:3px solid var(--gold);
+  box-shadow:0 5px 20px rgba(16,42,86,.18);
+  position:relative;
+  z-index:10;
+}
+body.dark header{background:linear-gradient(135deg,#020817,#0d2d61)}
+
+.bar{
+  max-width:1200px;
+  margin:auto;
+  padding:14px 24px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
 .brand{display:flex;align-items:center;gap:14px;margin-right:auto}
 .brand img{height:44px;width:52px;object-fit:contain}
-.brand h1{margin:0;font:700 21px Merriweather}
-.brand p{margin:2px 0;color:#a4b8cc;font-size:12.5px}
-.actions{display:flex;gap:14px;align-items:center}
-.langs{display:flex;gap:4px;padding:3px;background:#0f265c;border:1px solid #d1d5db;border-radius:999px}
-.langs button,.reset,#mode{border:0;border-radius:999px;padding:5px 13px;background:transparent;color:#fff;font-family:'Libre Franklin',sans-serif;font-weight:700;cursor:pointer}
-.langs .on{background:#fff7db;color:#09183d}
-.reset{border:1px solid #d1d5db;border-radius:7px;background:#0f265c}
-.page{min-height:calc(100vh - 76px);display:grid;place-items:center;padding:30px 16px}
-.card{width:min(430px,100%);background:#fff;padding:28px;border-radius:14px;border-top:5px solid #0f265c;box-shadow:0 16px 40px #0f265c1a;position:relative;transition:min-height .25s ease}
-h2{margin-top:0;color:#0f265c;font-family:Merriweather}
-label{display:block;margin:12px 0 5px;font-family:'Libre Franklin',sans-serif;font-weight:700;color:#0f265c}
+.brand h1{margin:0;font:700 21px/1.15 'Merriweather',serif;color:#fff}
+.brand p{margin:2px 0 0;color:#b8cbe0;font-size:12.5px}
+
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.langs{
+  display:inline-flex;
+  gap:4px;
+  padding:3px;
+  background:#0f265c;
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:999px;
+}
+.langs button,#mode{
+  border:0;
+  border-radius:999px;
+  padding:5px 13px;
+  background:transparent;
+  color:#fff;
+  font-family:'Libre Franklin',sans-serif;
+  font-weight:700;
+  font-size:12.5px;
+  cursor:pointer;
+  transition:.18s ease;
+}
+.langs .on{background:var(--gold);color:#09183d}
+#mode:hover,.langs button:hover:not(.on){background:rgba(255,255,255,.14)}
+#mode.selected{background:var(--gold-soft);color:#09183d}
+
+.reset{
+  border:1px solid rgba(255,255,255,.32);
+  border-radius:8px;
+  padding:7px 14px;
+  background:#0f265c;
+  color:#fff;
+  font-family:'Libre Franklin',sans-serif;
+  font-weight:700;
+  font-size:12.5px;
+  cursor:pointer;
+  transition:.18s ease;
+}
+.reset:hover{background:#1b3b88;border-color:var(--gold);color:var(--gold-soft)}
+
+.page{
+  flex:1;
+  position:relative;
+  overflow-x:clip;
+  display:grid;
+  place-items:center;
+  padding:34px 16px 44px;
+  background:radial-gradient(circle at 18% 20%,var(--bg-glow) 0,transparent 38%),var(--bg);
+}
+
+.watermark-crest{
+  position:fixed;
+  left:-42px;
+  top:54%;
+  transform:translateY(-50%);
+  width:440px;
+  max-width:70vw;
+  opacity:var(--crest-opacity);
+  pointer-events:none;
+  user-select:none;
+  z-index:0;
+}
+
+.card{
+  position:relative;
+  z-index:1;
+  width:min(450px,100%);
+  background:var(--card);
+  padding:30px 28px 26px;
+  border-radius:16px;
+  border:1px solid var(--card-border);
+  border-top:5px solid var(--royal);
+  box-shadow:var(--shadow);
+  transition:min-height .25s ease,border-color .25s ease,box-shadow .25s ease,background-color .25s ease;
+}
+body.dark .card{border-top-color:var(--gold)}
+
+.card-kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:11.5px;
+  font-weight:800;
+  letter-spacing:.45px;
+  text-transform:uppercase;
+  padding:4px 10px;
+  border-radius:999px;
+  background:var(--gold-soft);
+  color:var(--navy);
+  border:1px solid #f0cf65;
+  margin-bottom:10px;
+}
+body.dark .card-kicker{
+  background:rgba(251,191,36,.15);
+  color:var(--gold-soft);
+  border-color:rgba(251,191,36,.35);
+}
+
+h2{margin:0 0 4px;color:var(--label);font:700 24px/1.25 'Merriweather',serif}
+.card-lead{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+
+label{
+  display:block;
+  margin:13px 0 5px;
+  font-family:'Libre Franklin',sans-serif;
+  font-weight:700;
+  font-size:13px;
+  color:var(--label);
+}
 input,select,button.submit,.back{font-family:'Libre Franklin',sans-serif}
-input,select{width:100%;padding:11px;border:1px solid #d8e2f3;border-radius:7px;background:#fff;color:#102042;transition:border-color .15s,box-shadow .15s,color .15s}
-button.submit{width:100%;margin-top:20px;padding:12px;border:0;border-radius:8px;background:#fff7db;color:#09183d;font-family:'Libre Franklin',sans-serif;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:background .2s ease,color .2s ease,transform .15s ease}
+
+input,select{
+  width:100%;
+  padding:11px 13px;
+  border:1.5px solid var(--input-border);
+  border-radius:9px;
+  background:var(--input-bg);
+  color:var(--text);
+  font-size:14.5px;
+  transition:border-color .16s ease,box-shadow .16s ease,color .16s ease,background-color .16s ease;
+}
+input:hover,select:hover{border-color:var(--royal)}
+body.dark input:hover,body.dark select:hover{border-color:var(--gold)}
+input:focus,select:focus{
+  outline:0;
+  border-color:var(--royal);
+  box-shadow:0 0 0 3px rgba(37,99,235,.16);
+}
+body.dark input:focus,body.dark select:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(251,191,36,.18);
+}
+
+.input-wrap{position:relative;overflow:visible}
+.input-wrap.has-toggle input{padding-right:44px}
+
+.toggle-pw{
+  position:absolute;
+  right:9px;
+  top:50%;
+  transform:translateY(-50%);
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:17px;
+  cursor:pointer;
+  padding:4px 6px;
+  border-radius:6px;
+  line-height:1;
+}
+.toggle-pw:hover{color:var(--label);background:rgba(37,99,235,.08)}
+
+/* Single clean outer box; no individual red boxes on rules */
+.password-rules{
+  --pr-bg:#eef4ff;
+  --pr-border:#bfd0ed;
+  --pr-bad-text:#b91c1c;
+  --pr-ok-text:#15803d;
+
+  margin-top:9px;
+  padding:10px 14px;
+  display:grid;
+  gap:6px;
+  border-radius:10px;
+  background:var(--pr-bg);
+  border:1.5px solid var(--pr-border);
+  transition:background-color .2s ease,border-color .2s ease;
+}
+
+body.dark .password-rules{
+  --pr-bg:#051636;
+  --pr-border:#2c5596;
+  --pr-bad-text:#fca5a5;
+  --pr-ok-text:#86efac;
+}
+
+.password-rules .rule-item{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:2px 0;
+  background:transparent;
+  border:0;
+  font-family:'Libre Franklin',sans-serif;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--pr-bad-text);
+  transition:color .16s ease;
+}
+
+.password-rules .rule-item.valid{
+  color:var(--pr-ok-text);
+}
+
+button.submit{
+  width:100%;
+  margin-top:20px;
+  padding:13px 16px;
+  border:0;
+  border-radius:9px;
+  background:linear-gradient(135deg,#fcd34d,#f59e0b);
+  color:#071936;
+  font-family:'Libre Franklin',sans-serif;
+  font-weight:800;
+  font-size:15px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  box-shadow:0 8px 20px rgba(245,158,11,.28);
+  transition:background .2s ease,transform .15s ease,box-shadow .2s ease;
+}
+button.submit:hover:not(:disabled){
+  background:linear-gradient(135deg,#fde68a,#fbbf24);
+  transform:translateY(-1px);
+}
 button.submit.creating,
 button.submit.created{
   background:#d9f93d;
   color:#09183d;
-  box-shadow:0 8px 24px rgba(217,249,61,.32);
+  box-shadow:0 8px 24px rgba(217,249,61,.35);
 }
 button.submit:disabled{cursor:default;opacity:1}
+
 .btn-spinner{
   width:16px;
   height:16px;
@@ -43,52 +326,65 @@ button.submit:disabled{cursor:default;opacity:1}
   animation:spin .7s linear infinite;
 }
 @keyframes spin{to{transform:rotate(360deg)}}
-.back{display:block;margin-top:15px;text-align:center;color:#1d4ed8}
-.msg{margin-top:12px;color:#b91c1c;font-weight:600}
-.dark{background:#020817;color:#fff}
-.dark .card{background:#071936;border-color:#f5b700}
-.dark h2,.dark label{color:#fff7db}
-.dark input,.dark select{background:#030d24;color:#fff;border-color:#5575ad}
-.dark .back{color:#fff7db}
-#mode{transition:.2s}
-#mode.selected,#mode:hover{background:#fff7db;color:#09183d}
-#mode:hover{background:#ffedaa}
-.password-rules{margin-top:8px;font-family:'Libre Franklin',sans-serif;font-size:12px;line-height:1.8;color:#b91c1c}
-.password-rules .valid{color:#15803d;font-weight:700}
-.dark .password-rules{color:#fca5a5}
-.dark .password-rules .valid{color:#86efac;font-weight:700}
 
+.msg{
+  margin-top:12px;
+  font-size:13px;
+  font-weight:700;
+  border-radius:8px;
+  padding:0;
+  transition:.18s ease;
+}
+.msg.error{
+  padding:9px 12px;
+  background:var(--err-bg);
+  border:1px solid var(--err-border);
+  color:var(--err);
+}
+.msg.success{
+  padding:9px 12px;
+  background:var(--ok-bg);
+  border:1px solid var(--ok-border);
+  color:var(--ok);
+}
+
+.back{
+  display:block;
+  margin-top:16px;
+  text-align:center;
+  font-size:13.5px;
+  font-weight:700;
+  color:var(--link);
+  text-decoration:none;
+}
+.back:hover{text-decoration:underline;color:var(--gold-hover)}
+
+.card.success-stage{
+  min-height:330px;
+  border-top-color:#34d399;
+  box-shadow:0 20px 55px rgba(52,211,153,.22);
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+}
 .card.success-stage .form-fields,
-.card.success-stage .password-rules,
 .card.success-stage .back,
+.card.success-stage .card-kicker,
+.card.success-stage .card-lead,
 .card.success-stage h2{
   opacity:0;
   pointer-events:none;
   transition:opacity .2s ease;
 }
-.card.success-stage{
-  min-height:330px;
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-end;
-}
-.card.success-stage form{
-  width:100%;
-}
-.card.success-stage .msg{
-  text-align:center;
-}
+.card.success-stage form{width:100%}
+.card.success-stage .msg{text-align:center}
 
-.input-wrap{position:relative;overflow:visible}
-
-/* Hide real input text & caret while full-screen elastic bounce runs */
 .input-wrap.bouncing input{
   color:transparent !important;
   -webkit-text-fill-color:transparent !important;
   caret-color:transparent !important;
 }
 
-/* Full-screen overlay canvas for upward ball-elastic bounces and success sequence */
 #pwScreenBounceCanvas{
   position:fixed;
   inset:0;
@@ -98,55 +394,156 @@ button.submit:disabled{cursor:default;opacity:1}
   z-index:999;
   display:none;
 }
-
-#pwScreenBounceCanvas.active{
-  display:block;
-}
+#pwScreenBounceCanvas.active{display:block}
 </style>
 </head>
 <body>
 <canvas id="pwScreenBounceCanvas" aria-hidden="true"></canvas>
 
-<header><div class="bar"><div class="brand"><img src="uum-logo.png" alt="Universiti Utara Malaysia Logo"><div><h1>Consultation Desk</h1><p id="sub">Academic consultation booking</p></div></div><div class="actions"><div class="langs"><button id="en" class="on">EN</button><button id="bm">BM</button><button id="mode">🌓</button></div><button class="reset" id="reset">Reset Demo Data</button></div></div></header>
-<main class="page"><section class="card" id="card"><h2 id="title">Create an Account</h2><form id="form" novalidate><div class="form-fields"><label id="rl">Account Type</label><select id="role" required>
-<option id="studentOption" value="student">Student</option>
-<option id="lecturerOption" value="lecturer">Lecturer</option>
-</select>
-<label id="nl">Full Name</label><input id="name" required><label id="il">Student or Staff ID</label><div class="input-wrap" id="uidWrap"><input id="uid" required></div><label id="el">Email Address</label><input id="email" type="email" required><label id="pl">Password</label>
+<header>
+  <div class="bar">
+    <div class="brand">
+      <img src="uum-logo.png" alt="Universiti Utara Malaysia Logo">
+      <div>
+        <h1>Consultation Desk</h1>
+        <p id="sub">Academic consultation booking</p>
+      </div>
+    </div>
+    <div class="actions">
+      <div class="langs">
+        <button id="en" class="on">EN</button>
+        <button id="bm">BM</button>
+        <button id="mode" title="Toggle dark/light mode">🌓</button>
+      </div>
+      <button class="reset" id="reset">Reset Demo Data</button>
+    </div>
+  </div>
+</header>
 
-<div class="input-wrap" id="pwWrap">
-  <input id="pw" type="password" required aria-describedby="passwordRules">
-</div>
+<main class="page">
+  <svg class="watermark-crest" viewBox="0 0 320 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M160 12 C188 45 235 64 282 70 L282 204 C282 292 226 346 160 368 C94 346 38 292 38 204 L38 70 C85 64 132 45 160 12 Z" fill="#f5b700"/>
+    <path d="M160 22 C186 52 230 70 273 76 L273 202 C273 284 221 335 160 356 C99 335 47 284 47 202 L47 76 C90 70 134 52 160 22 Z" fill="#253b95"/>
+    <path d="M160 40 L171 54 L171 174 L149 174 L149 54 Z" fill="#ffffff"/>
+    <path d="M138 66 L138 144 C138 176 116 196 86 196 L68 196 L64 176 L86 176 C106 176 118 164 118 144 L118 66 Z" fill="#ffffff"/>
+    <path d="M182 66 L202 66 L202 144 C202 164 214 176 234 176 L256 176 L252 196 L234 196 C204 196 182 176 182 144 Z" fill="#ffffff"/>
+  </svg>
 
-<div id="passwordRules" class="password-rules">
-<div id="ruleLength">✖ At least 8 characters</div>
-<div id="ruleNumbers">✖ At least 2 numbers</div>
-<div id="ruleSymbol">✖ At least 1 symbol</div>
-</div>
+  <section class="card" id="card">
+    <div class="card-kicker" id="kicker">UUM · SOC Portal</div>
+    <h2 id="title">Create an Account</h2>
+    <p class="card-lead" id="lead">Register your student or lecturer profile to book consultations.</p>
 
-<label id="cl">Confirm Password</label>
-<div class="input-wrap" id="cpwWrap">
-  <input id="cpw" type="password" required>
-</div></div>
+    <form id="form" novalidate>
+      <div class="form-fields">
+        <label id="rl" for="role">Account Type</label>
+        <select id="role" required>
+          <option id="studentOption" value="student">Student</option>
+          <option id="lecturerOption" value="lecturer">Lecturer</option>
+        </select>
 
-<button class="submit" id="submit">Create Account</button><div class="msg" id="msg"></div></form><a class="back" id="back" href="index.html">Back to Sign In</a></section></main>
+        <label id="nl" for="name">Full Name</label>
+        <input id="name" autocomplete="name" required>
+
+        <label id="il" for="uid">Student or Staff ID</label>
+        <div class="input-wrap" id="uidWrap">
+          <input id="uid" placeholder="e.g. S1005 or L2005" required>
+        </div>
+
+        <label id="el" for="email">Email Address</label>
+        <input id="email" type="email" autocomplete="email" required>
+
+        <label id="pl" for="pw">Password</label>
+        <div class="input-wrap has-toggle" id="pwWrap">
+          <input id="pw" type="password" autocomplete="new-password" required aria-describedby="passwordRules">
+          <button type="button" class="toggle-pw" id="togglePw" aria-label="Toggle password visibility">👁️</button>
+        </div>
+
+        <div id="passwordRules" class="password-rules">
+          <div id="ruleLength" class="rule-item">✖ At least 8 characters</div>
+          <div id="ruleNumbers" class="rule-item">✖ At least 2 numbers</div>
+          <div id="ruleSymbol" class="rule-item">✖ At least 1 symbol</div>
+        </div>
+
+        <label id="cl" for="cpw">Confirm Password</label>
+        <div class="input-wrap has-toggle" id="cpwWrap">
+          <input id="cpw" type="password" autocomplete="new-password" required>
+          <button type="button" class="toggle-pw" id="toggleCpw" aria-label="Toggle confirm password visibility">👁️</button>
+        </div>
+      </div>
+
+      <button class="submit" id="submit">Create Account</button>
+      <div class="msg" id="msg" role="alert"></div>
+    </form>
+
+    <a class="back" id="back" href="index.html">Back to Sign In</a>
+  </section>
+</main>
+
 <script>
-const T={en:{sub:'Academic consultation booking',title:'Create an Account',rl:'Account Type',nl:'Full Name',il:'Student or Staff ID',el:'Email Address',pl:'Password',cl:'Confirm Password',submit:'Create Account',creating:'Creating account',created:'Account created',back:'Back to Sign In',reset:'Reset Demo Data',bad:'Password needs 8 characters, 2 numbers, and 1 symbol.',match:'Passwords do not match.',used:'This ID already has an account.',ok:'Account created successfully.',
-studentOption:'Student',
-lecturerOption:'Lecturer',
-ruleLength:'At least 8 characters',
-ruleNumbers:'At least 2 numbers',
-ruleSymbol:'At least 1 symbol'
-},bm:{sub:'Tempahan konsultasi akademik',title:'Cipta Akaun',rl:'Jenis Akaun',nl:'Nama Penuh',il:'No. Pelajar atau ID Staf',el:'Alamat Emel',pl:'Kata Laluan',cl:'Sahkan Kata Laluan',submit:'Cipta Akaun',creating:'Sedang mencipta akaun',created:'Akaun berjaya dicipta',back:'Kembali ke Log Masuk',reset:'Set Semula Data Demo',bad:'Kata laluan perlu 8 aksara, 2 nombor dan 1 simbol.',match:'Kata laluan tidak sepadan.',used:'ID ini telah mempunyai akaun.',ok:'Akaun berjaya dicipta.',
-studentOption:'Pelajar',
-lecturerOption:'Pensyarah',
-ruleLength:'Sekurang-kurangnya 8 aksara',
-ruleNumbers:'Sekurang-kurangnya 2 nombor',
-ruleSymbol:'Sekurang-kurangnya 1 simbol'
-}};
-let lang='en';
+const T = {
+  en: {
+    kicker: 'UUM · SOC Portal',
+    sub: 'Academic consultation booking',
+    title: 'Create an Account',
+    lead: 'Register your student or lecturer profile to book consultations.',
+    rl: 'Account Type',
+    nl: 'Full Name',
+    il: 'Student or Staff ID',
+    el: 'Email Address',
+    pl: 'Password',
+    cl: 'Confirm Password',
+    submit: 'Create Account',
+    creating: 'Creating account',
+    created: 'Account created',
+    back: 'Back to Sign In',
+    reset: 'Reset Demo Data',
+    bad: 'Password needs 8 characters, 2 numbers, and 1 symbol.',
+    match: 'Passwords do not match.',
+    used: 'This ID already has an account.',
+    ok: 'Account created successfully.',
+    studentOption: 'Student',
+    lecturerOption: 'Lecturer',
+    ruleLength: 'At least 8 characters',
+    ruleNumbers: 'At least 2 numbers',
+    ruleSymbol: 'At least 1 symbol',
+    show: '👁️',
+    hide: '🙈'
+  },
+  bm: {
+    kicker: 'Portal UUM · SOC',
+    sub: 'Tempahan konsultasi akademik',
+    title: 'Cipta Akaun',
+    lead: 'Daftar profil pelajar atau pensyarah untuk menempah konsultasi.',
+    rl: 'Jenis Akaun',
+    nl: 'Nama Penuh',
+    il: 'No. Pelajar atau ID Staf',
+    el: 'Alamat Emel',
+    pl: 'Kata Laluan',
+    cl: 'Sahkan Kata Laluan',
+    submit: 'Cipta Akaun',
+    creating: 'Sedang mencipta akaun',
+    created: 'Akaun berjaya dicipta',
+    back: 'Kembali ke Log Masuk',
+    reset: 'Set Semula Data Demo',
+    bad: 'Kata laluan perlu 8 aksara, 2 nombor dan 1 simbol.',
+    match: 'Kata laluan tidak sepadan.',
+    used: 'ID ini telah mempunyai akaun.',
+    ok: 'Akaun berjaya dicipta.',
+    studentOption: 'Pelajar',
+    lecturerOption: 'Pensyarah',
+    ruleLength: 'Sekurang-kurangnya 8 aksara',
+    ruleNumbers: 'Sekurang-kurangnya 2 nombor',
+    ruleSymbol: 'Sekurang-kurangnya 1 simbol',
+    show: '👁️',
+    hide: '🙈'
+  }
+};
+
+let lang = 'en';
 let bounceAnimFrame = null;
 let isSubmitting = false;
+
 const enBtn = document.getElementById('en');
 const bmBtn = document.getElementById('bm');
 const modeBtn = document.getElementById('mode');
@@ -156,7 +553,15 @@ const form = document.getElementById('form');
 const submitBtn = document.getElementById('submit');
 const passwordInput = document.getElementById('pw');
 const confirmPasswordInput = document.getElementById('cpw');
+const togglePwBtn = document.getElementById('togglePw');
+const toggleCpwBtn = document.getElementById('toggleCpw');
 const message = document.getElementById('msg');
+
+function setMessage(text, type = '') {
+  message.classList.remove('error', 'success');
+  message.textContent = text || '';
+  if (text && type) message.classList.add(type);
+}
 
 function setSubmitState(state) {
   const t = T[lang];
@@ -195,9 +600,10 @@ function updatePasswordRules() {
 
 function updateText() {
   const t = T[lang];
-
+  document.getElementById('kicker').textContent = t.kicker;
   document.getElementById('sub').textContent = t.sub;
   document.getElementById('title').textContent = t.title;
+  document.getElementById('lead').textContent = t.lead;
   document.getElementById('rl').textContent = t.rl;
   document.getElementById('nl').textContent = t.nl;
   document.getElementById('il').textContent = t.il;
@@ -207,21 +613,30 @@ function updateText() {
   if (!isSubmitting) submitBtn.textContent = t.submit;
   document.getElementById('back').textContent = t.back;
   resetBtn.textContent = t.reset;
-
   document.getElementById('studentOption').textContent = t.studentOption;
   document.getElementById('lecturerOption').textContent = t.lecturerOption;
-
+  togglePwBtn.textContent = passwordInput.type === 'password' ? t.show : t.hide;
+  toggleCpwBtn.textContent = confirmPasswordInput.type === 'password' ? t.show : t.hide;
   updatePasswordRules();
 }
 
 function updateModeButton() {
   const isDark = document.body.classList.contains('dark');
-
   modeBtn.textContent = isDark ? '☀️' : '🌓';
   modeBtn.classList.toggle('selected', isDark);
   modeBtn.setAttribute('aria-pressed', isDark);
   modeBtn.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
 }
+
+togglePwBtn.addEventListener('click', () => {
+  passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password';
+  updateText();
+});
+
+toggleCpwBtn.addEventListener('click', () => {
+  confirmPasswordInput.type = confirmPasswordInput.type === 'password' ? 'text' : 'password';
+  updateText();
+});
 
 enBtn.addEventListener('click', () => {
   lang = 'en';
@@ -239,12 +654,7 @@ bmBtn.addEventListener('click', () => {
 
 modeBtn.addEventListener('click', () => {
   document.body.classList.toggle('dark');
-
-  localStorage.setItem(
-    'cb_darkMode',
-    document.body.classList.contains('dark') ? 'true' : 'false'
-  );
-
+  localStorage.setItem('cb_darkMode', document.body.classList.contains('dark') ? 'true' : 'false');
   updateModeButton();
 });
 
@@ -253,7 +663,6 @@ resetBtn.addEventListener('click', () => {
   localStorage.removeItem('cb_slots');
   localStorage.removeItem('cb_requests');
   localStorage.removeItem('cb_session');
-
   alert(T[lang].reset);
 });
 
@@ -261,18 +670,12 @@ passwordInput.addEventListener('input', updatePasswordRules);
 passwordInput.addEventListener('change', updatePasswordRules);
 passwordInput.addEventListener('keyup', updatePasswordRules);
 
-function triggerElasticFieldBounce(targetInput, message, options = {}) {
+function triggerElasticFieldBounce(targetInput, text, options = {}) {
   const { clearValue = true, focusInput = true } = options;
   const inputWrap = targetInput.closest('.input-wrap');
   const canvas = document.getElementById('pwScreenBounceCanvas');
-  const errBox = document.getElementById('errBox');
-  const statusEl = errBox || document.getElementById('msg');
 
-  if (statusEl) {
-    statusEl.textContent = message;
-    if (statusEl.classList) statusEl.classList.add('show');
-    if (statusEl.style) statusEl.style.color = '#b91c1c';
-  }
+  setMessage(text, 'error');
 
   if (bounceAnimFrame) {
     cancelAnimationFrame(bounceAnimFrame);
@@ -286,7 +689,6 @@ function triggerElasticFieldBounce(targetInput, message, options = {}) {
   const dpr = window.devicePixelRatio || 1;
   const viewW = window.innerWidth;
   const viewH = window.innerHeight;
-
   canvas.width = Math.round(viewW * dpr);
   canvas.height = Math.round(viewH * dpr);
   canvas.style.width = viewW + 'px';
@@ -319,7 +721,6 @@ function triggerElasticFieldBounce(targetInput, message, options = {}) {
       vRot: (Math.random() - 0.5) * 10,
       delay: i * 0.028,
       launched: false,
-      bounces: 0,
       color: isDark ? '#ffffff' : '#1d4ed8',
       glow: isDark ? 'rgba(251, 191, 36, 0.55)' : 'rgba(37, 99, 235, 0.35)'
     };
@@ -342,9 +743,8 @@ function triggerElasticFieldBounce(targetInput, message, options = {}) {
     ctx.clearRect(0, 0, viewW, viewH);
 
     let cordOffset = 0;
-    if (elapsedSec < 0.16) {
-      cordOffset = Math.sin((elapsedSec / 0.16) * Math.PI) * 15;
-    } else if (elapsedSec < 0.42) {
+    if (elapsedSec < 0.16) cordOffset = Math.sin((elapsedSec / 0.16) * Math.PI) * 15;
+    else if (elapsedSec < 0.42) {
       const snap = (elapsedSec - 0.16) / 0.26;
       cordOffset = -Math.sin(snap * Math.PI) * 12 * (1 - snap * 0.5);
     }
@@ -357,9 +757,7 @@ function triggerElasticFieldBounce(targetInput, message, options = {}) {
       const midX = rect.left + rect.width * 0.5;
       ctx.moveTo(rect.left + 2, rect.bottom - 5);
       ctx.quadraticCurveTo(midX, cordY + 12, rect.right - 2, rect.bottom - 5);
-      ctx.strokeStyle = isDark
-        ? `rgba(251, 113, 133, ${0.9 * cordAlpha})`
-        : `rgba(225, 29, 72, ${0.9 * cordAlpha})`;
+      ctx.strokeStyle = isDark ? `rgba(251,113,133,${0.9 * cordAlpha})` : `rgba(225,29,72,${0.9 * cordAlpha})`;
       ctx.lineWidth = 2.5;
       ctx.stroke();
       ctx.restore();
@@ -390,45 +788,17 @@ function triggerElasticFieldBounce(targetInput, message, options = {}) {
       b.rotation += b.vRot * dt;
 
       const r = b.baseRadius * 1.45;
-      if (b.x - r < 8) {
-        b.x = 8 + r;
-        b.vx = Math.abs(b.vx) * restitution;
-        b.scaleX = 0.74;
-        b.scaleY = 1.28;
-        b.bounces++;
-      } else if (b.x + r > viewW - 8) {
-        b.x = viewW - 8 - r;
-        b.vx = -Math.abs(b.vx) * restitution;
-        b.scaleX = 0.74;
-        b.scaleY = 1.28;
-        b.bounces++;
-      }
-
-      if (b.y - r < 8) {
-        b.y = 8 + r;
-        b.vy = Math.abs(b.vy) * restitution;
-        b.scaleX = 1.28;
-        b.scaleY = 0.74;
-        b.bounces++;
-      }
-
-      if (b.y + r > viewH - 8) {
-        b.y = viewH - 8 - r;
-        b.vy = -Math.abs(b.vy) * restitution;
-        b.scaleX = 1.3;
-        b.scaleY = 0.72;
-        b.bounces++;
-      }
+      if (b.x - r < 8) { b.x = 8 + r; b.vx = Math.abs(b.vx) * restitution; b.scaleX = 0.74; b.scaleY = 1.28; }
+      else if (b.x + r > viewW - 8) { b.x = viewW - 8 - r; b.vx = -Math.abs(b.vx) * restitution; b.scaleX = 0.74; b.scaleY = 1.28; }
+      if (b.y - r < 8) { b.y = 8 + r; b.vy = Math.abs(b.vy) * restitution; b.scaleX = 1.28; b.scaleY = 0.74; }
+      if (b.y + r > viewH - 8) { b.y = viewH - 8 - r; b.vy = -Math.abs(b.vy) * restitution; b.scaleX = 1.3; b.scaleY = 0.72; }
 
       b.scaleX += (1 - b.scaleX) * Math.min(1, dt * 14);
       b.scaleY += (1 - b.scaleY) * Math.min(1, dt * 14);
 
       const growFactor = 1 + Math.min(0.85, elapsedSec * 0.65);
       const fadeStart = 0.65;
-      b.alpha = overallProgress > fadeStart
-        ? Math.max(0, 1 - (overallProgress - fadeStart) / (1 - fadeStart))
-        : 1;
-
+      b.alpha = overallProgress > fadeStart ? Math.max(0, 1 - (overallProgress - fadeStart) / (1 - fadeStart)) : 1;
       if (b.alpha <= 0.01) return;
 
       ctx.save();
@@ -436,19 +806,12 @@ function triggerElasticFieldBounce(targetInput, message, options = {}) {
       ctx.translate(b.x, b.y);
       ctx.rotate(b.rotation);
       ctx.scale(b.scaleX * growFactor, b.scaleY * growFactor);
-
       ctx.beginPath();
       ctx.arc(0, 0, b.baseRadius, 0, Math.PI * 2);
       ctx.fillStyle = b.color;
       ctx.shadowColor = b.glow;
       ctx.shadowBlur = 10;
       ctx.fill();
-
-      ctx.beginPath();
-      ctx.arc(-b.baseRadius * 0.3, -b.baseRadius * 0.3, b.baseRadius * 0.28, 0, Math.PI * 2);
-      ctx.fillStyle = isDark ? 'rgba(251, 191, 36, 0.85)' : 'rgba(255, 255, 255, 0.75)';
-      ctx.fill();
-
       ctx.restore();
     });
 
@@ -480,7 +843,6 @@ function playAccountCreatedAnimation(pwLength, onComplete) {
   const dpr = window.devicePixelRatio || 1;
   const viewW = window.innerWidth;
   const viewH = window.innerHeight;
-
   canvas.width = Math.round(viewW * dpr);
   canvas.height = Math.round(viewH * dpr);
   canvas.style.width = viewW + 'px';
@@ -490,154 +852,161 @@ function playAccountCreatedAnimation(pwLength, onComplete) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   canvas.classList.add('active');
 
+  // Hide the real password text while the dots animate
+  const pwWrap = passwordInput.closest('.input-wrap');
+  if (pwWrap) pwWrap.classList.add('bouncing');
+
   card.classList.add('success-stage');
   setSubmitState('creating');
 
-  const dotCount = Math.max(8, Math.min(pwLength || 10, 18));
-  const startLeft = rect.left + 14;
-  const startRight = rect.right - 14;
+  const isDark = document.body.classList.contains('dark');
+  const dotColor = isDark ? '#ffffff' : '#1d4ed8';
+  const dotCount = Math.max(8, Math.min(pwLength || 10, 16));
+
+  const startLeft = rect.left + 16;
+  const startRight = rect.right - 46;
   const startY = rect.top + rect.height * 0.5;
   const centerX = (btnRect.left + btnRect.right) * 0.5;
   const ringCenterY = Math.max(150, btnRect.top - 115);
   const ringRadius = 56;
-  const cordHalfSpan = Math.min(185, viewW * 0.36);
 
-  const phase1End = 420;
-  const phase2End = 1280;
-  const phase3End = 2250;
+  // Timeline (ms)
+  const phaseBounceEnd = 650;  // 1. Dots bounce upwards
+  const phaseQueueEnd  = 1300; // 2. Dots queue along a circle line
+  const phaseGreenEnd  = 1850; // 3. Circle line sweeps & turns green
+  const phaseCheckEnd  = 2450; // 4. Green circle + centered checkmark
 
   let switchedToCreated = false;
   const startTime = performance.now();
 
-  function easeOutCubic(t) {
-    return 1 - Math.pow(1 - t, 3);
-  }
+  const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+  const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const easeOutBack = (t) => {
+    const c1 = 1.70158;
+    const c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  };
 
-  function easeInOutCubic(t) {
-    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  }
+  // Precompute staggered bounce peaks for each password dot
+  const dots = Array.from({ length: dotCount }, (_, i) => {
+    const u = dotCount > 1 ? i / (dotCount - 1) : 0.5;
+    const startX = startLeft + (startRight - startLeft) * u;
+    const peakY = Math.min(startY, ringCenterY) - 90 - Math.sin(u * Math.PI) * 55;
+    const driftX = startX + (u - 0.5) * 40;
+    const angle = -Math.PI * 0.5 + u * Math.PI * 2 * ((dotCount - 1) / dotCount);
+    const ringX = centerX + Math.cos(angle) * ringRadius;
+    const ringY = ringCenterY + Math.sin(angle) * ringRadius;
+    return { startX, startY, peakY, driftX, ringX, ringY, angle, delay: i * 18 };
+  });
 
   function step(now) {
     const elapsed = now - startTime;
     ctx.clearRect(0, 0, viewW, viewH);
 
-    const dipProgress = elapsed < phase1End
-      ? 0
-      : elapsed < phase2End
-        ? easeInOutCubic((elapsed - phase1End) / (phase2End - phase1End))
-        : 1;
+    // Phase 3 & 4: Circle line turns green and draws smoothly
+    if (elapsed >= phaseQueueEnd) {
+      const greenT = Math.min(1, (elapsed - phaseQueueEnd) / (phaseGreenEnd - phaseQueueEnd));
+      const easedGreen = easeOutCubic(greenT);
 
-    const ringProgress = elapsed < phase2End
-      ? 0
-      : Math.min(1, (elapsed - phase2End) / (phase3End - phase2End));
-
-    if (ringProgress > 0.25 && !switchedToCreated) {
-      switchedToCreated = true;
-      setSubmitState('created');
-      message.style.color = document.body.classList.contains('dark') ? '#86efac' : '#15803d';
-      message.textContent = T[lang].ok;
-    }
-
-    const cordAlpha = Math.max(0, 1 - ringProgress * 1.4);
-    if (cordAlpha > 0.01) {
-      const cordLeftX = centerX - cordHalfSpan * (0.55 + 0.45 * dipProgress);
-      const cordRightX = centerX + cordHalfSpan * (0.55 + 0.45 * dipProgress);
-      const cordBaseY = startY + (ringCenterY - 24 - startY) * dipProgress;
-      const cordSag = 24 + 128 * dipProgress;
-
+      // Subtle green glow ring behind
       ctx.save();
-      ctx.globalAlpha = cordAlpha;
       ctx.beginPath();
-      ctx.moveTo(cordLeftX, cordBaseY);
-      ctx.quadraticCurveTo(centerX, cordBaseY + cordSag * 2, cordRightX, cordBaseY);
-      ctx.strokeStyle = '#34d399';
-      ctx.lineWidth = 4;
+      ctx.arc(centerX, ringCenterY, ringRadius, -Math.PI * 0.5, -Math.PI * 0.5 + Math.PI * 2 * easedGreen);
+      ctx.strokeStyle = '#22c55e';
+      ctx.lineWidth = 5.5;
       ctx.lineCap = 'round';
-      ctx.shadowColor = 'rgba(52, 211, 153, 0.55)';
-      ctx.shadowBlur = 14;
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    for (let i = 0; i < dotCount; i++) {
-      const t = dotCount > 1 ? i / (dotCount - 1) : 0.5;
-      const u = t * 2 - 1;
-
-      const lineX = startLeft + (startRight - startLeft) * t;
-      const cordLeftX = centerX - cordHalfSpan * (0.55 + 0.45 * dipProgress);
-      const cordRightX = centerX + cordHalfSpan * (0.55 + 0.45 * dipProgress);
-      const cordBaseY = startY + (ringCenterY - 24 - startY) * dipProgress;
-      const cordSag = 24 + 128 * dipProgress;
-
-      const quadX = (1 - t) * (1 - t) * cordLeftX + 2 * (1 - t) * t * centerX + t * t * cordRightX;
-      const quadY = (1 - t) * (1 - t) * cordBaseY + 2 * (1 - t) * t * (cordBaseY + cordSag) + t * t * cordBaseY;
-
-      const curX = lineX + (quadX - lineX) * dipProgress;
-      const curY = startY + (quadY - startY) * dipProgress;
-
-      const angle = -Math.PI * 0.5 + u * Math.PI * 0.92;
-      const targetX = centerX + Math.cos(angle) * ringRadius;
-      const targetY = ringCenterY + Math.sin(angle) * ringRadius;
-
-      const snap = easeOutCubic(ringProgress);
-      const x = curX + (targetX - curX) * snap;
-      const y = curY + (targetY - curY) * snap;
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(x, y, 5.2, 0, Math.PI * 2);
-      ctx.fillStyle = '#ffffff';
-      ctx.shadowColor = 'rgba(255, 255, 255, 0.7)';
-      ctx.shadowBlur = 8;
-      ctx.fill();
-      ctx.restore();
-    }
-
-    if (ringProgress > 0) {
-      const circleEase = easeOutCubic(Math.min(1, ringProgress / 0.65));
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(centerX, ringCenterY, ringRadius, -Math.PI * 0.5, -Math.PI * 0.5 + Math.PI * 2 * circleEase);
-      ctx.strokeStyle = '#34d399';
-      ctx.lineWidth = 5;
-      ctx.lineCap = 'round';
-      ctx.shadowColor = 'rgba(52, 211, 153, 0.65)';
+      ctx.shadowColor = 'rgba(34, 197, 94, 0.55)';
       ctx.shadowBlur = 18;
       ctx.stroke();
       ctx.restore();
-
-      const checkProgress = Math.max(0, Math.min(1, (ringProgress - 0.35) / 0.55));
-      if (checkProgress > 0) {
-        const p1 = { x: centerX - 23, y: ringCenterY - 6 };
-        const p2 = { x: centerX - 6,  y: ringCenterY + 13 };
-        const p3 = { x: centerX + 27, y: ringCenterY - 24 };
-
-        ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(p1.x, p1.y);
-        if (checkProgress < 0.45) {
-          const k = checkProgress / 0.45;
-          ctx.lineTo(p1.x + (p2.x - p1.x) * k, p1.y + (p2.y - p1.y) * k);
-        } else {
-          const k = (checkProgress - 0.45) / 0.55;
-          ctx.lineTo(p2.x, p2.y);
-          ctx.lineTo(p2.x + (p3.x - p2.x) * k, p2.y + (p3.y - p2.y) * k);
-        }
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 8;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.shadowColor = 'rgba(255, 255, 255, 0.45)';
-        ctx.shadowBlur = 10;
-        ctx.stroke();
-        ctx.restore();
-      }
     }
 
-    if (elapsed < phase3End) {
+    // Draw the bouncing / queued dots (fade out as the green ring completes)
+    const dotFade = elapsed < phaseQueueEnd
+      ? 1
+      : Math.max(0, 1 - (elapsed - phaseQueueEnd) / ((phaseGreenEnd - phaseQueueEnd) * 0.85));
+
+    if (dotFade > 0.01) {
+      dots.forEach((d) => {
+        const localElapsed = Math.max(0, elapsed - d.delay);
+        let x = d.startX;
+        let y = d.startY;
+
+        if (elapsed < phaseBounceEnd) {
+          // 1. Bounce upwards with elastic overshoot
+          const t = Math.min(1, localElapsed / Math.max(1, phaseBounceEnd - d.delay));
+          const b = easeOutBack(t);
+          x = d.startX + (d.driftX - d.startX) * t;
+          y = d.startY + (d.peakY - d.startY) * b;
+        } else {
+          // 2. Queue neatly around the circle line
+          const t = Math.min(1, (elapsed - phaseBounceEnd) / (phaseQueueEnd - phaseBounceEnd));
+          const q = easeInOutCubic(t);
+          x = d.driftX + (d.ringX - d.driftX) * q;
+          y = d.peakY + (d.ringY - d.peakY) * q;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = dotFade;
+        ctx.beginPath();
+        ctx.arc(x, y, 5.2, 0, Math.PI * 2);
+        ctx.fillStyle = elapsed >= phaseQueueEnd ? '#22c55e' : dotColor;
+        ctx.shadowColor = elapsed >= phaseQueueEnd ? 'rgba(34, 197, 94, 0.6)' : 'rgba(37, 99, 235, 0.35)';
+        ctx.shadowBlur = 8;
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+
+    // Phase 4: Switch button to "Account created" & draw centered checkmark
+    if (elapsed >= phaseGreenEnd) {
+      if (!switchedToCreated) {
+        switchedToCreated = true;
+        setSubmitState('created');
+        setMessage(T[lang].ok, 'success');
+      }
+
+      const checkProgress = Math.min(1, (elapsed - phaseGreenEnd) / (phaseCheckEnd - phaseGreenEnd));
+      const fillAlpha = easeOutCubic(Math.min(1, checkProgress * 1.4));
+
+      // Filled green circle behind the checkmark
+      ctx.save();
+      ctx.globalAlpha = fillAlpha;
+      ctx.beginPath();
+      ctx.arc(centerX, ringCenterY, ringRadius - 2, 0, Math.PI * 2);
+      ctx.fillStyle = '#22c55e';
+      ctx.fill();
+      ctx.restore();
+
+      // Optically centered white checkmark
+      const p1 = { x: centerX - 23, y: ringCenterY - 2 };
+      const p2 = { x: centerX - 6,  y: ringCenterY + 15 };
+      const p3 = { x: centerX + 26, y: ringCenterY - 19 };
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      if (checkProgress < 0.45) {
+        const k = checkProgress / 0.45;
+        ctx.lineTo(p1.x + (p2.x - p1.x) * k, p1.y + (p2.y - p1.y) * k);
+      } else {
+        const k = (checkProgress - 0.45) / 0.55;
+        ctx.lineTo(p2.x, p2.y);
+        ctx.lineTo(p2.x + (p3.x - p2.x) * k, p2.y + (p3.y - p2.y) * k);
+      }
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 8;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    if (elapsed < phaseCheckEnd) {
       bounceAnimFrame = requestAnimationFrame(step);
     } else {
       bounceAnimFrame = null;
+      if (pwWrap) pwWrap.classList.remove('bouncing');
       if (typeof onComplete === 'function') onComplete();
     }
   }
@@ -646,7 +1015,6 @@ function playAccountCreatedAnimation(pwLength, onComplete) {
 }
 
 function rejectPasswordField(messageText, onDone) {
-  message.style.color = '#b91c1c';
   triggerElasticFieldBounce(passwordInput, messageText, { clearValue: true, focusInput: true });
   setTimeout(() => {
     updatePasswordRules();
@@ -655,7 +1023,6 @@ function rejectPasswordField(messageText, onDone) {
 }
 
 function rejectConfirmPasswordField(messageText) {
-  message.style.color = '#b91c1c';
   triggerElasticFieldBounce(confirmPasswordInput, messageText, { clearValue: false, focusInput: true });
 }
 
@@ -678,8 +1045,7 @@ function isValidRoleId(idValue, role) {
 }
 
 function rejectUidField(messageText) {
-  const uidInput = document.getElementById('uid');
-  triggerElasticFieldBounce(uidInput, messageText, { clearValue: true, focusInput: true });
+  triggerElasticFieldBounce(document.getElementById('uid'), messageText, { clearValue: true, focusInput: true });
 }
 
 ensureDemoUsersSeeded();
@@ -687,7 +1053,6 @@ ensureDemoUsersSeeded();
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   if (isSubmitting) return;
-
   ensureDemoUsersSeeded();
 
   const t = T[lang];
@@ -727,14 +1092,7 @@ form.addEventListener('submit', (event) => {
     return;
   }
 
-  users.push({
-    id,
-    password,
-    role,
-    name,
-    email
-  });
-
+  users.push({ id, password, role, name, email });
   localStorage.setItem('cb_users', JSON.stringify(users));
   isSubmitting = true;
 
