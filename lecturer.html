@@ -91,7 +91,7 @@ button{font-family:inherit;cursor:pointer}
 .meta{display:flex;gap:0;flex-wrap:wrap}
 .meta>div{border-left:2px solid var(--line);padding:2px 26px 2px 16px;margin-right:6px}
 .meta label{display:block;color:var(--muted);font-size:15px}
-.meta span{font-weight:600;font-size:18px;color:var(--ink);word-break:break-all}
+.meta span{font-weight:600;font-size:18px;color:var(--ink);overflow-wrap:anywhere}
 .sq{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:baseline}
 .sq.F{background:var(--gold)} .sq.O{background:var(--blue)}
 .topic{margin-top:18px;border-left:3px solid var(--line);padding-left:18px;color:var(--muted)}
@@ -108,6 +108,10 @@ button{font-family:inherit;cursor:pointer}
 .b-Open{background:#e6f3ff;color:#0e4f9a;border-color:#a9cdf0}
 .b-Booked{background:#fdf0bf;color:#8a6100;border-color:#e9cf70}
 .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.acts:not(:empty){margin-top:18px}
+.bdg{position:absolute;top:30px;right:34px}
+.body h3,.body .sub{padding-right:140px}
+.item .body{min-width:0}
 .btn{background:#fff;border:1.5px solid;padding:13px 22px;font-weight:700;font-size:16px}
 .btn-ok{background:var(--gold);border-color:var(--gold);color:var(--navy)}
 .btn-ok:hover{background:var(--gold-d)}
@@ -470,7 +474,7 @@ const activeReqs=(slotId,exceptId)=>getReqs().filter(r=>r.slotId===slotId&&r.id!
 function slotRows(){
   const rs=getReqs(),act={},pr={Completed:0,Approved:1,Pending:2};
   rs.forEach(r=>{if(r.slotId&&pr[r.status]!==undefined)(act[r.slotId]=act[r.slotId]||[]).push(r)});
-  const real=mySlots().map(x=>{const a=(act[x.id]||[]).sort((p,q)=>pr[p.status]-pr[q.status]);return{...x,status:a.length?'Booked':x.status,_req:a[0]||null}});
+  const real=mySlots().map(x=>{const a=(act[x.id]||[]).sort((p,q)=>pr[p.status]-pr[q.status]);return{...x,status:a.length?(a[0].status==='Completed'?'Completed':'Booked'):x.status,_req:a[0]||null}});
   const virt=rs.map(info).filter(r=>!r.slotId&&r.date&&(r.lecturerId?r.lecturerId===me().id:r.lecturerName===me().name))
     .map(r=>({id:'v-'+r.id,virtual:true,reqId:r.id,subject:r.subject,date:r.date,startTime:r.startTime,endTime:r.endTime||fromMin(toMin(r.startTime)+60),mode:r.mode,status:r.status==='Pending'?'Requested':r.status,_req:r}));
   return [...real,...virt].sort(sortSlots);
@@ -586,13 +590,14 @@ function slotItem(s){
   if(s.virtual)acts.push(`<button class="btn btn-ln" data-openreq="${s.reqId}">${t('reviewReq')}</button>`);
   else{
     if(s.status==='Open')acts.push(`<button class="btn btn-no" data-delslot="${s.id}">${t('del')}</button>`);
-    if(s.status==='Booked'&&!(r&&r.status==='Completed'))acts.push(`<button class="btn btn-no" data-cancelslot="${s.id}">${t('cancelBk')}</button>`);
+    if(s.status==='Booked')acts.push(`<button class="btn btn-no" data-cancelslot="${s.id}">${t('cancelBk')}</button>`);
   }
-  const dc=s.status==='Booked'?'Approved':(['Rejected','Canceled'].includes(s.status)?s.status:'');
+  const dc=s.status==='Booked'?'Approved':(['Rejected','Canceled','Completed'].includes(s.status)?s.status:'');
   return `<article class="item ${s.status==='Open'||s.status==='Requested'?'hi':''}">${dateBlock(s.date,dc)}
    <div class="body"><h3>${esc(s.subject)}</h3><div class="sub">${esc(sub)}</div>
-   <div class="meta">${metaBox(t('time'),`${s.startTime} – ${s.endTime}`)}${metaBox(t('mode'),modeSq(s.mode))}${stu}</div></div>
-   <div class="right">${slotBadge(s.status)}<div class="acts">${acts.join('')}</div></div></article>`;
+   <div class="meta">${metaBox(t('time'),`${s.startTime} – ${s.endTime}`)}${metaBox(t('mode'),modeSq(s.mode))}${stu}</div>
+   <div class="acts">${acts.join('')}</div></div>
+   <div class="bdg">${slotBadge(s.status)}</div></article>`;
 }
 
 function reqItem(r,opts={}){
@@ -607,8 +612,9 @@ function reqItem(r,opts={}){
    <div class="meta">${metaBox(t('time'),`${r.startTime} – ${r.endTime||fromMin(toMin(r.startTime)+60)}`)}${metaBox(t('mode'),modeSq(r.mode))}${w&&['Approved','Completed'].includes(r.status)?metaBox(w.l,wv):''}</div>
    ${r.topic?`<div class="topic">${t('topic')} <i>${esc(r.topic)}</i></div>`:''}
    ${r.rejectionReason?`<div class="rejnote">${t('reasonL')}: ${esc(r.rejectionReason)}</div>`:''}
-   <div class="stamp">${t('requested',{x:fmtStamp(r.createdAt)})}</div></div>
-   <div class="right">${badge(r.status)}<div class="acts">${acts.join('')}</div></div></article>`;
+   <div class="stamp">${t('requested',{x:fmtStamp(r.createdAt)})}</div>
+   <div class="acts">${acts.join('')}</div></div>
+   <div class="bdg">${badge(r.status)}</div></article>`;
 }
 const upcomingList=()=>myReqs().filter(r=>r.status==='Approved'&&r.date>=today()&&inRange(r.date)).sort((a,b)=>sortSlots(a,b));
 
@@ -620,7 +626,7 @@ function renderSide(){
   if(state.tab==='ov')secs.push(range);
   if(state.tab==='slots'){
     secs.push({key:'mode',title:t('secMode'),cur:f.mode,items:[['All',t('all'),mine.length],['Online',t('Online'),cnt(mine,s=>s.mode==='Online')],['Face-to-Face',t('Face-to-Face'),cnt(mine,s=>s.mode==='Face-to-Face')]]});
-    secs.push({key:'slotSt',title:t('secSlotSt'),cur:f.slotSt,items:[['All',t('all')],['Open',t('Open'),cnt(mine,s=>s.status==='Open')],['Booked',t('Booked'),cnt(mine,s=>s.status==='Booked')],['Requested',t('Requested'),cnt(mine,s=>s.status==='Requested')]]});
+    secs.push({key:'slotSt',title:t('secSlotSt'),cur:f.slotSt,items:[['All',t('all')],['Open',t('Open'),cnt(mine,s=>s.status==='Open')],['Booked',t('Booked'),cnt(mine,s=>s.status==='Booked')],['Requested',t('Requested'),cnt(mine,s=>s.status==='Requested')],['Completed',t('stCompleted'),cnt(mine,s=>s.status==='Completed')]]});
     secs.push(range);
   }
   if(state.tab==='reqs'){
