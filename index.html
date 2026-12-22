@@ -4,55 +4,55 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Consultation Desk – Academic Consultation Portal</title>
-<!-- Google Fonts Merriweather (Serif) and Fira Sans -->
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans&family=Merriweather&display=swap" rel="stylesheet" />
 
 <style>
 :root{
-  --navy:#0f265c;
-  --navy-deep:#09183d;
-  --royal:#1d4ed8;
-  --gold:#f5b700;
-  --gold-hover:#ffca28;
+  --navy:#102a56;
+  --navy-deep:#071936;
+  --royal:#2563eb;
+  --gold:#fbbf24;
+  --gold-hover:#f59e0b;
   --gold-soft:#fff7db;
-  --ice:#f4f7fc;
+  --ice:#eef5ff;
   --white:#ffffff;
-  --ink:#102042;
-  --muted:#475569;
-  --line:#d8e2f3;
+  --ink:#172554;
+  --muted:#64748b;
+  --line:#dbe6f5;
   --red:#b91c1c;
   --red-soft:#fee2e2;
   --serif:'Merriweather', Georgia, "Times New Roman", serif;
   --sans:'Fira Sans', "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --shadow:0 16px 40px rgba(15,38,92,.10);
   --shadow-sm:0 4px 14px rgba(15,38,92,.06);
-  --offwhite-cool:#f9fbfd; /* New pale cool off-white for page bg */
-  --slate-dark:#3a3f48; /* Dark slate / charcoal gray */
+  --slate-dark:#3a3f48;
 }
+
 *{box-sizing:border-box}
+
 body{
   margin:0;
   min-height:100vh;
   display:flex;
   flex-direction:column;
-  background: var(--offwhite-cool); /* updated page background */
-  color: var(--ink);
+  background:#f1f6ff;
+  color:var(--ink);
   font:15px/1.6 var(--sans);
-  transition: background 0.3s ease, color 0.3s ease;
+  transition:background-color .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease;
 }
+
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
-/* Top Editorial Header Bar - light mode ONLY */
 header{
-  background: #04142c; /* Very dark navy blue */
-  color: #fff;
-  border-bottom: 2px solid var(--gold); /* Bright golden yellow thin divider */
-  position: relative;
-  z-index: 10;
+  background:linear-gradient(135deg, #061633, #16479a);
+  color:#fff;
+  border-bottom:3px solid var(--gold);
+  box-shadow:0 5px 20px rgba(16, 42, 86, .18);
+  position:relative;
+  z-index:10;
 }
 
-/* Top Editorial Header (rest of styles) */
 .bar{
   max-width:1200px;
   margin:auto;
@@ -62,44 +62,27 @@ header{
   gap:14px;
   flex-wrap:wrap;
 }
+
 .brand{display:flex;align-items:center;gap:14px;margin-right:auto}
-.logo{
-  height:44px;
-  width:auto;
-  display:flex;
-  align-items:center;
-}
-.logo img{
-  height:100%;
-  width:auto;
-  object-fit:contain;
-  display:block;
-}
-.brand h1{
-  margin:0;
-  font:700 21px/1.15 var(--serif);
-  letter-spacing:.2px;
-  color: #fff; /* White for portal title */
-}
-.brand p{
-  margin:2px 0 0;
-  font-size:12.5px;
-  color:#a4b8cc; /* Light cool gray-blue for subtitle */
-}
+.logo{height:44px;width:auto;display:flex;align-items:center}
+.logo img{height:100%;width:auto;object-fit:contain;display:block}
+.brand h1{margin:0;font:700 21px/1.15 var(--serif);letter-spacing:.2px;color:#fff}
+.brand p{margin:2px 0 0;font-size:12.5px;color:#a4b8cc}
 
 .lang-switch{
   display:inline-flex;
-  background:#0f265c; /* Dark navy blue pill */
-  border:1px solid #d1d5db; /* Thin light gray border */
+  background:#0f265c;
+  border:1px solid #d1d5db;
   border-radius:999px;
   padding:3px;
-  align-items: center;
-  gap: 4px;
+  align-items:center;
+  gap:4px;
 }
+
 .lang-btn{
   border:0;
   background:transparent;
-  color:#fff; /* default white text */
+  color:#fff;
   padding:5px 13px;
   border-radius:999px;
   font-size:12.5px;
@@ -107,15 +90,16 @@ header{
   cursor:pointer;
   transition:.15s;
 }
+
 .lang-btn.on{
-  background:var(--gold); /* bright golden yellow */
-  color:#0f265c; /* dark navy blue text */
+  background:var(--gold);
+  color:#0f265c;
 }
 
 .btn-outline-light{
-  background:#0f265c; /* dark navy blue */
-  color:#fff; /* white text */
-  border:1px solid #d1d5db; /* thin light gray border */
+  background:#0f265c;
+  color:#fff;
+  border:1px solid #d1d5db;
   border-radius:7px;
   padding:7px 14px;
   font-size:13px;
@@ -123,38 +107,38 @@ header{
   cursor:pointer;
   transition:.15s;
 }
+
 .btn-outline-light:hover{
-  background:#1a3a87; /* slightly lighter dark navy for hover */
+  background:#1a3a87;
   border-color:var(--gold);
   color:#fff7db;
 }
 
-/* New mode toggle button */
-.mode-btn {
-  border: 0;
-  background: transparent;
-  color: #dbe7ff;
-  padding: 5px 13px;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: .15s;
-  user-select: none;
-  margin-left: 6px;
-}
-.mode-btn:hover {
-  color: var(--gold);
+.mode-btn{
+  border:0;
+  background:transparent;
+  color:#dbe7ff;
+  padding:5px 13px;
+  border-radius:999px;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.15s;
+  user-select:none;
+  margin-left:6px;
 }
 
-/* Hero Workspace with Watermark Emblem */
+.mode-btn:hover{color:var(--gold)}
+
 .hero-wrap{
   flex:1;
   position:relative;
-  overflow:hidden;
+  overflow-x:clip;
   display:flex;
   align-items:center;
+  background:radial-gradient(circle at 15% 30%, #dbeafe 0, transparent 32%), #f1f6ff;
 }
+
 .watermark-crest{
   position:absolute;
   left:-38px;
@@ -168,6 +152,7 @@ header{
   z-index:0;
   filter:drop-shadow(0 8px 20px rgba(15,38,92,.08));
 }
+
 .hero-grid{
   position:relative;
   z-index:1;
@@ -181,14 +166,13 @@ header{
   align-items:center;
 }
 
-/* Left Editorial Column */
 .eyebrow{
   display:inline-flex;
   align-items:center;
   gap:8px;
-  background:#fff7db; /* soft pale cream/yellow fill */
-  color: var(--navy); /* dark navy blue text */
-  border:1px solid #f0cf65; /* thin light yellow border */
+  background:#fff7db;
+  color:var(--navy);
+  border:1px solid #f0cf65;
   padding:5px 12px;
   border-radius:999px;
   font-size:12px;
@@ -197,58 +181,45 @@ header{
   text-transform:uppercase;
   margin-bottom:16px;
 }
+
 .eyebrow span:first-child{
   width:7px;
   height:7px;
   border-radius:50%;
-  background: var(--royal); /* small royal blue dot */
+  background:var(--royal);
   flex-shrink:0;
 }
-.eyebrow span:last-child {
-  background:none;
-  color: var(--navy);
-  font-weight: 800;
-  letter-spacing: .4px;
-  text-transform: uppercase;
-}
 
-/* Title changes with Merriweather serif long-form style */
-.left-copy h2 {
+.left-copy h2{
   margin:0 0 16px;
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 2.75rem; /* ~44px */
-  line-height: 1.5;
-  color: var(--navy); /* deep navy blue */
-  letter-spacing: -0.4px;
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:2.75rem;
+  line-height:1.5;
+  color:var(--navy);
+  letter-spacing:-0.4px;
 }
 
-/* Description and small text with Fira Sans */
 .left-copy .lead,
 .f-item small,
 .eyebrow,
-.demo-sec p {
-  font-family: var(--sans);
-  color: var(--slate-dark); /* dark slate / charcoal gray */
-  font-weight: 500;
+.demo-sec p{
+  font-family:var(--sans);
+  color:var(--slate-dark);
+  font-weight:500;
 }
 
-.left-copy .lead {
+.left-copy .lead{
   margin:0 0 28px;
   font-size:16.5px;
   line-height:1.65;
   max-width:540px;
 }
 
-/* Feature Cards: Background changed to very pale cool off-white/ice blue */
-.feature-list{
-  display:grid;
-  gap:12px;
-  max-width:530px;
-}
+.feature-list{display:grid;gap:12px;max-width:530px}
+
 .f-item{
-  background: var(--ice); /* changed to light ice blue */
-  backdrop-filter:blur(6px);
+  background:var(--ice);
   border:1px solid var(--line);
   border-left:4px solid var(--gold);
   border-radius:9px;
@@ -257,8 +228,9 @@ header{
   display:flex;
   gap:12px;
   align-items:flex-start;
-  color: var(--ink);
+  color:var(--ink);
 }
+
 .f-num{
   width:26px;height:26px;flex-shrink:0;
   border-radius:6px;
@@ -267,27 +239,34 @@ header{
   display:grid;place-items:center;
   margin-top:2px;
 }
+
 .f-item b{display:block;color:var(--navy);font-size:14.5px}
 
-/* Right Login Card */
 .login-card{
   background:#fff;
-  border:1px solid var(--line);
-  border-top:5px solid var(--navy);
+  border:1px solid #d8e5f7;
+  border-top:5px solid var(--royal);
   border-radius:14px;
   padding:28px 28px 24px;
-  box-shadow:var(--shadow);
+  box-shadow:0 18px 45px rgba(37, 99, 235, .18);
+  transition:box-shadow .3s ease;
 }
+
+.login-card:hover{
+  box-shadow:0 22px 55px rgba(37, 99, 235, .24);
+}
+
 .role-tabs{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:6px;
-  background:var(--ice);
-  border:1px solid var(--line);
+  background:#edf4ff;
+  border:1px solid #cbdcf5;
   border-radius:10px;
   padding:5px;
   margin-bottom:22px;
 }
+
 .role-btn{
   border:0;
   background:transparent;
@@ -299,9 +278,11 @@ header{
   cursor:pointer;
   transition:.18s;
 }
+
 .role-btn:hover{color:var(--navy)}
+
 .role-btn.on{
-  background:var(--navy);
+  background:linear-gradient(135deg, #1d4ed8, #3b82f6);
   color:#fff;
   box-shadow:0 4px 10px rgba(15,38,92,.22);
 }
@@ -314,21 +295,53 @@ header{
   color:var(--navy);
   margin-bottom:6px;
 }
-.input-wrap{position:relative}
+
+.input-wrap{
+  position:relative;
+  overflow:visible;
+}
+
 .field input{
   width:100%;
-  padding:11px 14px;
-  border:1.5px solid var(--line);
+  padding:11px 44px 11px 14px;
+  border:1.5px solid #b9cbea;
   border-radius:8px;
   font-size:15px;
   background:#fff;
-  transition:.15s;
+  color:var(--ink);
+  transition:border-color .15s, box-shadow .15s, color .15s;
 }
+
+.field input:hover{border-color:#93b4e8}
+
 .field input:focus{
   outline:0;
   border-color:var(--royal);
   box-shadow:0 0 0 3px rgba(29,78,216,.14);
 }
+
+/* Hide real input text & caret while full-screen elastic bounce runs */
+.input-wrap.bouncing input{
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+  caret-color:transparent !important;
+}
+
+/* Full-screen overlay canvas for upward ball-elastic bounces across the screen */
+#pwScreenBounceCanvas{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  pointer-events:none;
+  z-index:999;
+  display:none;
+}
+
+#pwScreenBounceCanvas.active{
+  display:block;
+}
+
 .toggle-pw{
   position:absolute;
   right:10px;
@@ -342,7 +355,9 @@ header{
   cursor:pointer;
   padding:4px 6px;
   user-select:none;
+  z-index:30;
 }
+
 .toggle-pw:hover{color:var(--navy)}
 
 .err-box{
@@ -356,6 +371,7 @@ header{
   font-weight:600;
   margin-bottom:14px;
 }
+
 .err-box.show{display:block}
 
 .btn-submit{
@@ -363,15 +379,20 @@ header{
   border:0;
   border-radius:8px;
   padding:13px 16px;
-  background:#FDE68A;
-  color:var(--navy);
+  background:linear-gradient(135deg, #fcd34d, #f59e0b);
+  color:#071936;
   font-weight:800;
   font-size:15.5px;
   cursor:pointer;
   transition:.15s;
-  box-shadow:0 4px 14px rgba(245,183,0,.32);
+  box-shadow:0 8px 20px rgba(245, 158, 11, .35);
 }
-.btn-submit:hover{background:#FDE68A;transform:translateY(-1px)}
+
+.btn-submit:hover{
+  background:linear-gradient(135deg, #fde68a, #fbbf24);
+  transform:translateY(-1px);
+}
+
 .btn-submit:active{transform:translateY(0)}
 
 .demo-sec{
@@ -379,49 +400,54 @@ header{
   padding-top:16px;
   border-top:1px dashed var(--line);
 }
+
 .demo-sec p{
   margin:0 0 10px;
   font-size:12.5px;
   font-weight:700;
   color:var(--muted);
 }
+
 .demo-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:9px;
 }
+
 .demo-pill{
   text-align:left;
-  background:var(--ice);
-  border:1px solid var(--line);
+  background:#edf4ff;
+  border:1px solid #cbdcf5;
   border-radius:8px;
   padding:9px 11px;
   cursor:pointer;
   transition:.15s;
 }
+
 .demo-pill:hover{
   border-color:var(--royal);
   background:#eaf1ff;
 }
+
 .demo-pill b{display:block;font-size:12.5px;color:var(--navy);line-height:1.25}
 .demo-pill small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
 
-/* Password animation visibility in dark mode */
-.dark-mode .password-ghost {
-  color: #ffffff;
-  text-shadow: 0 0 6px rgba(255, 255, 255, 0.35);
+.register-link{
+  margin:14px 0 0;
+  text-align:center;
+  font-size:13px;
+  color:var(--muted);
 }
 
-.dark-mode .input-wrap.password-rejected input {
-  color: transparent !important;
-  -webkit-text-fill-color: transparent;
-  caret-color: transparent;
+.register-link a{
+  color:var(--royal);
+  font-weight:800;
+  text-decoration:none;
 }
 
-.dark-mode .input-wrap.password-rejected .password-ghost {
-  color: #ffffff;
-  opacity: 1;
-  z-index: 10;
+.register-link a:hover{
+  color:var(--gold-hover);
+  text-decoration:underline;
 }
 
 footer{
@@ -442,406 +468,150 @@ footer{
   font-size:13.5px;display:none;z-index:60;
 }
 
-/* Responsive tweaks */
+/* Dark Mode */
+body.dark-mode{
+  background:#020817;
+  color:#eaf2ff;
+}
+
+.dark-mode header{
+  background:linear-gradient(135deg, #020817, #0d2d61);
+  border-bottom-color:#fcd34d;
+}
+
+.dark-mode .lang-switch{
+  background:#09183d;
+  border-color:#cfdcff;
+}
+
+.dark-mode .lang-btn.on{
+  background:#fff7db;
+  color:#09183d;
+}
+
+.dark-mode .lang-btn:not(.on){
+  color:#f5b700;
+}
+
+.dark-mode .mode-btn{
+  background:#fff7db;
+  color:#09183d;
+}
+
+.dark-mode .btn-outline-light{
+  background:#09183d;
+  border-color:#5a6d8c;
+  color:#e1e8f0;
+}
+
+.dark-mode .hero-wrap{
+  background:radial-gradient(circle at 85% 20%, #123b78 0, transparent 30%), #020817;
+}
+
+.dark-mode .eyebrow{
+  background:#a9d6f5;
+  color:#024e76;
+  border:none;
+}
+
+.dark-mode .left-copy h2{
+  color:#fff7db;
+}
+
+.dark-mode .left-copy .lead{
+  color:#cbd9f2;
+}
+
+.dark-mode .f-item{
+  background-color:#071936;
+  border-color:#1d477f;
+  border-left-color:#f5b700;
+  color:#ffffff;
+}
+
+.dark-mode .f-item b{color:#fff7db}
+.dark-mode .f-item small{color:#cbd9f2}
+
+.dark-mode .login-card{
+  background:#081d3e;
+  border-color:#1d477f;
+  border-top-color:#fbbf24;
+  box-shadow:0 20px 50px rgba(0, 0, 0, .45);
+}
+
+.dark-mode .role-tabs{
+  background:#030d24;
+  border-color:#234a82;
+}
+
+.dark-mode .role-btn{color:#c7d8f5}
+
+.dark-mode .role-btn.on{
+  background:linear-gradient(135deg, #2563eb, #1747a5);
+  color:#ffffff;
+}
+
+.dark-mode .field label{color:#ffffff}
+
+.dark-mode .field input{
+  background:#030d24;
+  color:#ffffff;
+  border-color:#5278b5;
+}
+
+.dark-mode .toggle-pw{color:#cbd9f2}
+.dark-mode .demo-sec{border-top-color:#1b3768}
+
+.dark-mode .demo-sec p,
+.dark-mode .demo-pill b,
+.dark-mode .demo-pill small{color:#ffffff}
+
+.dark-mode .demo-pill{
+  background:#030d24;
+  border-color:#5278b5;
+}
+
+.dark-mode .demo-pill:hover{
+  background:#0d3470;
+  border-color:#fbbf24;
+}
+
+.dark-mode .btn-submit{
+  background:linear-gradient(135deg, #fcd34d, #f59e0b);
+  color:#071936;
+}
+
+.dark-mode .register-link{color:#cbd9f2}
+.dark-mode .register-link a{color:#fff7db}
+
+.dark-mode footer{
+  background:#020817;
+  color:#b9cbed;
+  border-top-color:#1d477f;
+}
+
 @media(max-width:920px){
   .hero-grid{grid-template-columns:1fr;gap:30px;padding-top:32px}
   .left-copy h2{font-size:34px}
   .watermark-crest{left:50%;transform:translate(-50%,-50%);width:420px;opacity:.14}
 }
+
 @media(max-width:480px){
   .demo-grid{grid-template-columns:1fr}
   .login-card{padding:22px 18px}
 }
-
-/* Dark mode styles updated per your earlier request */
-
-.dark-mode {
-  background: #09183d;
-  color: #e0e0e0;
-  transition: background 0.3s ease, color 0.3s ease;
-}
-
-.dark-mode header {
-  background: #09183d;
-  border-bottom: 2px solid #fff7db;
-  color: #fff7db;
-}
-
-/* Language toggle buttons with oval border & fill in dark mode sized like light mode */
-.dark-mode .lang-switch {
-  background: #09183d; /* deep navy fill */
-  border: 1px solid #cfdcff; /* light periwinkle/ice blue outline */
-  border-radius: 999px; /* same pill shape as light mode */
-  padding: 3px; /* same padding as light mode */
-  display: inline-flex;
-  align-items: center;
-  gap: 4px; /* consistent spacing */
-}
-
-.dark-mode .lang-btn {
-  background: transparent;
-  color: #09183d;
-  padding: 5px 13px;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 12.5px;
-  cursor: pointer;
-  transition: background 0.15s, color 0.15s;
-}
-.dark-mode .lang-btn.on {
-  background: #fff7db;
-  color: #09183d;
-}
-.dark-mode .lang-btn:not(.on) {
-  background: transparent;
-  color: #f5b700;
-}
-
-/* Dark/light mode toggle button */
-.dark-mode .mode-btn {
-  background: #fff7db;
-  color: #09183d;
-  padding: 5px 13px;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 14px;
-  cursor: pointer;
-  margin-left: 6px;
-  border: none;
-  transition: color 0.15s;
-}
-.dark-mode .mode-btn:hover {
-  color: #f5b700;
-}
-
-/* Reset Demo Data button */
-.dark-mode .btn-outline-light {
-  background: #09183d;
-  border: 1px solid #5a6d8c;
-  color: #e1e8f0;
-  border-radius: 7px;
-  padding: 7px 14px;
-  font-weight: 700;
-  font-size: 13px;
-  cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
-}
-.dark-mode .btn-outline-light:hover {
-  background: #0f265c;
-  border-color: #f5b700;
-  color: #fff7db;
-}
-
-/* Eyebrow badge customization */
-.dark-mode .eyebrow {
-  background: #a9d6f5;
-  color: #024e76;
-  border: none;
-  box-shadow: none;
-  border-radius: 999px;
-  padding: 5px 16px;
-  font-weight: 800;
-  letter-spacing: 0.4px;
-  text-transform: uppercase;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-.dark-mode .eyebrow span {
-  background: #09183d;
-}
-
-/* Main Title */
-.dark-mode #t-headline {
-  color: #fff7db;
-  font-family: var(--serif);
-}
-
-/* Description Text */
-.dark-mode #t-lead {
-  color: #dcdcdc;
-}
-
-/* Feature Cards */
-.dark-mode .f-item {
-  background-color: #223344;
-  border-left: 4px solid #f5b700;
-  color: #e0e0e0;
-  box-shadow: 0 4px 14px rgba(245, 183, 0, 0.22);
-  border-radius: 9px;
-}
-.dark-mode .f-num {
-  background-color: #09183d;
-  color: #fff7db;
-  border-radius: 6px;
-  font-weight: 700;
-}
-
-/* Card Titles */
-.dark-mode .f-item b {
-  color: #fff7db;
-}
-
-/* Card Description Text */
-.dark-mode .f-item small {
-  color: #dcdcdc;
-}
-
-/* Bottom Login / Role Panel */
-.dark-mode .login-card {
-  background-color: #223344;
-  border-top: 5px solid #f5b700;
-  color: #f5b700;
-  box-shadow: 0 4px 14px rgba(245, 183, 0, 0.22);
-}
-
-/* Student / Lecturer switcher container */
-.dark-mode .role-tabs {
-  background: #f0f4f8;
-  border: 1px solid #d8e2f3;
-  border-radius: 10px;
-  padding: 5px;
-  margin-bottom: 22px;
-}
-
-/* Active Role Button (Student) */
-.dark-mode .role-btn.on {
-  background: #1d4ed8;
-  color: #fff;
-  box-shadow: 0 4px 10px rgba(15, 38, 92, 0.22);
-}
-
-/* Inactive Role Button (Lecturer) */
-.dark-mode .role-btn {
-  background: #f0f4f8;
-  color: #09183d;
-}
-
-/* Matric / Student ID label and Password label */
-.dark-mode #t-id-label,
-.dark-mode #t-pw-label {
-  color: white;
-}
-
-/* Input fields for ID and Password with white text */
-.dark-mode input#userId,
-.dark-mode input#userPw {
-  color: white;
-  background: transparent;
-  border-color: white;
-}
-
-/* Demo section text color to white */
-.dark-mode .demo-sec p,
-.dark-mode .demo-pill b,
-.dark-mode .demo-pill small {
-  color: white;
-}
-
-/* Demo pill backgrounds and border adjusted for contrast */
-.dark-mode .demo-pill {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: white;
-}
-/* Dark mode: extra-dark navy colour update */
-.dark-mode {
-  background: #020817;
-  color: #ffffff;
-}
-.dark-mode .hero-wrap {
-  background: #020817;
-}
-.dark-mode .left-copy h2 {
-  color: #fff7db;
-}
-.dark-mode .left-copy .lead {
-  color: #cbd9f2;
-}
-.dark-mode .f-item {
-  background-color: #071936;
-  border-color: #142d59;
-  border-left-color: #f5b700;
-  color: #ffffff;
-}
-.dark-mode .f-item b {
-  color: #fff7db;
-}
-.dark-mode .f-item small {
-  color: #cbd9f2;
-}
-.dark-mode .login-card {
-  background-color: #071936;
-  border-color: #142d59;
-  border-top-color: #f5b700;
-}
-.dark-mode .role-tabs {
-  background: #030d24;
-  border-color: #1b3768;
-}
-.dark-mode .role-btn {
-  background: transparent;
-  color: #cbd9f2;
-}
-.dark-mode .role-btn.on {
-  background: #123b91;
-  color: #ffffff;
-}
-.dark-mode .field label {
-  color: #ffffff;
-}
-.dark-mode input#userId,
-.dark-mode input#userPw {
-  background: #030d24;
-  color: #ffffff;
-  border-color: #5575ad;
-}
-.dark-mode .toggle-pw {
-  color: #cbd9f2;
-}
-.dark-mode .demo-sec {
-  border-top-color: #1b3768;
-}
-.dark-mode .demo-sec p,
-.dark-mode .demo-pill b,
-.dark-mode .demo-pill small {
-  color: #ffffff;
-}
-.dark-mode .demo-pill {
-  background: #030d24;
-  border-color: #5575ad;
-}
-.dark-mode .demo-pill:hover {
-  background: #0a2453;
-  border-color: #f5b700;
-}
-.dark-mode footer {
-  background: #020817;
-  border-top-color: #142d59;
-  color: #cbd9f2;
-}
-.dark-mode .btn-submit {
-  background: #fff7db;
-  color: #09183d;
-}
-.dark-mode .btn-submit:hover {
-  background: #ffedaa;
-  color: #09183d;
-}
-.dark-mode .role-btn.on:hover {
-  background: #ffedaa;
-  color: #09183d;
-}
-
-.register-link {
-  margin: 14px 0 0;
-  text-align: center;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.register-link a {
-  color: var(--royal);
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.register-link a:hover {
-  color: var(--gold);
-  text-decoration: underline;
-}
-
-.dark-mode .register-link {
-  color: #cbd9f2;
-}
-
-.dark-mode .password-ghost {
-  color: #ffffff;
-}
-
-.dark-mode .register-link a {
-  color: #fff7db;
-}
-/* Password rejected animation */
-.input-wrap.password-rejected {
-  overflow: visible;
-}
-
-.input-wrap.password-rejected {
-  overflow: visible;
-}
-
-.input-wrap {
-  position: relative;
-  overflow: visible;
-}
-
-.password-ghost {
-  position: absolute;
-  left: 14px;
-  top: 50%;
-  z-index: 10;
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 400;
-  letter-spacing: 2px;
-  pointer-events: none;
-  white-space: nowrap;
-  transform: translateY(-50%);
-}
-
-
-.input-wrap.password-rejected input {
-  color: transparent;
-  caret-color: transparent;
-}
-
-.input-wrap.password-rejected .password-ghost {
-  animation: throwTypedPassword 1.2s ease-out forwards;
-}
-
-@keyframes throwTypedPassword {
-  0% {
-    opacity: 1;
-    transform: translateY(-50%) scale(1);
-  }
-
-  25% {
-    opacity: 1;
-    transform: translateY(-210%) scale(1.1);
-  }
-
-  45% {
-    opacity: 1;
-    transform: translateY(0) scale(0.95);
-  }
-
-  58% {
-    opacity: 1;
-    transform: translateY(-100%) scale(1);
-  }
-
-  70% {
-    opacity: 1;
-    transform: translateY(-15%) scale(0.9);
-  }
-
-  100% {
-    opacity: 0;
-    transform: translate(150px, -300%) scale(0.5) rotate(25deg);
-  }
-}
-
 </style>
 </head>
 <body>
+
+<canvas id="pwScreenBounceCanvas" aria-hidden="true"></canvas>
 
 <header>
   <div class="bar">
     <div class="brand">
       <div class="logo">
-  <img src="uum-logo.png" alt="Universiti Utara Malaysia Logo" />
-</div>
+        <img src="uum-logo.png" alt="Universiti Utara Malaysia Logo" />
+      </div>
       <div>
         <h1>Consultation Desk</h1>
         <p id="t-sub">Academic consultation booking</p>
@@ -858,7 +628,6 @@ footer{
 
 <main class="hero-wrap">
   <svg class="watermark-crest" viewBox="0 0 320 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <!-- SVG content unchanged for brevity -->
     <path d="M160 12 C188 45 235 64 282 70 L282 204 C282 292 226 346 160 368 C94 346 38 292 38 204 L38 70 C85 64 132 45 160 12 Z" fill="#f5b700"/>
     <path d="M160 22 C186 52 230 70 273 76 L273 202 C273 284 221 335 160 356 C99 335 47 284 47 202 L47 76 C90 70 134 52 160 22 Z" fill="#253b95"/>
     <path d="M160 40 L171 54 L171 174 L149 174 L149 54 Z" fill="#ffffff"/>
@@ -876,7 +645,7 @@ footer{
 
   <div class="hero-grid">
     <section class="left-copy">
-      <div class="eyebrow"><span></span><span id="t-badge" style="width:auto;height:auto;background:none;border-radius:0">Universiti Utara Malaysia · SOC</span></div>
+      <div class="eyebrow"><span></span><span id="t-badge">Universiti Utara Malaysia · SOC</span></div>
       <h2 id="t-headline">Schedule academic guidance without the guesswork.</h2>
       <p class="lead" id="t-lead">
         Browse verified consultation hours from your lecturers and academic counselors, propose custom meeting times, and track approval status in one unified portal.
@@ -921,22 +690,20 @@ footer{
           </div>
         </div>
 
-            <div class="field">
-  <label for="userPw" id="t-pw-label">Password</label>
-  <div class="input-wrap">
-    <input
-      type="password"
-      id="userPw"
-      value="Demo1234!"
-      autocomplete="current-password"
-      required
-      minlength="8"
-    />
-    <span class="password-ghost" id="passwordGhost"></span>
-    <button type="button" class="toggle-pw" id="togglePw"></button>
-  </div>
-</div>
-
+        <div class="field">
+          <label for="userPw" id="t-pw-label">Password</label>
+          <div class="input-wrap" id="pwWrap">
+            <input
+              type="password"
+              id="userPw"
+              value="Demo1234!"
+              autocomplete="current-password"
+              required
+              minlength="8"
+            />
+            <button type="button" class="toggle-pw" id="togglePw"></button>
+          </div>
+        </div>
 
         <div class="err-box" id="errBox" role="alert"></div>
 
@@ -946,7 +713,6 @@ footer{
           Don't have an account?
           <a href="register.html">Create an account</a>
         </p>
-
       </form>
 
       <div class="demo-sec">
@@ -954,8 +720,7 @@ footer{
         <div class="demo-grid">
           <button type="button" class="demo-pill" id="fillStudent">
             <b>Aisyah Rahman (S1001)</b>
-            <small id="t-demo-s">Pass: Demo1234! · Student
-</small>
+            <small id="t-demo-s">Pass: Demo1234! · Student</small>
           </button>
           <button type="button" class="demo-pill" id="fillLecturer">
             <b>Dr. Aminah Hassan (L2001)</b>
@@ -974,7 +739,6 @@ footer{
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
-// JavaScript remains unchanged
 const KEYS = {
   users: 'cb_users',
   slots: 'cb_slots',
@@ -984,6 +748,7 @@ const KEYS = {
 
 let lang = 'en';
 let selectedRole = 'student';
+let bounceAnimFrame = null;
 
 const I18N = {
   en: {
@@ -1012,6 +777,7 @@ const I18N = {
     demoL: 'Pass: Demo1234! · Lecturer',
     errEmpty: 'Please enter both your ID and password.',
     errInvalid: 'Invalid ID, password, or role selected. Try the quick demo buttons below.',
+    errPolicy: 'Password must contain at least 8 characters, 2 numbers, and 1 symbol.',
     toastReset: 'Demo accounts, slots, and requests have been reset.',
     footer: 'Consultation Desk · Student-Lecturer Consultation Booking System'
   },
@@ -1041,6 +807,7 @@ const I18N = {
     demoL: 'Kata laluan: Demo1234! · Pensyarah',
     errEmpty: 'Sila masukkan ID dan kata laluan anda.',
     errInvalid: 'ID, kata laluan, atau peranan tidak sah. Cuba butang demo di bawah.',
+    errPolicy: 'Kata laluan mesti mengandungi sekurang-kurangnya 8 aksara, 2 nombor, dan 1 simbol.',
     toastReset: 'Akaun, slot, dan permohonan demo telah ditetapkan semula.',
     footer: 'Consultation Desk · Sistem Tempahan Konsultasi Pelajar-Pensyarah'
   }
@@ -1103,13 +870,11 @@ function applyTranslations() {
   document.getElementById('t-f2-desc').textContent = t.f2Desc;
   document.getElementById('t-f3-title').textContent = t.f3Title;
   document.getElementById('t-f3-desc').textContent = t.f3Desc;
-  // Add emojis before role names
   document.getElementById('role-student').textContent = '🎓 ' + t.roleStudent;
   document.getElementById('role-lecturer').textContent = '👩‍🏫 ' + t.roleLecturer;
   document.getElementById('t-id-label').textContent = selectedRole === 'student' ? t.idStudent : t.idLecturer;
   document.getElementById('t-pw-label').textContent = t.pwLabel;
   const pwInput = document.getElementById('userPw');
-  // Show eye emoji depending on password visibility
   document.getElementById('togglePw').textContent = pwInput.type === 'password' ? t.show : t.hide;
   document.getElementById('submitBtn').textContent = selectedRole === 'student' ? t.signStudent : t.signLecturer;
   document.getElementById('t-demo-title').textContent = t.demoTitle;
@@ -1124,6 +889,220 @@ function showToast(msg) {
   el.style.display = 'block';
   clearTimeout(el._timer);
   el._timer = setTimeout(() => { el.style.display = 'none'; }, 3000);
+}
+
+/**
+ * Full-screen upward ball-elastic bounce animation:
+ * 1. Converts password characters into elastic balls starting inside the password input.
+ * 2. Stretches a taut elastic cord along the bottom of the field and snaps it upward.
+ * 3. Launches the balls upward with springy squash-and-stretch and real elastic bounces
+ *    off screen edges and upward rebounds across the whole viewport before clearing.
+ */
+function rejectPassword(message) {
+  const pwInput = document.getElementById('userPw');
+  const pwWrap = document.getElementById('pwWrap');
+  const canvas = document.getElementById('pwScreenBounceCanvas');
+  const errBox = document.getElementById('errBox');
+
+  errBox.textContent = message;
+  errBox.classList.add('show');
+
+  if (bounceAnimFrame) {
+    cancelAnimationFrame(bounceAnimFrame);
+    bounceAnimFrame = null;
+  }
+
+  const dpr = window.devicePixelRatio || 1;
+  const viewW = window.innerWidth;
+  const viewH = window.innerHeight;
+
+  canvas.width = Math.round(viewW * dpr);
+  canvas.height = Math.round(viewH * dpr);
+  canvas.style.width = viewW + 'px';
+  canvas.style.height = viewH + 'px';
+
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const rect = pwInput.getBoundingClientRect();
+  const count = Math.max(4, Math.min(pwInput.value.length || 8, 16));
+  const startX = rect.left + 18;
+  const endX = rect.left + Math.max(110, rect.width - 54);
+  const stepX = count > 1 ? (endX - startX) / (count - 1) : 0;
+  const centerY = rect.top + rect.height * 0.55;
+  const isDark = document.body.classList.contains('dark-mode');
+
+  const balls = Array.from({ length: count }, (_, i) => {
+    const x0 = startX + i * stepX;
+    const normalizedPos = count > 1 ? (i / (count - 1)) * 2 - 1 : 0; // -1 to +1
+    return {
+      x: x0,
+      y: centerY,
+      vx: normalizedPos * (210 + Math.random() * 90) + (Math.random() - 0.5) * 70,
+      vy: -(520 + Math.random() * 190),
+      baseRadius: 5.5,
+      scaleX: 1,
+      scaleY: 1,
+      alpha: 1,
+      rotation: 0,
+      vRot: (Math.random() - 0.5) * 10,
+      delay: i * 0.028,
+      launched: false,
+      bounces: 0,
+      color: isDark ? '#ffffff' : '#1d4ed8',
+      glow: isDark ? 'rgba(251, 191, 36, 0.55)' : 'rgba(37, 99, 235, 0.35)'
+    };
+  });
+
+  pwWrap.classList.add('bouncing');
+  canvas.classList.add('active');
+
+  const totalDuration = 1650; // ms across the screen
+  const startTime = performance.now();
+  let lastTime = startTime;
+
+  function step(now) {
+    const dt = Math.min(0.033, Math.max(0.001, (now - lastTime) / 1000));
+    lastTime = now;
+    const elapsedMs = now - startTime;
+    const elapsedSec = elapsedMs / 1000;
+    const overallProgress = Math.min(1, elapsedMs / totalDuration);
+
+    ctx.clearRect(0, 0, viewW, viewH);
+
+    // Elastic slingshot line at bottom of password box that dips down then snaps upward
+    let cordOffset = 0;
+    if (elapsedSec < 0.16) {
+      cordOffset = Math.sin((elapsedSec / 0.16) * Math.PI) * 15; // stretch down
+    } else if (elapsedSec < 0.42) {
+      const snap = (elapsedSec - 0.16) / 0.26;
+      cordOffset = -Math.sin(snap * Math.PI) * 12 * (1 - snap * 0.5); // snap upward
+    }
+
+    const cordAlpha = Math.max(0, 1 - elapsedSec / 0.48);
+    if (cordAlpha > 0.01) {
+      ctx.save();
+      ctx.beginPath();
+      const cordY = rect.bottom - 5 + cordOffset;
+      const midX = rect.left + rect.width * 0.5;
+      ctx.moveTo(rect.left + 2, rect.bottom - 5);
+      ctx.quadraticCurveTo(midX, cordY + 12, rect.right - 2, rect.bottom - 5);
+      ctx.strokeStyle = isDark
+        ? `rgba(251, 113, 133, ${0.9 * cordAlpha})`
+        : `rgba(225, 29, 72, ${0.9 * cordAlpha})`;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Physics + elastic ball bouncing across the viewport
+    const gravity = 860;
+    const restitution = 0.78; // bouncy ball elasticity
+
+    balls.forEach((b) => {
+      if (elapsedSec < b.delay) {
+        // Resting dot inside input before its launch delay
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(b.x, b.y + cordOffset * 0.4, b.baseRadius, 0, Math.PI * 2);
+        ctx.fillStyle = b.color;
+        ctx.fill();
+        ctx.restore();
+        return;
+      }
+
+      if (!b.launched) {
+        b.launched = true;
+        b.y += cordOffset * 0.4;
+      }
+
+      b.vy += gravity * dt;
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      b.rotation += b.vRot * dt;
+
+      // Elastic bounce off left & right screen edges
+      const r = b.baseRadius * 1.45;
+      if (b.x - r < 8) {
+        b.x = 8 + r;
+        b.vx = Math.abs(b.vx) * restitution;
+        b.scaleX = 0.74;
+        b.scaleY = 1.28;
+        b.bounces++;
+      } else if (b.x + r > viewW - 8) {
+        b.x = viewW - 8 - r;
+        b.vx = -Math.abs(b.vx) * restitution;
+        b.scaleX = 0.74;
+        b.scaleY = 1.28;
+        b.bounces++;
+      }
+
+      // Elastic bounce off top edge of screen so balls rebound across the viewport
+      if (b.y - r < 8) {
+        b.y = 8 + r;
+        b.vy = Math.abs(b.vy) * restitution;
+        b.scaleX = 1.28;
+        b.scaleY = 0.74;
+        b.bounces++;
+      }
+
+      // Elastic bounce off bottom edge of screen so balls keep bouncing upward
+      if (b.y + r > viewH - 8) {
+        b.y = viewH - 8 - r;
+        b.vy = -Math.abs(b.vy) * restitution;
+        b.scaleX = 1.3;
+        b.scaleY = 0.72;
+        b.bounces++;
+      }
+
+      // Spring-recover squash & stretch back to circular ball shape (1, 1)
+      b.scaleX += (1 - b.scaleX) * Math.min(1, dt * 14);
+      b.scaleY += (1 - b.scaleY) * Math.min(1, dt * 14);
+
+      // Gentle growth during upward flight, fading out smoothly near the end
+      const growFactor = 1 + Math.min(0.85, elapsedSec * 0.65);
+      const fadeStart = 0.65;
+      b.alpha = overallProgress > fadeStart
+        ? Math.max(0, 1 - (overallProgress - fadeStart) / (1 - fadeStart))
+        : 1;
+
+      if (b.alpha <= 0.01) return;
+
+      ctx.save();
+      ctx.globalAlpha = b.alpha;
+      ctx.translate(b.x, b.y);
+      ctx.rotate(b.rotation);
+      ctx.scale(b.scaleX * growFactor, b.scaleY * growFactor);
+
+      ctx.beginPath();
+      ctx.arc(0, 0, b.baseRadius, 0, Math.PI * 2);
+      ctx.fillStyle = b.color;
+      ctx.shadowColor = b.glow;
+      ctx.shadowBlur = 10;
+      ctx.fill();
+
+      // Specular ball highlight
+      ctx.beginPath();
+      ctx.arc(-b.baseRadius * 0.3, -b.baseRadius * 0.3, b.baseRadius * 0.28, 0, Math.PI * 2);
+      ctx.fillStyle = isDark ? 'rgba(251, 191, 36, 0.85)' : 'rgba(255, 255, 255, 0.75)';
+      ctx.fill();
+
+      ctx.restore();
+    });
+
+    if (elapsedMs < totalDuration) {
+      bounceAnimFrame = requestAnimationFrame(step);
+    } else {
+      ctx.clearRect(0, 0, viewW, viewH);
+      canvas.classList.remove('active');
+      pwWrap.classList.remove('bouncing');
+      pwInput.value = '';
+      pwInput.focus();
+      bounceAnimFrame = null;
+    }
+  }
+
+  bounceAnimFrame = requestAnimationFrame(step);
 }
 
 document.getElementById('role-student').addEventListener('click', () => {
@@ -1175,31 +1154,6 @@ document.getElementById('resetBtn').addEventListener('click', () => {
   localStorage.removeItem(KEYS.session);
   showToast(I18N[lang].toastReset);
 });
-function rejectPassword(message) {
-  const passwordInput = document.getElementById('userPw');
-  const inputWrap = passwordInput.closest('.input-wrap');
-  const passwordGhost = document.getElementById('passwordGhost');
-  const errBox = document.getElementById('errBox');
-
-  errBox.textContent = message;
-  errBox.classList.add('show');
-
-  // Display the actual number of typed password characters
-  passwordGhost.textContent = '•'.repeat(passwordInput.value.length);
-
-  inputWrap.classList.remove('password-rejected');
-  void inputWrap.offsetWidth;
-  inputWrap.classList.add('password-rejected');
-
-  setTimeout(() => {
-    passwordInput.value = '';
-    passwordGhost.textContent = '';
-    inputWrap.classList.remove('password-rejected');
-    passwordInput.focus();
-  }, 1200);
-}
-
-
 
 document.getElementById('loginForm').addEventListener('submit', (e) => {
   e.preventDefault();
@@ -1213,24 +1167,22 @@ document.getElementById('loginForm').addEventListener('submit', (e) => {
     errBox.classList.add('show');
     return;
   }
+
   const hasEightCharacters = pwVal.length >= 8;
   const hasTwoNumbers = (pwVal.match(/\d/g) || []).length >= 2;
   const hasOneSymbol = /[^A-Za-z0-9\s]/.test(pwVal);
   if (!hasEightCharacters || !hasTwoNumbers || !hasOneSymbol) {
-  rejectPassword(
-    'Password must contain at least 8 characters, 2 numbers, and 1 symbol.'
-  );
-  return;
-}
+    rejectPassword(t.errPolicy);
+    return;
+  }
 
   const users = JSON.parse(localStorage.getItem(KEYS.users) || '[]');
   const matched = users.find(u => u.id.toUpperCase() === idVal && u.password === pwVal && u.role === selectedRole);
 
   if (!matched) {
-  rejectPassword(t.errInvalid);
-  return;
-}
-
+    rejectPassword(t.errInvalid);
+    return;
+  }
 
   errBox.classList.remove('show');
   localStorage.setItem(KEYS.session, JSON.stringify({
@@ -1243,7 +1195,6 @@ document.getElementById('loginForm').addEventListener('submit', (e) => {
   window.location.href = matched.role === 'student' ? 'student.html' : 'lecturer.html';
 });
 
-// Dark mode toggle code
 const darkModeClass = 'dark-mode';
 
 function toggleDarkMode() {
@@ -1271,9 +1222,6 @@ if (savedDark === 'true') {
 
 seedDemoData(false);
 applyTranslations();
-
 </script>
 </body>
 </html>
-
-
