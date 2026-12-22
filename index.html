@@ -776,6 +776,8 @@ const I18N = {
     demoS: 'Pass: Demo1234! · Student',
     demoL: 'Pass: Demo1234! · Lecturer',
     errEmpty: 'Please enter both your ID and password.',
+    errIdStudent: 'Student ID must start with S or s followed by 4 digits (e.g., S1001).',
+    errIdLecturer: 'Lecturer ID must start with L or l followed by 4 digits (e.g., L2001).',
     errInvalid: 'Invalid ID, password, or role selected. Try the quick demo buttons below.',
     errPolicy: 'Password must contain at least 8 characters, 2 numbers, and 1 symbol.',
     toastReset: 'Demo accounts, slots, and requests have been reset.',
@@ -806,6 +808,8 @@ const I18N = {
     demoS: 'Kata laluan: Demo1234! · Pelajar',
     demoL: 'Kata laluan: Demo1234! · Pensyarah',
     errEmpty: 'Sila masukkan ID dan kata laluan anda.',
+    errIdStudent: 'ID Pelajar mesti bermula dengan S atau s diikuti 4 nombor (contoh: S1001).',
+    errIdLecturer: 'ID Pensyarah mesti bermula dengan L atau l diikuti 4 nombor (contoh: L2001).',
     errInvalid: 'ID, kata laluan, atau peranan tidak sah. Cuba butang demo di bawah.',
     errPolicy: 'Kata laluan mesti mengandungi sekurang-kurangnya 8 aksara, 2 nombor, dan 1 simbol.',
     toastReset: 'Akaun, slot, dan permohonan demo telah ditetapkan semula.',
@@ -898,9 +902,14 @@ function showToast(msg) {
  * 3. Launches the balls upward with springy squash-and-stretch and real elastic bounces
  *    off screen edges and upward rebounds across the whole viewport before clearing.
  */
-function rejectPassword(message) {
-  const pwInput = document.getElementById('userPw');
-  const pwWrap = document.getElementById('pwWrap');
+function isValidRoleId(idValue, role) {
+  const expectedPrefix = role === 'student' ? 'S' : 'L';
+  return new RegExp(`^${expectedPrefix}\\d{4}$`, 'i').test(idValue.trim());
+}
+
+function triggerElasticFieldBounce(targetInput, message, options = {}) {
+  const { clearValue = true, focusInput = true } = options;
+  const inputWrap = targetInput.closest('.input-wrap');
   const canvas = document.getElementById('pwScreenBounceCanvas');
   const errBox = document.getElementById('errBox');
 
@@ -911,6 +920,10 @@ function rejectPassword(message) {
     cancelAnimationFrame(bounceAnimFrame);
     bounceAnimFrame = null;
   }
+
+  document.querySelectorAll('.input-wrap.bouncing').forEach((wrap) => {
+    wrap.classList.remove('bouncing');
+  });
 
   const dpr = window.devicePixelRatio || 1;
   const viewW = window.innerWidth;
@@ -924,8 +937,8 @@ function rejectPassword(message) {
   const ctx = canvas.getContext('2d');
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  const rect = pwInput.getBoundingClientRect();
-  const count = Math.max(4, Math.min(pwInput.value.length || 8, 16));
+  const rect = targetInput.getBoundingClientRect();
+  const count = Math.max(4, Math.min(targetInput.value.length || 5, 16));
   const startX = rect.left + 18;
   const endX = rect.left + Math.max(110, rect.width - 54);
   const stepX = count > 1 ? (endX - startX) / (count - 1) : 0;
@@ -934,7 +947,7 @@ function rejectPassword(message) {
 
   const balls = Array.from({ length: count }, (_, i) => {
     const x0 = startX + i * stepX;
-    const normalizedPos = count > 1 ? (i / (count - 1)) * 2 - 1 : 0; // -1 to +1
+    const normalizedPos = count > 1 ? (i / (count - 1)) * 2 - 1 : 0;
     return {
       x: x0,
       y: centerY,
@@ -954,10 +967,10 @@ function rejectPassword(message) {
     };
   });
 
-  pwWrap.classList.add('bouncing');
+  if (inputWrap) inputWrap.classList.add('bouncing');
   canvas.classList.add('active');
 
-  const totalDuration = 1650; // ms across the screen
+  const totalDuration = 1650;
   const startTime = performance.now();
   let lastTime = startTime;
 
@@ -970,13 +983,12 @@ function rejectPassword(message) {
 
     ctx.clearRect(0, 0, viewW, viewH);
 
-    // Elastic slingshot line at bottom of password box that dips down then snaps upward
     let cordOffset = 0;
     if (elapsedSec < 0.16) {
-      cordOffset = Math.sin((elapsedSec / 0.16) * Math.PI) * 15; // stretch down
+      cordOffset = Math.sin((elapsedSec / 0.16) * Math.PI) * 15;
     } else if (elapsedSec < 0.42) {
       const snap = (elapsedSec - 0.16) / 0.26;
-      cordOffset = -Math.sin(snap * Math.PI) * 12 * (1 - snap * 0.5); // snap upward
+      cordOffset = -Math.sin(snap * Math.PI) * 12 * (1 - snap * 0.5);
     }
 
     const cordAlpha = Math.max(0, 1 - elapsedSec / 0.48);
@@ -995,13 +1007,11 @@ function rejectPassword(message) {
       ctx.restore();
     }
 
-    // Physics + elastic ball bouncing across the viewport
     const gravity = 860;
-    const restitution = 0.78; // bouncy ball elasticity
+    const restitution = 0.78;
 
     balls.forEach((b) => {
       if (elapsedSec < b.delay) {
-        // Resting dot inside input before its launch delay
         ctx.save();
         ctx.beginPath();
         ctx.arc(b.x, b.y + cordOffset * 0.4, b.baseRadius, 0, Math.PI * 2);
@@ -1021,7 +1031,6 @@ function rejectPassword(message) {
       b.y += b.vy * dt;
       b.rotation += b.vRot * dt;
 
-      // Elastic bounce off left & right screen edges
       const r = b.baseRadius * 1.45;
       if (b.x - r < 8) {
         b.x = 8 + r;
@@ -1037,7 +1046,6 @@ function rejectPassword(message) {
         b.bounces++;
       }
 
-      // Elastic bounce off top edge of screen so balls rebound across the viewport
       if (b.y - r < 8) {
         b.y = 8 + r;
         b.vy = Math.abs(b.vy) * restitution;
@@ -1046,7 +1054,6 @@ function rejectPassword(message) {
         b.bounces++;
       }
 
-      // Elastic bounce off bottom edge of screen so balls keep bouncing upward
       if (b.y + r > viewH - 8) {
         b.y = viewH - 8 - r;
         b.vy = -Math.abs(b.vy) * restitution;
@@ -1055,11 +1062,9 @@ function rejectPassword(message) {
         b.bounces++;
       }
 
-      // Spring-recover squash & stretch back to circular ball shape (1, 1)
       b.scaleX += (1 - b.scaleX) * Math.min(1, dt * 14);
       b.scaleY += (1 - b.scaleY) * Math.min(1, dt * 14);
 
-      // Gentle growth during upward flight, fading out smoothly near the end
       const growFactor = 1 + Math.min(0.85, elapsedSec * 0.65);
       const fadeStart = 0.65;
       b.alpha = overallProgress > fadeStart
@@ -1081,7 +1086,6 @@ function rejectPassword(message) {
       ctx.shadowBlur = 10;
       ctx.fill();
 
-      // Specular ball highlight
       ctx.beginPath();
       ctx.arc(-b.baseRadius * 0.3, -b.baseRadius * 0.3, b.baseRadius * 0.28, 0, Math.PI * 2);
       ctx.fillStyle = isDark ? 'rgba(251, 191, 36, 0.85)' : 'rgba(255, 255, 255, 0.75)';
@@ -1095,14 +1099,24 @@ function rejectPassword(message) {
     } else {
       ctx.clearRect(0, 0, viewW, viewH);
       canvas.classList.remove('active');
-      pwWrap.classList.remove('bouncing');
-      pwInput.value = '';
-      pwInput.focus();
+      if (inputWrap) inputWrap.classList.remove('bouncing');
+      if (clearValue) targetInput.value = '';
+      if (focusInput) targetInput.focus();
       bounceAnimFrame = null;
     }
   }
 
   bounceAnimFrame = requestAnimationFrame(step);
+}
+
+function rejectId(message) {
+  const idInput = document.getElementById('userId');
+  triggerElasticFieldBounce(idInput, message, { clearValue: true, focusInput: true });
+}
+
+function rejectPassword(message) {
+  const pwInput = document.getElementById('userPw');
+  triggerElasticFieldBounce(pwInput, message, { clearValue: true, focusInput: true });
 }
 
 document.getElementById('role-student').addEventListener('click', () => {
@@ -1168,6 +1182,22 @@ document.getElementById('loginForm').addEventListener('submit', (e) => {
     return;
   }
 
+  const users = JSON.parse(localStorage.getItem(KEYS.users) || '[]');
+  const roleUsers = users.filter(u => u.role === selectedRole);
+  const matchedUserById = roleUsers.find(u => u.id.toUpperCase() === idVal);
+
+  // 1) Check ID strictly on the ID field so only an ID error animates #userId
+  if (!isValidRoleId(idVal, selectedRole)) {
+    rejectId(selectedRole === 'student' ? t.errIdStudent : t.errIdLecturer);
+    return;
+  }
+
+  if (!matchedUserById) {
+    rejectId(t.errInvalid);
+    return;
+  }
+
+  // 2) Check password strictly on the Password field so only a password error animates #userPw
   const hasEightCharacters = pwVal.length >= 8;
   const hasTwoNumbers = (pwVal.match(/\d/g) || []).length >= 2;
   const hasOneSymbol = /[^A-Za-z0-9\s]/.test(pwVal);
@@ -1176,13 +1206,12 @@ document.getElementById('loginForm').addEventListener('submit', (e) => {
     return;
   }
 
-  const users = JSON.parse(localStorage.getItem(KEYS.users) || '[]');
-  const matched = users.find(u => u.id.toUpperCase() === idVal && u.password === pwVal && u.role === selectedRole);
-
-  if (!matched) {
+  if (matchedUserById.password !== pwVal) {
     rejectPassword(t.errInvalid);
     return;
   }
+
+  const matched = matchedUserById;
 
   errBox.classList.remove('show');
   localStorage.setItem(KEYS.session, JSON.stringify({
