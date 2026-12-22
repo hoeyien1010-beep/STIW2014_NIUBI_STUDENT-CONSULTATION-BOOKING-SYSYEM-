@@ -850,9 +850,13 @@ function seedDemoData(force = false) {
   localStorage.setItem(KEYS.requests, JSON.stringify(requests));
 }
 
+function normalizeRole(role) {
+  return String(role || '').trim().toLowerCase();
+}
+
 function setRole(role) {
-  selectedRole = role;
-  const isStudent = role === 'student';
+  selectedRole = normalizeRole(role) === 'lecturer' ? 'lecturer' : 'student';
+  const isStudent = selectedRole === 'student';
   document.getElementById('role-student').classList.toggle('on', isStudent);
   document.getElementById('role-student').setAttribute('aria-selected', isStudent);
   document.getElementById('role-lecturer').classList.toggle('on', !isStudent);
@@ -895,16 +899,19 @@ function showToast(msg) {
   el._timer = setTimeout(() => { el.style.display = 'none'; }, 3000);
 }
 
-/**
- * Full-screen upward ball-elastic bounce animation:
- * 1. Converts password characters into elastic balls starting inside the password input.
- * 2. Stretches a taut elastic cord along the bottom of the field and snaps it upward.
- * 3. Launches the balls upward with springy squash-and-stretch and real elastic bounces
- *    off screen edges and upward rebounds across the whole viewport before clearing.
- */
 function isValidRoleId(idValue, role) {
-  const expectedPrefix = role === 'student' ? 'S' : 'L';
+  const expectedPrefix = normalizeRole(role) === 'student' ? 'S' : 'L';
   return new RegExp(`^${expectedPrefix}\\d{4}$`, 'i').test(idValue.trim());
+}
+
+function readStoredUsers() {
+  try {
+    const raw = localStorage.getItem(KEYS.users);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
 }
 
 function triggerElasticFieldBounce(targetInput, message, options = {}) {
@@ -1172,32 +1179,21 @@ document.getElementById('resetBtn').addEventListener('click', () => {
 document.getElementById('loginForm').addEventListener('submit', (e) => {
   e.preventDefault();
   const idVal = document.getElementById('userId').value.trim().toUpperCase();
-  const pwVal = document.getElementById('userPw').value.trim();
+  const pwVal = document.getElementById('userPw').value;
   const errBox = document.getElementById('errBox');
   const t = I18N[lang];
 
-  if (!idVal || !pwVal) {
+  if (!idVal || !pwVal.trim()) {
     errBox.textContent = t.errEmpty;
     errBox.classList.add('show');
     return;
   }
 
-  const users = JSON.parse(localStorage.getItem(KEYS.users) || '[]');
-  const roleUsers = users.filter(u => u.role === selectedRole);
-  const matchedUserById = roleUsers.find(u => u.id.toUpperCase() === idVal);
-
-  // 1) Check ID strictly on the ID field so only an ID error animates #userId
   if (!isValidRoleId(idVal, selectedRole)) {
     rejectId(selectedRole === 'student' ? t.errIdStudent : t.errIdLecturer);
     return;
   }
 
-  if (!matchedUserById) {
-    rejectId(t.errInvalid);
-    return;
-  }
-
-  // 2) Check password strictly on the Password field so only a password error animates #userPw
   const hasEightCharacters = pwVal.length >= 8;
   const hasTwoNumbers = (pwVal.match(/\d/g) || []).length >= 2;
   const hasOneSymbol = /[^A-Za-z0-9\s]/.test(pwVal);
@@ -1206,22 +1202,30 @@ document.getElementById('loginForm').addEventListener('submit', (e) => {
     return;
   }
 
-  if (matchedUserById.password !== pwVal) {
+  const users = readStoredUsers();
+  const matched = users.find((u) => {
+    const userId = String(u?.id || '').trim().toUpperCase();
+    const userRole = normalizeRole(u?.role);
+    return userId === idVal && u?.password === pwVal && userRole === selectedRole;
+  });
+
+  if (!matched) {
     rejectPassword(t.errInvalid);
     return;
   }
 
-  const matched = matchedUserById;
+  const normalizedRole = normalizeRole(matched.role);
 
   errBox.classList.remove('show');
   localStorage.setItem(KEYS.session, JSON.stringify({
-    id: matched.id,
-    name: matched.name,
-    role: matched.role,
+    id: String(matched.id).trim().toUpperCase(),
+    name: matched.name || matched.id,
+    email: matched.email || '',
+    role: normalizedRole,
     lang
   }));
 
-  window.location.href = matched.role === 'student' ? 'student.html' : 'lecturer.html';
+  window.location.href = normalizedRole === 'student' ? 'student.html' : 'lecturer.html';
 });
 
 const darkModeClass = 'dark-mode';
