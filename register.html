@@ -21,12 +21,28 @@ header{background:#04142c;color:#fff;border-bottom:2px solid #f5b700}
 .langs .on{background:#fff7db;color:#09183d}
 .reset{border:1px solid #d1d5db;border-radius:7px;background:#0f265c}
 .page{min-height:calc(100vh - 76px);display:grid;place-items:center;padding:30px 16px}
-.card{width:min(430px,100%);background:#fff;padding:28px;border-radius:14px;border-top:5px solid #0f265c;box-shadow:0 16px 40px #0f265c1a}
+.card{width:min(430px,100%);background:#fff;padding:28px;border-radius:14px;border-top:5px solid #0f265c;box-shadow:0 16px 40px #0f265c1a;position:relative;transition:min-height .25s ease}
 h2{margin-top:0;color:#0f265c;font-family:Merriweather}
 label{display:block;margin:12px 0 5px;font-family:'Libre Franklin',sans-serif;font-weight:700;color:#0f265c}
 input,select,button.submit,.back{font-family:'Libre Franklin',sans-serif}
 input,select{width:100%;padding:11px;border:1px solid #d8e2f3;border-radius:7px;background:#fff;color:#102042;transition:border-color .15s,box-shadow .15s,color .15s}
-button.submit{width:100%;margin-top:20px;padding:12px;border:0;border-radius:8px;background:#fff7db;color:#09183d;font-family:'Libre Franklin',sans-serif;font-weight:800;cursor:pointer}
+button.submit{width:100%;margin-top:20px;padding:12px;border:0;border-radius:8px;background:#fff7db;color:#09183d;font-family:'Libre Franklin',sans-serif;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:background .2s ease,color .2s ease,transform .15s ease}
+button.submit.creating,
+button.submit.created{
+  background:#d9f93d;
+  color:#09183d;
+  box-shadow:0 8px 24px rgba(217,249,61,.32);
+}
+button.submit:disabled{cursor:default;opacity:1}
+.btn-spinner{
+  width:16px;
+  height:16px;
+  border:2.5px solid #09183d;
+  border-top-color:transparent;
+  border-radius:999px;
+  animation:spin .7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
 .back{display:block;margin-top:15px;text-align:center;color:#1d4ed8}
 .msg{margin-top:12px;color:#b91c1c;font-weight:600}
 .dark{background:#020817;color:#fff}
@@ -38,9 +54,30 @@ button.submit{width:100%;margin-top:20px;padding:12px;border:0;border-radius:8px
 #mode.selected,#mode:hover{background:#fff7db;color:#09183d}
 #mode:hover{background:#ffedaa}
 .password-rules{margin-top:8px;font-family:'Libre Franklin',sans-serif;font-size:12px;line-height:1.8;color:#b91c1c}
-.password-rules .valid{color:#15803d}
+.password-rules .valid{color:#15803d;font-weight:700}
 .dark .password-rules{color:#fca5a5}
-.dark .password-rules .valid{color:#86efac}
+.dark .password-rules .valid{color:#86efac;font-weight:700}
+
+.card.success-stage .form-fields,
+.card.success-stage .password-rules,
+.card.success-stage .back,
+.card.success-stage h2{
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s ease;
+}
+.card.success-stage{
+  min-height:330px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+}
+.card.success-stage form{
+  width:100%;
+}
+.card.success-stage .msg{
+  text-align:center;
+}
 
 .input-wrap{position:relative;overflow:visible}
 
@@ -51,7 +88,7 @@ button.submit{width:100%;margin-top:20px;padding:12px;border:0;border-radius:8px
   caret-color:transparent !important;
 }
 
-/* Full-screen overlay canvas for upward ball-elastic bounces across the screen */
+/* Full-screen overlay canvas for upward ball-elastic bounces and success sequence */
 #pwScreenBounceCanvas{
   position:fixed;
   inset:0;
@@ -71,7 +108,7 @@ button.submit{width:100%;margin-top:20px;padding:12px;border:0;border-radius:8px
 <canvas id="pwScreenBounceCanvas" aria-hidden="true"></canvas>
 
 <header><div class="bar"><div class="brand"><img src="uum-logo.png" alt="Universiti Utara Malaysia Logo"><div><h1>Consultation Desk</h1><p id="sub">Academic consultation booking</p></div></div><div class="actions"><div class="langs"><button id="en" class="on">EN</button><button id="bm">BM</button><button id="mode">🌓</button></div><button class="reset" id="reset">Reset Demo Data</button></div></div></header>
-<main class="page"><section class="card"><h2 id="title">Create an Account</h2><form id="form" novalidate><label id="rl">Account Type</label><select id="role" required>
+<main class="page"><section class="card" id="card"><h2 id="title">Create an Account</h2><form id="form" novalidate><div class="form-fields"><label id="rl">Account Type</label><select id="role" required>
 <option id="studentOption" value="student">Student</option>
 <option id="lecturerOption" value="lecturer">Lecturer</option>
 </select>
@@ -90,17 +127,17 @@ button.submit{width:100%;margin-top:20px;padding:12px;border:0;border-radius:8px
 <label id="cl">Confirm Password</label>
 <div class="input-wrap" id="cpwWrap">
   <input id="cpw" type="password" required>
-</div>
+</div></div>
 
 <button class="submit" id="submit">Create Account</button><div class="msg" id="msg"></div></form><a class="back" id="back" href="index.html">Back to Sign In</a></section></main>
 <script>
-const T={en:{sub:'Academic consultation booking',title:'Create an Account',rl:'Account Type',nl:'Full Name',il:'Student or Staff ID',el:'Email Address',pl:'Password',cl:'Confirm Password',submit:'Create Account',back:'Back to Sign In',reset:'Reset Demo Data',bad:'Password needs 8 characters, 2 numbers, and 1 symbol.',match:'Passwords do not match.',used:'This ID already has an account.',ok:'Account created successfully.',
+const T={en:{sub:'Academic consultation booking',title:'Create an Account',rl:'Account Type',nl:'Full Name',il:'Student or Staff ID',el:'Email Address',pl:'Password',cl:'Confirm Password',submit:'Create Account',creating:'Creating account',created:'Account created',back:'Back to Sign In',reset:'Reset Demo Data',bad:'Password needs 8 characters, 2 numbers, and 1 symbol.',match:'Passwords do not match.',used:'This ID already has an account.',ok:'Account created successfully.',
 studentOption:'Student',
 lecturerOption:'Lecturer',
 ruleLength:'At least 8 characters',
 ruleNumbers:'At least 2 numbers',
 ruleSymbol:'At least 1 symbol'
-},bm:{sub:'Tempahan konsultasi akademik',title:'Cipta Akaun',rl:'Jenis Akaun',nl:'Nama Penuh',il:'No. Pelajar atau ID Staf',el:'Alamat Emel',pl:'Kata Laluan',cl:'Sahkan Kata Laluan',submit:'Cipta Akaun',back:'Kembali ke Log Masuk',reset:'Set Semula Data Demo',bad:'Kata laluan perlu 8 aksara, 2 nombor dan 1 simbol.',match:'Kata laluan tidak sepadan.',used:'ID ini telah mempunyai akaun.',ok:'Akaun berjaya dicipta.',
+},bm:{sub:'Tempahan konsultasi akademik',title:'Cipta Akaun',rl:'Jenis Akaun',nl:'Nama Penuh',il:'No. Pelajar atau ID Staf',el:'Alamat Emel',pl:'Kata Laluan',cl:'Sahkan Kata Laluan',submit:'Cipta Akaun',creating:'Sedang mencipta akaun',created:'Akaun berjaya dicipta',back:'Kembali ke Log Masuk',reset:'Set Semula Data Demo',bad:'Kata laluan perlu 8 aksara, 2 nombor dan 1 simbol.',match:'Kata laluan tidak sepadan.',used:'ID ini telah mempunyai akaun.',ok:'Akaun berjaya dicipta.',
 studentOption:'Pelajar',
 lecturerOption:'Pensyarah',
 ruleLength:'Sekurang-kurangnya 8 aksara',
@@ -109,103 +146,120 @@ ruleSymbol:'Sekurang-kurangnya 1 simbol'
 }};
 let lang='en';
 let bounceAnimFrame = null;
+let isSubmitting = false;
 const enBtn = document.getElementById('en');
 const bmBtn = document.getElementById('bm');
 const modeBtn = document.getElementById('mode');
 const resetBtn = document.getElementById('reset');
+const card = document.getElementById('card');
 const form = document.getElementById('form');
+const submitBtn = document.getElementById('submit');
 const passwordInput = document.getElementById('pw');
 const confirmPasswordInput = document.getElementById('cpw');
 const message = document.getElementById('msg');
 
+function setSubmitState(state) {
+  const t = T[lang];
+  submitBtn.classList.remove('creating', 'created');
+  if (state === 'creating') {
+    submitBtn.disabled = true;
+    submitBtn.classList.add('creating');
+    submitBtn.innerHTML = `<span class="btn-spinner" aria-hidden="true"></span><span>${t.creating}</span>`;
+  } else if (state === 'created') {
+    submitBtn.disabled = true;
+    submitBtn.classList.add('created');
+    submitBtn.textContent = t.created;
+  } else {
+    submitBtn.disabled = false;
+    submitBtn.textContent = t.submit;
+  }
+}
+
 function updateRule(id, isValid, ruleText) {
-const rule = document.getElementById(id);
-rule.classList.toggle('valid', isValid);
-rule.textContent = `${isValid ? '✔' : '✖'} ${ruleText}`;
+  const rule = document.getElementById(id);
+  if (!rule) return;
+  rule.classList.toggle('valid', isValid);
+  rule.textContent = `${isValid ? '✔' : '✖'} ${ruleText}`;
 }
 
 function updatePasswordRules() {
-const t = T[lang];
-const password = passwordInput.value;
+  const t = T[lang];
+  const password = String(passwordInput.value || '');
+  const digitCount = (password.match(/[0-9]/g) || []).length;
+  const hasSymbol = /[^A-Za-z0-9\s]/.test(password);
 
-updateRule('ruleLength', password.length >= 8, t.ruleLength);
-updateRule(
-'ruleNumbers',
-(password.match(/\d/g) || []).length >= 2,
-t.ruleNumbers
-);
-updateRule(
-'ruleSymbol',
-/[^A-Za-z0-9\s]/.test(password),
-t.ruleSymbol
-);
+  updateRule('ruleLength', password.length >= 8, t.ruleLength);
+  updateRule('ruleNumbers', digitCount >= 2, t.ruleNumbers);
+  updateRule('ruleSymbol', hasSymbol, t.ruleSymbol);
 }
 
 function updateText() {
-const t = T[lang];
+  const t = T[lang];
 
-document.getElementById('sub').textContent = t.sub;
-document.getElementById('title').textContent = t.title;
-document.getElementById('rl').textContent = t.rl;
-document.getElementById('nl').textContent = t.nl;
-document.getElementById('il').textContent = t.il;
-document.getElementById('el').textContent = t.el;
-document.getElementById('pl').textContent = t.pl;
-document.getElementById('cl').textContent = t.cl;
-document.getElementById('submit').textContent = t.submit;
-document.getElementById('back').textContent = t.back;
-resetBtn.textContent = t.reset;
+  document.getElementById('sub').textContent = t.sub;
+  document.getElementById('title').textContent = t.title;
+  document.getElementById('rl').textContent = t.rl;
+  document.getElementById('nl').textContent = t.nl;
+  document.getElementById('il').textContent = t.il;
+  document.getElementById('el').textContent = t.el;
+  document.getElementById('pl').textContent = t.pl;
+  document.getElementById('cl').textContent = t.cl;
+  if (!isSubmitting) submitBtn.textContent = t.submit;
+  document.getElementById('back').textContent = t.back;
+  resetBtn.textContent = t.reset;
 
-document.getElementById('studentOption').textContent = t.studentOption;
-document.getElementById('lecturerOption').textContent = t.lecturerOption;
+  document.getElementById('studentOption').textContent = t.studentOption;
+  document.getElementById('lecturerOption').textContent = t.lecturerOption;
 
-updatePasswordRules();
+  updatePasswordRules();
 }
 
 function updateModeButton() {
-const isDark = document.body.classList.contains('dark');
+  const isDark = document.body.classList.contains('dark');
 
-modeBtn.textContent = isDark ? '☀️' : '🌓';
-modeBtn.classList.toggle('selected', isDark);
-modeBtn.setAttribute('aria-pressed', isDark);
-modeBtn.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+  modeBtn.textContent = isDark ? '☀️' : '🌓';
+  modeBtn.classList.toggle('selected', isDark);
+  modeBtn.setAttribute('aria-pressed', isDark);
+  modeBtn.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
 }
 
 enBtn.addEventListener('click', () => {
-lang = 'en';
-enBtn.classList.add('on');
-bmBtn.classList.remove('on');
-updateText();
+  lang = 'en';
+  enBtn.classList.add('on');
+  bmBtn.classList.remove('on');
+  updateText();
 });
 
 bmBtn.addEventListener('click', () => {
-lang = 'bm';
-bmBtn.classList.add('on');
-enBtn.classList.remove('on');
-updateText();
+  lang = 'bm';
+  bmBtn.classList.add('on');
+  enBtn.classList.remove('on');
+  updateText();
 });
 
 modeBtn.addEventListener('click', () => {
-document.body.classList.toggle('dark');
+  document.body.classList.toggle('dark');
 
-localStorage.setItem(
-'cb_darkMode',
-document.body.classList.contains('dark') ? 'true' : 'false'
-);
+  localStorage.setItem(
+    'cb_darkMode',
+    document.body.classList.contains('dark') ? 'true' : 'false'
+  );
 
-updateModeButton();
+  updateModeButton();
 });
 
 resetBtn.addEventListener('click', () => {
-localStorage.removeItem('cb_users');
-localStorage.removeItem('cb_slots');
-localStorage.removeItem('cb_requests');
-localStorage.removeItem('cb_session');
+  localStorage.removeItem('cb_users');
+  localStorage.removeItem('cb_slots');
+  localStorage.removeItem('cb_requests');
+  localStorage.removeItem('cb_session');
 
-alert(T[lang].reset);
+  alert(T[lang].reset);
 });
 
 passwordInput.addEventListener('input', updatePasswordRules);
+passwordInput.addEventListener('change', updatePasswordRules);
+passwordInput.addEventListener('keyup', updatePasswordRules);
 
 function triggerElasticFieldBounce(targetInput, message, options = {}) {
   const { clearValue = true, focusInput = true } = options;
@@ -413,14 +467,182 @@ function triggerElasticFieldBounce(targetInput, message, options = {}) {
   bounceAnimFrame = requestAnimationFrame(step);
 }
 
-function rejectId(message) {
-  const idInput = document.getElementById('userId');
-  triggerElasticFieldBounce(idInput, message, { clearValue: true, focusInput: true });
-}
+function playAccountCreatedAnimation(pwLength, onComplete) {
+  const canvas = document.getElementById('pwScreenBounceCanvas');
+  const rect = passwordInput.getBoundingClientRect();
+  const btnRect = submitBtn.getBoundingClientRect();
 
-function rejectPassword(message) {
-  const pwInput = document.getElementById('userPw');
-  triggerElasticFieldBounce(pwInput, message, { clearValue: true, focusInput: true });
+  if (bounceAnimFrame) {
+    cancelAnimationFrame(bounceAnimFrame);
+    bounceAnimFrame = null;
+  }
+
+  const dpr = window.devicePixelRatio || 1;
+  const viewW = window.innerWidth;
+  const viewH = window.innerHeight;
+
+  canvas.width = Math.round(viewW * dpr);
+  canvas.height = Math.round(viewH * dpr);
+  canvas.style.width = viewW + 'px';
+  canvas.style.height = viewH + 'px';
+
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  canvas.classList.add('active');
+
+  card.classList.add('success-stage');
+  setSubmitState('creating');
+
+  const dotCount = Math.max(8, Math.min(pwLength || 10, 18));
+  const startLeft = rect.left + 14;
+  const startRight = rect.right - 14;
+  const startY = rect.top + rect.height * 0.5;
+  const centerX = (btnRect.left + btnRect.right) * 0.5;
+  const ringCenterY = Math.max(150, btnRect.top - 115);
+  const ringRadius = 56;
+  const cordHalfSpan = Math.min(185, viewW * 0.36);
+
+  const phase1End = 420;
+  const phase2End = 1280;
+  const phase3End = 2250;
+
+  let switchedToCreated = false;
+  const startTime = performance.now();
+
+  function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function step(now) {
+    const elapsed = now - startTime;
+    ctx.clearRect(0, 0, viewW, viewH);
+
+    const dipProgress = elapsed < phase1End
+      ? 0
+      : elapsed < phase2End
+        ? easeInOutCubic((elapsed - phase1End) / (phase2End - phase1End))
+        : 1;
+
+    const ringProgress = elapsed < phase2End
+      ? 0
+      : Math.min(1, (elapsed - phase2End) / (phase3End - phase2End));
+
+    if (ringProgress > 0.25 && !switchedToCreated) {
+      switchedToCreated = true;
+      setSubmitState('created');
+      message.style.color = document.body.classList.contains('dark') ? '#86efac' : '#15803d';
+      message.textContent = T[lang].ok;
+    }
+
+    const cordAlpha = Math.max(0, 1 - ringProgress * 1.4);
+    if (cordAlpha > 0.01) {
+      const cordLeftX = centerX - cordHalfSpan * (0.55 + 0.45 * dipProgress);
+      const cordRightX = centerX + cordHalfSpan * (0.55 + 0.45 * dipProgress);
+      const cordBaseY = startY + (ringCenterY - 24 - startY) * dipProgress;
+      const cordSag = 24 + 128 * dipProgress;
+
+      ctx.save();
+      ctx.globalAlpha = cordAlpha;
+      ctx.beginPath();
+      ctx.moveTo(cordLeftX, cordBaseY);
+      ctx.quadraticCurveTo(centerX, cordBaseY + cordSag * 2, cordRightX, cordBaseY);
+      ctx.strokeStyle = '#34d399';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.shadowColor = 'rgba(52, 211, 153, 0.55)';
+      ctx.shadowBlur = 14;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    for (let i = 0; i < dotCount; i++) {
+      const t = dotCount > 1 ? i / (dotCount - 1) : 0.5;
+      const u = t * 2 - 1;
+
+      const lineX = startLeft + (startRight - startLeft) * t;
+      const cordLeftX = centerX - cordHalfSpan * (0.55 + 0.45 * dipProgress);
+      const cordRightX = centerX + cordHalfSpan * (0.55 + 0.45 * dipProgress);
+      const cordBaseY = startY + (ringCenterY - 24 - startY) * dipProgress;
+      const cordSag = 24 + 128 * dipProgress;
+
+      const quadX = (1 - t) * (1 - t) * cordLeftX + 2 * (1 - t) * t * centerX + t * t * cordRightX;
+      const quadY = (1 - t) * (1 - t) * cordBaseY + 2 * (1 - t) * t * (cordBaseY + cordSag) + t * t * cordBaseY;
+
+      const curX = lineX + (quadX - lineX) * dipProgress;
+      const curY = startY + (quadY - startY) * dipProgress;
+
+      const angle = -Math.PI * 0.5 + u * Math.PI * 0.92;
+      const targetX = centerX + Math.cos(angle) * ringRadius;
+      const targetY = ringCenterY + Math.sin(angle) * ringRadius;
+
+      const snap = easeOutCubic(ringProgress);
+      const x = curX + (targetX - curX) * snap;
+      const y = curY + (targetY - curY) * snap;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x, y, 5.2, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.shadowColor = 'rgba(255, 255, 255, 0.7)';
+      ctx.shadowBlur = 8;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    if (ringProgress > 0) {
+      const circleEase = easeOutCubic(Math.min(1, ringProgress / 0.65));
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(centerX, ringCenterY, ringRadius, -Math.PI * 0.5, -Math.PI * 0.5 + Math.PI * 2 * circleEase);
+      ctx.strokeStyle = '#34d399';
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      ctx.shadowColor = 'rgba(52, 211, 153, 0.65)';
+      ctx.shadowBlur = 18;
+      ctx.stroke();
+      ctx.restore();
+
+      const checkProgress = Math.max(0, Math.min(1, (ringProgress - 0.35) / 0.55));
+      if (checkProgress > 0) {
+        const p1 = { x: centerX - 23, y: ringCenterY - 6 };
+        const p2 = { x: centerX - 6,  y: ringCenterY + 13 };
+        const p3 = { x: centerX + 27, y: ringCenterY - 24 };
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        if (checkProgress < 0.45) {
+          const k = checkProgress / 0.45;
+          ctx.lineTo(p1.x + (p2.x - p1.x) * k, p1.y + (p2.y - p1.y) * k);
+        } else {
+          const k = (checkProgress - 0.45) / 0.55;
+          ctx.lineTo(p2.x, p2.y);
+          ctx.lineTo(p2.x + (p3.x - p2.x) * k, p2.y + (p3.y - p2.y) * k);
+        }
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 8;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.shadowColor = 'rgba(255, 255, 255, 0.45)';
+        ctx.shadowBlur = 10;
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    if (elapsed < phase3End) {
+      bounceAnimFrame = requestAnimationFrame(step);
+    } else {
+      bounceAnimFrame = null;
+      if (typeof onComplete === 'function') onComplete();
+    }
+  }
+
+  bounceAnimFrame = requestAnimationFrame(step);
 }
 
 function rejectPasswordField(messageText, onDone) {
@@ -463,67 +685,66 @@ function rejectUidField(messageText) {
 ensureDemoUsersSeeded();
 
 form.addEventListener('submit', (event) => {
-event.preventDefault();
+  event.preventDefault();
+  if (isSubmitting) return;
 
-ensureDemoUsersSeeded();
+  ensureDemoUsersSeeded();
 
-const t = T[lang];
-const id = document.getElementById('uid').value.trim().toUpperCase();
-const password = passwordInput.value;
-const confirmPassword = confirmPasswordInput.value;
-const role = document.getElementById('role').value;
-const name = document.getElementById('name').value.trim();
-const email = document.getElementById('email').value.trim();
-const users = JSON.parse(localStorage.getItem('cb_users') || '[]');
+  const t = T[lang];
+  const id = document.getElementById('uid').value.trim().toUpperCase();
+  const password = passwordInput.value;
+  const confirmPassword = confirmPasswordInput.value;
+  const role = String(document.getElementById('role').value || '').trim().toLowerCase();
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const users = JSON.parse(localStorage.getItem('cb_users') || '[]');
 
-if (!isValidRoleId(id, role)) {
-  const roleHint = role === 'student'
-    ? (lang === 'bm' ? 'ID Pelajar mesti bermula dengan S atau s diikuti 4 nombor (contoh: S1005).' : 'Student ID must start with S or s followed by 4 digits (e.g., S1005).')
-    : (lang === 'bm' ? 'ID Pensyarah mesti bermula dengan L atau l diikuti 4 nombor (contoh: L2005).' : 'Lecturer ID must start with L or l followed by 4 digits (e.g., L2005).');
-  rejectUidField(roleHint);
-  return;
-}
+  if (!isValidRoleId(id, role)) {
+    const roleHint = role === 'student'
+      ? (lang === 'bm' ? 'ID Pelajar mesti bermula dengan S atau s diikuti 4 nombor (contoh: S1005).' : 'Student ID must start with S or s followed by 4 digits (e.g., S1005).')
+      : (lang === 'bm' ? 'ID Pensyarah mesti bermula dengan L atau l diikuti 4 nombor (contoh: L2005).' : 'Lecturer ID must start with L or l followed by 4 digits (e.g., L2005).');
+    rejectUidField(roleHint);
+    return;
+  }
 
-if (users.some(user => user.id.toUpperCase() === id)) {
-  rejectUidField(t.used);
-  return;
-}
+  if (users.some(user => String(user.id || '').toUpperCase() === id)) {
+    rejectUidField(t.used);
+    return;
+  }
 
-const validPassword =
-password.length >= 8 &&
-(password.match(/\d/g) || []).length >= 2 &&
-/[^A-Za-z0-9\s]/.test(password);
+  const validPassword =
+    password.length >= 8 &&
+    (password.match(/[0-9]/g) || []).length >= 2 &&
+    /[^A-Za-z0-9\s]/.test(password);
 
-if (!validPassword) {
-  rejectPasswordField(t.bad);
-  return;
-}
+  if (!validPassword) {
+    rejectPasswordField(t.bad);
+    return;
+  }
 
-if (password !== confirmPassword) {
-  rejectConfirmPasswordField(t.match);
-  return;
-}
+  if (password !== confirmPassword) {
+    rejectConfirmPasswordField(t.match);
+    return;
+  }
 
-users.push({
-id,
-password,
-role,
-name,
-email
-});
+  users.push({
+    id,
+    password,
+    role,
+    name,
+    email
+  });
 
-localStorage.setItem('cb_users', JSON.stringify(users));
+  localStorage.setItem('cb_users', JSON.stringify(users));
+  isSubmitting = true;
 
-message.style.color = '#86efac';
-message.textContent = t.ok;
-
-setTimeout(() => {
-window.location.href = 'index.html';
-}, 900);
+  playAccountCreatedAnimation(password.length, () => {
+    window.location.href = 'index.html';
+  });
 });
 
 if (localStorage.getItem('cb_darkMode') === 'true') {
-document.body.classList.add('dark');
+  document.body.classList.add('dark');
 }
 
 updateModeButton();
