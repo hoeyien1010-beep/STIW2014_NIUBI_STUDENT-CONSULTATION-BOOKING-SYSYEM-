@@ -824,6 +824,27 @@ body.home-bg .foot{max-width:1160px;border-top-color:rgba(33,40,87,.12)}
   .list.cards{gap:16px}
 }
 
+/* ---------- Pick counselor (Request a slot) ---------- */
+.coun-list{display:grid;gap:8px;max-height:196px;overflow:auto;margin-top:10px;padding:3px}
+.coun-opt{
+  display:flex;align-items:center;gap:12px;width:100%;padding:9px 12px;text-align:left;cursor:pointer;
+  border-radius:16px;border:1.5px solid rgba(255,255,255,.88);
+  background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.42));
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 6px 16px rgba(33,40,87,.08),inset 0 1px 0 #fff;
+  transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s,border-color .2s,background .2s;
+}
+.coun-opt:hover,.coun-opt:focus-visible{transform:translateY(-1px);border-color:rgba(29,78,216,.45);box-shadow:0 10px 22px rgba(29,78,216,.14),inset 0 1px 0 #fff}
+.coun-opt.on{border-color:var(--blue);background:linear-gradient(145deg,rgba(219,234,254,.92),rgba(219,234,254,.60));box-shadow:0 0 0 3px rgba(29,78,216,.16),0 10px 22px rgba(29,78,216,.14),inset 0 1px 0 #fff}
+.coun-av{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,#2e3a7c,#212857);color:#fff;font-weight:700;font-size:13px}
+.coun-n{display:flex;flex-direction:column;min-width:0;flex:1}
+.coun-n b{font-size:15px;color:var(--ink)}
+.coun-n small{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.coun-ck{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:14px;opacity:0;transform:scale(.4);transition:opacity .2s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.coun-opt.on .coun-ck{opacity:1;transform:scale(1)}
+.coun-none{margin:4px 2px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.5);border:1.5px dashed rgba(33,40,87,.25);color:var(--muted);font-size:14px}
+#rqCoun.bad{border-color:var(--red);background:#fff8f8}
+
 /* Modals */
 .overlay{position:fixed;inset:0;background:rgba(13,27,62,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
 .overlay.open{display:flex;animation:fade .18s}
@@ -1183,6 +1204,12 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
       <div class="list" id="slotList"></div>
     </section>
     <section id="view-reqs" hidden>
+      <div class="toolbar">
+        <div class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="qReq" type="search" autocomplete="off" data-i18n-ph="searchReqPh" data-i18n-aria="searchReqPh">
+        </div>
+      </div>
       <div class="showrow"><p class="showing" id="showReqs"></p><div class="vsw" role="group" data-glide="vsw-reqs" data-i18n-aria="viewLabel"><button type="button" data-view="list" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-i18n="viewList"></span></button><button type="button" data-view="card" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-i18n="viewCard"></span></button></div></div>
       <div class="list" id="reqList"></div>
     </section>
@@ -1251,6 +1278,12 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
       <p class="hint" style="margin:4px 0 0" data-i18n="rqHour"></p>
       <label class="f" data-i18n="lblMode"></label>
       <div class="seg" id="rqMode" data-glide="rqMode"><button type="button" data-rqmode="Online"></button><button type="button" data-rqmode="Face-to-Face"></button></div>
+      <div id="rqCounWrap" hidden>
+        <label class="f" for="rqCoun" data-i18n="rqCoun"></label>
+        <input type="text" id="rqCoun" maxlength="60" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="rqCounList" data-i18n-ph="rqCounPh">
+        <p class="hint" id="rqCounHint" style="margin:6px 0 0"></p>
+        <div class="coun-list" id="rqCounList" role="listbox"></div>
+      </div>
       <label class="f" for="rqSubject" data-i18n="rqSubject"></label>
       <input type="text" id="rqSubject" list="subjList" maxlength="80" autocomplete="off" data-i18n-ph="rqSubjectPh">
       <datalist id="subjList"></datalist>
@@ -1383,7 +1416,7 @@ en:{
   rqOkTitle:'Request Sent!', rqOkSub:'Your custom slot request has been sent to the relevant lecturer or counselor.',
   sugg:['Assignment help','Exam preparation','Project guidance','Grade clarification','Concept revision','Career advice'],
   rqTitle:'Request a slot', rqIntro:'Can’t find a suitable slot? Tell us when you are free and a lecturer or counselor will review your request.',
-  rqType:'Who would you like to see?', typeLecturer:'Lecturer', typeCounselor:'Counselor', rqDate:'Preferred date', rqTime:'Preferred time',
+  rqCoun:'Pick counselor', rqCounPh:'Type a counselor’s name to search', rqCounHint:'Choose from the list, or start typing a name and the list narrows down.', rqCounPicked:'Selected: {n}', rqCounNone:'No counselor found for “{q}”.', rqCounNoSubj:'Counselor', rqCounErr:'Pick a counselor from the list before sending.', searchReqPh:'Search my requests by name, subject, topic, date, mode or status', noReqsQ:'No requests match “{q}”', noReqsQHint:'Try a name, subject, date, mode or status, or clear the search.', rqType:'Who would you like to see?', typeLecturer:'Lecturer', typeCounselor:'Counselor', rqDate:'Preferred date', rqTime:'Preferred time',
   rqHour:'Sessions last one hour.', rqSubject:'Subject', rqSubjectPh:'e.g. Database Systems', rqReason:'Reason for request',
   rqReasonPh:'Briefly describe what you need help with', rqSend:'Send request',
   rqErr:'Please complete every field and choose a date and time that are not in the past.',
@@ -1461,7 +1494,7 @@ bm:{
   rqOkTitle:'Permohonan Dihantar!', rqOkSub:'Permohonan slot tersuai anda telah dihantar kepada pensyarah atau kaunselor yang berkenaan.',
   sugg:['Bantuan tugasan','Persediaan peperiksaan','Bimbingan projek','Penjelasan gred','Ulang kaji konsep','Nasihat kerjaya'],
   rqTitle:'Mohon slot', rqIntro:'Tidak jumpa slot yang sesuai? Beritahu kami bila anda lapang dan pensyarah atau kaunselor akan menyemak permohonan anda.',
-  rqType:'Siapa yang ingin anda temui?', typeLecturer:'Pensyarah', typeCounselor:'Kaunselor', rqDate:'Tarikh pilihan', rqTime:'Masa pilihan',
+  rqCoun:'Pilih kaunselor', rqCounPh:'Taip nama kaunselor untuk mencari', rqCounHint:'Pilih daripada senarai, atau mula menaip nama dan senarai akan dikecilkan.', rqCounPicked:'Dipilih: {n}', rqCounNone:'Tiada kaunselor dijumpai untuk “{q}”.', rqCounNoSubj:'Kaunselor', rqCounErr:'Pilih seorang kaunselor daripada senarai sebelum menghantar.', searchReqPh:'Cari permohonan saya mengikut nama, subjek, topik, tarikh, mod atau status', noReqsQ:'Tiada permohonan sepadan dengan “{q}”', noReqsQHint:'Cuba nama, subjek, tarikh, mod atau status, atau kosongkan carian.', rqType:'Siapa yang ingin anda temui?', typeLecturer:'Pensyarah', typeCounselor:'Kaunselor', rqDate:'Tarikh pilihan', rqTime:'Masa pilihan',
   rqHour:'Setiap sesi berlangsung selama satu jam.', rqSubject:'Subjek', rqSubjectPh:'cth. Sistem Pangkalan Data', rqReason:'Sebab permohonan',
   rqReasonPh:'Terangkan secara ringkas bantuan yang anda perlukan', rqSend:'Hantar permohonan',
   rqErr:'Sila lengkapkan semua medan dan pilih tarikh serta masa yang bukan di masa lampau.',
@@ -1642,7 +1675,7 @@ const state = {
   homeCal:{ y:now0.getFullYear(), m:now0.getMonth() }, homeDate:today(),
   updIdx:0, updSlides:[],
   open:{ mode:true, subject:false, coun:false, time:false, cal:false, status:false, focus:false },
-  view:{ slots:'list', reqs:'list' }, exp:new Set(), bookId:null, conflict:null, conf:null, rq:{ type:'Lecturer', mode:'Online' }
+  view:{ slots:'list', reqs:'list' }, exp:new Set(), bookId:null, conflict:null, conf:null, qReq:'', rq:{ type:'Lecturer', mode:'Online', coun:null }
 };
 
 /* ---------- HOME PAGE LOGIC ---------- */
@@ -2061,13 +2094,24 @@ function bindPeek(el) {
   el.onfocusin = e => { if (e.target.matches(':focus-visible')) peek(el, true); };
   el.onfocusout = e => { if (!el.contains(e.relatedTarget)) peek(el, false); };
 }
-function renderReqs() {
+/* ---------- My Requests search ---------- */
+const foldTxt = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function reqMatch(r, q) {
+  const toks = foldTxt(q).split(/\s+/).filter(Boolean);
+  if (!toks.length) return true;
+  const i = info(r), c = r.changeRequest;
+  const hay = foldTxt([i.name, i.subject, r.topic, i.date, i.date && fmtDate(i.date), i.start, i.end, i.mode, t('mode.' + i.mode), r.status, t('st.' + r.status),
+    i.counsel && t('tagCoun'), i.custom && t('tagCustom'), r.rejectionReason, r.cancelReason, c && c.reason, i.room, i.link].filter(Boolean).join(' '));
+  return toks.every(tk => hay.includes(tk));
+}
+function renderReqs(quiet) {
   const all = myReqs().sort((a,b) => b.createdAt - a.createdAt), td = today();
-  const list = all.filter(r => {
+  const list0 = all.filter(r => {
     if (state.focus==='approved') return r.status==='Approved' && (info(r).date||'') >= td;
     if (state.focus==='rejected') return r.status==='Rejected';
     return state.status==='All' || r.status===state.status;
   });
+  const list = list0.filter(r => reqMatch(r, state.qReq));
   const rems = getReminders();
   $('showReqs').textContent = t('showingReq', { n:list.length, m:all.length });
   $('reqList').classList.toggle('cards', state.view.reqs === 'card');
@@ -2107,8 +2151,10 @@ function renderReqs() {
       <div class="act"><span class="stamp">${t('st.'+r.status)}</span>${act}</div>
     </article>`;
   }).join('')
+    : state.qReq.trim()
+    ? `<div class="empty"><h3>${t('noReqsQ',{q:esc(state.qReq.trim())})}</h3><p>${t('noReqsQHint')}</p></div>`
     : `<div class="empty"><h3>${t(all.length?'noReqsSt':'noReqs',{s:t('st.'+state.status).toLowerCase()})}</h3><p>${t(all.length?'noReqsStHint':'noReqsHint')}</p></div>`;
-  staggerIn($('reqList'), '.entry');
+  if (!quiet) staggerIn($('reqList'), '.entry');
 }
 
 function render(slideView) {
@@ -2191,6 +2237,7 @@ function showBookedOk(s, topic) {
 
 function showReqOk(req) {
   $('reqOkInfo').innerHTML = `
+    ${req.lecturerName ? `<div><span>${t('typeCounselor')}</span><b>${esc(req.lecturerName)}</b></div>` : ''}
     <div><span>${t('lblSubject')}</span><b>${esc(req.subject)}</b></div>
     <div><span>${t('lblDate')}</span><b>${fmtDate(req.date)}</b></div>
     <div><span>${t('lblTime')}</span><b>${req.startTime} – ${req.endTime}</b></div>
@@ -2296,7 +2343,8 @@ function submitBook() {
 }
 
 function openReq() {
-  state.rq = { type:state.counsel?'Counselor':'Lecturer', mode:'Online' };
+  state.rq = { type:state.counsel?'Counselor':'Lecturer', mode:'Online', coun:null };
+  $('rqCoun').value = ''; $('rqCoun').classList.remove('bad');
   $('rqDate').min = today(); $('rqDate').value = iso(1); $('rqTime').value = '10:00';
   $('rqSubject').value = ''; $('rqReason').value = '';
   $('rqSugg').innerHTML = t('rqChips').map(x => `<button type="button" class="chip" data-rqsugg="${esc(x)}">${esc(x)}</button>`).join(''); $('rqErr').classList.remove('show');
@@ -2307,15 +2355,64 @@ function syncRq() {
   document.querySelectorAll('[data-rqmode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rqmode === state.rq.mode));
   const list = state.rq.type==='Counselor' ? t('subjCou') : [...new Set(getSlots().filter(s => s.type!=='Counseling').map(s => s.subject))].sort();
   $('subjList').innerHTML = list.map(s => `<option value="${esc(s)}">`).join('');
+  const isCoun = state.rq.type === 'Counselor';
+  $('rqCounWrap').hidden = !isCoun;
+  if (isCoun) renderCounList(); else { state.rq.coun = null; $('rqCoun').value = ''; }
   syncGlides();
 }
+
+/* ---------- Pick counselor: choose from the list, or type and the list narrows down ---------- */
+const normName = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .replace(/\b(dr|prof|mr|ms|mrs|miss|puan|encik|cik|dato|datuk)\b\.?/g, ' ').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+function counselorList() {
+  const map = new Map(), users = read(K.users, []);
+  const add = (name, id, subj) => {
+    if (!name) return;
+    const k = normName(name); if (!k) return;
+    if (!map.has(k)) map.set(k, { name, id:null, subjects:new Set() });
+    const o = map.get(k); if (id && !o.id) o.id = id; if (subj) o.subjects.add(subj);
+  };
+  users.filter(u => /counsel/i.test(u.role || '')).forEach(u => add(u.name, u.id));
+  getSlots().filter(x => x.type === 'Counseling').forEach(x => add(x.lecturerName, x.lecturerId, x.subject));
+  getReqs().filter(r => r.targetType === 'Counselor' && r.lecturerName).forEach(r => add(r.lecturerName, r.lecturerId));
+  map.forEach(o => { if (!o.id) { const u = users.find(x => normName(x.name) === normName(o.name)); if (u) o.id = u.id; } });
+  return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+function counselorMatches(q) {
+  const toks = normName(q).split(' ').filter(Boolean), list = counselorList();
+  if (!toks.length) return list;
+  return list.filter(o => { const n = normName(o.name); return toks.every(tk => n.includes(tk)); });
+}
+function renderCounList() {
+  const q = $('rqCoun').value, list = counselorMatches(q), sel = state.rq.coun;
+  $('rqCounHint').textContent = sel ? t('rqCounPicked', { n:sel }) : t('rqCounHint');
+  $('rqCounList').innerHTML = list.length
+    ? list.map(o => `<button type="button" role="option" class="coun-opt${sel === o.name ? ' on' : ''}" data-rqcoun="${esc(o.name)}" aria-selected="${sel === o.name}">
+        <span class="coun-av">${esc(initials(o.name))}</span>
+        <span class="coun-n"><b>${esc(o.name)}</b><small>${esc([...o.subjects].join(' · ') || t('rqCounNoSubj'))}</small></span>
+        <span class="coun-ck" aria-hidden="true">✓</span></button>`).join('')
+    : `<p class="coun-none">${t('rqCounNone', { q:esc(q.trim()) })}</p>`;
+}
+function pickCoun(name) {
+  state.rq.coun = name; $('rqCoun').value = name; $('rqCoun').classList.remove('bad');
+  renderCounList();
+  if ($('rqErr').textContent === t('rqCounErr')) $('rqErr').classList.remove('show');
+}
+function onCounInput() {
+  const v = $('rqCoun').value, n = normName(v);
+  const exact = n ? counselorList().filter(o => normName(o.name) === n) : [];
+  state.rq.coun = exact.length === 1 ? exact[0].name : null;       // typing a full name selects it automatically
+  $('rqCoun').classList.remove('bad'); renderCounList();
+}
+
 function sendReq() {
   const date = $('rqDate').value, time = $('rqTime').value, subject = $('rqSubject').value.trim(), reason = $('rqReason').value.trim();
   const past = !date || !time || new Date(`${date}T${time}`) < new Date();
   if (past || !subject || !reason) { $('rqErr').textContent = t('rqErr'); $('rqErr').classList.add('show'); return; }
+  if (state.rq.type === 'Counselor' && !state.rq.coun) { $('rqErr').textContent = t('rqCounErr'); $('rqErr').classList.add('show'); $('rqCoun').classList.add('bad'); $('rqCoun').focus(); return; }
   const end = fromMin(toMin(time)+60), cl = clashFor(date, time, end);
   if (cl) { $('rqErr').textContent = t('cClash',{n:cl.name,s:cl.start,e:cl.end}); $('rqErr').classList.add('show'); return; }
-  const u = me(), req = { id:'r'+Date.now(), slotId:null, studentId:u.id, studentName:u.name, targetType:state.rq.type, date, startTime:time, endTime:end, mode:state.rq.mode, subject, topic:reason, status:'Pending', rejectionReason:'', createdAt:Date.now() };
+  const u = me(), req = { id:'r'+Date.now(), slotId:null, studentId:u.id, studentName:u.name, targetType:state.rq.type, ...(state.rq.type === 'Counselor' ? { lecturerName:state.rq.coun, lecturerId:(counselorList().find(o => o.name === state.rq.coun) || {}).id || null } : {}), date, startTime:time, endTime:end, mode:state.rq.mode, subject, topic:reason, status:'Pending', rejectionReason:'', createdAt:Date.now() };
   const reqs = getReqs(); reqs.push(req); write(K.reqs, reqs);
   addUpdate('Booked', 'uCustom', { s:subject, d:fmtDate(date) });
   closeOv('reqOv'); render();
@@ -2719,7 +2816,7 @@ document.addEventListener('click', e => {
       const match = (d.jump === 'Pending' && u.type === 'Booked') || u.type === d.jump;
       return match ? { ...u, read:true } : u;
     }));
-    state.status = d.jump; state.focus = null; setTab('reqs');
+    state.status = d.jump; state.focus = null; state.qReq = ''; $('qReq').value = ''; setTab('reqs');
   }
   else if (d.hcal) { state.homeCal.m += +d.hcal; renderHomeCal(); }
   else if (d.hday) {
@@ -2760,6 +2857,7 @@ document.addEventListener('click', e => {
     $('rqErr').classList.remove('show'); box.classList.remove('bad'); box.focus();
   }
   else if (d.sugg) { $('topic').value = d.sugg; $('topic').classList.remove('bad'); $('topicErr').classList.remove('show'); $('topic').focus(); }
+  else if (d.rqcoun) pickCoun(d.rqcoun);
   else if (d.rqtype) { state.rq.type = d.rqtype; syncRq(); }
   else if (d.rqmode) { state.rq.mode = d.rqmode; syncRq(); }
   else if (d.copy) copyText(d.copy);
@@ -2779,7 +2877,7 @@ document.addEventListener('click', e => {
     });
   }
   else if (b.id==='reqBtn' || b.id==='eReq') openReq();
-  else if (b.id==='clrBtn' || b.id==='eClear') { if (state.tab==='slots') { state.q=''; $('q').value=''; state.mode='All'; state.subjects=[]; state.tod=null; state.time=''; state.date=null; state.counsel=false; state.counselSubj=null; } else { state.status='All'; state.focus=null; } render(); }
+  else if (b.id==='clrBtn' || b.id==='eClear') { if (state.tab==='slots') { state.q=''; $('q').value=''; state.mode='All'; state.subjects=[]; state.tod=null; state.time=''; state.date=null; state.counsel=false; state.counselSubj=null; } else { state.status='All'; state.focus=null; state.qReq=''; $('qReq').value=''; } render(); }
 });
 document.addEventListener('change', e => { if (e.target.id === 'fTime') { state.time = e.target.value; state.tod = null; render(); } });
 $('bookedOkClose').onclick = () => { stopOkTimer(); closeOv('bookedOkOv'); };
@@ -2787,18 +2885,30 @@ $('tab-home').onclick = () => setTab('home');
 $('tab-slots').onclick = () => setTab('slots');
 $('tab-reqs').onclick = () => setTab('reqs');
 $('q').oninput = e => { state.q = e.target.value; renderSlots(); };
+$('qReq').oninput = e => { state.qReq = e.target.value; renderReqs(true); };
 $('topic').oninput = e => { if (e.target.value.trim()) { e.target.classList.remove('bad'); $('topicErr').classList.remove('show'); } };
 $('topic').onkeydown = e => { if (e.key==='Enter' && !$('bookSubmit').disabled) submitBook(); };
 $('confReason').oninput = e => { if (e.target.value.trim()) { e.target.classList.remove('bad'); $('confReasonErr').classList.remove('show'); } };
 $('bookSubmit').onclick = submitBook;
 $('rqSend').onclick = sendReq;
+$('rqCoun').addEventListener('input', onCounInput);
+$('rqCoun').addEventListener('keydown', e => {
+  const opts = [...$('rqCounList').querySelectorAll('.coun-opt')];
+  if (e.key === 'ArrowDown' && opts.length) { e.preventDefault(); opts[0].focus(); }
+  else if (e.key === 'Enter') { e.preventDefault(); if (!state.rq.coun && opts.length === 1) pickCoun(opts[0].dataset.rqcoun); }
+});
+$('rqCounList').addEventListener('keydown', e => {
+  const opts = [...$('rqCounList').querySelectorAll('.coun-opt')], k = opts.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown' && k < opts.length - 1) { e.preventDefault(); opts[k + 1].focus(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); (k > 0 ? opts[k - 1] : $('rqCoun')).focus(); }
+});
 $('logoutBtn').onclick = () => { localStorage.removeItem(K.session); location.href = 'index.html'; };
 $('resetBtn').onclick = () => ask({
   title:t('cfResetT'), text:t('cfResetX'), yes:t('cfResetY'), no:t('cfResetN'),
   fn:() => {
     seed();
-    Object.assign(state, { tab:'home', q:'', mode:'All', subjects:[], tod:null, time:'', date:null, counsel:false, counselSubj:null, status:'All', focus:null, updIdx:0, homeDate:today() });
-    $('q').value = ''; state.exp.clear();
+    Object.assign(state, { tab:'home', q:'', mode:'All', subjects:[], tod:null, time:'', date:null, counsel:false, counselSubj:null, status:'All', focus:null, qReq:'', updIdx:0, homeDate:today() });
+    $('q').value = ''; $('qReq').value = ''; state.exp.clear();
     addUpdate('Reset', 'uReset');
     toast(t('tReset')); render();
   }
