@@ -1019,12 +1019,41 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
 .fab-del.armed .l3{transform:translate(2px,-3px) rotate(90deg) scaleX(.36)}
 .entry .radial .fab-del.armed{color:#fff;background:linear-gradient(155deg,#ef4444,#b91c1c);border-color:#fecaca;animation:armWiggle .5s .3s}
 @keyframes armWiggle{30%{transform:rotate(-10deg)}65%{transform:rotate(8deg)}}
+.uum{height:46px;width:auto;max-width:130px;object-fit:contain;background:#fff;border-radius:10px;padding:3px 5px;flex:none}
+.mini,.mini-head{display:none}
+#slotList.compact{gap:0;background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 28px rgba(33,40,87,.08)}
+#slotList.compact .mini,#slotList.compact .mini-head{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) 110px;gap:14px;align-items:center}
+#slotList.compact .mini-head{padding:12px 22px;background:rgba(219,234,254,.85);border-radius:17px 17px 0 0;font-weight:700;font-size:14px;color:var(--navy)}
+.mini{padding:9px 22px;font-size:14.5px}
+.mini b{color:var(--navy);font-weight:600}
+.mini .btn{padding:6px 14px;font-size:13px;justify-self:end}
+#slotList.compact .entry{border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;background:transparent}
+#slotList.compact .entry:not(.peek){display:block;padding:0}
+#slotList.compact .entry:not(.peek)>:not(.mini):not(.bubble-skin){display:none}
+#slotList.compact .entry:not(.peek):hover{background:#f7faff}
+#slotList.compact .entry.peek{background:#fff;box-shadow:inset 4px 0 0 var(--gold),0 10px 26px rgba(33,40,87,.12)}
+#slotList.compact .entry.peek>.mini{display:none}
+#slotList.compact .entry.peek .act{justify-content:flex-start}
+#slotList.compact .entry.peek .act>span:empty{display:none}
+@media(max-width:620px){
+  #slotList.compact .mini-head{display:none}
+  #slotList.compact .mini{display:flex;flex-wrap:wrap;gap:4px 12px;padding:10px 14px;font-size:13.5px}
+  #slotList.compact .entry.peek>.mini{display:none}
+  .mini b{flex:1 0 100%}.mini .btn{margin-left:auto}
+}
+#view-slots .vsw{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.75)}
+#view-slots .vsw button{display:inline-flex;align-items:center;justify-content:center;gap:0;min-width:42px;height:36px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--navy);cursor:pointer;transition:background .25s,color .25s}
+#view-slots .vsw button:hover{background:rgba(219,234,254,.9)}
+#view-slots .vsw button[aria-pressed=true]{background:var(--navy);color:#fff}
+#view-slots .vsw button svg{flex:none;width:17px;height:17px}
+#view-slots .vsw button span{max-width:0;margin-left:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .35s cubic-bezier(.34,1.2,.64,1),margin .35s,opacity .2s}
+#view-slots .vsw button[aria-pressed=true] span{max-width:130px;margin-left:7px;opacity:1}
 </style>
 </head>
 <body class="home-bg">
 
 <header class="mast">
-  <div class="brand"><div class="mark">C</div><div><h1 data-i18n="brand"></h1><p data-i18n="brandSub"></p></div></div>
+  <div class="brand"><img class="uum" src="uum-logo.png" alt="Universiti Utara Malaysia" onerror="this.outerHTML='<div class=&quot;mark&quot;>C</div>'"><div><h1 data-i18n="brand"></h1><p data-i18n="brandSub"></p></div></div>
   <div class="mast-r">
     <div class="user"><div class="avatar" id="avatar">AR</div><div><b id="uname">Student</b><small id="uid"></small></div></div>
     <button class="btn btn-mast" id="logoutBtn" data-i18n="logout"></button>
@@ -1150,7 +1179,7 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
           <input id="q" type="search" data-i18n-ph="searchPh" data-i18n-aria="searchPh">
         </div>
       </div>
-      <div class="showrow"><p class="showing" id="showSlots"></p><div class="vsw" role="group" data-glide="vsw-slots" data-i18n-aria="viewLabel"><button type="button" data-view="list" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-i18n="viewList"></span></button><button type="button" data-view="card" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-i18n="viewCard"></span></button></div></div>
+      <div class="showrow"><p class="showing" id="showSlots"></p><div class="vsw" role="group" data-i18n-aria="viewLabel"><button type="button" data-view="list" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-i18n="viewList"></span></button><button type="button" data-view="full" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/></svg><span data-i18n="viewFull"></span></button><button type="button" data-view="card" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-i18n="viewCard"></span></button></div></div>
       <div class="list" id="slotList"></div>
     </section>
     <section id="view-reqs" hidden>
@@ -1308,7 +1337,7 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
 const T = {
 en:{
   title:'Student Dashboard – Consultation Booking', brand:'Consultation Desk', brandSub:'Academic consultation booking', student:'Student',
-  langLabel:'Language', reset:'Reset Demo Data', logout:'Log Out', close:'Close', viewLabel:'View', viewList:'List', viewCard:'Card',
+  langLabel:'Language', reset:'Reset Demo Data', logout:'Log Out', close:'Close', viewLabel:'View', viewList:'List', viewFull:'Show Full', colSubject:'Subject', colDate:'Date', viewCard:'Card',
   tabHome:'Home', tabSlots:'Available Slots', tabReqs:'My Requests',
   welcomeBack:'Welcome back', reqProgress:'Request Progress', schedule:'Schedule',
   prevSlide:'Previous update', nextSlide:'Next update',
@@ -1386,7 +1415,7 @@ en:{
 },
 bm:{
   title:'Papan Pemuka Pelajar – Tempahan Konsultasi', brand:'Meja Konsultasi', brandSub:'Tempahan konsultasi akademik', student:'Pelajar',
-  langLabel:'Bahasa', reset:'Set Semula Data Demo', logout:'Log Keluar', close:'Tutup', viewLabel:'Paparan', viewList:'Senarai', viewCard:'Kad',
+  langLabel:'Bahasa', reset:'Set Semula Data Demo', logout:'Log Keluar', close:'Tutup', viewLabel:'Paparan', viewList:'Senarai', viewFull:'Papar Penuh', colSubject:'Subjek', colDate:'Tarikh', viewCard:'Kad',
   tabHome:'Utama', tabSlots:'Slot Tersedia', tabReqs:'Permohonan Saya',
   welcomeBack:'Selamat kembali', reqProgress:'Kemajuan Permohonan', schedule:'Jadual',
   prevSlide:'Kemas kini sebelumnya', nextSlide:'Kemas kini seterusnya',
@@ -1995,8 +2024,13 @@ function renderSlots() {
   const { all, list } = filteredSlots();
   $('showSlots').textContent = t('showing', { n:list.length, m:all.length });
   $('slotList').classList.toggle('cards', state.view.slots === 'card');
-  $('slotList').innerHTML = list.length ? list.map(s => `
-    <article class="entry">
+  const mini = state.view.slots === 'list';
+  document.querySelectorAll('#view-slots .vsw button').forEach(b => b.title = b.textContent.trim());
+  $('slotList').classList.toggle('compact', mini && list.length > 0);
+  const head = mini && list.length ? `<div class="mini-head" aria-hidden="true"><span>${t('colSubject')}</span><span>${t('colDate')}</span><span>${t('lblTime')}</span><span>${t('lblMode')}</span><span></span></div>` : '';
+  $('slotList').innerHTML = list.length ? head + list.map(s => `
+    <article class="entry"${mini ? ' tabindex="0"' : ''}>
+      ${mini ? `<div class="mini"><b>${esc(s.subject)}${s.type==='Counseling'?`<span class="tag">${t('tagCoun')}</span>`:''}</b><span>${fmtDate(s.date)}</span><span>${s.startTime} – ${s.endTime}</span><span>${modeTxt(s.mode)}</span><button class="btn btn-gold" data-book="${s.id}">${t('bookBtn')}</button></div>` : ''}
       ${dateBlock(s.date)}
       <div class="bd">
         <h3>${esc(s.subject)}${s.type==='Counseling'?`<span class="tag">${t('tagCoun')}</span>`:''}</h3>
@@ -2007,6 +2041,25 @@ function renderSlots() {
     </article>`).join('')
     : `<div class="empty"><h3>${t('noSlots')}</h3><p>${t(filtered()?'noSlotsFilter':'noSlotsAll')}</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${filtered()?`<button class="btn btn-line" id="eClear">${t('clear')}</button>`:''}<button class="btn btn-gold" id="eReq">${t('reqSlot')}</button></div></div>`;
   staggerIn($('slotList'), '.entry');
+  if (mini) $('slotList').querySelectorAll('.entry').forEach(bindPeek);
+}
+function peek(el, on) {
+  if (el.classList.contains('peek') === on) return;
+  const from = el.offsetHeight;
+  el.getAnimations().forEach(x => x.cancel());
+  el.classList.toggle('peek', on);
+  if (!REDUCED() && el.animate) el.animate([{ height:from + 'px', overflow:'hidden' }, { height:el.offsetHeight + 'px', overflow:'hidden' }], { duration:260, easing:EASE });
+}
+function bindPeek(el) {
+  let timer;
+  // a short delay stops rows from jumping open while the mouse only passes over them
+  el.onpointerenter = e => { if (e.pointerType === 'mouse') timer = setTimeout(() => peek(el, true), 120); };
+  el.onpointerleave = e => { if (e.pointerType === 'mouse') { clearTimeout(timer); peek(el, false); } };
+  // touch: tap a row to open or close it
+  el.onpointerup = e => { if (e.pointerType !== 'mouse' && !e.target.closest('button')) peek(el, !el.classList.contains('peek')); };
+  // keyboard: Tab onto a row to open it
+  el.onfocusin = e => { if (e.target.matches(':focus-visible')) peek(el, true); };
+  el.onfocusout = e => { if (!el.contains(e.relatedTarget)) peek(el, false); };
 }
 function renderReqs() {
   const all = myReqs().sort((a,b) => b.createdAt - a.createdAt), td = today();
