@@ -349,6 +349,37 @@ body.dark header{background:linear-gradient(135deg,#020817,#0d2d61)}
   background:var(--gold-soft);
   color:#071936;
 }
+/* Chat input row */
+.cat-input-row{
+  display:flex;
+  gap:6px;
+  padding:8px 10px 10px;
+  border-top:1px solid var(--card-border);
+  background:var(--card);
+}
+.cat-input-row input{
+  flex:1;
+  min-width:0;
+  padding:7px 10px;
+  font-size:12.5px;
+  border-radius:9px;
+  border:1px solid var(--input-border);
+  background:var(--input-bg);
+  color:var(--text);
+}
+.cat-send{
+  border:0;
+  border-radius:9px;
+  padding:0 12px;
+  background:var(--gold);
+  color:#071936;
+  font-family:'Libre Franklin',sans-serif;
+  font-size:12.5px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.15s ease;
+}
+.cat-send:hover{background:var(--gold-hover)}
 body.dark .cat-opt:hover{
   background:rgba(251,191,36,.2);
   color:#fff7db;
@@ -974,6 +1005,10 @@ body.dark .page::before{filter:brightness(.7)}
     </div>
     <div class="cat-chat-body" id="catBody"></div>
     <div class="cat-options" id="catOptions"></div>
+    <form class="cat-input-row" id="catForm">
+      <input type="text" id="catInput" placeholder="Ask Mimi a question..." autocomplete="off">
+      <button type="submit" class="cat-send" id="catSend">Send</button>
+    </form>
   </div>
 
   <button type="button" class="cat-btn" id="catBtn" aria-label="Open assistant chat">
@@ -1721,7 +1756,82 @@ function renderCatChat() {
       catBody.scrollTop = catBody.scrollHeight;
     });
     catOptions.appendChild(btn);
-  });
+  });// ===== Interactive Chat Input & Keyword Replies =====
+const catForm = document.getElementById('catForm');
+const catInput = document.getElementById('catInput');
+const catSend = document.getElementById('catSend');
+
+function appendCatMsg(text, sender) {
+  const div = document.createElement('div');
+  div.className = `cat-msg ${sender}`;
+  div.textContent = text;
+  catBody.appendChild(div);
+  catBody.scrollTop = catBody.scrollHeight;
+}
+
+function getCatReply(rawText) {
+  const msg = rawText.toLowerCase();
+  const isBM = lang === 'bm';
+
+  if (/(hi|hello|hey|hai|meow|salam|good morning|good afternoon)/.test(msg)) {
+    return isBM
+      ? 'Meow! Hai! Tanya saya apa sahaja tentang pendaftaran akaun Consultation Desk. 🐾'
+      : 'Meow! Hello! Ask me anything about creating your Consultation Desk account. 🐾';
+  }
+  if (/(password|kata laluan|pw|symbol|simbol|character|aksara)/.test(msg)) {
+    return isBM
+      ? 'Kata laluan mesti ada sekurang-kurangnya 8 aksara, 2 nombor, dan 1 simbol (contoh: !, @, #).'
+      : 'Your password needs at least 8 characters, 2 numbers, and 1 symbol (like !, @, or #).';
+  }
+  if (/(id|matric|matrik|staff|staf|student|pelajar|lecturer|pensyarah|format)/.test(msg)) {
+    return isBM
+      ? 'Pelajar guna S + 4 nombor (contoh: S1005). Pensyarah guna L + 4 nombor (contoh: L2005).'
+      : 'Students use S + 4 digits (e.g., S1005). Lecturers use L + 4 digits (e.g., L2005).';
+  }
+  if (/(already|used|exist|wujud|digunakan|duplicate|reset|demo)/.test(msg)) {
+    return isBM
+      ? 'Jika ID sudah wujud, cuba log masuk atau tekan butang "Set Semula Data Demo" di bahagian atas kanan.'
+      : 'If that ID is already taken, try signing in or click "Reset Demo Data" in the top-right bar.';
+  }
+  if (/(dark|light|theme|tema|gelap|cerah|mode|mod|color|warna)/.test(msg)) {
+    return isBM
+      ? 'Tekan ikon 🌓 di bahagian atas kanan untuk tukar mod gelap atau cerah!'
+      : 'Click the 🌓 button in the top-right header to toggle Dark / Light mode!';
+  }
+  if (/(lang|bahasa|malay|bm|english|en|tukar|switch)/.test(msg)) {
+    return isBM
+      ? 'Tekan butang EN atau BM di bahagian atas kanan untuk tukar bahasa.'
+      : 'Click EN or BM in the top-right header to switch languages anytime!';
+  }
+  if (/(email|emel|mail)/.test(msg)) {
+    return isBM
+      ? 'Masukkan alamat emel yang sah (contoh: nama@uum.edu.my).'
+      : 'Enter a valid email address (e.g., name@uum.edu.my) so your profile is complete.';
+  }
+  if (/(thank|terima kasih|tq|thx|bye|ok|okay)/.test(msg)) {
+    return isBM
+      ? 'Sama-sama! Meow~ Semoga berjaya mendaftar! 🐾'
+      : 'You’re welcome! Meow~ Good luck registering! 🐾';
+  }
+
+  return isBM
+    ? 'Meow? Saya belum faham soalan itu. Cuba tanya tentang ID, kata laluan, emel, bahasa, atau tekan soalan contoh di atas!'
+    : 'Meow? I didn’t quite catch that. Try asking about ID format, password rules, email, theme, or click a quick question above!';
+}
+
+catForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const text = catInput.value.trim();
+  if (!text) return;
+
+  appendCatMsg(text, 'user');
+  catInput.value = '';
+
+  // Slight delay so it feels like the cat is "typing"
+  setTimeout(() => {
+    appendCatMsg(getCatReply(text), 'bot');
+  }, 350);
+});
 }
 
 function positionCatChat() {
