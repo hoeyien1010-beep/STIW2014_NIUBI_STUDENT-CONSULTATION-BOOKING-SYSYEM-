@@ -152,6 +152,61 @@ header{
   color:var(--gold);
 }
 
+/* ===== Stacking Scroll Effect ===== */
+.stack-section{
+  position:sticky;
+  top:0;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  background:#f1f6ff;
+  border-top:1px solid var(--line);
+  border-radius:28px 28px 0 0;
+  box-shadow:0 -18px 42px rgba(6, 22, 51, 0.14);
+  transform-origin:top center;
+  transition:transform .25s ease, filter .25s ease;
+  will-change:transform;
+}
+
+/* Alternate white background for contrast */
+.stack-section.alt{
+  background:#ffffff;
+}
+
+/* Ensure each section layers above the previous one */
+#top.stack-section{z-index:1;border-radius:0;box-shadow:none}
+#features.stack-section{z-index:2}
+#how-wrap.stack-section{z-index:3}
+#roles.stack-section{z-index:4}
+#guidelines-wrap.stack-section{z-index:5}
+#tools.stack-section{z-index:6}
+#faq-wrap.stack-section{z-index:7}
+footer{position:relative;z-index:8}
+
+/* Slight depth fade when a card is buried underneath */
+.stack-section.is-covered{
+  transform:scale(0.965);
+  filter:brightness(0.94);
+}
+
+/* Dark mode support */
+body.dark-mode .stack-section{background:#020817;border-top-color:#1d477f}
+body.dark-mode .stack-section.alt{background:#041026}
+
+/* Disable sticky stacking on very short/small screens so content is never cut off */
+@media(max-width:768px){
+  .stack-section{
+    position:relative;
+    min-height:auto;
+    border-radius:20px 20px 0 0;
+  }
+  .stack-section.is-covered{
+    transform:none;
+    filter:none;
+  }
+}
+
 /* ===== Editorial Full-Screen Hero (uum-background_2.webp) ===== */
 .hero-wrap{
   position:relative;
@@ -361,44 +416,251 @@ header{
 .role-card h3{margin:0 0 12px;font:700 22px var(--display);color:var(--navy)}
 .role-card ul{margin:0;padding-left:20px;display:grid;gap:9px;color:var(--ink);font-size:14.5px}
 
-/* FAQ Accordion */
-.faq-list{
-  max-width:820px;
-  margin:auto;
+/* ===== Redesigned Editorial FAQ Section ===== */
+.faq-card-wrap{
+  max-width:1120px;
+  margin:0 auto;
+  background:#fffaf4;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:48px 44px;
+  box-shadow:var(--shadow);
   display:grid;
-  gap:12px;
+  grid-template-columns:1fr 1.35fr;
+  gap:48px;
+  align-items:start;
+}
+
+.faq-left{
+  position:relative;
+  padding-right:16px;
+}
+
+.faq-sparkle{
+  position:absolute;
+  top:4px;
+  right:0;
+  font-size:32px;
+  line-height:1;
+  color:var(--gold-hover);
+  user-select:none;
+  pointer-events:none;
+}
+
+.faq-title{
+  margin:0 0 14px;
+  font-family:var(--sans);
+  font-weight:700;
+  font-size:clamp(2rem, 3.6vw, 2.75rem);
+  line-height:1.12;
+  color:var(--navy);
+}
+.faq-title em{
+  display:block;
+  font-family:var(--display);
+  font-style:italic;
+  font-weight:600;
+  margin-top:2px;
+  color:var(--navy);
+}
+
+.faq-sub{
+  margin:0 0 24px;
+  font-size:14.5px;
+  line-height:1.6;
+  color:var(--muted);
+  max-width:340px;
+}
+
+/* Search Bar above Ask a Question */
+.faq-search-wrap{
+  position:relative;
+  max-width:300px;
+  margin-bottom:14px;
+}
+.faq-search-wrap::before{
+  content:"🔍";
+  position:absolute;
+  left:13px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:13px;
+  opacity:.65;
+  pointer-events:none;
+}
+.faq-search{
+  width:100%;
+  padding:10px 14px 10px 36px;
+  border-radius:999px;
+  border:1.5px solid #cbdcf5;
+  background:#ffffff;
+  color:var(--ink);
+  font-size:13.5px;
+  outline:none;
+  transition:border-color .18s ease, box-shadow .18s ease;
+}
+.faq-search:focus{
+  border-color:var(--gold-hover);
+  box-shadow:0 0 0 3px rgba(251,191,36,.22);
+}
+
+.faq-ask-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:9px 22px;
+  border-radius:999px;
+  border:1.5px solid var(--gold-hover);
+  background:transparent;
+  color:var(--navy);
+  font-size:13.5px;
+  font-weight:700;
+  cursor:pointer;
+  transition:background .18s ease, color .18s ease, transform .15s ease;
+}
+.faq-ask-btn:hover{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:#071936;
+  transform:translateY(-1px);
+}
+
+/* Right Accordion List */
+.faq-list{
+  max-width:none;
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  gap:0;
 }
 .faq-item{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:12px;
-  overflow:hidden;
-  box-shadow:var(--shadow-sm);
+  background:transparent;
+  border:0;
+  border-bottom:1px solid #e5e7eb;
+  border-radius:0;
+  box-shadow:none;
+  overflow:visible;
 }
+.faq-item:first-child{
+  border-top:0;
+}
+.faq-item:last-child{
+  border-bottom:0;
+}
+
 .faq-q{
   width:100%;
   text-align:left;
   border:0;
   background:transparent;
-  padding:16px 20px;
-  font-size:15px;
+  padding:20px 4px;
+  font-size:15.5px;
   font-weight:700;
   color:var(--navy);
   display:flex;
   justify-content:space-between;
   align-items:center;
+  gap:16px;
   cursor:pointer;
 }
+
+/* Circular + / - toggle icon */
+.faq-icon{
+  width:30px;
+  height:30px;
+  border-radius:999px;
+  border:1.5px solid #cbdcf5;
+  background:transparent;
+  color:var(--navy);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+  font-weight:500;
+  line-height:1;
+  flex-shrink:0;
+  transition:background .18s ease, border-color .18s ease, color .18s ease;
+}
+.faq-q:hover .faq-icon{
+  border-color:var(--gold-hover);
+}
+.faq-item.open .faq-icon{
+  background:var(--gold-hover);
+  border-color:var(--gold-hover);
+  color:#ffffff;
+}
+
 .faq-a{
   display:none;
-  padding:0 20px 18px;
+  padding:0 44px 20px 4px;
   font-size:14px;
   color:var(--muted);
-  line-height:1.6;
+  line-height:1.65;
+}
+.faq-item.open .faq-a{
+  display:block;
+}
+
+.faq-empty{
+  display:none;
+  padding:18px 4px;
+  font-size:14px;
+  color:var(--muted);
+  font-style:italic;
+}
+
+/* Dark Mode for Redesigned FAQ */
+.dark-mode .faq-card-wrap{
+  background:#081d3e;
+  border-color:#1d477f;
+}
+.dark-mode .faq-title,
+.dark-mode .faq-title em,
+.dark-mode .faq-q{
+  color:#fff7db;
+}
+.dark-mode .faq-sub,
+.dark-mode .faq-a,
+.dark-mode .faq-empty{
+  color:#cbd9f2;
+}
+.dark-mode .faq-item{
+  border-bottom-color:#1d477f;
+  background:transparent;
+}
+.dark-mode .faq-search{
+  background:#030d24;
+  border-color:#5278b5;
+  color:#ffffff;
+}
+.dark-mode .faq-ask-btn{
+  border-color:var(--gold);
+  color:#fff7db;
+}
+.dark-mode .faq-ask-btn:hover{
+  background:var(--gold);
+  color:#071936;
+}
+.dark-mode .faq-icon{
+  border-color:#5278b5;
+  color:#fff7db;
+}
+.dark-mode .faq-item.open .faq-icon{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:#071936;
+}
+
+@media(max-width:860px){
+  .faq-card-wrap{
+    grid-template-columns:1fr;
+    padding:32px 24px;
+    gap:28px;
+  }
+  .faq-sparkle{right:4px}
 }
 .faq-item.open .faq-a{display:block}
-.faq-item.open .faq-q span{transform:rotate(45deg)}
-.faq-q span{font-size:20px;color:var(--royal);transition:transform .2s}
+
 
 /* Interactive Suggested Tools */
 .tool-box{
@@ -925,7 +1187,7 @@ body.dark-mode .fab-item:hover {
 </header>
 
 <!-- ===== EDITORIAL CENTERED HERO ===== -->
-<main class="hero-wrap" id="top">
+<main class="hero-wrap stack-section" id="top">
   <div class="hero-editorial">
     <h2 class="hero-title" data-en="CONSULTATION" data-bm="KONSULTASI">CONSULTATION</h2>
     <div class="hero-spread" aria-hidden="true">
@@ -947,7 +1209,7 @@ body.dark-mode .fab-item:hover {
 </main>
 
 <!-- ===== FEATURES ===== -->
-<section class="section" id="features">
+<section class="section stack-section" id="features">
   <div class="section-head">
     <span class="kicker" data-en="Platform Capabilities" data-bm="Keupayaan Platform">Platform Capabilities</span>
     <h2 data-en="Key Features" data-bm="Ciri-ciri Utama">Key Features</h2>
@@ -1010,7 +1272,7 @@ body.dark-mode .fab-item:hover {
 </section>
 
 <!-- ===== HOW IT WORKS ===== -->
-<div class="section-alt">
+<div class="section-alt stack-section alt" id="how-wrap">
   <section class="section" id="how">
     <div class="section-head">
       <span class="kicker" data-en="Simple 4-Step Flow" data-bm="Aliran 4 Langkah Mudah">Simple 4-Step Flow</span>
@@ -1059,7 +1321,7 @@ body.dark-mode .fab-item:hover {
 </div>
 
 <!-- ===== STUDENTS & LECTURERS ===== -->
-<section class="section" id="roles">
+<section class="section stack-section" id="roles">
   <div class="section-head">
     <span class="kicker" data-en="Built For Both Roles" data-bm="Direka Untuk Kedua-dua Peranan">Built For Both Roles</span>
     <h2 data-en="Students & Lecturers" data-bm="Pelajar & Pensyarah">Students &amp; Lecturers</h2>
@@ -1095,7 +1357,7 @@ body.dark-mode .fab-item:hover {
 </section>
 
 <!-- ===== GUIDELINES ===== -->
-<div class="section-alt">
+<div class="section-alt stack-section alt" id="guidelines-wrap">
   <section class="section" id="guidelines">
     <div class="section-head">
       <span class="kicker" data-en="Best Practices" data-bm="Amalan Terbaik">Best Practices</span>
@@ -1133,7 +1395,7 @@ body.dark-mode .fab-item:hover {
 </div>
 
 <!-- ===== SUGGESTED INTERACTIVE TOOLS ===== -->
-<section class="section" id="tools">
+<section class="section stack-section" id="tools">
   <div class="section-head">
     <span class="kicker" data-en="Suggested Helper Tools" data-bm="Alatan Bantu Disyorkan">Suggested Helper Tools</span>
     <h2 data-en="Smart Consultation Tools" data-bm="Alatan Konsultasi Pintar">Smart Consultation Tools</h2>
@@ -1180,44 +1442,86 @@ body.dark-mode .fab-item:hover {
 </section>
 
 <!-- ===== FAQ ===== -->
-<div class="section-alt">
+<div class="section-alt stack-section alt" id="faq-wrap">
   <section class="section" id="faq">
-    <div class="section-head">
-      <span class="kicker" data-en="Got Questions?" data-bm="Ada Soalan?">Got Questions?</span>
-      <h2 data-en="Frequently Asked Questions" data-bm="Soalan Lazim">Frequently Asked Questions</h2>
-    </div>
+    <div class="faq-card-wrap">
+      <!-- Left Column -->
+      <div class="faq-left">
+        <span class="faq-sparkle" aria-hidden="true">✳</span>
+        <h2 class="faq-title">
+          <span data-en="Top questions" data-bm="Soalan utama">Top questions</span>
+          <em data-en="Answered" data-bm="Dijawab">Answered</em>
+        </h2>
+        <p class="faq-sub"
+           data-en="Find quick answers about booking consultations, demo accounts, and managing your schedule."
+           data-bm="Cari jawapan pantas tentang tempahan konsultasi, akaun demo, dan pengurusan jadual anda.">
+          Find quick answers about booking consultations, demo accounts, and managing your schedule.
+        </p>
 
-    <div class="faq-list">
-      <div class="faq-item">
-        <button type="button" class="faq-q"><span class="q-text" data-en="How do I log in with a demo account?" data-bm="Bagaimana cara log masuk dengan akaun demo?">How do I log in with a demo account?</span> <span>+</span></button>
-        <div class="faq-a"
-             data-html-en="Click <strong>Log In</strong> on the home screen to go to <code>index.html</code>. You can use Student ID <strong>S1001</strong> or Lecturer ID <strong>L2001</strong> with password <strong>Demo1234!</strong>, or click the quick demo fill buttons."
-             data-html-bm="Tekan <strong>Log Masuk</strong> di skrin utama untuk ke <code>index.html</code>. Anda boleh guna ID Pelajar <strong>S1001</strong> atau ID Pensyarah <strong>L2001</strong> dengan kata laluan <strong>Demo1234!</strong>, atau tekan butang isi demo pantas.">
-          Click <strong>Log In</strong> on the home screen to go to <code>index.html</code>. You can use Student ID <strong>S1001</strong> or Lecturer ID <strong>L2001</strong> with password <strong>Demo1234!</strong>, or click the quick demo fill buttons.
+        <div class="faq-search-wrap">
+          <input type="search" id="faqSearch" class="faq-search"
+                 placeholder="Search keywords..."
+                 aria-label="Search FAQ keywords" />
         </div>
+
+        <button type="button" class="faq-ask-btn" id="faqAskBtn"
+                data-en="Ask a question" data-bm="Tanya soalan">Ask a question</button>
       </div>
-      <div class="faq-item">
-        <button type="button" class="faq-q"><span class="q-text" data-en="How do I create a new account?" data-bm="Bagaimana cara mencipta akaun baharu?">How do I create a new account?</span> <span>+</span></button>
-        <div class="faq-a"
-             data-html-en="Click <strong>Sign Up</strong> on the home screen to open <code>register.html</code> and register your student or lecturer profile."
-             data-html-bm="Tekan <strong>Daftar</strong> di skrin utama untuk membuka <code>register.html</code> dan daftarkan profil pelajar atau pensyarah anda.">
-          Click <strong>Sign Up</strong> on the home screen to open <code>register.html</code> and register your student or lecturer profile.
+
+      <!-- Right Column -->
+      <div class="faq-list" id="faqList">
+        <div class="faq-item open">
+          <button type="button" class="faq-q">
+            <span class="q-text" data-en="How do I log in with a demo account?" data-bm="Bagaimana cara log masuk dengan akaun demo?">How do I log in with a demo account?</span>
+            <span class="faq-icon" aria-hidden="true">−</span>
+          </button>
+          <div class="faq-a"
+               data-html-en="Click <strong>Log In</strong> on the home screen to go to <code>index.html</code>. You can use Student ID <strong>S1001</strong> or Lecturer ID <strong>L2001</strong> with password <strong>Demo1234!</strong>, or click the quick demo fill buttons."
+               data-html-bm="Tekan <strong>Log Masuk</strong> di skrin utama untuk ke <code>index.html</code>. Anda boleh guna ID Pelajar <strong>S1001</strong> atau ID Pensyarah <strong>L2001</strong> dengan kata laluan <strong>Demo1234!</strong>, atau tekan butang isi demo pantas.">
+            Click <strong>Log In</strong> on the home screen to go to <code>index.html</code>. You can use Student ID <strong>S1001</strong> or Lecturer ID <strong>L2001</strong> with password <strong>Demo1234!</strong>, or click the quick demo fill buttons.
+          </div>
         </div>
-      </div>
-      <div class="faq-item">
-        <button type="button" class="faq-q"><span class="q-text" data-en="What if I forget my password?" data-bm="Bagaimana jika saya terlupa kata laluan?">What if I forget my password?</span> <span>+</span></button>
-        <div class="faq-a"
-             data-html-en="On the login page (<code>index.html</code>), click <strong>Forgot Password?</strong> above the Sign In button to verify your identity using a 6-digit OTP sent via email or phone."
-             data-html-bm="Di halaman log masuk (<code>index.html</code>), tekan <strong>Forgot Password?</strong> di atas butang Sign In untuk mengesahkan identiti anda menggunakan OTP 6 digit melalui e-mel atau telefon.">
-          On the login page (<code>index.html</code>), click <strong>Forgot Password?</strong> above the Sign In button to verify your identity using a 6-digit OTP sent via email or phone.
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span class="q-text" data-en="How do I create a new account?" data-bm="Bagaimana cara mencipta akaun baharu?">How do I create a new account?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"
+               data-html-en="Click <strong>Sign Up</strong> on the home screen to open <code>register.html</code> and register your student or lecturer profile."
+               data-html-bm="Tekan <strong>Daftar</strong> di skrin utama untuk membuka <code>register.html</code> dan daftarkan profil pelajar atau pensyarah anda.">
+            Click <strong>Sign Up</strong> on the home screen to open <code>register.html</code> and register your student or lecturer profile.
+          </div>
         </div>
-      </div>
-      <div class="faq-item">
-        <button type="button" class="faq-q"><span class="q-text" data-en="Can I book a time that is not listed by my lecturer?" data-bm="Bolehkah saya menempah masa yang tidak disenaraikan oleh pensyarah?">Can I book a time that is not listed by my lecturer?</span> <span>+</span></button>
-        <div class="faq-a"
-             data-html-en="Yes! After logging in as a student, use the <strong>Custom Consultation Request</strong> feature to propose a preferred date, time, and mode for your lecturer to review."
-             data-html-bm="Ya! Selepas log masuk sebagai pelajar, guna ciri <strong>Permintaan Konsultasi Khas</strong> untuk mencadangkan tarikh, masa, dan mod pilihan anda untuk semakan pensyarah.">
-          Yes! After logging in as a student, use the <strong>Custom Consultation Request</strong> feature to propose a preferred date, time, and mode for your lecturer to review.
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span class="q-text" data-en="What if I forget my password?" data-bm="Bagaimana jika saya terlupa kata laluan?">What if I forget my password?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"
+               data-html-en="On the login page (<code>index.html</code>), click <strong>Forgot Password?</strong> above the Sign In button to verify your identity using a 6-digit OTP sent via email or phone."
+               data-html-bm="Di halaman log masuk (<code>index.html</code>), tekan <strong>Forgot Password?</strong> di atas butang Sign In untuk mengesahkan identiti anda menggunakan OTP 6 digit melalui e-mel atau telefon.">
+            On the login page (<code>index.html</code>), click <strong>Forgot Password?</strong> above the Sign In button to verify your identity using a 6-digit OTP sent via email or phone.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span class="q-text" data-en="Can I book a time that is not listed by my lecturer?" data-bm="Bolehkah saya menempah masa yang tidak disenaraikan oleh pensyarah?">Can I book a time that is not listed by my lecturer?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"
+               data-html-en="Yes! After logging in as a student, use the <strong>Custom Consultation Request</strong> feature to propose a preferred date, time, and mode for your lecturer to review."
+               data-html-bm="Ya! Selepas log masuk sebagai pelajar, guna ciri <strong>Permintaan Konsultasi Khas</strong> untuk mencadangkan tarikh, masa, dan mod pilihan anda untuk semakan pensyarah.">
+            Yes! After logging in as a student, use the <strong>Custom Consultation Request</strong> feature to propose a preferred date, time, and mode for your lecturer to review.
+          </div>
+        </div>
+
+        <div class="faq-empty" id="faqEmpty"
+             data-en="No matching questions found. Try another keyword or click “Ask a question”."
+             data-bm="Tiada soalan sepadan ditemui. Cuba kata kunci lain atau tekan “Tanya soalan”.">
+          No matching questions found. Try another keyword or click “Ask a question”.
         </div>
       </div>
     </div>
@@ -1284,6 +1588,30 @@ body.dark-mode .fab-item:hover {
 </div>
 
 <script>
+  // Stacking scroll depth effect
+const stackSections = Array.from(document.querySelectorAll('.stack-section'));
+
+function updateStackDepth() {
+  if (window.innerWidth <= 768) {
+    stackSections.forEach(s => s.classList.remove('is-covered'));
+    return;
+  }
+  stackSections.forEach((sec, i) => {
+    const next = stackSections[i + 1];
+    if (!next) {
+      sec.classList.remove('is-covered');
+      return;
+    }
+    const nextTop = next.getBoundingClientRect().top;
+    // When the next card covers more than 60% of the viewport, shrink this card slightly
+    sec.classList.toggle('is-covered', nextTop < window.innerHeight * 0.45);
+  });
+}
+
+window.addEventListener('scroll', updateStackDepth, { passive: true });
+window.addEventListener('resize', updateStackDepth);
+updateStackDepth();
+
 // FAB Fan Menu Toggle
 const fabFan = document.getElementById('fabFan');
 const fabMain = document.getElementById('fabMain');
@@ -1416,12 +1744,55 @@ function setLang(l) {
 btnEn.addEventListener('click', () => setLang('en'));
 btnBm.addEventListener('click', () => setLang('bm'));
 
-// FAQ Accordion
+// FAQ Accordion (+ / − toggle)
 document.querySelectorAll('.faq-q').forEach(btn => {
   btn.addEventListener('click', () => {
-    btn.closest('.faq-item').classList.toggle('open');
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.toggle('open');
+    const icon = btn.querySelector('.faq-icon');
+    if (icon) icon.textContent = isOpen ? '−' : '+';
   });
 });
+
+// FAQ Live Keyword Search
+const faqSearch = document.getElementById('faqSearch');
+const faqItems = Array.from(document.querySelectorAll('#faqList .faq-item'));
+const faqEmpty = document.getElementById('faqEmpty');
+
+if (faqSearch) {
+  faqSearch.addEventListener('input', () => {
+    const query = faqSearch.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    faqItems.forEach(item => {
+      const text = item.textContent.toLowerCase();
+      const match = !query || text.includes(query);
+      item.style.display = match ? '' : 'none';
+      if (match) {
+        visibleCount++;
+        if (query) {
+          item.classList.add('open');
+          const icon = item.querySelector('.faq-icon');
+          if (icon) icon.textContent = '−';
+        }
+      }
+    });
+
+    if (faqEmpty) faqEmpty.style.display = visibleCount === 0 ? 'block' : 'none';
+  });
+}
+
+// "Ask a question" button opens Mimi Helper chat
+const faqAskBtn = document.getElementById('faqAskBtn');
+if (faqAskBtn) {
+  faqAskBtn.addEventListener('click', () => {
+    const catChat = document.getElementById('catChat');
+    if (catChat && !catChat.classList.contains('open')) {
+      document.getElementById('catBtn')?.click();
+    }
+    document.getElementById('catInput')?.focus();
+  });
+}
 
 // Initial render
 updateChecklist();
