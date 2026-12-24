@@ -180,7 +180,7 @@ header{
   left: -4%;
   right: -4%;
   bottom: -2px;
-  height: 110px;
+  height: 45px;
   z-index: 3;
   background: #f1f6ff;
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
@@ -2488,7 +2488,6 @@ function updateParallax() {
     heroWrap.style.setProperty('--hero-title-y', `${(scrollY * 0.24).toFixed(1)}px`);
     heroWrap.style.setProperty('--hero-text-y', `${(scrollY * 0.14).toFixed(1)}px`);
     heroWrap.style.setProperty('--hero-text-opacity', Math.max(0, 1 - scrollY / (vh * 0.72)).toFixed(3));
-    heroWrap.style.setProperty('--hero-fg-curve-y', `${(-scrollY * 0.12).toFixed(1)}px`);
   }
 
   parallaxSlides.forEach((slide) => {
