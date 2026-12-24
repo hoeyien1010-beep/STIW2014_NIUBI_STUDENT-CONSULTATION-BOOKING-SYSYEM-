@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Consultation Desk – Academic Consultation Portal</title>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Fira+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
 <style>
 :root{
@@ -21,7 +21,7 @@
   --line:#dbe6f5;
   --red:#b91c1c;
   --red-soft:#fee2e2;
-  --serif:'Merriweather', Georgia, "Times New Roman", serif;
+  --display:'Bodoni Moda', Georgia, "Times New Roman", serif;
   --sans:'Fira Sans', "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --shadow:0 16px 40px rgba(15,38,92,.10);
   --shadow-sm:0 4px 14px rgba(15,38,92,.06);
@@ -63,10 +63,21 @@ header{
   flex-wrap:wrap;
 }
 
-.brand{display:flex;align-items:center;gap:14px;margin-right:auto}
+/* Brand link back to home.html */
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-right:auto;
+  text-decoration:none;
+  color:inherit;
+  border-radius:10px;
+  transition:opacity .15s ease;
+}
+.brand:hover{opacity:.92}
 .logo{height:44px;width:auto;display:flex;align-items:center}
 .logo img{height:100%;width:auto;object-fit:contain;display:block}
-.brand h1{margin:0;font:700 21px/1.15 var(--serif);letter-spacing:.2px;color:#fff}
+.brand h1{margin:0;font:700 22px/1.15 var(--display);letter-spacing:.2px;color:#fff}
 .brand p{margin:2px 0 0;font-size:12.5px;color:#a4b8cc}
 
 .lang-switch{
@@ -114,6 +125,41 @@ header{
   color:#fff7db;
 }
 
+.home-icon-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  background:#0f265c;
+  color:#fff;
+  border:1px solid #d1d5db;
+  border-radius:7px;
+  padding:7px 12px;
+  font-size:13px;
+  font-weight:700;
+  text-decoration:none;
+  transition:.15s;
+}
+.home-icon-btn:hover{
+  background:#1a3a87;
+  border-color:var(--gold);
+  color:#fff7db;
+}
+.home-icon-btn svg{
+  width:16px;
+  height:16px;
+  flex-shrink:0;
+}
+.dark-mode .home-icon-btn{
+  background:#09183d;
+  border-color:#5a6d8c;
+  color:#e1e8f0;
+}
+.dark-mode .home-icon-btn:hover{
+  border-color:var(--gold);
+  color:#fff7db;
+}
+
 .mode-btn{
   border:0;
   background:transparent;
@@ -147,10 +193,10 @@ header{
   transform:translateY(-50%);
   width:470px;
   max-width:72vw;
-  opacity:.20;
+  opacity:.14;
   pointer-events:none;
   user-select:none;
-  z-index:0;
+  z-index:1;
   filter:drop-shadow(0 8px 20px rgba(15,38,92,.08));
 }
 
@@ -162,7 +208,7 @@ header{
   margin:auto;
   padding:44px 24px 56px;
   display:grid;
-  grid-template-columns:1.15fr 430px;
+  grid-template-columns:1.1fr 430px;
   gap:48px;
   align-items:center;
 }
@@ -171,9 +217,9 @@ header{
   display:inline-flex;
   align-items:center;
   gap:8px;
-  background:#fff7db;
-  color:var(--navy);
-  border:1px solid #f0cf65;
+  background:rgba(255,255,255,.16);
+  color:#ffffff;
+  border:1px solid rgba(255,255,255,.5);
   padding:5px 12px;
   border-radius:999px;
   font-size:12px;
@@ -187,62 +233,46 @@ header{
   width:7px;
   height:7px;
   border-radius:50%;
-  background:var(--royal);
+  background:var(--gold);
   flex-shrink:0;
 }
 
 .left-copy h2{
-  margin:0 0 16px;
-  font-family:var(--serif);
-  font-weight:400;
-  font-size:2.75rem;
-  line-height:1.5;
+  margin:0 0 22px;
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(2.15rem, 3.8vw, 3.05rem);
+  line-height:1.18;
   color:#ffffff;
-  letter-spacing:-0.4px;
+  letter-spacing:-0.3px;
 }
 
-.left-copy .lead,
-.f-item small,
-.eyebrow,
-.demo-sec p{
-  font-family:var(--sans);
-  color:var(--slate-dark);
-  font-weight:500;
-}
-
-.left-copy .lead{
-  margin:0 0 28px;
-  font-size:16.5px;
-  line-height:1.65;
-  max-width:540px;
-  color:#d9edff;
-}
-
-.feature-list{display:grid;gap:12px;max-width:530px}
+.feature-list{display:grid;gap:12px;max-width:480px}
 
 .f-item{
-  background:var(--ice);
-  border:1px solid var(--line);
+  background:rgba(238,245,255,.94);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.65);
   border-left:4px solid var(--gold);
-  border-radius:9px;
+  border-radius:10px;
   padding:12px 16px;
   box-shadow:var(--shadow-sm);
   display:flex;
   gap:12px;
-  align-items:flex-start;
+  align-items:center;
   color:var(--ink);
 }
 
 .f-num{
-  width:26px;height:26px;flex-shrink:0;
-  border-radius:6px;
+  width:28px;height:28px;flex-shrink:0;
+  border-radius:7px;
   background:var(--navy);color:var(--gold);
-  font:700 13px var(--serif);
+  font:700 13px var(--display);
   display:grid;place-items:center;
-  margin-top:2px;
 }
 
-.f-item b{display:block;color:var(--navy);font-size:14.5px}
+.f-item b{display:block;color:var(--navy);font-size:14.5px;line-height:1.3}
 
 .login-card{
   background:#fff;
@@ -322,11 +352,46 @@ header{
   box-shadow:0 0 0 3px rgba(29,78,216,.14);
 }
 
-/* Forgot Password link row (right-aligned above Sign In button) */
-.forgot-row{
+/* Caps Lock warning */
+.caps-warn{
+  display:none;
+  margin-top:6px;
+  font-size:12px;
+  font-weight:700;
+  color:#b45309;
+  background:#fef3c7;
+  border:1px solid #fcd34d;
+  padding:4px 9px;
+  border-radius:6px;
+}
+.caps-warn.show{display:inline-flex;align-items:center;gap:5px}
+
+/* Remember my ID + Forgot Password row */
+.meta-row{
   display:flex;
-  justify-content:flex-end;
-  margin:-4px 0 14px;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin:-2px 0 14px;
+  flex-wrap:wrap;
+}
+
+.remember-label{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--muted);
+  cursor:pointer;
+  user-select:none;
+}
+
+.remember-label input[type="checkbox"]{
+  width:15px;
+  height:15px;
+  accent-color:var(--royal);
+  cursor:pointer;
 }
 
 .forgot-link{
@@ -492,6 +557,69 @@ footer{
   font-size:13.5px;display:none;z-index:1300;
 }
 
+/* ===== Login Success Green Tick Overlay ===== */
+.login-success-overlay{
+  position:fixed;
+  inset:0;
+  z-index:1500;
+  background:rgba(7,25,54,.68);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+.login-success-overlay.open{display:flex}
+
+.login-success-card{
+  background:#fff;
+  border-top:5px solid #22c55e;
+  border-radius:18px;
+  padding:34px 36px 28px;
+  text-align:center;
+  box-shadow:0 24px 60px rgba(0,0,0,.35);
+  min-width:290px;
+  animation:chatPop .2s ease-out;
+}
+.tick-circle{
+  width:84px;
+  height:84px;
+  margin:0 auto 14px;
+}
+.tick-circle svg{width:100%;height:100%;display:block}
+.tick-ring{
+  stroke:#22c55e;
+  stroke-width:5;
+  fill:#dcfce7;
+  stroke-dasharray:240;
+  stroke-dashoffset:240;
+  animation:drawRing .45s ease forwards;
+}
+.tick-check{
+  stroke:#15803d;
+  stroke-width:6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  fill:none;
+  stroke-dasharray:60;
+  stroke-dashoffset:60;
+  animation:drawCheck .35s .35s ease forwards;
+}
+@keyframes drawRing{to{stroke-dashoffset:0}}
+@keyframes drawCheck{to{stroke-dashoffset:0}}
+
+.login-success-card h3{
+  margin:0 0 6px;
+  font:700 22px var(--display);
+  color:var(--navy);
+}
+.login-success-card p{
+  margin:0;
+  font-size:13.5px;
+  color:var(--muted);
+}
+
 /* ===== Forgot Password Modal Overlay ===== */
 .fp-overlay{
   position:fixed;
@@ -506,9 +634,7 @@ footer{
   padding:18px;
 }
 
-.fp-overlay.open{
-  display:flex;
-}
+.fp-overlay.open{display:flex}
 
 .fp-modal{
   position:relative;
@@ -563,13 +689,11 @@ footer{
   transition:.15s;
 }
 
-.fp-close:hover{
-  background:#dbeafe;
-}
+.fp-close:hover{background:#dbeafe}
 
 .fp-title{
   margin:0 0 6px;
-  font:700 21px/1.25 var(--serif);
+  font:700 22px/1.25 var(--display);
   color:var(--navy);
 }
 
@@ -652,9 +776,7 @@ footer{
   box-shadow:0 0 0 3px rgba(37,99,235,.18);
 }
 
-.fp-otp-box.hidden-for-anim{
-  color:transparent !important;
-}
+.fp-otp-box.hidden-for-anim{color:transparent !important}
 
 .fp-demo-hint{
   font-size:12.5px;
@@ -708,141 +830,14 @@ footer{
   padding:2px 4px;
 }
 
-.fp-link-btn:hover{
-  text-decoration:underline;
+.fp-link-btn:hover:not(:disabled){text-decoration:underline}
+.fp-link-btn:disabled{
+  color:var(--muted);
+  cursor:not-allowed;
+  opacity:.7;
 }
 
-/* Dark Mode */
-body.dark-mode{
-  background:#020817;
-  color:#eaf2ff;
-}
-
-.dark-mode header{
-  background:linear-gradient(135deg, #020817, #0d2d61);
-  border-bottom-color:#fcd34d;
-}
-
-.dark-mode .lang-switch{
-  background:#09183d;
-  border-color:#cfdcff;
-}
-
-.dark-mode .lang-btn.on{
-  background:#fff7db;
-  color:#09183d;
-}
-
-.dark-mode .lang-btn:not(.on){
-  color:#f5b700;
-}
-
-.dark-mode .mode-btn{
-  background:#fff7db;
-  color:#09183d;
-}
-
-.dark-mode .btn-outline-light{
-  background:#09183d;
-  border-color:#5a6d8c;
-  color:#e1e8f0;
-}
-
-.dark-mode .hero-wrap{
-  background:radial-gradient(circle at 85% 20%, #123b78 0, transparent 30%), #020817;
-}
-
-.dark-mode .eyebrow{
-  background:#a9d6f5;
-  color:#024e76;
-  border:none;
-}
-
-.dark-mode .left-copy h2{color:#fff7db}
-.dark-mode .left-copy .lead{color:#cbd9f2}
-
-.dark-mode .f-item{
-  background-color:#071936;
-  border-color:#1d477f;
-  border-left-color:#f5b700;
-  color:#ffffff;
-}
-
-.dark-mode .f-item b{color:#fff7db}
-.dark-mode .f-item small{color:#cbd9f2}
-
-.dark-mode .login-card,
-.dark-mode .fp-modal{
-  background:#081d3e;
-  border-color:#1d477f;
-  border-top-color:#fbbf24;
-  box-shadow:0 20px 50px rgba(0, 0, 0, .45);
-}
-
-.dark-mode .fp-title{color:#fff7db}
-.dark-mode .fp-sub{color:#cbd9f2}
-.dark-mode .fp-close{background:#0f265c;color:#fff7db}
-
-.dark-mode .role-tabs,
-.dark-mode .fp-channel-tabs{
-  background:#030d24;
-  border-color:#234a82;
-}
-
-.dark-mode .role-btn,
-.dark-mode .fp-tab{color:#c7d8f5}
-
-.dark-mode .role-btn.on,
-.dark-mode .fp-tab.on{
-  background:linear-gradient(135deg, #2563eb, #1747a5);
-  color:#ffffff;
-}
-
-.dark-mode .field label{color:#ffffff}
-
-.dark-mode .field input,
-.dark-mode .fp-input,
-.dark-mode .fp-otp-box{
-  background:#030d24;
-  color:#ffffff;
-  border-color:#5278b5;
-}
-
-.dark-mode .forgot-link,
-.dark-mode .fp-link-btn{color:#fff7db}
-
-.dark-mode .toggle-pw{color:#cbd9f2}
-.dark-mode .demo-sec{border-top-color:#1b3768}
-
-.dark-mode .demo-sec p,
-.dark-mode .demo-pill b,
-.dark-mode .demo-pill small{color:#ffffff}
-
-.dark-mode .demo-pill{
-  background:#030d24;
-  border-color:#5278b5;
-}
-
-.dark-mode .demo-pill:hover{
-  background:#0d3470;
-  border-color:#fbbf24;
-}
-
-.dark-mode .btn-submit{
-  background:linear-gradient(135deg, #fcd34d, #f59e0b);
-  color:#071936;
-}
-
-.dark-mode .register-link{color:#cbd9f2}
-.dark-mode .register-link a{color:#fff7db}
-
-.dark-mode footer{
-  background:#020817;
-  color:#b9cbed;
-  border-top-color:#1d477f;
-}
-
-/* ===== Premium animated left-side design ===== */
+/* ===== UUM Campus Photo inside the Blue Wave ===== */
 .hero-wrap::before{
   content:"";
   position:absolute;
@@ -851,16 +846,18 @@ body.dark-mode{
   top:-18%;
   width:73%;
   height:136%;
-  background:linear-gradient(145deg,#061b52 0%,#0b4fbd 48%,#1687ef 100%);
+  background:
+    linear-gradient(145deg, rgba(6,27,82,.86) 0%, rgba(11,79,189,.76) 52%, rgba(22,135,239,.68) 100%),
+    url('uum-campus.jpg') center/cover no-repeat;
   border-radius:44% 56% 62% 38% / 34% 42% 58% 66%;
   transform:rotate(-7deg);
-  animation:sShapeWave 9s ease-in-out infinite alternate;
+  animation:sShapeWave 10s ease-in-out infinite alternate;
 }
 
 @keyframes sShapeWave{
   0%{border-radius:44% 56% 62% 38% / 34% 42% 58% 66%;transform:rotate(-7deg) translateX(0)}
-  50%{border-radius:55% 45% 45% 55% / 42% 62% 38% 58%;transform:rotate(-4deg) translateX(18px)}
-  100%{border-radius:62% 38% 55% 45% / 58% 36% 64% 42%;transform:rotate(-8deg) translateX(-12px)}
+  50%{border-radius:55% 45% 45% 55% / 42% 62% 38% 58%;transform:rotate(-4deg) translateX(14px)}
+  100%{border-radius:62% 38% 55% 45% / 58% 36% 64% 42%;transform:rotate(-8deg) translateX(-10px)}
 }
 
 .hero-wrap::after{
@@ -871,7 +868,7 @@ body.dark-mode{
   top:-12%;
   width:48px;
   height:124%;
-  opacity:.55;
+  opacity:.48;
   filter:blur(8px);
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);
   border-radius:50%;
@@ -885,48 +882,82 @@ body.dark-mode{
 }
 
 .left-copy{position:relative;z-index:3}
-.left-copy .eyebrow{background:rgba(255,255,255,.16);color:#ffffff;border-color:rgba(255,255,255,.5)}
-.left-copy .eyebrow span:first-child{background:var(--gold)}
 
+/* Only 3 calm bubbles */
 .hero-wrap .bubble{
   position:absolute;
   z-index:2;
   display:block;
   pointer-events:none;
-  border:1px solid rgba(255,255,255,.48);
+  border:1px solid rgba(255,255,255,.45);
   border-radius:50%;
-  background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.42),rgba(255,255,255,.10) 42%,rgba(255,255,255,.04) 72%);
-  box-shadow:inset 8px 8px 22px rgba(255,255,255,.18),inset -8px -8px 20px rgba(0,45,130,.12),0 8px 28px rgba(3,45,120,.16);
-  backdrop-filter:blur(3px);
-  -webkit-backdrop-filter:blur(3px);
+  background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.38),rgba(255,255,255,.08) 42%,rgba(255,255,255,.03) 72%);
+  box-shadow:inset 8px 8px 22px rgba(255,255,255,.16),inset -8px -8px 20px rgba(0,45,130,.10),0 8px 28px rgba(3,45,120,.14);
+  backdrop-filter:blur(2px);
+  -webkit-backdrop-filter:blur(2px);
 }
-
 .hero-wrap .bubble::before{
-  content:"";position:absolute;width:22%;height:22%;top:15%;left:20%;border-radius:50%;background:rgba(255,255,255,.78);filter:blur(1px);
-}
-.hero-wrap .bubble::after{
-  content:"";position:absolute;width:9%;height:9%;top:34%;left:43%;border-radius:50%;background:rgba(255,255,255,.42);
+  content:"";position:absolute;width:22%;height:22%;top:15%;left:20%;border-radius:50%;background:rgba(255,255,255,.75);filter:blur(1px);
 }
 
-.bubble-one{left:7%;top:14%;width:128px;height:128px;animation:bubbleFloatOne 13s ease-in-out infinite}
-.bubble-two{left:27%;bottom:13%;width:70px;height:70px;animation:bubbleFloatTwo 9s ease-in-out infinite}
-.bubble-three{left:38%;top:12%;width:40px;height:40px;animation:bubbleFloatThree 8s linear infinite}
-.bubble-four{left:20%;top:44%;width:28px;height:28px;animation:bubbleFloatFour 7s ease-in-out infinite}
-.bubble-five{left:4%;bottom:19%;width:22px;height:22px;animation:bubbleFloatFive 10s ease-in-out infinite}
-.bubble-six{left:34%;bottom:27%;width:18px;height:18px;animation:bubbleFloatSix 6s linear infinite}
-.bubble-seven{left:15%;top:31%;width:48px;height:48px;animation:bubbleFloatSeven 11s ease-in-out infinite}
-.bubble-eight{left:42%;top:38%;width:24px;height:24px;animation:bubbleFloatEight 8s ease-in-out infinite}
+.bubble-one{left:6%;top:12%;width:118px;height:118px;animation:bubbleFloatOne 14s ease-in-out infinite}
+.bubble-two{left:30%;bottom:12%;width:66px;height:66px;animation:bubbleFloatTwo 11s ease-in-out infinite}
+.bubble-three{left:40%;top:18%;width:36px;height:36px;animation:bubbleFloatTwo 9s ease-in-out infinite reverse}
 
-@keyframes bubbleFloatOne{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(24px,-20px) rotate(180deg)}}
-@keyframes bubbleFloatTwo{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-24px)}}
-@keyframes bubbleFloatThree{from{transform:rotate(0deg) translateX(0)}to{transform:rotate(360deg) translateX(22px)}}
-@keyframes bubbleFloatFour{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20px,-18px) scale(1.12)}}
-@keyframes bubbleFloatFive{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,-25px)}}
-@keyframes bubbleFloatSix{from{transform:rotate(0deg) translateX(0)}to{transform:rotate(360deg) translateX(16px)}}
-@keyframes bubbleFloatSeven{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(-18px,22px) rotate(180deg)}}
-@keyframes bubbleFloatEight{0%,100%{transform:translate(0,0)}50%{transform:translate(16px,-15px)}}
+@keyframes bubbleFloatOne{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,-16px)}}
+@keyframes bubbleFloatTwo{0%,100%{transform:translate(0,0)}50%{transform:translate(16px,-18px)}}
 
-/* ===== Draggable Cat Assistant (Login Page) ===== */
+/* Dark Mode */
+body.dark-mode{
+  background:#020817;
+  color:#eaf2ff;
+}
+.dark-mode header{
+  background:linear-gradient(135deg, #020817, #0d2d61);
+  border-bottom-color:#fcd34d;
+}
+.dark-mode .lang-switch{background:#09183d;border-color:#cfdcff}
+.dark-mode .lang-btn.on{background:#fff7db;color:#09183d}
+.dark-mode .lang-btn:not(.on){color:#f5b700}
+.dark-mode .mode-btn{background:#fff7db;color:#09183d}
+.dark-mode .btn-outline-light{background:#09183d;border-color:#5a6d8c;color:#e1e8f0}
+.dark-mode .hero-wrap{background:radial-gradient(circle at 85% 20%, #123b78 0, transparent 30%), #020817}
+.dark-mode .eyebrow{background:rgba(169,214,245,.2);color:#e0f2fe;border-color:rgba(169,214,245,.45)}
+.dark-mode .left-copy h2{color:#fff7db}
+.dark-mode .f-item{background:rgba(7,25,54,.92);border-color:#1d477f;border-left-color:#f5b700;color:#fff}
+.dark-mode .f-item b{color:#fff7db}
+.dark-mode .login-card,
+.dark-mode .fp-modal,
+.dark-mode .login-success-card{
+  background:#081d3e;
+  border-color:#1d477f;
+  border-top-color:#fbbf24;
+  box-shadow:0 20px 50px rgba(0, 0, 0, .45);
+}
+.dark-mode .login-success-card{border-top-color:#22c55e}
+.dark-mode .login-success-card h3{color:#fff7db}
+.dark-mode .login-success-card p{color:#cbd9f2}
+.dark-mode .fp-title{color:#fff7db}
+.dark-mode .fp-sub{color:#cbd9f2}
+.dark-mode .fp-close{background:#0f265c;color:#fff7db}
+.dark-mode .role-tabs,.dark-mode .fp-channel-tabs{background:#030d24;border-color:#234a82}
+.dark-mode .role-btn,.dark-mode .fp-tab{color:#c7d8f5}
+.dark-mode .role-btn.on,.dark-mode .fp-tab.on{background:linear-gradient(135deg, #2563eb, #1747a5);color:#ffffff}
+.dark-mode .field label{color:#ffffff}
+.dark-mode .field input,.dark-mode .fp-input,.dark-mode .fp-otp-box{background:#030d24;color:#ffffff;border-color:#5278b5}
+.dark-mode .remember-label{color:#cbd9f2}
+.dark-mode .forgot-link,.dark-mode .fp-link-btn{color:#fff7db}
+.dark-mode .toggle-pw{color:#cbd9f2}
+.dark-mode .demo-sec{border-top-color:#1b3768}
+.dark-mode .demo-sec p,.dark-mode .demo-pill b,.dark-mode .demo-pill small{color:#ffffff}
+.dark-mode .demo-pill{background:#030d24;border-color:#5278b5}
+.dark-mode .demo-pill:hover{background:#0d3470;border-color:#fbbf24}
+.dark-mode .btn-submit{background:linear-gradient(135deg, #fcd34d, #f59e0b);color:#071936}
+.dark-mode .register-link{color:#cbd9f2}
+.dark-mode .register-link a{color:#fff7db}
+.dark-mode footer{background:#020817;color:#b9cbed;border-top-color:#1d477f}
+
+/* ===== Draggable Cat Assistant ===== */
 .cat-widget{
   position:fixed;
   right:28px;
@@ -935,11 +966,10 @@ body.dark-mode{
   user-select:none;
   touch-action:none;
 }
-
 .cat-btn{
   position:relative;
-  width:84px;
-  height:70px;
+  width:80px;
+  height:66px;
   border:0;
   padding:0;
   background:transparent;
@@ -952,79 +982,33 @@ body.dark-mode{
 }
 .cat-btn:active{cursor:grabbing;transform:scale(.96)}
 .cat-btn:hover{transform:translateY(-3px)}
-
-.cat-svg{
-  width:100%;
-  height:100%;
-  overflow:visible;
-  pointer-events:none;
-}
-
-.cat-tail{
-  transform-box:fill-box;
-  transform-origin:15% 80%;
-  animation:catTailSwing 2.2s ease-in-out infinite;
-}
-
-@keyframes catTailSwing{
-  0%,100%{transform:rotate(-8deg)}
-  50%{transform:rotate(14deg)}
-}
-
-.cat-eye{
-  transform-box:fill-box;
-  transform-origin:center;
-  animation:catBlink 4s infinite;
-}
-
-@keyframes catBlink{
-  0%,45%,49%,100%{transform:scaleY(1)}
-  47%{transform:scaleY(0.1)}
-}
-
-.cat-body-group{
-  transform-box:fill-box;
-  transform-origin:bottom center;
-  animation:catBreathe 3s ease-in-out infinite;
-}
-
-@keyframes catBreathe{
-  0%,100%{transform:scaleY(1)}
-  50%{transform:scaleY(1.03)}
-}
-
-.cat-btn:hover .cat-tail{
-  animation-duration:0.75s;
-}
-
+.cat-svg{width:100%;height:100%;overflow:visible;pointer-events:none}
+.cat-tail{transform-box:fill-box;transform-origin:15% 80%;animation:catTailSwing 2.6s ease-in-out infinite}
+@keyframes catTailSwing{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(12deg)}}
+.cat-eye{transform-box:fill-box;transform-origin:center;animation:catBlink 4.5s infinite}
+@keyframes catBlink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(0.1)}}
 .cat-qmark{
   position:absolute;
-  top:-6px;
+  top:-5px;
   right:2px;
-  width:24px;
-  height:24px;
+  width:22px;
+  height:22px;
   border-radius:999px;
   background:var(--gold);
   color:#071936;
   font-weight:800;
-  font-size:14px;
+  font-size:13px;
   display:flex;
   align-items:center;
   justify-content:center;
   border:2px solid #fff;
   box-shadow:0 4px 10px rgba(0,0,0,.22);
-  animation:qmarkBob 1.8s ease-in-out infinite;
   pointer-events:none;
 }
-@keyframes qmarkBob{
-  0%,100%{transform:translateY(0) rotate(-6deg)}
-  50%{transform:translateY(-4px) rotate(6deg)}
-}
-
 .cat-chat{
   position:absolute;
   right:0;
-  bottom:82px;
+  bottom:78px;
   width:300px;
   max-width:calc(100vw - 32px);
   background:#ffffff;
@@ -1039,152 +1023,31 @@ body.dark-mode{
   animation:chatPop .18s ease-out;
 }
 .cat-chat.open{display:flex}
-.cat-chat.open-down{bottom:auto;top:82px}
+.cat-chat.open-down{bottom:auto;top:78px}
 .cat-chat.open-right{right:auto;left:0}
-
-@keyframes chatPop{
-  from{opacity:0;transform:scale(.94) translateY(6px)}
-  to{opacity:1;transform:scale(1) translateY(0)}
-}
-
-.cat-chat-head{
-  background:linear-gradient(135deg,#061633,#16479a);
-  color:#fff;
-  padding:10px 14px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  font-size:13.5px;
-  font-weight:700;
-}
-.cat-chat-close{
-  border:0;
-  background:rgba(255,255,255,.16);
-  color:#fff;
-  width:24px;
-  height:24px;
-  border-radius:999px;
-  cursor:pointer;
-  font-size:14px;
-  line-height:1;
-}
-.cat-chat-close:hover{background:rgba(255,255,255,.3)}
-
-.cat-chat-body{
-  padding:12px;
-  max-height:195px;
-  overflow-y:auto;
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-  font-size:13px;
-  line-height:1.45;
-}
-.cat-msg{
-  padding:8px 11px;
-  border-radius:12px;
-  max-width:92%;
-}
-.cat-msg.bot{
-  background:#f1f6ff;
-  color:var(--ink);
-  border:1px solid var(--line);
-  align-self:flex-start;
-}
-.cat-msg.user{
-  background:var(--royal);
-  color:#fff;
-  align-self:flex-end;
-}
-
-.cat-options{
-  padding:8px 10px 10px;
-  border-top:1px solid var(--line);
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-}
-.cat-opt{
-  text-align:left;
-  border:1px solid #cbdcf5;
-  background:#ffffff;
-  color:var(--navy);
-  border-radius:9px;
-  padding:7px 10px;
-  font-size:12px;
-  font-weight:600;
-  cursor:pointer;
-  transition:.15s ease;
-}
-.cat-opt:hover{
-  border-color:var(--gold);
-  background:var(--gold-soft);
-  color:#071936;
-}
-
-.cat-input-row{
-  display:flex;
-  gap:6px;
-  padding:8px 10px 10px;
-  border-top:1px solid var(--line);
-  background:#ffffff;
-}
-.cat-input-row input{
-  flex:1;
-  min-width:0;
-  padding:7px 10px;
-  font-size:12.5px;
-  border-radius:9px;
-  border:1px solid #b9cbea;
-  background:#ffffff;
-  color:var(--ink);
-}
-.cat-send{
-  border:0;
-  border-radius:9px;
-  padding:0 12px;
-  background:var(--gold);
-  color:#071936;
-  font-size:12.5px;
-  font-weight:800;
-  cursor:pointer;
-  transition:.15s ease;
-}
-.cat-send:hover{background:var(--gold-hover)}
-
-body.dark-mode .cat-chat,
-body.dark-mode .cat-input-row{
-  background:#081d3e;
-  border-color:#1d477f;
-  color:#eef4ff;
-}
-body.dark-mode .cat-msg.bot{
-  background:#030d24;
-  border-color:#234a82;
-  color:#eef4ff;
-}
-body.dark-mode .cat-opt{
-  background:#030d24;
-  border-color:#5278b5;
-  color:#fff7db;
-}
-body.dark-mode .cat-opt:hover{
-  background:rgba(251,191,36,.2);
-  color:#fff7db;
-}
-body.dark-mode .cat-input-row input{
-  background:#030d24;
-  border-color:#5278b5;
-  color:#ffffff;
-}
-body.dark-mode .cat-options{
-  border-top-color:#1d477f;
-}
+@keyframes chatPop{from{opacity:0;transform:scale(.94) translateY(6px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.cat-chat-head{background:linear-gradient(135deg,#061633,#16479a);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;font-size:13.5px;font-weight:700}
+.cat-chat-close{border:0;background:rgba(255,255,255,.16);color:#fff;width:24px;height:24px;border-radius:999px;cursor:pointer;font-size:14px;line-height:1}
+.cat-chat-body{padding:12px;max-height:195px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.45}
+.cat-msg{padding:8px 11px;border-radius:12px;max-width:92%}
+.cat-msg.bot{background:#f1f6ff;color:var(--ink);border:1px solid var(--line);align-self:flex-start}
+.cat-msg.user{background:var(--royal);color:#fff;align-self:flex-end}
+.cat-options{padding:8px 10px 10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.cat-opt{text-align:left;border:1px solid #cbdcf5;background:#ffffff;color:var(--navy);border-radius:9px;padding:7px 10px;font-size:12px;font-weight:600;cursor:pointer;transition:.15s ease}
+.cat-opt:hover{border-color:var(--gold);background:var(--gold-soft);color:#071936}
+.cat-input-row{display:flex;gap:6px;padding:8px 10px 10px;border-top:1px solid var(--line);background:#ffffff}
+.cat-input-row input{flex:1;min-width:0;padding:7px 10px;font-size:12.5px;border-radius:9px;border:1px solid #b9cbea;background:#ffffff;color:var(--ink)}
+.cat-send{border:0;border-radius:9px;padding:0 12px;background:var(--gold);color:#071936;font-size:12.5px;font-weight:800;cursor:pointer}
+body.dark-mode .cat-chat,body.dark-mode .cat-input-row{background:#081d3e;border-color:#1d477f;color:#eef4ff}
+body.dark-mode .cat-msg.bot{background:#030d24;border-color:#234a82;color:#eef4ff}
+body.dark-mode .cat-opt{background:#030d24;border-color:#5278b5;color:#fff7db}
+body.dark-mode .cat-input-row input{background:#030d24;border-color:#5278b5;color:#ffffff}
+body.dark-mode .cat-options{border-top-color:#1d477f}
 
 @media(max-width:920px){
-  .hero-grid{grid-template-columns:1fr;gap:30px;padding-top:32px}
-  .left-copy h2{font-size:34px}
-  .watermark-crest{left:50%;transform:translate(-50%,-50%);width:420px;opacity:.14}
+  .hero-grid{grid-template-columns:1fr;gap:30px;padding-top:28px}
+  .login-card{order:-1}
+  .watermark-crest{left:50%;transform:translate(-50%,-50%);width:380px;opacity:.10}
   .hero-wrap::before{left:-28%;top:-10%;width:130%;height:58%;transform:rotate(-4deg)}
   .hero-wrap::after{display:none}
 }
@@ -1197,7 +1060,7 @@ body.dark-mode .cat-options{
 }
 
 @media(prefers-reduced-motion:reduce){
-  .hero-wrap::before,.hero-wrap::after,.hero-wrap .bubble{animation:none!important}
+  .hero-wrap::before,.hero-wrap::after,.hero-wrap .bubble,.cat-tail,.cat-eye{animation:none!important}
 }
 </style>
 </head>
@@ -1207,7 +1070,8 @@ body.dark-mode .cat-options{
 
 <header>
   <div class="bar">
-    <div class="brand">
+    <!-- Logo links back to Home page -->
+    <a href="home.html" class="brand" title="Back to Home">
       <div class="logo">
         <img src="uum-logo.png" alt="Universiti Utara Malaysia Logo" />
       </div>
@@ -1215,25 +1079,28 @@ body.dark-mode .cat-options{
         <h1>Consultation Desk</h1>
         <p id="t-sub">Academic consultation booking</p>
       </div>
-    </div>
+    </a>
     <div class="lang-switch" role="group" aria-label="Language and Mode switch">
       <button type="button" class="lang-btn on" id="btn-en">EN</button>
       <button type="button" class="lang-btn" id="btn-bm">BM</button>
       <button type="button" class="mode-btn" id="mode-toggle" aria-pressed="false" title="Toggle Dark/Light Mode">🌓</button>
     </div>
+    <a href="home.html" class="home-icon-btn" id="homeBtn" title="Return to Home" aria-label="Return to Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5"/>
+        <path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/>
+      </svg>
+      <span id="t-home">Home</span>
+    </a>
     <button type="button" class="btn-outline-light" id="resetBtn">Reset Demo Data</button>
   </div>
 </header>
 
 <main class="hero-wrap">
+  <!-- Only 3 calm bubbles -->
   <span class="bubble bubble-one" aria-hidden="true"></span>
   <span class="bubble bubble-two" aria-hidden="true"></span>
   <span class="bubble bubble-three" aria-hidden="true"></span>
-  <span class="bubble bubble-four" aria-hidden="true"></span>
-  <span class="bubble bubble-five" aria-hidden="true"></span>
-  <span class="bubble bubble-six" aria-hidden="true"></span>
-  <span class="bubble bubble-seven" aria-hidden="true"></span>
-  <span class="bubble bubble-eight" aria-hidden="true"></span>
 
   <svg class="watermark-crest" viewBox="0 0 320 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <path d="M160 12 C188 45 235 64 282 70 L282 204 C282 292 226 346 160 368 C94 346 38 292 38 204 L38 70 C85 64 132 45 160 12 Z" fill="#f5b700"/>
@@ -1243,43 +1110,25 @@ body.dark-mode .cat-options{
     <path d="M182 66 L202 66 L202 144 C202 164 214 176 234 176 L256 176 L252 196 L234 196 C204 196 182 176 182 144 Z" fill="#ffffff"/>
     <path d="M84 206 L104 206 L104 234 C104 274 128 298 160 298 C192 298 216 274 216 234 L216 206 L236 206 L236 234 C236 286 204 318 160 318 C116 318 84 286 84 234 Z" fill="#ffffff"/>
     <path d="M114 206 L132 206 L132 232 C132 254 143 268 160 268 C177 268 188 254 188 232 L188 206 L206 206 L206 232 C206 266 187 286 160 286 C133 286 114 266 114 232 Z" fill="#ffffff"/>
-    <path d="M158 198 C147 188 136 190 136 201 C136 210 147 211 158 206 Z" fill="#f5b700"/>
-    <path d="M162 198 C173 188 184 190 184 201 C184 210 173 211 162 206 Z" fill="#f5b700"/>
-    <path d="M158 220 C147 210 136 212 136 223 C136 232 147 233 158 228 Z" fill="#f5b700"/>
-    <path d="M162 220 C173 210 184 212 184 223 C184 232 173 233 162 228 Z" fill="#f5b700"/>
-    <path d="M158 242 C147 232 136 234 136 245 C136 254 147 255 158 250 Z" fill="#f5b700"/>
-    <path d="M162 242 C173 232 184 234 184 245 C184 254 173 255 162 250 Z" fill="#f5b700"/>
   </svg>
 
   <div class="hero-grid">
     <section class="left-copy">
       <div class="eyebrow"><span></span><span id="t-badge">Universiti Utara Malaysia · SOC</span></div>
       <h2 id="t-headline">Schedule academic guidance without the guesswork.</h2>
-      <p class="lead" id="t-lead">
-        Browse verified consultation hours from your lecturers and academic counselors, propose custom meeting times, and track approval status in one unified portal.
-      </p>
 
       <div class="feature-list">
         <div class="f-item">
           <div class="f-num">01</div>
-          <div>
-            <b id="t-f1-title">Instant Slot Discovery</b>
-            <small id="t-f1-desc">Filter open lecturer and counseling hours by subject, date, time of day, or online/face-to-face mode.</small>
-          </div>
+          <b id="t-f1-title">Instant slot discovery &amp; filtering</b>
         </div>
         <div class="f-item">
           <div class="f-num">02</div>
-          <div>
-            <b id="t-f2-title">Flexible Custom Requests</b>
-            <small id="t-f2-desc">Need a different time? Submit a custom consultation or counseling request directly for lecturer review.</small>
-          </div>
+          <b id="t-f2-title">Flexible custom time requests</b>
         </div>
         <div class="f-item">
           <div class="f-num">03</div>
-          <div>
-            <b id="t-f3-title">Verified Room &amp; Meeting Links</b>
-            <small id="t-f3-desc">Receive immediate confirmation with office room numbers or Google Meet links once approved.</small>
-          </div>
+          <b id="t-f3-title">Verified rooms &amp; Google Meet links</b>
         </div>
       </div>
     </section>
@@ -1294,7 +1143,7 @@ body.dark-mode .cat-options{
         <div class="field">
           <label for="userId" id="t-id-label">Matric / Student ID</label>
           <div class="input-wrap">
-            <input type="text" id="userId" value="S1001" autocomplete="username" required />
+            <input type="text" id="userId" placeholder="e.g. S1001" autocomplete="username" required />
           </div>
         </div>
 
@@ -1304,17 +1153,22 @@ body.dark-mode .cat-options{
             <input
               type="password"
               id="userPw"
-              value="Demo1234!"
+              placeholder="Enter password"
               autocomplete="current-password"
               required
               minlength="8"
             />
             <button type="button" class="toggle-pw" id="togglePw"></button>
           </div>
+          <div class="caps-warn" id="capsWarn">⚠ <span id="t-caps">Caps Lock is on</span></div>
         </div>
 
-        <!-- Forgot Password right-aligned above Sign In button -->
-        <div class="forgot-row">
+        <!-- Remember ID + Forgot Password row -->
+        <div class="meta-row">
+          <label class="remember-label" for="rememberId">
+            <input type="checkbox" id="rememberId" />
+            <span id="t-remember">Remember my ID</span>
+          </label>
           <button type="button" class="forgot-link" id="openForgotBtn">Forgot Password?</button>
         </div>
 
@@ -1323,8 +1177,8 @@ body.dark-mode .cat-options{
         <button type="submit" class="btn-submit" id="submitBtn">Sign In as Student</button>
 
         <p class="register-link">
-          Don't have an account?
-          <a href="register.html">Create an account</a>
+          <span id="t-no-acc">Don't have an account?</span>
+          <a href="register.html" id="t-create-acc">Create an account</a>
         </p>
       </form>
 
@@ -1345,7 +1199,21 @@ body.dark-mode .cat-options{
   </div>
 </main>
 
-<!-- ===== Forgot Password & 6-Digit OTP Modal ===== -->
+<!-- ===== Login Success Green Tick Overlay ===== -->
+<div class="login-success-overlay" id="loginSuccessOverlay" aria-hidden="true">
+  <div class="login-success-card">
+    <div class="tick-circle">
+      <svg viewBox="0 0 84 84">
+        <circle class="tick-ring" cx="42" cy="42" r="36" />
+        <path class="tick-check" d="M26 43 L37 54 L58 31" />
+      </svg>
+    </div>
+    <h3 id="t-login-ok-title">Sign In Successful</h3>
+    <p id="t-login-ok-sub">Opening your dashboard...</p>
+  </div>
+</div>
+
+<!-- ===== Forgot Password, 6-Digit OTP & New Password Modal ===== -->
 <div class="fp-overlay" id="fpOverlay" role="dialog" aria-modal="true" aria-labelledby="fpTitle">
   <div class="fp-modal" id="fpModal">
     <button type="button" class="fp-close" id="fpClose" aria-label="Close">×</button>
@@ -1387,6 +1255,20 @@ body.dark-mode .cat-options{
           <button type="button" class="fp-link-btn" id="fpResendBtn">Resend code</button>
         </div>
       </div>
+
+      <!-- Step 3: Set New Password -->
+      <div id="fpStepNewPw" style="display:none;">
+        <label for="fpResetId" id="fpResetIdLabel" style="display:block;font-weight:700;font-size:13px;margin-bottom:6px;">Matric / Staff ID</label>
+        <input type="text" id="fpResetId" class="fp-input" placeholder="e.g. S1001" />
+
+        <label for="fpNewPw" id="fpNewPwLabel" style="display:block;font-weight:700;font-size:13px;margin-bottom:6px;">New Password</label>
+        <input type="password" id="fpNewPw" class="fp-input" placeholder="Min. 8 chars, 2 numbers, 1 symbol" />
+
+        <label for="fpConfirmPw" id="fpConfirmPwLabel" style="display:block;font-weight:700;font-size:13px;margin-bottom:6px;">Confirm New Password</label>
+        <input type="password" id="fpConfirmPw" class="fp-input" placeholder="Re-enter new password" />
+
+        <button type="button" class="btn-submit" id="fpSavePwBtn">Save New Password</button>
+      </div>
     </div>
 
     <div class="fp-msg" id="fpMsg" role="alert"></div>
@@ -1424,14 +1306,12 @@ body.dark-mode .cat-options{
       <g class="cat-body-group">
         <ellipse cx="64" cy="64" rx="34" ry="22" fill="#fffaf5" stroke="#4b140d" stroke-width="4"/>
         <path d="M52 44 C72 40, 92 48, 94 64 C84 58, 66 56, 52 58 Z" fill="#f8d2b6"/>
-        <path d="M74 44 L72 52 M84 48 L80 56" stroke="#ee9a78" stroke-width="3.5" stroke-linecap="round"/>
         <ellipse cx="38" cy="80" rx="10" ry="6" fill="#fffaf5" stroke="#4b140d" stroke-width="3.5"/>
         <ellipse cx="56" cy="82" rx="10" ry="6" fill="#fffaf5" stroke="#4b140d" stroke-width="3.5"/>
         <path d="M18 52 C14 36, 20 18, 28 16 C32 15, 38 22, 42 26 C46 25, 52 25, 56 26 C60 22, 66 15, 70 16 C78 18, 82 36, 78 52 C74 68, 22 68, 18 52 Z"
               fill="#fffaf5" stroke="#4b140d" stroke-width="4" stroke-linejoin="round"/>
         <path d="M26 22 C24 30, 26 36, 36 36 L34 26 Z" fill="#f8d2b6"/>
         <path d="M68 22 C70 30, 68 36, 58 36 L60 26 Z" fill="#f8d2b6"/>
-        <path d="M40 27 L42 36 M54 27 L52 36" stroke="#ee9a78" stroke-width="3" stroke-linecap="round"/>
         <ellipse class="cat-eye" cx="35" cy="46" rx="4.2" ry="4.8" fill="#4b140d"/>
         <ellipse class="cat-eye" cx="59" cy="46" rx="4.2" ry="4.8" fill="#4b140d"/>
         <ellipse cx="26" cy="52" rx="4.5" ry="2.2" fill="#f4a28c"/>
@@ -1449,40 +1329,48 @@ const KEYS = {
   users: 'cb_users',
   slots: 'cb_slots',
   requests: 'cb_requests',
-  session: 'cb_session'
+  session: 'cb_session',
+  lang: 'cb_lang',
+  savedId: 'cb_saved_id'
 };
 
-let lang = 'en';
+let lang = localStorage.getItem(KEYS.lang) === 'bm' ? 'bm' : 'en';
 let selectedRole = 'student';
 let bounceAnimFrame = null;
 
 // Forgot password state
 let fpChannel = 'email';
 let generatedOtp = '';
+let resendTimer = null;
+let resendSecondsLeft = 0;
 
 const I18N = {
   en: {
+    home: 'Home',
     sub: 'Academic consultation booking',
     reset: 'Reset Demo Data',
     badge: 'Universiti Utara Malaysia · SOC',
     headline: 'Schedule academic guidance without the guesswork.',
-    lead: 'Browse verified consultation hours from your lecturers and academic counselors, propose custom meeting times, and track approval status in one unified portal.',
-    f1Title: 'Instant Slot Discovery',
-    f1Desc: 'Filter open lecturer and counseling hours by subject, date, time of day, or online/face-to-face mode.',
-    f2Title: 'Flexible Custom Requests',
-    f2Desc: 'Need a different time? Submit a custom consultation or counseling request directly for lecturer review.',
-    f3Title: 'Verified Room & Meeting Links',
-    f3Desc: 'Receive immediate confirmation with office room numbers or Google Meet links once approved.',
+    f1Title: 'Instant slot discovery & filtering',
+    f2Title: 'Flexible custom time requests',
+    f3Title: 'Verified rooms & Google Meet links',
     roleStudent: 'Student',
     roleLecturer: 'Lecturer',
     idStudent: 'Matric / Student ID',
     idLecturer: 'Staff / Lecturer ID',
+    idPlaceholderS: 'e.g. S1001',
+    idPlaceholderL: 'e.g. L2001',
     pwLabel: 'Password',
+    pwPlaceholder: 'Enter password',
+    caps: 'Caps Lock is on',
+    remember: 'Remember my ID',
     forgot: 'Forgot Password?',
     show: '👁️',
     hide: '🙈',
     signStudent: 'Sign In as Student',
     signLecturer: 'Sign In as Lecturer',
+    noAcc: "Don't have an account?",
+    createAcc: 'Create an account',
     demoTitle: 'Quick demo fill (for testing):',
     demoS: 'Pass: Demo1234! · Student',
     demoL: 'Pass: Demo1234! · Lecturer',
@@ -1492,30 +1380,65 @@ const I18N = {
     errInvalid: 'Invalid ID, password, or role selected. Try the quick demo buttons below.',
     errPolicy: 'Password must contain at least 8 characters, 2 numbers, and 1 symbol.',
     toastReset: 'Demo accounts, slots, and requests have been reset.',
-    footer: 'Consultation Desk · Student-Lecturer Consultation Booking System'
+    footer: 'Consultation Desk · Student-Lecturer Consultation Booking System',
+    loginOkTitle: 'Sign In Successful',
+    loginOkSub: 'Opening your dashboard...',
+    fpTitle: 'Reset Password',
+    fpSub: 'Choose where to send your 6-digit verification code.',
+    fpTabEmail: '📧 Email',
+    fpTabPhone: '📱 Phone Number',
+    fpEmailLabel: 'Email Address',
+    fpPhoneLabel: 'Phone Number',
+    fpEmailPlaceholder: 'e.g. aisyah@student.uum.edu.my',
+    fpPhonePlaceholder: 'e.g. +6012-3456789',
+    fpSendBtn: 'Send 6-Digit OTP',
+    fpVerifyBtn: 'Verify OTP Code',
+    fpChangeMethod: '← Change email / phone',
+    fpResend: 'Resend code',
+    fpResendIn: 'Resend in',
+    fpResetIdLabel: 'Matric / Staff ID',
+    fpNewPwLabel: 'New Password',
+    fpNewPwPlaceholder: 'Min. 8 chars, 2 numbers, 1 symbol',
+    fpConfirmPwLabel: 'Confirm New Password',
+    fpConfirmPwPlaceholder: 'Re-enter new password',
+    fpSavePwBtn: 'Save New Password',
+    fpSubOtp: 'Enter the 6-digit code sent to your',
+    fpSubNewPw: 'OTP verified! Enter your new password below.',
+    fpErrContactEmail: 'Please enter your email address.',
+    fpErrContactPhone: 'Please enter your phone number.',
+    fpErrOtpShort: 'Please enter all 6 digits of the OTP code.',
+    fpErrOtpWrong: 'Incorrect OTP code. Please check and try again.',
+    fpOkOtp: 'OTP verified successfully!',
+    fpErrPwMismatch: 'Passwords do not match.',
+    fpErrUserNotFound: 'Account ID not found. Please check your ID.',
+    fpOkSaved: 'Password updated! You may now sign in with your new password.'
   },
   bm: {
+    home: 'Utama',
     sub: 'Tempahan konsultasi akademik',
     reset: 'Set Semula Data Demo',
     badge: 'Universiti Utara Malaysia · SOC',
     headline: 'Jadualkan bimbingan akademik dengan lebih teratur.',
-    lead: 'Semak slot konsultasi pensyarah dan kaunselor akademik yang sah, cadangkan masa khas, dan pantau status kelulusan dalam satu portal.',
-    f1Title: 'Carian Slot Pantas',
-    f1Desc: 'Tapis slot pensyarah dan kaunseling mengikut subjek, tarikh, waktu, atau mod dalam talian/bersemuka.',
-    f2Title: 'Permohonan Masa Khas',
-    f2Desc: 'Perlukan waktu lain? Hantar permohonan konsultasi atau kaunseling khas terus untuk semakan pensyarah.',
-    f3Title: 'Bilik & Pautan Mesyuarat Sah',
-    f3Desc: 'Terima pengesahan segera berserta nombor bilik pejabat atau pautan Google Meet setelah diluluskan.',
+    f1Title: 'Carian & tapisan slot pantas',
+    f2Title: 'Permohonan masa khas yang fleksibel',
+    f3Title: 'Bilik & pautan Google Meet yang sah',
     roleStudent: 'Pelajar',
     roleLecturer: 'Pensyarah',
     idStudent: 'No. Matrik / ID Pelajar',
     idLecturer: 'ID Staf / Pensyarah',
+    idPlaceholderS: 'cth. S1001',
+    idPlaceholderL: 'cth. L2001',
     pwLabel: 'Kata Laluan',
+    pwPlaceholder: 'Masukkan kata laluan',
+    caps: 'Caps Lock sedang aktif',
+    remember: 'Ingat ID saya',
     forgot: 'Lupa Kata Laluan?',
     show: '👁️',
     hide: '🙈',
     signStudent: 'Log Masuk sebagai Pelajar',
     signLecturer: 'Log Masuk sebagai Pensyarah',
+    noAcc: 'Belum mempunyai akaun?',
+    createAcc: 'Daftar akaun baharu',
     demoTitle: 'Isian pantas demo (untuk ujian):',
     demoS: 'Kata laluan: Demo1234! · Pelajar',
     demoL: 'Kata laluan: Demo1234! · Pensyarah',
@@ -1525,7 +1448,38 @@ const I18N = {
     errInvalid: 'ID, kata laluan, atau peranan tidak sah. Cuba butang demo di bawah.',
     errPolicy: 'Kata laluan mesti mengandungi sekurang-kurangnya 8 aksara, 2 nombor, dan 1 simbol.',
     toastReset: 'Akaun, slot, dan permohonan demo telah ditetapkan semula.',
-    footer: 'Consultation Desk · Sistem Tempahan Konsultasi Pelajar-Pensyarah'
+    footer: 'Consultation Desk · Sistem Tempahan Konsultasi Pelajar-Pensyarah',
+    loginOkTitle: 'Log Masuk Berjaya',
+    loginOkSub: 'Membuka papan pemuka anda...',
+    fpTitle: 'Tetapkan Semula Kata Laluan',
+    fpSub: 'Pilih ke mana kod pengesahan 6 digit akan dihantar.',
+    fpTabEmail: '📧 Emel',
+    fpTabPhone: '📱 No. Telefon',
+    fpEmailLabel: 'Alamat Emel',
+    fpPhoneLabel: 'Nombor Telefon',
+    fpEmailPlaceholder: 'cth. aisyah@student.uum.edu.my',
+    fpPhonePlaceholder: 'cth. +6012-3456789',
+    fpSendBtn: 'Hantar OTP 6 Digit',
+    fpVerifyBtn: 'Sahkan Kod OTP',
+    fpChangeMethod: '← Tukar emel / telefon',
+    fpResend: 'Hantar semula kod',
+    fpResendIn: 'Hantar semula dalam',
+    fpResetIdLabel: 'No. Matrik / ID Staf',
+    fpNewPwLabel: 'Kata Laluan Baharu',
+    fpNewPwPlaceholder: 'Min. 8 aksara, 2 nombor, 1 simbol',
+    fpConfirmPwLabel: 'Sahkan Kata Laluan Baharu',
+    fpConfirmPwPlaceholder: 'Masukkan semula kata laluan baharu',
+    fpSavePwBtn: 'Simpan Kata Laluan Baharu',
+    fpSubOtp: 'Masukkan kod 6 digit yang dihantar ke',
+    fpSubNewPw: 'OTP disahkan! Masukkan kata laluan baharu anda di bawah.',
+    fpErrContactEmail: 'Sila masukkan alamat emel anda.',
+    fpErrContactPhone: 'Sila masukkan nombor telefon anda.',
+    fpErrOtpShort: 'Sila masukkan kesemua 6 digit kod OTP.',
+    fpErrOtpWrong: 'Kod OTP tidak tepat. Sila semak dan cuba lagi.',
+    fpOkOtp: 'OTP berjaya disahkan!',
+    fpErrPwMismatch: 'Kata laluan tidak sepadan.',
+    fpErrUserNotFound: 'ID akaun tidak dijumpai. Sila semak ID anda.',
+    fpOkSaved: 'Kata laluan berjaya dikemas kini! Sila log masuk dengan kata laluan baharu anda.'
   }
 };
 
@@ -1579,29 +1533,57 @@ function setRole(role) {
 
 function applyTranslations() {
   const t = I18N[lang];
+  document.documentElement.lang = lang === 'bm' ? 'ms' : 'en';
+  document.getElementById('t-home').textContent = t.home;
+  document.getElementById('btn-en').classList.toggle('on', lang === 'en');
+  document.getElementById('btn-bm').classList.toggle('on', lang === 'bm');
+
   document.getElementById('t-sub').textContent = t.sub;
   document.getElementById('resetBtn').textContent = t.reset;
   document.getElementById('t-badge').textContent = t.badge;
   document.getElementById('t-headline').textContent = t.headline;
-  document.getElementById('t-lead').textContent = t.lead;
   document.getElementById('t-f1-title').textContent = t.f1Title;
-  document.getElementById('t-f1-desc').textContent = t.f1Desc;
   document.getElementById('t-f2-title').textContent = t.f2Title;
-  document.getElementById('t-f2-desc').textContent = t.f2Desc;
   document.getElementById('t-f3-title').textContent = t.f3Title;
-  document.getElementById('t-f3-desc').textContent = t.f3Desc;
   document.getElementById('role-student').textContent = '🎓 ' + t.roleStudent;
   document.getElementById('role-lecturer').textContent = '👩‍🏫 ' + t.roleLecturer;
   document.getElementById('t-id-label').textContent = selectedRole === 'student' ? t.idStudent : t.idLecturer;
+  document.getElementById('userId').placeholder = selectedRole === 'student' ? t.idPlaceholderS : t.idPlaceholderL;
   document.getElementById('t-pw-label').textContent = t.pwLabel;
+  document.getElementById('userPw').placeholder = t.pwPlaceholder;
+  document.getElementById('t-caps').textContent = t.caps;
+  document.getElementById('t-remember').textContent = t.remember;
   document.getElementById('openForgotBtn').textContent = t.forgot;
   const pwInput = document.getElementById('userPw');
   document.getElementById('togglePw').textContent = pwInput.type === 'password' ? t.show : t.hide;
   document.getElementById('submitBtn').textContent = selectedRole === 'student' ? t.signStudent : t.signLecturer;
+  document.getElementById('t-no-acc').textContent = t.noAcc;
+  document.getElementById('t-create-acc').textContent = t.createAcc;
   document.getElementById('t-demo-title').textContent = t.demoTitle;
   document.getElementById('t-demo-s').textContent = t.demoS;
   document.getElementById('t-demo-l').textContent = t.demoL;
   document.getElementById('t-footer').textContent = t.footer;
+  document.getElementById('t-login-ok-title').textContent = t.loginOkTitle;
+  document.getElementById('t-login-ok-sub').textContent = t.loginOkSub;
+
+  // Forgot password modal translations
+  document.getElementById('fpTitle').textContent = t.fpTitle;
+  document.getElementById('fpTabEmail').textContent = t.fpTabEmail;
+  document.getElementById('fpTabPhone').textContent = t.fpTabPhone;
+  document.getElementById('fpSendBtn').textContent = t.fpSendBtn;
+  document.getElementById('fpVerifyBtn').textContent = t.fpVerifyBtn;
+  document.getElementById('fpChangeMethod').textContent = t.fpChangeMethod;
+  document.getElementById('fpResetIdLabel').textContent = t.fpResetIdLabel;
+  document.getElementById('fpNewPwLabel').textContent = t.fpNewPwLabel;
+  document.getElementById('fpNewPw').placeholder = t.fpNewPwPlaceholder;
+  document.getElementById('fpConfirmPwLabel').textContent = t.fpConfirmPwLabel;
+  document.getElementById('fpConfirmPw').placeholder = t.fpConfirmPwPlaceholder;
+  document.getElementById('fpSavePwBtn').textContent = t.fpSavePwBtn;
+
+  const isEmail = fpChannel === 'email';
+  document.getElementById('fpContactLabel').textContent = isEmail ? t.fpEmailLabel : t.fpPhoneLabel;
+  document.getElementById('fpContact').placeholder = isEmail ? t.fpEmailPlaceholder : t.fpPhonePlaceholder;
+  updateResendButtonText();
 }
 
 function showToast(msg) {
@@ -1617,6 +1599,10 @@ function isValidRoleId(idValue, role) {
   return new RegExp(`^${expectedPrefix}\\d{4}$`, 'i').test(idValue.trim());
 }
 
+function isValidPasswordPolicy(pw) {
+  return pw.length >= 8 && (pw.match(/\d/g) || []).length >= 2 && /[^A-Za-z0-9\s]/.test(pw);
+}
+
 function readStoredUsers() {
   try {
     const raw = localStorage.getItem(KEYS.users);
@@ -1627,9 +1613,20 @@ function readStoredUsers() {
   }
 }
 
+/* ===== Caps Lock Warning ===== */
+const pwField = document.getElementById('userPw');
+const capsWarn = document.getElementById('capsWarn');
+function checkCapsLock(e) {
+  if (typeof e.getModifierState === 'function') {
+    capsWarn.classList.toggle('show', e.getModifierState('CapsLock'));
+  }
+}
+pwField.addEventListener('keydown', checkCapsLock);
+pwField.addEventListener('keyup', checkCapsLock);
+pwField.addEventListener('blur', () => capsWarn.classList.remove('show'));
+
 /* ===== Elastic bounce animation for invalid login fields ===== */
-function triggerElasticFieldBounce(targetInput, message, options = {}) {
-  const { clearValue = true, focusInput = true } = options;
+function triggerElasticFieldBounce(targetInput, message) {
   const inputWrap = targetInput.closest('.input-wrap');
   const canvas = document.getElementById('pwScreenBounceCanvas');
   const errBox = document.getElementById('errBox');
@@ -1656,7 +1653,7 @@ function triggerElasticFieldBounce(targetInput, message, options = {}) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
   const rect = targetInput.getBoundingClientRect();
-  const count = Math.max(4, Math.min(targetInput.value.length || 5, 16));
+  const count = Math.max(4, Math.min(targetInput.value.length || 5, 14));
   const startX = rect.left + 18;
   const endX = rect.left + Math.max(110, rect.width - 54);
   const stepX = count > 1 ? (endX - startX) / (count - 1) : 0;
@@ -1668,11 +1665,10 @@ function triggerElasticFieldBounce(targetInput, message, options = {}) {
     const normalizedPos = count > 1 ? (i / (count - 1)) * 2 - 1 : 0;
     return {
       x: x0, y: centerY,
-      vx: normalizedPos * (210 + Math.random() * 90) + (Math.random() - 0.5) * 70,
-      vy: -(520 + Math.random() * 190),
+      vx: normalizedPos * (210 + Math.random() * 80),
+      vy: -(480 + Math.random() * 170),
       baseRadius: 5.5, scaleX: 1, scaleY: 1, alpha: 1,
-      rotation: 0, vRot: (Math.random() - 0.5) * 10,
-      delay: i * 0.028, launched: false,
+      delay: i * 0.025,
       color: isDark ? '#ffffff' : '#1d4ed8',
       glow: isDark ? 'rgba(251, 191, 36, 0.55)' : 'rgba(37, 99, 235, 0.35)'
     };
@@ -1681,7 +1677,7 @@ function triggerElasticFieldBounce(targetInput, message, options = {}) {
   if (inputWrap) inputWrap.classList.add('bouncing');
   canvas.classList.add('active');
 
-  const totalDuration = 1650;
+  const totalDuration = 1450;
   const startTime = performance.now();
   let lastTime = startTime;
 
@@ -1689,51 +1685,29 @@ function triggerElasticFieldBounce(targetInput, message, options = {}) {
     const dt = Math.min(0.033, Math.max(0.001, (now - lastTime) / 1000));
     lastTime = now;
     const elapsedMs = now - startTime;
-    const elapsedSec = elapsedMs / 1000;
     const overallProgress = Math.min(1, elapsedMs / totalDuration);
 
     ctx.clearRect(0, 0, viewW, viewH);
 
-    const gravity = 860;
-    const restitution = 0.78;
-
     balls.forEach((b) => {
-      if (elapsedSec < b.delay) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(b.x, b.y, b.baseRadius, 0, Math.PI * 2);
-        ctx.fillStyle = b.color;
-        ctx.fill();
-        ctx.restore();
-        return;
-      }
-      if (!b.launched) b.launched = true;
-      b.vy += gravity * dt;
+      if (elapsedMs / 1000 < b.delay) return;
+      b.vy += 860 * dt;
       b.x += b.vx * dt;
       b.y += b.vy * dt;
-      b.rotation += b.vRot * dt;
 
-      const r = b.baseRadius * 1.45;
-      if (b.x - r < 8) { b.x = 8 + r; b.vx = Math.abs(b.vx) * restitution; b.scaleX = 0.74; b.scaleY = 1.28; }
-      else if (b.x + r > viewW - 8) { b.x = viewW - 8 - r; b.vx = -Math.abs(b.vx) * restitution; b.scaleX = 0.74; b.scaleY = 1.28; }
-      if (b.y - r < 8) { b.y = 8 + r; b.vy = Math.abs(b.vy) * restitution; b.scaleX = 1.28; b.scaleY = 0.74; }
-      if (b.y + r > viewH - 8) { b.y = viewH - 8 - r; b.vy = -Math.abs(b.vy) * restitution; b.scaleX = 1.3; b.scaleY = 0.72; }
+      const r = b.baseRadius * 1.4;
+      if (b.x - r < 8) { b.x = 8 + r; b.vx = Math.abs(b.vx) * 0.78; }
+      else if (b.x + r > viewW - 8) { b.x = viewW - 8 - r; b.vx = -Math.abs(b.vx) * 0.78; }
+      if (b.y - r < 8) { b.y = 8 + r; b.vy = Math.abs(b.vy) * 0.78; }
+      else if (b.y + r > viewH - 8) { b.y = viewH - 8 - r; b.vy = -Math.abs(b.vy) * 0.78; }
 
-      b.scaleX += (1 - b.scaleX) * Math.min(1, dt * 14);
-      b.scaleY += (1 - b.scaleY) * Math.min(1, dt * 14);
-
-      const growFactor = 1 + Math.min(0.85, elapsedSec * 0.65);
-      const fadeStart = 0.65;
-      b.alpha = overallProgress > fadeStart ? Math.max(0, 1 - (overallProgress - fadeStart) / (1 - fadeStart)) : 1;
+      b.alpha = overallProgress > 0.65 ? Math.max(0, 1 - (overallProgress - 0.65) / 0.35) : 1;
       if (b.alpha <= 0.01) return;
 
       ctx.save();
       ctx.globalAlpha = b.alpha;
-      ctx.translate(b.x, b.y);
-      ctx.rotate(b.rotation);
-      ctx.scale(b.scaleX * growFactor, b.scaleY * growFactor);
       ctx.beginPath();
-      ctx.arc(0, 0, b.baseRadius, 0, Math.PI * 2);
+      ctx.arc(b.x, b.y, b.baseRadius, 0, Math.PI * 2);
       ctx.fillStyle = b.color;
       ctx.shadowColor = b.glow;
       ctx.shadowBlur = 10;
@@ -1747,8 +1721,8 @@ function triggerElasticFieldBounce(targetInput, message, options = {}) {
       ctx.clearRect(0, 0, viewW, viewH);
       canvas.classList.remove('active');
       if (inputWrap) inputWrap.classList.remove('bouncing');
-      if (clearValue) targetInput.value = '';
-      if (focusInput) targetInput.focus();
+      targetInput.value = '';
+      targetInput.focus();
       bounceAnimFrame = null;
     }
   }
@@ -1756,269 +1730,101 @@ function triggerElasticFieldBounce(targetInput, message, options = {}) {
   bounceAnimFrame = requestAnimationFrame(step);
 }
 
-/* ===== OTP Result Animation (SUCCESS = Green ✓ | WRONG = Red ✕) ===== */
-function playOtpResultAnimation(isSuccess, messageText, onComplete) {
-  const canvas = document.getElementById('pwScreenBounceCanvas');
-  const modal = document.getElementById('fpModal');
-  const otpRow = document.getElementById('fpOtpRow');
-  const otpBoxes = Array.from(otpRow.querySelectorAll('.fp-otp-box'));
-  const fpMsg = document.getElementById('fpMsg');
-
-  if (bounceAnimFrame) {
-    cancelAnimationFrame(bounceAnimFrame);
-    bounceAnimFrame = null;
-  }
-
-  const dpr = window.devicePixelRatio || 1;
-  const viewW = window.innerWidth;
-  const viewH = window.innerHeight;
-  canvas.width = Math.round(viewW * dpr);
-  canvas.height = Math.round(viewH * dpr);
-  canvas.style.width = viewW + 'px';
-  canvas.style.height = viewH + 'px';
-
-  const ctx = canvas.getContext('2d');
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  canvas.classList.add('active');
-
-  const rowRect = otpRow.getBoundingClientRect();
-  const modalRect = modal.getBoundingClientRect();
-
-  otpBoxes.forEach((b) => b.classList.add('hidden-for-anim'));
-
-  modal.classList.remove('state-success', 'state-error');
-  modal.classList.add('animating', isSuccess ? 'state-success' : 'state-error');
-  fpMsg.className = 'fp-msg';
-  fpMsg.textContent = '';
-
-  const isDark = document.body.classList.contains('dark-mode');
-  const accentColor = isSuccess ? '#22c55e' : '#ef4444';
-  const accentGlow = isSuccess ? 'rgba(34, 197, 94, 0.55)' : 'rgba(239, 68, 68, 0.55)';
-  const dotColor = isDark ? '#ffffff' : '#1d4ed8';
-
-  const centerX = modalRect.left + modalRect.width * 0.5;
-  const ringCenterY = modalRect.top + modalRect.height * 0.43;
-  const ringRadius = 56;
-  const dotCount = 12;
-
-  const phaseBounceEnd = 650;
-  const phaseQueueEnd  = 1280;
-  const phaseRingEnd   = 1820;
-  const phaseIconEnd   = 2450;
-
-  let showedMsg = false;
-  const startTime = performance.now();
-
-  const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
-  const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-  const easeOutBack = (t) => {
-    const c1 = 1.70158;
-    const c3 = c1 + 1;
-    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-  };
-
-  const dots = Array.from({ length: dotCount }, (_, i) => {
-    const u = dotCount > 1 ? i / (dotCount - 1) : 0.5;
-    const startX = rowRect.left + 20 + (rowRect.width - 40) * u;
-    const startY = rowRect.top + rowRect.height * 0.5;
-    const peakY = ringCenterY - 82 - Math.sin(u * Math.PI) * 48;
-    const driftX = startX + (u - 0.5) * 36;
-    const angle = -Math.PI * 0.5 + u * Math.PI * 2 * ((dotCount - 1) / dotCount);
-    const ringX = centerX + Math.cos(angle) * ringRadius;
-    const ringY = ringCenterY + Math.sin(angle) * ringRadius;
-    return { startX, startY, peakY, driftX, ringX, ringY, delay: i * 16 };
-  });
-
-  function step(now) {
-    const elapsed = now - startTime;
-    ctx.clearRect(0, 0, viewW, viewH);
-
-    if (elapsed >= phaseQueueEnd) {
-      const ringT = Math.min(1, (elapsed - phaseQueueEnd) / (phaseRingEnd - phaseQueueEnd));
-      const eased = easeOutCubic(ringT);
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(centerX, ringCenterY, ringRadius, -Math.PI * 0.5, -Math.PI * 0.5 + Math.PI * 2 * eased);
-      ctx.strokeStyle = accentColor;
-      ctx.lineWidth = 5.5;
-      ctx.lineCap = 'round';
-      ctx.shadowColor = accentGlow;
-      ctx.shadowBlur = 18;
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    const dotFade = elapsed < phaseQueueEnd
-      ? 1
-      : Math.max(0, 1 - (elapsed - phaseQueueEnd) / ((phaseRingEnd - phaseQueueEnd) * 0.85));
-
-    if (dotFade > 0.01) {
-      dots.forEach((d) => {
-        const localElapsed = Math.max(0, elapsed - d.delay);
-        let x = d.startX;
-        let y = d.startY;
-
-        if (elapsed < phaseBounceEnd) {
-          const t = Math.min(1, localElapsed / Math.max(1, phaseBounceEnd - d.delay));
-          const b = easeOutBack(t);
-          x = d.startX + (d.driftX - d.startX) * t;
-          y = d.startY + (d.peakY - d.startY) * b;
-        } else {
-          const t = Math.min(1, (elapsed - phaseBounceEnd) / (phaseQueueEnd - phaseBounceEnd));
-          const q = easeInOutCubic(t);
-          x = d.driftX + (d.ringX - d.driftX) * q;
-          y = d.peakY + (d.ringY - d.peakY) * q;
-        }
-
-        ctx.save();
-        ctx.globalAlpha = dotFade;
-        ctx.beginPath();
-        ctx.arc(x, y, 5.2, 0, Math.PI * 2);
-        ctx.fillStyle = elapsed >= phaseQueueEnd ? accentColor : dotColor;
-        ctx.shadowColor = elapsed >= phaseQueueEnd ? accentGlow : 'rgba(37, 99, 235, 0.35)';
-        ctx.shadowBlur = 8;
-        ctx.fill();
-        ctx.restore();
-      });
-    }
-
-    if (elapsed >= phaseRingEnd) {
-      if (!showedMsg) {
-        showedMsg = true;
-        fpMsg.className = 'fp-msg ' + (isSuccess ? 'success' : 'error');
-        fpMsg.textContent = messageText;
-      }
-
-      const iconT = Math.min(1, (elapsed - phaseRingEnd) / (phaseIconEnd - phaseRingEnd));
-      const fillAlpha = easeOutCubic(Math.min(1, iconT * 1.4));
-
-      ctx.save();
-      ctx.globalAlpha = fillAlpha;
-      ctx.beginPath();
-      ctx.arc(centerX, ringCenterY, ringRadius - 2, 0, Math.PI * 2);
-      ctx.fillStyle = accentColor;
-      ctx.fill();
-      ctx.restore();
-
-      ctx.save();
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 8;
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-
-      if (isSuccess) {
-        const p1 = { x: centerX - 23, y: ringCenterY - 2 };
-        const p2 = { x: centerX - 6,  y: ringCenterY + 15 };
-        const p3 = { x: centerX + 26, y: ringCenterY - 19 };
-        ctx.beginPath();
-        ctx.moveTo(p1.x, p1.y);
-        if (iconT < 0.45) {
-          const k = iconT / 0.45;
-          ctx.lineTo(p1.x + (p2.x - p1.x) * k, p1.y + (p2.y - p1.y) * k);
-        } else {
-          const k = (iconT - 0.45) / 0.55;
-          ctx.lineTo(p2.x, p2.y);
-          ctx.lineTo(p2.x + (p3.x - p2.x) * k, p2.y + (p3.y - p2.y) * k);
-        }
-        ctx.stroke();
-      } else {
-        const s = 21;
-        ctx.beginPath();
-        const k1 = Math.min(1, iconT / 0.5);
-        ctx.moveTo(centerX - s, ringCenterY - s);
-        ctx.lineTo(centerX - s + s * 2 * k1, ringCenterY - s + s * 2 * k1);
-        ctx.stroke();
-        if (iconT > 0.5) {
-          const k2 = Math.min(1, (iconT - 0.5) / 0.5);
-          ctx.beginPath();
-          ctx.moveTo(centerX + s, ringCenterY - s);
-          ctx.lineTo(centerX + s - s * 2 * k2, ringCenterY - s + s * 2 * k2);
-          ctx.stroke();
-        }
-      }
-      ctx.restore();
-    }
-
-    if (elapsed < phaseIconEnd) {
-      bounceAnimFrame = requestAnimationFrame(step);
-    } else {
-      bounceAnimFrame = null;
-      setTimeout(() => {
-        ctx.clearRect(0, 0, viewW, viewH);
-        canvas.classList.remove('active');
-        modal.classList.remove('animating', 'state-success', 'state-error');
-        otpBoxes.forEach((b) => b.classList.remove('hidden-for-anim'));
-        if (typeof onComplete === 'function') onComplete();
-      }, 650);
-    }
-  }
-
-  bounceAnimFrame = requestAnimationFrame(step);
-}
-
-/* ===== Forgot Password Modal Logic ===== */
+/* ===== Forgot Password Modal Logic (Email/Phone -> 6-Digit OTP -> New Password) ===== */
 const fpOverlay = document.getElementById('fpOverlay');
 const fpTabEmail = document.getElementById('fpTabEmail');
 const fpTabPhone = document.getElementById('fpTabPhone');
 const fpContact = document.getElementById('fpContact');
-const fpContactLabel = document.getElementById('fpContactLabel');
 const fpStepSend = document.getElementById('fpStepSend');
 const fpStepVerify = document.getElementById('fpStepVerify');
+const fpStepNewPw = document.getElementById('fpStepNewPw');
 const fpMsg = document.getElementById('fpMsg');
 const fpDemoHint = document.getElementById('fpDemoHint');
 const fpSub = document.getElementById('fpSub');
+const fpResendBtn = document.getElementById('fpResendBtn');
 const otpInputs = Array.from(document.querySelectorAll('.fp-otp-box'));
+
+function updateResendButtonText() {
+  const t = I18N[lang];
+  if (resendSecondsLeft > 0) {
+    fpResendBtn.disabled = true;
+    fpResendBtn.textContent = `${t.fpResendIn} ${resendSecondsLeft}s`;
+  } else {
+    fpResendBtn.disabled = false;
+    fpResendBtn.textContent = t.fpResend;
+  }
+}
+
+function startResendCountdown(seconds = 60) {
+  clearInterval(resendTimer);
+  resendSecondsLeft = seconds;
+  updateResendButtonText();
+  resendTimer = setInterval(() => {
+    resendSecondsLeft -= 1;
+    if (resendSecondsLeft <= 0) {
+      clearInterval(resendTimer);
+      resendSecondsLeft = 0;
+    }
+    updateResendButtonText();
+  }, 1000);
+}
 
 function setFpChannel(channel) {
   fpChannel = channel;
+  const t = I18N[lang];
   const isEmail = channel === 'email';
   fpTabEmail.classList.toggle('on', isEmail);
   fpTabEmail.setAttribute('aria-selected', isEmail);
   fpTabPhone.classList.toggle('on', !isEmail);
   fpTabPhone.setAttribute('aria-selected', !isEmail);
-  fpContactLabel.textContent = isEmail ? 'Email Address' : 'Phone Number';
+  document.getElementById('fpContactLabel').textContent = isEmail ? t.fpEmailLabel : t.fpPhoneLabel;
   fpContact.type = isEmail ? 'email' : 'tel';
-  fpContact.placeholder = isEmail ? 'e.g. aisyah@student.uum.edu.my' : 'e.g. +6012-3456789';
+  fpContact.placeholder = isEmail ? t.fpEmailPlaceholder : t.fpPhonePlaceholder;
   fpContact.value = '';
   fpMsg.className = 'fp-msg';
   fpMsg.textContent = '';
 }
 
 function sendNewOtp() {
+  const t = I18N[lang];
   const contact = fpContact.value.trim();
   if (!contact) {
     fpMsg.className = 'fp-msg error';
-    fpMsg.textContent = fpChannel === 'email'
-      ? 'Please enter your email address.'
-      : 'Please enter your phone number.';
+    fpMsg.textContent = fpChannel === 'email' ? t.fpErrContactEmail : t.fpErrContactPhone;
     fpContact.focus();
     return;
   }
 
   generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
-  fpDemoHint.textContent = `Demo OTP sent to ${contact}: ${generatedOtp}`;
-  fpSub.textContent = `Enter the 6-digit code sent to your ${fpChannel === 'email' ? 'email' : 'phone'}.`;
+  fpDemoHint.textContent = `Demo OTP (${contact}): ${generatedOtp}`;
+  fpSub.textContent = `${t.fpSubOtp} ${fpChannel === 'email' ? (lang === 'bm' ? 'emel' : 'email') : (lang === 'bm' ? 'telefon' : 'phone')}.`;
   fpStepSend.style.display = 'none';
   fpStepVerify.style.display = 'block';
+  fpStepNewPw.style.display = 'none';
   fpMsg.className = 'fp-msg';
   fpMsg.textContent = '';
   otpInputs.forEach((inp) => { inp.value = ''; });
   otpInputs[0].focus();
-  showToast(`Verification code (${generatedOtp}) sent via ${fpChannel === 'email' ? 'Email' : 'SMS'}.`);
+  startResendCountdown(60);
+  showToast(`OTP (${generatedOtp}) sent via ${fpChannel === 'email' ? 'Email' : 'SMS'}.`);
 }
 
 function openForgotModal() {
+  const t = I18N[lang];
   fpOverlay.classList.add('open');
   fpStepSend.style.display = 'block';
   fpStepVerify.style.display = 'none';
-  fpSub.textContent = 'Choose where to send your 6-digit verification code.';
+  fpStepNewPw.style.display = 'none';
+  fpSub.textContent = t.fpSub;
   fpMsg.className = 'fp-msg';
   fpMsg.textContent = '';
+  document.getElementById('fpResetId').value = document.getElementById('userId').value.trim().toUpperCase();
   setFpChannel('email');
 }
 
 function closeForgotModal() {
   fpOverlay.classList.remove('open');
+  clearInterval(resendTimer);
 }
 
 document.getElementById('openForgotBtn').addEventListener('click', openForgotModal);
@@ -2027,11 +1833,14 @@ fpOverlay.addEventListener('click', (e) => { if (e.target === fpOverlay) closeFo
 fpTabEmail.addEventListener('click', () => setFpChannel('email'));
 fpTabPhone.addEventListener('click', () => setFpChannel('phone'));
 document.getElementById('fpSendBtn').addEventListener('click', sendNewOtp);
-document.getElementById('fpResendBtn').addEventListener('click', sendNewOtp);
+fpResendBtn.addEventListener('click', () => {
+  if (resendSecondsLeft <= 0) sendNewOtp();
+});
 document.getElementById('fpChangeMethod').addEventListener('click', () => {
+  clearInterval(resendTimer);
   fpStepVerify.style.display = 'none';
   fpStepSend.style.display = 'block';
-  fpSub.textContent = 'Choose where to send your 6-digit verification code.';
+  fpSub.textContent = I18N[lang].fpSub;
   fpMsg.className = 'fp-msg';
   fpMsg.textContent = '';
 });
@@ -2049,45 +1858,79 @@ otpInputs.forEach((inp, idx) => {
     if (!pasted) return;
     e.preventDefault();
     pasted.split('').forEach((ch, i) => { if (otpInputs[i]) otpInputs[i].value = ch; });
-    const nextIdx = Math.min(pasted.length, otpInputs.length - 1);
-    otpInputs[nextIdx].focus();
+    otpInputs[Math.min(pasted.length, otpInputs.length - 1)].focus();
   });
 });
 
 document.getElementById('fpVerifyBtn').addEventListener('click', () => {
+  const t = I18N[lang];
   const entered = otpInputs.map((i) => i.value.trim()).join('');
   if (entered.length < 6) {
     fpMsg.className = 'fp-msg error';
-    fpMsg.textContent = 'Please enter all 6 digits of the OTP code.';
+    fpMsg.textContent = t.fpErrOtpShort;
     return;
   }
 
   if (entered === generatedOtp) {
-    playOtpResultAnimation(true, 'OTP verified successfully! You may now sign in.', () => {
-      closeForgotModal();
-      showToast('Identity verified! Please sign in with your updated password.');
-    });
+    clearInterval(resendTimer);
+    fpMsg.className = 'fp-msg success';
+    fpMsg.textContent = t.fpOkOtp;
+    fpSub.textContent = t.fpSubNewPw;
+    fpStepVerify.style.display = 'none';
+    fpStepNewPw.style.display = 'block';
+    document.getElementById('fpNewPw').value = '';
+    document.getElementById('fpConfirmPw').value = '';
+    document.getElementById('fpNewPw').focus();
   } else {
-    playOtpResultAnimation(false, 'Incorrect OTP code. Please check and try again.', () => {
-      otpInputs.forEach((inp) => { inp.value = ''; });
-      otpInputs[0].focus();
-    });
+    fpMsg.className = 'fp-msg error';
+    fpMsg.textContent = t.fpErrOtpWrong;
+    otpInputs.forEach((inp) => { inp.value = ''; });
+    otpInputs[0].focus();
   }
 });
 
-/* ===== Existing Login Logic ===== */
-document.getElementById('role-student').addEventListener('click', () => {
-  setRole('student');
-  document.getElementById('userId').value = 'S1001';
-  document.getElementById('userPw').value = 'Demo1234!';
+// Step 3: Save New Password to localStorage
+document.getElementById('fpSavePwBtn').addEventListener('click', () => {
+  const t = I18N[lang];
+  const targetId = document.getElementById('fpResetId').value.trim().toUpperCase();
+  const newPw = document.getElementById('fpNewPw').value;
+  const confirmPw = document.getElementById('fpConfirmPw').value;
+
+  if (!targetId) {
+    fpMsg.className = 'fp-msg error';
+    fpMsg.textContent = t.fpErrUserNotFound;
+    return;
+  }
+  if (!isValidPasswordPolicy(newPw)) {
+    fpMsg.className = 'fp-msg error';
+    fpMsg.textContent = t.errPolicy;
+    return;
+  }
+  if (newPw !== confirmPw) {
+    fpMsg.className = 'fp-msg error';
+    fpMsg.textContent = t.fpErrPwMismatch;
+    return;
+  }
+
+  const users = readStoredUsers();
+  const userIdx = users.findIndex((u) => String(u?.id || '').trim().toUpperCase() === targetId);
+  if (userIdx === -1) {
+    fpMsg.className = 'fp-msg error';
+    fpMsg.textContent = t.fpErrUserNotFound;
+    return;
+  }
+
+  users[userIdx].password = newPw;
+  localStorage.setItem(KEYS.users, JSON.stringify(users));
+  closeForgotModal();
+  showToast(t.fpOkSaved);
 });
 
-document.getElementById('role-lecturer').addEventListener('click', () => {
-  setRole('lecturer');
-  document.getElementById('userId').value = 'L2001';
-  document.getElementById('userPw').value = 'Demo1234!';
-});
+/* ===== Role Switching (Does NOT overwrite what user typed) ===== */
+document.getElementById('role-student').addEventListener('click', () => setRole('student'));
+document.getElementById('role-lecturer').addEventListener('click', () => setRole('lecturer'));
 
+/* ===== Quick Demo Buttons ===== */
 document.getElementById('fillStudent').addEventListener('click', () => {
   setRole('student');
   document.getElementById('userId').value = 'S1001';
@@ -2108,15 +1951,13 @@ document.getElementById('togglePw').addEventListener('click', () => {
 
 document.getElementById('btn-en').addEventListener('click', () => {
   lang = 'en';
-  document.getElementById('btn-en').classList.add('on');
-  document.getElementById('btn-bm').classList.remove('on');
+  localStorage.setItem(KEYS.lang, lang);
   applyTranslations();
 });
 
 document.getElementById('btn-bm').addEventListener('click', () => {
   lang = 'bm';
-  document.getElementById('btn-bm').classList.add('on');
-  document.getElementById('btn-en').classList.remove('on');
+  localStorage.setItem(KEYS.lang, lang);
   applyTranslations();
 });
 
@@ -2130,6 +1971,7 @@ document.getElementById('loginForm').addEventListener('submit', (e) => {
   e.preventDefault();
   const idVal = document.getElementById('userId').value.trim().toUpperCase();
   const pwVal = document.getElementById('userPw').value;
+  const rememberChecked = document.getElementById('rememberId').checked;
   const errBox = document.getElementById('errBox');
   const t = I18N[lang];
 
@@ -2144,10 +1986,7 @@ document.getElementById('loginForm').addEventListener('submit', (e) => {
     return;
   }
 
-  const hasEightCharacters = pwVal.length >= 8;
-  const hasTwoNumbers = (pwVal.match(/\d/g) || []).length >= 2;
-  const hasOneSymbol = /[^A-Za-z0-9\s]/.test(pwVal);
-  if (!hasEightCharacters || !hasTwoNumbers || !hasOneSymbol) {
+  if (!isValidPasswordPolicy(pwVal)) {
     triggerElasticFieldBounce(document.getElementById('userPw'), t.errPolicy);
     return;
   }
@@ -2164,6 +2003,13 @@ document.getElementById('loginForm').addEventListener('submit', (e) => {
     return;
   }
 
+  // Remember ONLY the ID (never the password)
+  if (rememberChecked) {
+    localStorage.setItem(KEYS.savedId, idVal);
+  } else {
+    localStorage.removeItem(KEYS.savedId);
+  }
+
   const normalizedRole = normalizeRole(matched.role);
   errBox.classList.remove('show');
   localStorage.setItem(KEYS.session, JSON.stringify({
@@ -2174,7 +2020,13 @@ document.getElementById('loginForm').addEventListener('submit', (e) => {
     lang
   }));
 
-  window.location.href = normalizedRole === 'student' ? 'student.html' : 'lecturer.html';
+  // Show green tick animation before redirecting
+  const overlay = document.getElementById('loginSuccessOverlay');
+  overlay.classList.add('open');
+  overlay.setAttribute('aria-hidden', 'false');
+  setTimeout(() => {
+    window.location.href = normalizedRole === 'student' ? 'student.html' : 'lecturer.html';
+  }, 1150);
 });
 
 const darkModeClass = 'dark-mode';
@@ -2196,11 +2048,19 @@ if (localStorage.getItem('cb_darkMode') === 'true') {
   btn.setAttribute('aria-pressed', true);
 }
 
+// Restore saved ID if user checked "Remember my ID"
+const savedId = localStorage.getItem(KEYS.savedId);
+if (savedId) {
+  document.getElementById('userId').value = savedId;
+  document.getElementById('rememberId').checked = true;
+  if (/^L\d{4}$/i.test(savedId)) setRole('lecturer');
+}
+
 seedDemoData(false);
 applyTranslations();
 </script>
 
-<!-- Standalone Cat Assistant Script -->
+<!-- Standalone Cat Assistant Script (with fixed word-boundary regex) -->
 <script>
 (() => {
   const catWidget = document.getElementById('catWidget');
@@ -2213,9 +2073,7 @@ applyTranslations();
   const catForm = document.getElementById('catForm');
   const catInput = document.getElementById('catInput');
 
-  if (!catWidget || !catBtn || !catChat || !catClose || !catBody || !catOptions || !catForm || !catInput) {
-    return;
-  }
+  if (!catWidget || !catBtn || !catChat || !catClose || !catBody || !catOptions || !catForm || !catInput) return;
 
   const getLang = () => (typeof lang !== 'undefined' ? lang : 'en');
 
@@ -2225,7 +2083,7 @@ applyTranslations();
       hello: 'Meow! Need help signing in? Pick a question or type below:',
       items: [
         { q: 'What are the demo accounts?', a: 'Student: S1001 / Demo1234!  •  Lecturer: L2001 / Demo1234!' },
-        { q: 'I forgot my password!', a: 'Click "Forgot Password?" above the Sign In button to verify with a 6-digit OTP.' },
+        { q: 'I forgot my password!', a: 'Click "Forgot Password?" above the Sign In button to verify with a 6-digit OTP and set a new password.' },
         { q: 'How do I create an account?', a: 'Click "Create an account" below the Sign In button to go to the registration page.' },
         { q: 'How do I switch theme or language?', a: 'Use EN / BM or the 🌓 button in the top header bar anytime!' }
       ]
@@ -2235,8 +2093,8 @@ applyTranslations();
       hello: 'Meow! Perlukan bantuan untuk log masuk? Pilih soalan atau taip di bawah:',
       items: [
         { q: 'Apakah akaun demo?', a: 'Pelajar: S1001 / Demo1234!  •  Pensyarah: L2001 / Demo1234!' },
-        { q: 'Saya lupa kata laluan!', a: 'Tekan "Lupa Kata Laluan?" di atas butang Log Masuk untuk pengesahan OTP 6 digit.' },
-        { q: 'Bagaimana cara daftar akaun?', a: 'Tekan "Create an account" di bawah butang Log Masuk untuk ke halaman pendaftaran.' },
+        { q: 'Saya lupa kata laluan!', a: 'Tekan "Lupa Kata Laluan?" di atas butang Log Masuk untuk pengesahan OTP 6 digit dan tetapkan kata laluan baharu.' },
+        { q: 'Bagaimana cara daftar akaun?', a: 'Tekan "Daftar akaun baharu" di bawah butang Log Masuk untuk ke halaman pendaftaran.' },
         { q: 'Cara tukar tema atau bahasa?', a: 'Guna butang EN / BM atau ikon 🌓 di bahagian atas!' }
       ]
     }
@@ -2272,30 +2130,30 @@ applyTranslations();
     const msg = rawText.toLowerCase();
     const isBM = getLang() === 'bm';
 
-    if (/(hi|hello|hey|hai|meow|salam)/.test(msg)) {
+    if (/\b(hi|hello|hey|hai|meow|salam)\b/.test(msg)) {
       return isBM ? 'Meow! Hai! Ada apa saya boleh bantu tentang log masuk? 🐾' : 'Meow! Hi! How can I help you sign in? 🐾';
     }
-    if (/(demo|test|akaun|account|s1001|l2001)/.test(msg)) {
+    if (/\b(demo|test|akaun|account|s1001|l2001)\b/.test(msg)) {
       return isBM
         ? 'Pelajar: S1001 (Demo1234!) • Pensyarah: L2001 (Demo1234!). Anda juga boleh tekan butang demo di bawah borang.'
         : 'Student: S1001 (Demo1234!) • Lecturer: L2001 (Demo1234!). You can also click the quick demo pills below the form.';
     }
-    if (/(forgot|lupa|reset|otp|code|kod)/.test(msg)) {
+    if (/\b(forgot|lupa|reset|otp|code|kod)\b/.test(msg)) {
       return isBM
-        ? 'Tekan pautan "Lupa Kata Laluan?" di atas butang Log Masuk untuk terima OTP 6 digit melalui emel atau telefon.'
-        : 'Click "Forgot Password?" above the Sign In button to get a 6-digit OTP via email or phone.';
+        ? 'Tekan pautan "Lupa Kata Laluan?" di atas butang Log Masuk untuk terima OTP 6 digit dan tetapkan kata laluan baharu.'
+        : 'Click "Forgot Password?" above the Sign In button to get a 6-digit OTP and set a new password.';
     }
-    if (/(register|daftar|create|cipta|sign up)/.test(msg)) {
+    if (/\b(register|daftar|create|cipta|sign up)\b/.test(msg)) {
       return isBM
-        ? 'Tekan pautan "Create an account" di bawah butang Log Masuk untuk mendaftar akaun baru.'
+        ? 'Tekan pautan "Daftar akaun baharu" di bawah butang Log Masuk untuk mendaftar akaun baru.'
         : 'Click "Create an account" below the Sign In button to register a new student or lecturer profile.';
     }
-    if (/(dark|light|theme|tema|gelap|cerah|mode|mod)/.test(msg)) {
+    if (/\b(dark|light|theme|tema|gelap|cerah|mode|mod)\b/.test(msg)) {
       return isBM
         ? 'Tekan ikon 🌓 di bahagian atas untuk tukar mod gelap atau cerah.'
         : 'Click the 🌓 icon in the top header to toggle Dark / Light mode.';
     }
-    if (/(thank|terima kasih|tq|thx|bye|ok)/.test(msg)) {
+    if (/\b(thank|thanks|terima kasih|tq|thx|bye|ok|okay)\b/.test(msg)) {
       return isBM ? 'Sama-sama! Meow~ 🐾' : 'You’re welcome! Meow~ 🐾';
     }
     return isBM
