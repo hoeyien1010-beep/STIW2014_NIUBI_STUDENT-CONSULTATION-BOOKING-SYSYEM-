@@ -25,7 +25,8 @@ button{font-family:inherit;cursor:pointer}
 .logo{width:56px;height:56px;border:2px solid var(--gold);display:grid;place-items:center;font:600 32px var(--serif);color:var(--gold)}
 .brand h1{margin:0;font:600 28px var(--serif)}
 .brand p{margin:2px 0 0;font-size:15px;color:#b9c3f2}
-.user{display:flex;gap:14px;align-items:center;padding:6px 28px}
+.user{display:flex;gap:14px;align-items:center;padding:6px 28px;cursor:pointer}
+.bav{cursor:pointer}
 .avatar{width:50px;height:50px;border-radius:50%;background:#dfe6ff;color:var(--navy);display:grid;place-items:center;font-weight:700}
 .user b{display:block;font-size:17px}.user small{color:#b9c3f2;font-size:14px}
 .lang{margin:16px 28px 22px;display:inline-flex;border:2px solid #9aa6e0;border-radius:30px;padding:3px;align-self:flex-start}
@@ -204,6 +205,45 @@ button{font-family:inherit;cursor:pointer}
 .item:active{transform:translateY(5px) scale(.988);box-shadow:inset 0 6px 14px rgba(28,31,38,.14)}
 @media(prefers-reduced-motion:reduce){.item{transition:none}.item:hover{transform:none}}
 
+
+/* ---------- my profile ---------- */
+.pfgrid{grid-template-columns:minmax(0,390px) minmax(0,1fr)!important}
+.pfhero{background:var(--pink);border-radius:30px;padding:26px 24px 24px}
+.pfav{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font:600 30px var(--sans);color:var(--navy);border:4px solid rgba(255,255,255,.75)}
+.pfhero h3{margin:16px 0 2px;font:500 28px/1.2 var(--sans)}
+.pfhero .role{font-size:15px;color:#5a4a55}
+.pfline{display:flex;gap:10px;font-size:14px;margin-top:10px;color:#3d3340}
+.pfline b{font-weight:600;min-width:62px;color:#6a5864}
+.pfline .no{color:#9b8d96}
+.pfbio{margin-top:14px;background:rgba(255,255,255,.65);border-radius:20px;padding:12px 16px;font-size:14px;line-height:1.55}
+.swatches{display:flex;gap:10px;margin-top:16px;align-items:center;flex-wrap:wrap;font-size:13px;color:#5a4a55}
+.sw{width:30px;height:30px;border-radius:50%;border:3px solid #fff;cursor:pointer;padding:0;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.sw.on{box-shadow:0 0 0 3px #1c1f26}
+.pfst{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pst{border-radius:26px;padding:16px 18px}
+.pst.m{background:var(--mint)}.pst.y{background:var(--yel)}.pst.l{background:var(--lav)}.pst.p{background:var(--pink)}
+.pst .n{font:500 38px/1.1 var(--sans)}.pst .lb{font-size:14px;margin-top:4px;color:#3f4350}
+.pfcard{background:#fff;border-radius:30px;padding:22px 24px;margin-bottom:18px}
+.pff{margin-bottom:14px}
+.pff label{display:block;font-size:13px;color:#5b6070;margin-bottom:6px;font-weight:600}
+.pff input,.pff textarea{width:100%;border:2px solid transparent;background:#f3f4f4;border-radius:18px;padding:12px 16px;font:15px var(--sans);color:#1c1f26}
+.pff textarea{min-height:92px;resize:vertical}
+.pff input:focus,.pff textarea:focus{background:#fff;border-color:var(--blue);outline:0;box-shadow:0 0 0 3px #c9d6fb}
+.pff input[readonly]{color:#8a8f98;cursor:not-allowed}
+.pf2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.pfhint{font-size:12px;color:#8a8f98;margin:-6px 0 14px}
+.pfmsg{border-radius:16px;padding:10px 14px;font-size:14px;margin-bottom:14px;display:none}
+.pfmsg.show{display:block}.pfmsg.bad{background:#fde4e4;color:#8f1d1d}.pfmsg.ok{background:#dff3e4;color:#17693a}
+.pfbtn{background:var(--gold);border:0;border-radius:30px;padding:13px 28px;font:700 16px var(--sans);color:var(--navy)}
+.pfbtn:hover{background:var(--gold-d)}
+.pfchk{display:flex;gap:8px;align-items:center;font-size:14px;color:#5b6070;margin:0 0 14px}
+.bcount{float:right;font-weight:400;color:#8a8f98}
+.pfhero,.pst{box-shadow:0 6px 0 rgba(28,31,38,.10),0 12px 22px rgba(28,31,38,.08);transition:transform .18s ease,box-shadow .18s ease}
+.pfhero:hover,.pst:hover{transform:translateY(5px) scale(.99);box-shadow:0 1px 0 rgba(28,31,38,.10),inset 0 4px 10px rgba(28,31,38,.10)}
+@media(max-width:1200px){.pfgrid{grid-template-columns:1fr!important}}
+@media(max-width:700px){.pf2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.pfhero,.pst{transition:none}.pfhero:hover,.pst:hover{transform:none}}
+
 /* ---------- modal ---------- */
 .ov{position:fixed;inset:0;background:rgba(22,32,90,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
 .ov.show{display:flex}
@@ -262,6 +302,7 @@ button{font-family:inherit;cursor:pointer}
       <button class="tab" id="tab-ov" data-tab="ov" role="tab"><span data-i18n="tabOv">Overview</span></button>
       <button class="tab" id="tab-slots" data-tab="slots" role="tab"><span data-i18n="tabSlots">My Slots</span><span class="pill" id="cSlots">0</span></button>
       <button class="tab" id="tab-reqs" data-tab="reqs" role="tab"><span data-i18n="tabReqs">Requests</span><span class="pill" id="cReqs">0</span></button>
+      <button class="tab" id="tab-prof" data-tab="prof" role="tab"><span data-i18n="tabProf">My Profile</span></button>
     </nav>
     <div class="wrap" id="main"></div>
   </main>
@@ -393,6 +434,7 @@ en:{appName:'Consultation Desk',appSub:'Academic consultation booking',
  emptySlots:'You have no slots yet. Create one so students can book you.',emptyReqs:'No requests match this view.',emptyNone:'Nothing matches your filters.',
  needReply:'Needs your reply',progress:'Consultation progress',schedule:'Schedule',legBooked:'Booked',legReply:'Needs reply',startsIn:'Starts in {x}',inProg:'In progress now',uMin:' min',uHr:'h ',uDay:' day(s)',caught:'You’re all caught up. New requests will show up here.',seeAll:'See all requests',nothingDay:'Nothing scheduled on this day.',openSlot:'Open slot',awaiting:'Awaiting your reply',searchStu:'Search a student',lblUpcoming:'Upcoming',lblPending:'Pending',lblDone:'Completed',
  Requested:'Requested',reqBy:'Requested by {name}',reviewReq:'Review request',cancelBk:'Cancel booking',cCancelT:'Cancel this booking?',cCancelB:'{name}’s request on {date}, {start}–{end} will be marked Canceled and the slot opens again.',cCancelB0:'This booked slot will open again.',yesCancel:'Cancel booking',tCancelled:'Booking canceled. The slot is open again.',cancByLect:'Canceled by the lecturer',nxMore:'Upcoming consultation',prevL:'Previous consultation',nextL:'Next consultation',
+ tabProf:'My Profile',pfTitle:'My profile',pfSub:'Keep your details up to date so students know how to reach you.',pfDetails:'Your details',pfNums:'Your numbers',pfName:'Full name',pfId:'Lecturer ID',pfDept:'Department',pfEmail:'Email',pfPhone:'Phone',pfOffice:'Office / room',pfSubject:'Default subject',pfBio:'About me',pfBioPh:'A short note for students, for example your consultation style',pfLocked:'Name and ID are set by the system and cannot be changed here.',pfSave:'Save changes',pfSaved:'Profile saved.',pfColor:'Avatar colour',pfRole:'Lecturer',pfErrEmail:'Enter a valid email address, for example name@uum.edu.my.',pfErrPhone:'Phone can only contain digits, spaces, + and -, and must be 8 to 15 characters.',pfErrBio:'About me must be 200 characters or fewer.',pwTitle:'Change password',pwCur:'Current password',pwNew:'New password',pwCon:'Confirm new password',pwShow:'Show passwords',pwBtn:'Update password',pwErrCur:'Your current password is incorrect.',pwErrLen:'The new password must be at least 6 characters.',pwErrSame:'The new password must be different from the current one.',pwErrMatch:'The two new passwords do not match.',pwErrEmpty:'Fill in all three password fields.',pwOk:'Password updated. Use it the next time you log in.',stDone:'Consultations completed',stStud:'Students helped',stHours:'Hours given',stRate:'Approval rate',pfNotSet:'Not set yet',
  where:'Where'},
 bm:{appName:'Meja Konsultasi',appSub:'Tempahan konsultasi akademik',
  tabOv:'Gambaran',tabSlots:'Slot Saya',tabReqs:'Permohonan',
@@ -431,6 +473,7 @@ bm:{appName:'Meja Konsultasi',appSub:'Tempahan konsultasi akademik',
  emptySlots:'Anda belum ada slot. Cipta satu supaya pelajar boleh menempah.',emptyReqs:'Tiada permohonan sepadan dengan paparan ini.',emptyNone:'Tiada yang sepadan dengan penapis anda.',
  needReply:'Perlu balasan anda',progress:'Kemajuan konsultasi',schedule:'Jadual',legBooked:'Ditempah',legReply:'Perlu balasan',startsIn:'Bermula dalam {x}',inProg:'Sedang berlangsung',uMin:' min',uHr:'j ',uDay:' hari',caught:'Semua sudah dibalas. Permohonan baharu akan dipaparkan di sini.',seeAll:'Lihat semua permohonan',nothingDay:'Tiada jadual pada hari ini.',openSlot:'Slot terbuka',awaiting:'Menunggu balasan anda',searchStu:'Cari pelajar',lblUpcoming:'Akan datang',lblPending:'Menunggu',lblDone:'Selesai',
  Requested:'Dimohon',reqBy:'Dimohon oleh {name}',reviewReq:'Semak permohonan',cancelBk:'Batalkan tempahan',cCancelT:'Batalkan tempahan ini?',cCancelB:'Permohonan {name} pada {date}, {start}–{end} akan ditanda Dibatalkan dan slot dibuka semula.',cCancelB0:'Slot yang ditempah ini akan dibuka semula.',yesCancel:'Batalkan tempahan',tCancelled:'Tempahan dibatalkan. Slot terbuka semula.',cancByLect:'Dibatalkan oleh pensyarah',nxMore:'Konsultasi akan datang',prevL:'Konsultasi sebelumnya',nextL:'Konsultasi seterusnya',
+ tabProf:'Profil Saya',pfTitle:'Profil saya',pfSub:'Kemas kini butiran anda supaya pelajar tahu cara menghubungi anda.',pfDetails:'Butiran anda',pfNums:'Angka anda',pfName:'Nama penuh',pfId:'ID pensyarah',pfDept:'Jabatan',pfEmail:'E-mel',pfPhone:'Telefon',pfOffice:'Pejabat / bilik',pfSubject:'Subjek lalai',pfBio:'Tentang saya',pfBioPh:'Nota ringkas untuk pelajar, contohnya gaya konsultasi anda',pfLocked:'Nama dan ID ditetapkan oleh sistem dan tidak boleh diubah di sini.',pfSave:'Simpan perubahan',pfSaved:'Profil disimpan.',pfColor:'Warna avatar',pfRole:'Pensyarah',pfErrEmail:'Masukkan alamat e-mel yang sah, contohnya nama@uum.edu.my.',pfErrPhone:'Telefon hanya boleh mengandungi digit, ruang, + dan -, sepanjang 8 hingga 15 aksara.',pfErrBio:'Tentang saya mesti 200 aksara atau kurang.',pwTitle:'Tukar kata laluan',pwCur:'Kata laluan semasa',pwNew:'Kata laluan baharu',pwCon:'Sahkan kata laluan baharu',pwShow:'Tunjuk kata laluan',pwBtn:'Kemas kini kata laluan',pwErrCur:'Kata laluan semasa anda tidak betul.',pwErrLen:'Kata laluan baharu mesti sekurang-kurangnya 6 aksara.',pwErrSame:'Kata laluan baharu mesti berbeza daripada yang semasa.',pwErrMatch:'Kedua-dua kata laluan baharu tidak sepadan.',pwErrEmpty:'Isi ketiga-tiga medan kata laluan.',pwOk:'Kata laluan dikemas kini. Gunakannya semasa log masuk seterusnya.',stDone:'Konsultasi selesai',stStud:'Pelajar dibantu',stHours:'Jam diberi',stRate:'Kadar kelulusan',pfNotSet:'Belum ditetapkan',
  where:'Lokasi'}};
 let lang=read(K.lang,'en');if(!T[lang])lang='en';
 const t=(k,p={})=>String(T[lang][k]??T.en[k]??k).replace(/\{(\w+)\}/g,(m,x)=>p[x]??'');
@@ -785,10 +828,86 @@ function bentoHtml(){
    </div><div><div class="bt">${t('schedule')}</div>${calHtml()}${dayList()}<button class="bmore" data-gostat="All">${t('seeAll')} →</button></div></div></div>`;
 }
 
+
+/* ---------- my profile ---------- */
+const AV=['#f2b705','#fcd5e6','#d3e4e1','#d9cdea','#fde4a4','#dfe6ff'];
+const avBg=u=>(u&&u.avatarColor)||'#dfe6ff';
+function updateUser(patch){
+  const us=read(K.users,[]),s=read(K.session,{}),u=us.find(x=>x.id===(s.id||s.userId));
+  if(u){Object.assign(u,patch);write(K.users,us)}return u;
+}
+function profStats(){
+  const rq=myReqs(),done=rq.filter(r=>r.status==='Completed');
+  const mins=done.reduce((n,r)=>n+Math.max(0,toMin(endOf(r))-toMin(r.startTime)),0);
+  const ok=rq.filter(r=>['Approved','Completed'].includes(r.status)).length,no=rq.filter(r=>r.status==='Rejected').length;
+  return{done:done.length,stu:new Set(done.map(r=>r.studentId)).size,hrs:Math.round(mins/6)/10,rate:ok+no?Math.round(ok/(ok+no)*100)+'%':'—'};
+}
+function applyAvatarColor(){
+  const m=me();if(!m)return;
+  document.querySelectorAll('#avatar,.bav,.pfav').forEach(e=>e.style.background=avBg(m));
+  document.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on',b.dataset.av===avBg(m)));
+}
+function profileHtml(){
+  const m=me(),st=profStats(),v=x=>esc(m[x]||''),line=(l,x)=>`<div class="pfline"><b>${l}</b>${m[x]?`<span>${esc(m[x])}</span>`:`<span class="no">${t('pfNotSet')}</span>`}</div>`;
+  return `<div class="bento"><div class="bh"><h2>${t('pfTitle')}</h2><span class="bav">${esc(initials(m.name))}</span></div>
+  <p style="margin:-10px 0 24px;color:#5b6070;font-size:16px">${t('pfSub')}</p>
+  <div class="bgrid pfgrid"><div>
+    <div class="pfhero"><div class="pfav">${esc(initials(m.name))}</div><h3>${esc(m.name)}</h3><div class="role">${t('pfRole')} · ${esc(m.id)}</div>
+      ${line(t('pfDept'),'dept')}${line(t('pfEmail'),'email')}${line(t('pfPhone'),'phone')}${line(t('pfOffice'),'office')}
+      ${m.bio?`<div class="pfbio">${esc(m.bio)}</div>`:''}
+      <div class="swatches">${t('pfColor')}: ${AV.map(c=>`<button class="sw" data-av="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}</div></div>
+    <div class="bt" style="margin-top:26px">${t('pfNums')}</div>
+    <div class="pfst"><div class="pst m"><div class="n">${st.done}</div><div class="lb">${t('stDone')}</div></div><div class="pst y"><div class="n">${st.stu}</div><div class="lb">${t('stStud')}</div></div>
+      <div class="pst l"><div class="n">${st.hrs}</div><div class="lb">${t('stHours')}</div></div><div class="pst p"><div class="n">${st.rate}</div><div class="lb">${t('stRate')}</div></div></div>
+  </div><div>
+    <div class="pfcard"><div class="bt">${t('pfDetails')}</div>
+      <div class="pfmsg" id="pfMsg" role="alert"></div>
+      <div class="pf2"><div class="pff"><label for="pfName">${t('pfName')}</label><input id="pfName" value="${v('name')}" readonly></div>
+        <div class="pff"><label for="pfId">${t('pfId')}</label><input id="pfId" value="${v('id')}" readonly></div></div>
+      <div class="pfhint">${t('pfLocked')}</div>
+      <div class="pf2"><div class="pff"><label for="pfDept">${t('pfDept')}</label><input id="pfDept" value="${v('dept')}" maxlength="60"></div>
+        <div class="pff"><label for="pfOffice">${t('pfOffice')}</label><input id="pfOffice" value="${v('office')}" maxlength="60" placeholder="SOC Room 3.12"></div></div>
+      <div class="pf2"><div class="pff"><label for="pfEmail">${t('pfEmail')}</label><input id="pfEmail" type="email" value="${v('email')}" maxlength="80" placeholder="name@uum.edu.my"></div>
+        <div class="pff"><label for="pfPhone">${t('pfPhone')}</label><input id="pfPhone" value="${v('phone')}" maxlength="20" placeholder="+60 12-345 6789"></div></div>
+      <div class="pff"><label for="pfSubject">${t('pfSubject')}</label><input id="pfSubject" value="${esc(m.subject||SUBJ[m.id]||'')}" maxlength="60"></div>
+      <div class="pff"><label for="pfBio">${t('pfBio')} <span class="bcount" id="bioCount">${(m.bio||'').length}/200</span></label><textarea id="pfBio" maxlength="200" placeholder="${esc(t('pfBioPh'))}">${v('bio')}</textarea></div>
+      <button class="pfbtn" id="pfSave">${t('pfSave')}</button></div>
+    <div class="pfcard"><div class="bt">${t('pwTitle')}</div>
+      <div class="pfmsg" id="pwMsg" role="alert"></div>
+      <div class="pff"><label for="pwCur">${t('pwCur')}</label><input id="pwCur" type="password" autocomplete="current-password"></div>
+      <div class="pf2"><div class="pff"><label for="pwNew">${t('pwNew')}</label><input id="pwNew" type="password" autocomplete="new-password"></div>
+        <div class="pff"><label for="pwCon">${t('pwCon')}</label><input id="pwCon" type="password" autocomplete="new-password"></div></div>
+      <label class="pfchk"><input type="checkbox" id="pwShow"> ${t('pwShow')}</label>
+      <button class="pfbtn" id="pwSave">${t('pwBtn')}</button></div>
+  </div></div></div>`;
+}
+const pfMsg=(id,msg,ok)=>{const e=$(id);e.textContent=msg;e.className='pfmsg show '+(ok?'ok':'bad')};
+function saveProfile(){
+  const g=i=>$(i).value.trim(),email=g('pfEmail'),phone=g('pfPhone'),bio=$('pfBio').value.trim();
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return pfMsg('pfMsg',t('pfErrEmail'));
+  if(phone&&!/^[0-9+\-\s]{8,15}$/.test(phone))return pfMsg('pfMsg',t('pfErrPhone'));
+  if(bio.length>200)return pfMsg('pfMsg',t('pfErrBio'));
+  updateUser({dept:g('pfDept'),office:g('pfOffice'),email,phone,subject:g('pfSubject'),bio});
+  toast(t('pfSaved'));render();
+}
+function savePassword(){
+  const cur=$('pwCur').value,nw=$('pwNew').value,cf=$('pwCon').value,m=me();
+  if(!cur||!nw||!cf)return pfMsg('pwMsg',t('pwErrEmpty'));
+  if(cur!==m.password)return pfMsg('pwMsg',t('pwErrCur'));
+  if(nw.length<6)return pfMsg('pwMsg',t('pwErrLen'));
+  if(nw===cur)return pfMsg('pwMsg',t('pwErrSame'));
+  if(nw!==cf)return pfMsg('pwMsg',t('pwErrMatch'));
+  updateUser({password:nw});
+  ['pwCur','pwNew','pwCon'].forEach(i=>$(i).value='');
+  pfMsg('pwMsg',t('pwOk'),true);toast(t('pwOk'));
+}
+
 function renderMain(){
   const m=me(),mine=slotRows(),rq=myReqs(),el=$('main');
   if(state.tab==='ov'){
     el.innerHTML=bentoHtml();
+  }else if(state.tab==='prof'){
+    el.innerHTML=profileHtml();
   }else if(state.tab==='slots'){
     el.innerHTML=hero(t('slTitle'),t('slSub'),[[t('gOpen'),mine.filter(s=>s.status==='Open').length],[t('gBooked'),mine.filter(s=>s.status==='Booked').length],[t('Requested'),mine.filter(s=>s.status==='Requested').length]])+searchBar(t('sSearch'),true,state.view.slots);
     renderList();
@@ -804,8 +923,8 @@ function render(){
   document.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.tab===state.tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   $('cSlots').textContent=slotRows().filter(s=>s.status==='Open').length;
   $('cReqs').textContent=myReqs().filter(r=>r.status==='Pending').length;
-  $('main').classList.toggle('ovw',state.tab==='ov');
-  renderSide();renderMain();
+  $('main').classList.toggle('ovw',state.tab==='ov'||state.tab==='prof');
+  renderSide();renderMain();applyAvatarColor();
 }
 function showLogin(){location.replace('index.html')} // no lecturer session -> back to the login page
 
@@ -821,6 +940,9 @@ document.addEventListener('click',e=>{
   if(d.goreq){f.reqSt='Pending';f.q='';state.tab='reqs';return render()}
   if(d.gostat){f.reqSt=d.gostat;f.q='';state.tab='reqs';return render()}
   if(d.nx)return navNext(Number(d.nx));
+  if(d.av){updateUser({avatarColor:d.av});return applyAvatarColor()}
+  if(c.id==='pfSave')return saveProfile();
+  if(c.id==='pwSave')return savePassword();
   if(d.cancelslot)return cancelBooking(d.cancelslot);
   if(d.cancelreq){const r=getReqs().find(x=>x.id===d.cancelreq);return r&&r.slotId&&cancelBooking(r.slotId)}
   if(d.openreq){const r=getReqs().find(x=>x.id===d.openreq);f.reqSt='All';f.q=r?r.studentName:'';state.tab='reqs';return render()}
@@ -835,8 +957,10 @@ document.addEventListener('click',e=>{
   if(d.copy){navigator.clipboard&&navigator.clipboard.writeText(d.copy).then(()=>toast(t('copied')));return}
   if(c.id==='newSlotBtn')return openSlotForm();
 });
+document.addEventListener('click',e=>{if(e.target.closest('.user,.bav')){state.tab='prof';render()}});
+document.addEventListener('change',e=>{if(e.target.id==='pwShow')['pwCur','pwNew','pwCon'].forEach(i=>$(i).type=e.target.checked?'text':'password')});
 document.addEventListener('keydown',e=>{if(e.target.id==='ovSearch'&&e.key==='Enter'){f.q=e.target.value;f.reqSt='All';state.tab='reqs';render()}});
-document.addEventListener('input',e=>{if(e.target.id==='q'){f.q=e.target.value;renderList()}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){f.q=e.target.value;renderList()}if(e.target.id==='pfBio')$('bioCount').textContent=e.target.value.length+'/200'});
 $('clearBtn').onclick=()=>{Object.assign(f,{range:'All',mode:'All',slotSt:'All',reqSt:'All',q:''});render()};
 $('logoutBtn').onclick=()=>confirmBox({title:t('cLogoutT'),body:t('cLogoutB'),yes:t('yesLogout'),no:t('stay'),onYes:()=>{localStorage.removeItem(K.session);location.href='index.html'}});
 $('resetBtn').onclick=()=>confirmBox({title:t('cResetT'),body:t('cResetB'),yes:t('yesReset'),onYes:()=>{[K.users,K.slots,K.reqs,K.session].forEach(k=>localStorage.removeItem(k));location.href='index.html'}});
@@ -855,7 +979,7 @@ function setMode(){
 function openSlotForm(){
   hideErr('slotErr');
   $('sDate').min=today();$('sDate').value=iso(1);$('sStart').value='09:00';$('sEnd').value='10:00';
-  $('sSubject').value=SUBJ[me().id]||'';$('sPlace').value='';
+  $('sSubject').value=me().subject||SUBJ[me().id]||'';$('sPlace').value='';
   $('subjList').innerHTML=[...new Set([...Object.values(SUBJ),'Software Engineering','Academic Advisor Counseling'])].map(s=>`<option value="${esc(s)}">`).join('');
   slotMode='Face-to-Face';setMode();openM('slotOv');
 }
