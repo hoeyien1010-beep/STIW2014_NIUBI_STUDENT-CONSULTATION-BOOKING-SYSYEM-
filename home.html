@@ -784,6 +784,113 @@ body.dark-mode .cat-options{border-top-color:#1d477f}
   .nav-links.open a:nth-child(6){transition-delay:0.24s}
   .nav-links.open a:nth-child(7){transition-delay:0.28s}
 }
+/* ===== FAB Fan Radial Menu (Bottom-Left) ===== */
+.fab-fan {
+  position: fixed;
+  left: 24px;
+  bottom: 84px; /* sits cleanly above the Back to Top button */
+  z-index: 1240;
+  width: 50px;
+  height: 50px;
+}
+
+.fab-main {
+  position: relative;
+  z-index: 2;
+  width: 50px;
+  height: 50px;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  background: linear-gradient(135deg, var(--gold), var(--gold-hover));
+  color: #071936;
+  font-size: 22px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(6, 22, 51, 0.28);
+  transition: transform 0.25s ease, background 0.2s ease;
+}
+
+.fab-main:hover {
+  transform: scale(1.06);
+}
+
+.fab-fan.open .fab-main {
+  transform: rotate(90deg);
+  background: var(--navy);
+  color: var(--gold);
+}
+
+/* Fan-out items */
+.fab-item {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(6, 22, 51, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(0, 0) scale(0.5);
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease, background 0.15s ease;
+}
+
+.fab-item:hover {
+  background: var(--royal);
+  border-color: var(--gold);
+}
+
+.fab-fan.open .fab-item {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Fan arc positions + staggered delays */
+.fab-fan.open .fab-item:nth-child(1) {
+  transform: translate(0px, -118px) scale(1);
+  transition-delay: 0.03s;
+}
+.fab-fan.open .fab-item:nth-child(2) {
+  transform: translate(58px, -78px) scale(1);
+  transition-delay: 0.08s;
+}
+.fab-fan.open .fab-item:nth-child(3) {
+  transform: translate(66px, -16px) scale(1);
+  transition-delay: 0.13s;
+}
+
+/* Dark mode tweaks */
+body.dark-mode .fab-item {
+  background: #081d3e;
+  border-color: #5278b5;
+  color: #fff7db;
+}
+body.dark-mode .fab-item:hover {
+  background: var(--gold);
+  color: #071936;
+  border-color: var(--gold);
+}
+
+@media (max-width: 640px) {
+  .fab-fan {
+    left: 16px;
+    bottom: 72px;
+  }
+}
 </style>
 </head>
 <body>
@@ -1121,6 +1228,15 @@ body.dark-mode .cat-options{border-top-color:#1d477f}
         data-bm="Consultation Desk · Universiti Utara Malaysia (UUM) · Sistem Tempahan Konsultasi Pelajar-Pensyarah">
   Consultation Desk · Universiti Utara Malaysia (UUM) · Student-Lecturer Consultation Booking System
 </footer>
+<!-- FAB Fan Quick Navigation Menu -->
+<div class="fab-fan" id="fabFan" aria-label="Quick page menu">
+  <div class="fab-items">
+    <a href="home.html" class="fab-item" data-en="🏠 Home" data-bm="🏠 Utama">🏠 Home</a>
+    <a href="index.html" class="fab-item" data-en="🔑 Log In" data-bm="🔑 Log Masuk">🔑 Log In</a>
+    <a href="register.html" class="fab-item" data-en="✨ Sign Up" data-bm="✨ Daftar">✨ Sign Up</a>
+  </div>
+  <button type="button" class="fab-main" id="fabMain" aria-expanded="false" aria-label="Open quick menu">☰</button>
+</div>
 
 <!-- Floating Draggable Cat Assistant -->
 <div class="cat-widget" id="catWidget">
@@ -1168,6 +1284,27 @@ body.dark-mode .cat-options{border-top-color:#1d477f}
 </div>
 
 <script>
+// FAB Fan Menu Toggle
+const fabFan = document.getElementById('fabFan');
+const fabMain = document.getElementById('fabMain');
+
+if (fabFan && fabMain) {
+  fabMain.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = fabFan.classList.toggle('open');
+    fabMain.setAttribute('aria-expanded', isOpen);
+    fabMain.textContent = isOpen ? '✕' : '☰';
+  });
+
+  // Close when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!fabFan.contains(e.target) && fabFan.classList.contains('open')) {
+      fabFan.classList.remove('open');
+      fabMain.setAttribute('aria-expanded', 'false');
+      fabMain.textContent = '☰';
+    }
+  });
+}
 // State
 let currentLang = 'en';
 let currentRecMode = 'quick';
