@@ -152,58 +152,148 @@ header{
   color:var(--gold);
 }
 
-/* ===== Stacking Scroll Effect ===== */
-.stack-section{
-  position:sticky;
-  top:0;
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  background:#f1f6ff;
-  border-top:1px solid var(--line);
-  border-radius:28px 28px 0 0;
-  box-shadow:0 -18px 42px rgba(6, 22, 51, 0.14);
-  transform-origin:top center;
-  transition:transform .25s ease, filter .25s ease;
-  will-change:transform;
+/* ===== Layered Parallax Effect for EVERY Slide/Section ===== */
+.hero-wrap {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
 }
 
-/* Alternate white background for contrast */
-.stack-section.alt{
-  background:#ffffff;
+.hero-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -16% 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(180deg, rgba(6, 22, 51, 0.52) 0%, rgba(11, 36, 71, 0.65) 55%, rgba(6, 22, 51, 0.88) 100%),
+    url('uum-background.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: translate3d(0, var(--hero-bg-y, 0px), 0) scale(var(--hero-bg-scale, 1));
+  will-change: transform;
 }
 
-/* Ensure each section layers above the previous one */
-#top.stack-section{z-index:1;border-radius:0;box-shadow:none}
-#features.stack-section{z-index:2}
-#how-wrap.stack-section{z-index:3}
-#roles.stack-section{z-index:4}
-#guidelines-wrap.stack-section{z-index:5}
-#tools.stack-section{z-index:6}
-#faq-wrap.stack-section{z-index:7}
-footer{position:relative;z-index:8}
-
-/* Slight depth fade when a card is buried underneath */
-.stack-section.is-covered{
-  transform:scale(0.965);
-  filter:brightness(0.94);
+.hero-wrap::after {
+  content: "";
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: -2px;
+  height: 110px;
+  z-index: 3;
+  background: #f1f6ff;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  transform: translate3d(0, var(--hero-fg-curve-y, 0px), 0);
+  pointer-events: none;
+  will-change: transform;
+}
+body.dark-mode .hero-wrap::after {
+  background: #020817;
 }
 
-/* Dark mode support */
-body.dark-mode .stack-section{background:#020817;border-top-color:#1d477f}
-body.dark-mode .stack-section.alt{background:#041026}
+.hero-editorial {
+  position: relative;
+  z-index: 2;
+  transform: translate3d(0, var(--hero-text-y, 0px), 0);
+  opacity: var(--hero-text-opacity, 1);
+  will-change: transform, opacity;
+}
+.hero-title {
+  transform: translate3d(0, var(--hero-title-y, 0px), 0);
+  will-change: transform;
+}
 
-/* Disable sticky stacking on very short/small screens so content is never cut off */
-@media(max-width:768px){
-  .stack-section{
-    position:relative;
-    min-height:auto;
-    border-radius:20px 20px 0 0;
-  }
-  .stack-section.is-covered{
-    transform:none;
-    filter:none;
+.stack-section:not(#top) {
+  position: relative;
+  z-index: 4;
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #f1f6ff;
+  border-top: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+.stack-section.alt {
+  background: #ffffff;
+}
+body.dark-mode .stack-section:not(#top) { background: #020817; }
+body.dark-mode .stack-section.alt { background: #041026; }
+
+/* Decorative curved top divider for every slide */
+.stack-section:not(#top)::before {
+  content: "";
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  top: -1px;
+  height: 54px;
+  background: inherit;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  filter: brightness(0.96);
+  transform: translate3d(0, var(--slide-curve-y, 0px), 0);
+  pointer-events: none;
+  z-index: 0;
+}
+body.dark-mode .stack-section:not(#top)::before {
+  filter: brightness(1.35);
+}
+
+/* Heading drifts slower than the cards inside each slide */
+.stack-section .section-head,
+.stack-section .tools-head {
+  position: relative;
+  z-index: 2;
+  transform: translate3d(0, var(--slide-head-y, 0px), 0);
+  will-change: transform;
+}
+
+/* Cards grid drifts at a different pace for depth illusion */
+.stack-section .grid-3,
+.stack-section .grid-2,
+.stack-section .steps,
+.stack-section .tools-grid,
+.stack-section .faq-card-wrap {
+  position: relative;
+  z-index: 2;
+  transform: translate3d(0, var(--slide-body-y, 0px), 0);
+  will-change: transform;
+}
+
+/* Staggered card & text reveal transitions */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 42px, 0) scale(0.96);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-wrap::before,
+  .hero-wrap::after,
+  .hero-editorial,
+  .hero-title,
+  .stack-section::before,
+  .stack-section .section-head,
+  .stack-section .tools-head,
+  .stack-section .grid-3,
+  .stack-section .grid-2,
+  .stack-section .steps,
+  .stack-section .tools-grid,
+  .stack-section .faq-card-wrap,
+  .reveal-item {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
   }
 }
 
@@ -338,7 +428,7 @@ body.dark-mode .stack-section.alt{background:#041026}
   font-size:15.5px;
 }
 
-/* Grid Cards */
+/* ===== Redesigned Feature & Guideline Cards (Matching Reference) ===== */
 .grid-3{
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -349,72 +439,434 @@ body.dark-mode .stack-section.alt{background:#041026}
   grid-template-columns:repeat(2,1fr);
   gap:24px;
 }
+
+/* Soft floating background doodle icons (no photo on top-right) */
+.doodle-section{
+  position:relative;
+  overflow:hidden;
+}
+.bg-doodles{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+.bg-doodles svg{
+  position:absolute;
+  color:var(--navy);
+  opacity:0.08;
+  width:52px;
+  height:52px;
+}
+body.dark-mode .bg-doodles svg{
+  color:var(--gold);
+  opacity:0.10;
+}
+.bg-doodles .d1{top:4%; left:3%; width:56px; height:56px; transform:rotate(-10deg);}
+.bg-doodles .d2{top:14%; left:12%; width:44px; height:44px; transform:rotate(14deg);}
+.bg-doodles .d3{top:27%; left:5%; width:46px; height:46px; transform:rotate(-16deg);}
+.bg-doodles .d4{top:7%; right:14%; width:58px; height:58px; transform:rotate(10deg);}
+.bg-doodles .d5{bottom:19%; left:2%; width:48px; height:48px; transform:rotate(-8deg);}
+.bg-doodles .d6{bottom:10%; right:3%; width:52px; height:52px; transform:rotate(12deg);}
+.bg-doodles .d7{top:22%; right:4%; width:46px; height:46px; transform:rotate(-12deg);}
+.bg-doodles .d8{top:48%; left:1.5%; width:42px; height:42px; transform:rotate(18deg);}
+.bg-doodles .d9{top:52%; right:2%; width:48px; height:48px; transform:rotate(-14deg);}
+.bg-doodles .d10{bottom:5%; left:16%; width:46px; height:46px; transform:rotate(8deg);}
+.bg-doodles .d11{bottom:6%; right:18%; width:44px; height:44px; transform:rotate(-10deg);}
+.bg-doodles .d12{top:18%; left:24%; width:36px; height:36px; transform:rotate(20deg);}
+
+/* Card layout: icon badge + title side-by-side on top */
 .card{
-  background:#fff;
+  position:relative;
+  z-index:2;
+  background:#ffffff;
   border:1px solid var(--line);
-  border-top:4px solid var(--royal);
-  border-radius:14px;
-  padding:24px;
-  box-shadow:var(--shadow-sm);
-  transition:transform .18s ease, box-shadow .18s ease;
+  border-radius:16px;
+  padding:24px 24px 22px;
+  box-shadow:0 10px 28px rgba(16, 42, 86, 0.06);
+  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
 .card:hover{
-  transform:translateY(-3px);
-  box-shadow:var(--shadow);
+  transform:translateY(-4px);
+  box-shadow:0 18px 38px rgba(16, 42, 86, 0.11);
+  border-color:#bfd4f2;
 }
-.card .icon{
-  width:44px;
-  height:44px;
-  border-radius:10px;
-  background:var(--ice);
-  border:1px solid var(--line);
-  display:grid;
-  place-items:center;
-  font-size:21px;
+.card-head{
+  display:flex;
+  align-items:center;
+  gap:14px;
   margin-bottom:14px;
 }
-.card h3{margin:0 0 8px;font-size:17px;color:var(--navy)}
-.card p{margin:0;font-size:14px;color:var(--muted);line-height:1.55}
-
-/* How It Works Steps */
-.steps{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:18px;
-}
-.step{
-  background:#fff;
-  border:1px solid var(--line);
-  border-left:4px solid var(--gold);
+.card-icon{
+  width:46px;
+  height:46px;
   border-radius:12px;
-  padding:20px;
-  box-shadow:var(--shadow-sm);
-}
-.step-num{
-  width:32px;
-  height:32px;
-  border-radius:8px;
-  background:var(--navy);
-  color:var(--gold);
-  font:700 14px var(--display);
+  flex-shrink:0;
   display:grid;
   place-items:center;
-  margin-bottom:12px;
+  color:#ffffff;
+  box-shadow:0 6px 14px rgba(16, 42, 86, 0.16);
 }
-.step h4{margin:0 0 6px;font-size:15.5px;color:var(--navy)}
-.step p{margin:0;font-size:13.5px;color:var(--muted)}
+.card-icon svg{
+  width:24px;
+  height:24px;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:1.9;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+/* UUM palette variations for icon badges */
+.card-icon.navy{background:linear-gradient(135deg, #102a56, #1e4280);}
+.card-icon.royal{background:linear-gradient(135deg, #2563eb, #3b82f6);}
+.card-icon.gold{background:linear-gradient(135deg, #d97706, #f59e0b);}
+.card-icon.deep{background:linear-gradient(135deg, #071936, #102a56);}
+.card-icon.slate{background:linear-gradient(135deg, #1d4ed8, #1e3a8a);}
+.card-icon.amber{background:linear-gradient(135deg, #b45309, #fbbf24);}
 
-/* Role Cards */
-.role-card{
-  background:#f8fbff;
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:28px;
+.card h3{
+  margin:0;
+  font-size:17px;
+  line-height:1.25;
+  color:var(--navy);
+  font-weight:700;
 }
-.role-card.lecturer{border-top:5px solid var(--gold)}
+.card p{
+  margin:0;
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.58;
+}
+
+/* Dark mode */
+.dark-mode .card{
+  background:#081d3e;
+  border-color:#1d477f;
+}
+.dark-mode .card:hover{
+  border-color:var(--gold);
+}
+.dark-mode .card h3{color:#fff7db}
+.dark-mode .card p{color:#cbd9f2}
+
+/* ===== Redesigned How It Works (Matching Reference, UUM Palette) ===== */
+.how-layout{
+  display:grid;
+  grid-template-columns:minmax(0, 1.55fr) minmax(240px, 0.85fr);
+  gap:36px;
+  align-items:center;
+}
+.how-left .section-head{
+  text-align:left;
+  max-width:560px;
+  margin:0 0 32px;
+}
+.how-flow{
+  display:flex;
+  flex-direction:column;
+  gap:26px;
+}
+.how-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:36px;
+  position:relative;
+}
+.how-row.offset{
+  margin-left:56px;
+}
+
+/* Dashed arrow between step 01→02 and 03→04 */
+.how-row::after{
+  content:"→";
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  color:var(--royal);
+  font-size:20px;
+  font-weight:700;
+  opacity:.55;
+  pointer-events:none;
+}
+
+/* Step card */
+.step{
+  position:relative;
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:22px 22px 20px;
+  box-shadow:0 10px 26px rgba(16, 42, 86, 0.06);
+  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.step:hover{
+  transform:translateY(-3px);
+  box-shadow:0 16px 34px rgba(16, 42, 86, 0.11);
+  border-color:#bfd4f2;
+}
+.step-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:14px;
+}
+.step-num{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:38px;
+  height:28px;
+  padding:0 10px;
+  border-radius:999px;
+  font:700 13px/1 var(--sans);
+  letter-spacing:.5px;
+  color:#ffffff;
+  background:var(--navy);
+}
+.step.s2 .step-num{background:var(--gold-hover);color:#071936;}
+.step.s3 .step-num{background:var(--royal);}
+.step.s4 .step-num{background:#1e3a8a;}
+
+.step-ico{
+  width:42px;
+  height:42px;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  background:var(--ice);
+  color:var(--navy);
+  border:1px solid var(--line);
+}
+.step.s2 .step-ico{background:var(--gold-soft);color:#b45309;border-color:#fde68a;}
+.step.s3 .step-ico{background:#dbeafe;color:#1d4ed8;border-color:#bfdbfe;}
+.step.s4 .step-ico{background:#e0e7ff;color:#1e3a8a;border-color:#c7d2fe;}
+.step-ico svg{
+  width:22px;
+  height:22px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.9;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.step h4{
+  margin:0 0 6px;
+  font-size:16.5px;
+  font-weight:700;
+  color:var(--navy);
+}
+.step p{
+  margin:0;
+  font-size:13.5px;
+  color:var(--muted);
+  line-height:1.55;
+}
+
+/* Right-side character visual */
+.how-visual{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+.how-visual img{
+  width:100%;
+  max-width:340px;
+  height:auto;
+  display:block;
+  filter:drop-shadow(0 14px 28px rgba(16,42,86,.10));
+}
+
+/* Dark mode */
+.dark-mode .step{
+  background:#081d3e;
+  border-color:#1d477f;
+}
+.dark-mode .step h4{color:#fff7db}
+.dark-mode .step p{color:#cbd9f2}
+.dark-mode .how-row::after{color:var(--gold)}
+
+@media(max-width:980px){
+  .how-layout{grid-template-columns:1fr;}
+  .how-visual{display:none;}
+  .how-row.offset{margin-left:0;}
+}
+@media(max-width:640px){
+  .how-row{grid-template-columns:1fr;gap:18px;}
+  .how-row::after{display:none;}
+}
+
+/* ===== Redesigned Students & Lecturers Section (UUM Palette) ===== */
+.role-card{
+  position:relative;
+  z-index:2;
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:30px 28px 26px;
+  box-shadow:0 12px 32px rgba(16, 42, 86, 0.06);
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+  transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.role-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 18px 42px rgba(16, 42, 86, 0.11);
+  border-color:#bfd4f2;
+}
 .role-card.student{border-top:5px solid var(--royal)}
-.role-card h3{margin:0 0 12px;font:700 22px var(--display);color:var(--navy)}
-.role-card ul{margin:0;padding-left:20px;display:grid;gap:9px;color:var(--ink);font-size:14.5px}
+.role-card.lecturer{border-top:5px solid var(--gold)}
+
+.role-header-box{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  padding-bottom:18px;
+  border-bottom:1px solid var(--line);
+}
+.role-card.lecturer .role-header-box{
+  flex-direction:row-reverse;
+  text-align:left;
+}
+
+.role-avatar{
+  width:116px;
+  height:116px;
+  border-radius:50%;
+  background:var(--ice);
+  border:2px solid #dbe6f5;
+  overflow:hidden;
+  flex-shrink:0;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+}
+.role-card.lecturer .role-avatar{
+  background:#fffbeb;
+  border-color:#fde68a;
+}
+.role-avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:top center;
+  display:block;
+}
+
+.role-meta{
+  flex:1;
+  min-width:0;
+}
+.role-card h3{
+  margin:0 0 10px;
+  font:700 24px/1.18 var(--display);
+  color:var(--navy);
+}
+.role-badge{
+  display:inline-block;
+  padding:5px 12px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.1px;
+  text-transform:uppercase;
+}
+.role-card.student .role-badge{
+  background:var(--gold-soft);
+  color:#92400e;
+  border:1px solid #fde68a;
+}
+.role-card.lecturer .role-badge{
+  background:var(--ice);
+  color:var(--navy);
+  border:1px solid #cbdcf5;
+}
+
+/* Custom Checkmark List */
+.role-card ul{
+  margin:0;
+  padding:0;
+  list-style:none;
+  display:grid;
+  gap:11px;
+  color:var(--ink);
+  font-size:14.2px;
+  line-height:1.5;
+}
+.role-card ul li{
+  position:relative;
+  padding-left:24px;
+}
+.role-card ul li::before{
+  content:"✓";
+  position:absolute;
+  left:0;
+  top:0;
+  font-weight:800;
+  font-size:14px;
+  color:var(--royal);
+}
+.role-card.lecturer ul li::before{
+  color:var(--gold-hover);
+}
+
+/* Bottom CTA Pill Button */
+.role-cta{
+  margin-top:auto;
+  align-self:flex-start;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 20px;
+  border-radius:10px;
+  font-size:13.5px;
+  font-weight:700;
+  text-decoration:none;
+  transition:transform .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.role-cta:hover{
+  transform:translateY(-1px);
+  box-shadow:0 8px 18px rgba(16, 42, 86, 0.16);
+}
+.role-card.student .role-cta{
+  background:var(--royal);
+  color:#ffffff;
+}
+.role-card.student .role-cta:hover{
+  background:#1d4ed8;
+}
+.role-card.lecturer .role-cta{
+  background:var(--gold);
+  color:#071936;
+}
+.role-card.lecturer .role-cta:hover{
+  background:var(--gold-hover);
+}
+
+/* Dark Mode */
+.dark-mode .role-card{
+  background:#081d3e;
+  border-color:#1d477f;
+}
+.dark-mode .role-header-box{border-bottom-color:#1d477f}
+.dark-mode .role-avatar{background:#0f2952;border-color:#2a4f8a}
+.dark-mode .role-card h3{color:#fff7db}
+.dark-mode .role-card ul{color:#eaf2ff}
+.dark-mode .role-card.student .role-badge{background:rgba(251,191,36,.16);color:#fde68a;border-color:rgba(251,191,36,.4)}
+.dark-mode .role-card.lecturer .role-badge{background:#0f2952;color:#dbeafe;border-color:#3b69b0}
+
+@media(max-width:560px){
+  .role-header-box,
+  .role-card.lecturer .role-header-box{
+    flex-direction:column;
+    text-align:center;
+  }
+  .role-cta{align-self:stretch;justify-content:center}
+}
 
 /* ===== Redesigned Editorial FAQ Section ===== */
 .faq-card-wrap{
@@ -662,65 +1114,279 @@ body.dark-mode .stack-section.alt{background:#041026}
 .faq-item.open .faq-a{display:block}
 
 
-/* Interactive Suggested Tools */
+/* ===== Redesigned Smart Consultation Tools (UUM Palette) ===== */
+.tools-head{
+  text-align:left;
+  max-width:760px;
+  margin:0 0 32px;
+}
+.tools-head .kicker{
+  display:inline-block;
+  color:var(--royal);
+  font-size:12px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:1.8px;
+  margin-bottom:8px;
+}
+.tools-head h2{
+  margin:0 0 10px;
+  font:700 clamp(2rem, 3.8vw, 2.85rem)/1.12 var(--display);
+  color:var(--navy);
+}
+.tools-head p{
+  margin:0;
+  color:var(--muted);
+  font-size:15.5px;
+}
+
+.tools-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:24px;
+}
+
 .tool-box{
-  background:#f8fbff;
+  background:#ffffff;
   border:1px solid var(--line);
   border-top:4px solid var(--gold);
-  border-radius:14px;
-  padding:24px;
+  border-radius:18px;
+  padding:26px 26px 24px;
+  box-shadow:var(--shadow-sm);
+  display:flex;
+  flex-direction:column;
+  transition:transform .18s ease, box-shadow .18s ease;
 }
-.tool-box h3{margin:0 0 8px;color:var(--navy);font-size:18px}
-.checklist{display:grid;gap:10px;margin:14px 0}
+.tool-box:hover{
+  transform:translateY(-2px);
+  box-shadow:var(--shadow);
+}
+.tool-box h3{
+  margin:0 0 8px;
+  color:var(--navy);
+  font-size:18px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.tool-desc{
+  font-size:13.5px;
+  color:var(--muted);
+  margin:0 0 14px;
+  line-height:1.5;
+}
+
+/* Tool 1: Checklist */
+.checklist{
+  display:grid;
+  gap:11px;
+  margin:4px 0 18px;
+}
 .checklist label{
   display:flex;
   align-items:center;
   gap:10px;
   font-size:14px;
+  color:var(--ink);
+  cursor:pointer;
+}
+.checklist input[type="checkbox"]{
+  width:17px;
+  height:17px;
+  accent-color:var(--royal);
   cursor:pointer;
 }
 .prep-status{
   font-size:13px;
   font-weight:700;
   color:var(--navy);
+  margin-top:auto;
 }
 .progress-track{
   height:10px;
-  background:#dbe6f5;
+  background:var(--ice);
   border-radius:999px;
   overflow:hidden;
-  margin-top:10px;
+  margin-top:8px;
 }
 .progress-fill{
   height:100%;
   width:0%;
   background:linear-gradient(90deg,var(--royal),var(--gold));
+  border-radius:999px;
   transition:width .25s ease;
 }
 
-.recommender-btns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+/* Tool 2: Booking Mode Recommender */
+.recommender-btns{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin:0 0 16px;
+}
 .rec-btn{
   border:1px solid #cbdcf5;
-  background:#fff;
+  background:#f8fbff;
   color:var(--navy);
-  border-radius:8px;
-  padding:8px 12px;
+  border-radius:10px;
+  padding:8px 13px;
   font-size:13px;
   font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
   cursor:pointer;
   transition:.15s ease;
 }
 .rec-btn.on,.rec-btn:hover{
   background:var(--gold-soft);
   border-color:var(--gold);
+  color:#071936;
 }
 .rec-out{
-  padding:12px 14px;
-  border-radius:10px;
-  background:#fff;
-  border:1px solid var(--line);
+  margin-top:auto;
+  padding:16px;
+  border-radius:12px;
+  background:var(--ice);
+  border:1px solid #cfe0fb;
   font-size:13.5px;
   color:var(--ink);
+  line-height:1.55;
+}
+.rec-badge-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:12px;
+  flex-wrap:wrap;
+  font-size:12px;
+  color:var(--muted);
+}
+.rec-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:4px 10px;
+  border-radius:999px;
+  background:var(--gold-soft);
+  border:1px solid var(--gold);
+  color:var(--navy);
+  font-weight:700;
+  font-size:11.5px;
+}
+
+/* Tool 3: Topic / Agenda Generator */
+.topic-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:12px;
+}
+.topic-input,.topic-select{
+  width:100%;
+  padding:9px 12px;
+  border-radius:10px;
+  border:1px solid #cbdcf5;
+  background:#f8fbff;
+  color:var(--ink);
+  font-size:13.5px;
+  outline:none;
+}
+.topic-input:focus,.topic-select:focus{
+  border-color:var(--royal);
+  box-shadow:0 0 0 3px rgba(37,99,235,.12);
+}
+.topic-preview{
+  margin-top:auto;
+  padding:14px 16px;
+  border-radius:12px;
+  background:var(--ice);
+  border:1px solid #cfe0fb;
+  font-size:13.5px;
+  color:var(--navy);
+  font-weight:500;
+}
+.tool-btn-row{
+  display:flex;
+  gap:10px;
+  margin-top:12px;
+  flex-wrap:wrap;
+}
+.tool-action-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:7px 14px;
+  border-radius:9px;
+  border:1px solid #cbdcf5;
+  background:#ffffff;
+  color:var(--navy);
+  font-size:12.5px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.15s ease;
+}
+.tool-action-btn:hover{
+  background:var(--gold-soft);
+  border-color:var(--gold);
+  color:#071936;
+}
+
+/* Tool 4: Duration Estimator */
+.dur-pills{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.dur-btn{
+  border:1px solid #cbdcf5;
+  background:#f8fbff;
+  color:var(--navy);
+  border-radius:10px;
+  padding:8px 13px;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.15s ease;
+}
+.dur-btn.on,.dur-btn:hover{
+  background:var(--gold-soft);
+  border-color:var(--gold);
+  color:#071936;
+}
+
+/* Dark Mode */
+.dark-mode .tools-head h2,.dark-mode .tool-box h3,.dark-mode .prep-status,.dark-mode .topic-preview{color:#fff7db}
+.dark-mode .tools-head p,.dark-mode .tool-desc,.dark-mode .rec-badge-row{color:#cbd9f2}
+.dark-mode .tool-box{background:#081d3e;border-color:#1d477f;border-top-color:var(--gold)}
+.dark-mode .checklist label{color:#eaf2ff}
+.dark-mode .progress-track{background:#1b335c}
+.dark-mode .rec-btn,.dark-mode .dur-btn,.dark-mode .topic-input,.dark-mode .topic-select,.dark-mode .tool-action-btn{
+  background:#030d24;
+  border-color:#5278b5;
+  color:#fff7db;
+}
+.dark-mode .rec-btn.on,.dark-mode .dur-btn.on{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:#071936;
+}
+.dark-mode .rec-out,.dark-mode .topic-preview{
+  background:#071936;
+  border-color:#1d477f;
+  color:#eaf2ff;
+}
+.dark-mode .rec-badge{
+  background:rgba(251,191,36,.18);
+  border-color:var(--gold);
+  color:#fff7db;
+}
+
+@media(max-width:860px){
+  .tools-grid{grid-template-columns:1fr}
+  .topic-row{grid-template-columns:1fr}
 }
 
 footer{
@@ -1209,7 +1875,35 @@ body.dark-mode .fab-item:hover {
 </main>
 
 <!-- ===== FEATURES ===== -->
-<section class="section stack-section" id="features">
+<section class="section stack-section doodle-section" id="features">
+  <!-- Rich Background Line-Art Doodles (12 Icons) -->
+  <div class="bg-doodles" aria-hidden="true">
+    <!-- Calendar Clock -->
+    <svg class="d1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="16.5" cy="16.5" r="3"/><path d="M16.5 15v1.5l1 .5"/></svg>
+    <!-- Sparkles -->
+    <svg class="d2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>
+    <!-- Link -->
+    <svg class="d3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg>
+    <!-- Graduation Cap -->
+    <svg class="d4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/></svg>
+    <!-- Printer -->
+    <svg class="d5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>
+    <!-- Chat Bubble -->
+    <svg class="d6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <!-- Video Camera (Online Meet) -->
+    <svg class="d7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>
+    <!-- Clock -->
+    <svg class="d8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    <!-- Notification Bell -->
+    <svg class="d9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+    <!-- Checklist Document -->
+    <svg class="d10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg>
+    <!-- Moon (Dark Mode) -->
+    <svg class="d11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <!-- Star / Accent -->
+    <svg class="d12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6L12 2z"/></svg>
+  </div>
+
   <div class="section-head">
     <span class="kicker" data-en="Platform Capabilities" data-bm="Keupayaan Platform">Platform Capabilities</span>
     <h2 data-en="Key Features" data-bm="Ciri-ciri Utama">Key Features</h2>
@@ -1221,48 +1915,77 @@ body.dark-mode .fab-item:hover {
 
   <div class="grid-3">
     <div class="card">
-      <div class="icon">📅</div>
-      <h3 data-en="Real-Time Slot Discovery" data-bm="Carian Slot Masa Nyata">Real-Time Slot Discovery</h3>
+      <div class="card-head">
+        <div class="card-icon navy" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="16.5" cy="16.5" r="3"/><path d="M16.5 15v1.5l1 .5"/></svg>
+        </div>
+        <h3 data-en="Real-Time Slot Discovery" data-bm="Carian Slot Masa Nyata">Real-Time Slot Discovery</h3>
+      </div>
       <p data-en="Filter open consultation and counseling hours by subject, lecturer, date, time of day, or Online / Face-to-Face mode."
          data-bm="Tapis waktu konsultasi dan kaunseling yang dibuka mengikut subjek, pensyarah, tarikh, masa, atau mod Dalam Talian / Bersemuka.">
         Filter open consultation and counseling hours by subject, lecturer, date, time of day, or Online / Face-to-Face mode.
       </p>
     </div>
+
     <div class="card">
-      <div class="icon">✨</div>
-      <h3 data-en="Custom Time Requests" data-bm="Permintaan Masa Khas">Custom Time Requests</h3>
+      <div class="card-head">
+        <div class="card-icon gold" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>
+        </div>
+        <h3 data-en="Custom Time Requests" data-bm="Permintaan Masa Khas">Custom Time Requests</h3>
+      </div>
       <p data-en="Can't make an existing slot? Propose your own preferred date, time, and topic directly for lecturer approval."
          data-bm="Tidak sempat dengan slot sedia ada? Cadangkan tarikh, masa, dan topik pilihan anda terus untuk kelulusan pensyarah.">
         Can't make an existing slot? Propose your own preferred date, time, and topic directly for lecturer approval.
       </p>
     </div>
+
     <div class="card">
-      <div class="icon">🔗</div>
-      <h3 data-en="Verified Rooms & Meet Links" data-bm="Bilik & Pautan Meet Disahkan">Verified Rooms &amp; Meet Links</h3>
+      <div class="card-head">
+        <div class="card-icon royal" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg>
+        </div>
+        <h3 data-en="Verified Rooms & Meet Links" data-bm="Bilik & Pautan Meet Disahkan">Verified Rooms &amp; Meet Links</h3>
+      </div>
       <p data-en="Once approved, instantly see confirmed office room numbers (e.g. SOC Room 3.12) or clickable Google Meet links."
          data-bm="Selepas diluluskan, lihat nombor bilik pejabat (cth. Bilik SOC 3.12) atau pautan Google Meet yang boleh diklik terus.">
         Once approved, instantly see confirmed office room numbers (e.g. SOC Room 3.12) or clickable Google Meet links.
       </p>
     </div>
+
     <div class="card">
-      <div class="icon">🔔</div>
-      <h3 data-en="Clear Status Updates" data-bm="Kemas Kini Status Jelas">Clear Status Updates</h3>
+      <div class="card-head">
+        <div class="card-icon amber" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/><circle cx="18" cy="5" r="2.2" fill="currentColor"/></svg>
+        </div>
+        <h3 data-en="Clear Status Updates" data-bm="Kemas Kini Status Jelas">Clear Status Updates</h3>
+      </div>
       <p data-html-en="Track every request through <strong>Pending</strong>, <strong>Approved</strong>, or <strong>Rejected</strong> with lecturer feedback notes."
          data-html-bm="Jejaki setiap permintaan melalui status <strong>Menunggu</strong>, <strong>Diluluskan</strong>, atau <strong>Ditolak</strong> bersama nota maklum balas pensyarah.">
         Track every request through <strong>Pending</strong>, <strong>Approved</strong>, or <strong>Rejected</strong> with lecturer feedback notes.
       </p>
     </div>
+
     <div class="card">
-      <div class="icon">🖨️</div>
-      <h3 data-en="Printable Consultation Reports" data-bm="Laporan Konsultasi Boleh Cetak">Printable Consultation Reports</h3>
-      <p data-en="Export or print clean summaries of your confirmed consultation schedule and completed sessions for academic records."
-         data-bm="Eksport atau cetak ringkasan kemas jadual konsultasi yang disahkan dan sesi yang selesai untuk rekod akademik.">
-        Export or print clean summaries of your confirmed consultation schedule and completed sessions for academic records.
+      <div class="card-head">
+        <div class="card-icon slate" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>
+        </div>
+        <h3 data-en="Printable Summaries" data-bm="Ringkasan Boleh Cetak">Printable Summaries</h3>
+      </div>
+      <p data-en="Easily download and print consultation schedules, session summaries, or confirmation slips for academic records."
+         data-bm="Muat turun dan cetak jadual konsultasi, ringkasan sesi, atau slip pengesahan dengan mudah untuk rekod akademik.">
+        Easily download and print consultation schedules, session summaries, or confirmation slips for academic records.
       </p>
     </div>
+
     <div class="card">
-      <div class="icon">🌗</div>
-      <h3 data-en="Dark Mode & Bilingual UI" data-bm="Mod Gelap & Antara Muka Dwibahasa">Dark Mode &amp; Bilingual UI</h3>
+      <div class="card-head">
+        <div class="card-icon deep" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </div>
+        <h3 data-en="Dark Mode & Bilingual UI" data-bm="Mod Gelap & Antara Muka Dwibahasa">Dark Mode &amp; Bilingual UI</h3>
+      </div>
       <p data-en="Switch seamlessly between English and Bahasa Melayu, plus Light and Dark themes across the entire portal."
          data-bm="Tukar dengan mudah antara Bahasa Inggeris dan Bahasa Melayu, serta tema Cerah dan Gelap di seluruh portal.">
         Switch seamlessly between English and Bahasa Melayu, plus Light and Dark themes across the entire portal.
@@ -1274,54 +1997,103 @@ body.dark-mode .fab-item:hover {
 <!-- ===== HOW IT WORKS ===== -->
 <div class="section-alt stack-section alt" id="how-wrap">
   <section class="section" id="how">
-    <div class="section-head">
-      <span class="kicker" data-en="Simple 4-Step Flow" data-bm="Aliran 4 Langkah Mudah">Simple 4-Step Flow</span>
-      <h2 data-en="How It Works" data-bm="Cara Berfungsi">How It Works</h2>
-      <p data-en="From finding an open slot to receiving your meeting confirmation in under two minutes."
-         data-bm="Dari mencari slot kosong hingga menerima pengesahan mesyuarat dalam masa kurang dua minit.">
-        From finding an open slot to receiving your meeting confirmation in under two minutes.
-      </p>
-    </div>
+    <div class="how-layout">
+      <!-- Left: Header + Staggered 4-Step Cards -->
+      <div class="how-left">
+        <div class="section-head">
+          <span class="kicker" data-en="Simple 4-Step Flow" data-bm="Aliran 4 Langkah Mudah">Simple 4-Step Flow</span>
+          <h2 data-en="How It Works" data-bm="Cara Berfungsi">How It Works</h2>
+          <p data-en="From finding an open slot to receiving your meeting confirmation in under two minutes."
+             data-bm="Dari mencari slot kosong hingga menerima pengesahan mesyuarat dalam masa kurang dua minit.">
+            From finding an open slot to receiving your meeting confirmation in under two minutes.
+          </p>
+        </div>
 
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">1</div>
-        <h4 data-en="Sign In or Register" data-bm="Log Masuk atau Daftar">Sign In or Register</h4>
-        <p data-en="Log in with your Matric ID (e.g. S1001) or Staff ID (e.g. L2001), or create a new account via Sign Up."
-           data-bm="Log masuk dengan ID Matrik (cth. S1001) atau ID Staf (cth. L2001), atau cipta akaun baharu melalui Daftar.">
-          Log in with your Matric ID (e.g. S1001) or Staff ID (e.g. L2001), or create a new account via Sign Up.
-        </p>
+        <div class="how-flow">
+          <!-- Row 1: 01 -> 02 -->
+          <div class="how-row">
+            <div class="step s1">
+              <div class="step-top">
+                <div class="step-num">01</div>
+                <div class="step-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/><path d="M19 8v6M16 11h6"/></svg>
+                </div>
+              </div>
+              <h4 data-en="Sign In or Register" data-bm="Log Masuk atau Daftar">Sign In or Register</h4>
+              <p data-en="Log in with your Matric ID (e.g. S1001) or Staff ID (e.g. L2001), or create a new account via Sign Up."
+                 data-bm="Log masuk dengan ID Matrik (cth. S1001) atau ID Staf (cth. L2001), atau cipta akaun baharu melalui Daftar.">
+                Log in with your Matric ID (e.g. S1001) or Staff ID (e.g. L2001), or create a new account via Sign Up.
+              </p>
+            </div>
+
+            <div class="step s2">
+              <div class="step-top">
+                <div class="step-num">02</div>
+                <div class="step-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="15" cy="15" r="2.5"/><path d="M17 17l2 2"/></svg>
+                </div>
+              </div>
+              <h4 data-en="Browse or Propose" data-bm="Pilih atau Cadang">Browse or Propose</h4>
+              <p data-en="Pick an available consultation/counseling slot, or submit a custom time request with your discussion topic."
+                 data-bm="Pilih slot konsultasi/kaunseling yang tersedia, atau hantar permintaan masa khas dengan topik perbincangan anda.">
+                Pick an available consultation/counseling slot, or submit a custom time request with your discussion topic.
+              </p>
+            </div>
+          </div>
+
+          <!-- Row 2 (offset right): 03 -> 04 -->
+          <div class="how-row offset">
+            <div class="step s3">
+              <div class="step-top">
+                <div class="step-num">03</div>
+                <div class="step-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h2"/><circle cx="16.5" cy="13.5" r="3"/><path d="M15.2 13.5l1 1 2-2"/></svg>
+                </div>
+              </div>
+              <h4 data-en="Lecturer Review" data-bm="Semakan Pensyarah">Lecturer Review</h4>
+              <p data-en="Lecturers approve or reject requests from their dashboard and provide meeting links, rooms, or feedback."
+                 data-bm="Pensyarah meluluskan atau menolak permintaan melalui papan pemuka serta memberikan pautan mesyuarat, bilik, atau maklum balas.">
+                Lecturers approve or reject requests from their dashboard and provide meeting links, rooms, or feedback.
+              </p>
+            </div>
+
+            <div class="step s4">
+              <div class="step-top">
+                <div class="step-num">04</div>
+                <div class="step-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="12" rx="2"/><path d="M17 9l5-3v10l-5-3z"/><circle cx="9.5" cy="11" r="2"/></svg>
+                </div>
+              </div>
+              <h4 data-en="Attend Your Session" data-bm="Hadiri Sesi Anda">Attend Your Session</h4>
+              <p data-en="Show up at the confirmed SOC office room or join the Google Meet link on time with your questions ready."
+                 data-bm="Hadir ke bilik pejabat SOC yang disahkan atau sertai pautan Google Meet tepat pada masanya dengan soalan yang disediakan.">
+                Show up at the confirmed SOC office room or join the Google Meet link on time with your questions ready.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <h4 data-en="Browse or Propose" data-bm="Pilih atau Cadang">Browse or Propose</h4>
-        <p data-en="Pick an available consultation/counseling slot, or submit a custom time request with your discussion topic."
-           data-bm="Pilih slot konsultasi/kaunseling yang tersedia, atau hantar permintaan masa khas dengan topik perbincangan anda.">
-          Pick an available consultation/counseling slot, or submit a custom time request with your discussion topic.
-        </p>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <h4 data-en="Lecturer Review" data-bm="Semakan Pensyarah">Lecturer Review</h4>
-        <p data-en="Lecturers approve or reject requests from their dashboard and provide meeting links, rooms, or feedback."
-           data-bm="Pensyarah meluluskan atau menolak permintaan melalui papan pemuka serta memberikan pautan mesyuarat, bilik, atau maklum balas.">
-          Lecturers approve or reject requests from their dashboard and provide meeting links, rooms, or feedback.
-        </p>
-      </div>
-      <div class="step">
-        <div class="step-num">4</div>
-        <h4 data-en="Attend Your Session" data-bm="Hadiri Sesi Anda">Attend Your Session</h4>
-        <p data-en="Show up at the confirmed SOC office room or join the Google Meet link on time with your questions ready."
-           data-bm="Hadir ke bilik pejabat SOC yang disahkan atau sertai pautan Google Meet tepat pada masanya dengan soalan yang disediakan.">
-          Show up at the confirmed SOC office room or join the Google Meet link on time with your questions ready.
-        </p>
+
+      <!-- Right: Thinking Student Illustration -->
+      <div class="how-visual" aria-hidden="true">
+        <img src="thinking-student.webp" alt="Student planning a consultation" onerror="this.style.display='none';" />
       </div>
     </div>
   </section>
 </div>
 
 <!-- ===== STUDENTS & LECTURERS ===== -->
-<section class="section stack-section" id="roles">
+<section class="section stack-section doodle-section" id="roles">
+  <!-- Subtle Background Line-Art Doodles -->
+  <div class="bg-doodles" aria-hidden="true">
+    <svg class="d1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+    <svg class="d3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    <svg class="d4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    <svg class="d5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    <svg class="d6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2L2 22h20L12 2z"/></svg>
+    <svg class="d9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+  </div>
+
   <div class="section-head">
     <span class="kicker" data-en="Built For Both Roles" data-bm="Direka Untuk Kedua-dua Peranan">Built For Both Roles</span>
     <h2 data-en="Students & Lecturers" data-bm="Pelajar & Pensyarah">Students &amp; Lecturers</h2>
@@ -1332,32 +2104,66 @@ body.dark-mode .fab-item:hover {
   </div>
 
   <div class="grid-2">
+    <!-- Student Card -->
     <div class="role-card student">
-      <h3 data-en="🎓 For Students" data-bm="🎓 Untuk Pelajar">🎓 For Students</h3>
+      <div class="role-header-box">
+        <div class="role-avatar">
+          <img src="student-role.webp" alt="Student illustration" onerror="this.style.display='none';" />
+        </div>
+        <div class="role-meta">
+          <h3 data-en="For Students" data-bm="Untuk Pelajar">For Students</h3>
+          <span class="role-badge" data-en="Student Dashboard" data-bm="Papan Pemuka Pelajar">Student Dashboard</span>
+        </div>
+      </div>
+
       <ul>
         <li data-en="Search open academic consultation & HEP counseling slots instantly." data-bm="Cari slot konsultasi akademik & kaunseling HEP yang dibuka serta-merta.">Search open academic consultation &amp; HEP counseling slots instantly.</li>
         <li data-en="Request custom consultation times when published hours clash with classes." data-bm="Minta masa konsultasi khas apabila waktu yang disenaraikan bertembung dengan kelas.">Request custom consultation times when published hours clash with classes.</li>
         <li data-en="View live approval status, room numbers, and Google Meet links in one list." data-bm="Lihat status kelulusan semasa, nombor bilik, dan pautan Google Meet dalam satu senarai.">View live approval status, room numbers, and Google Meet links in one list.</li>
         <li data-en="Prepare better with topic notes so lecturers can help you faster." data-bm="Buat persediaan lebih baik dengan nota topik agar pensyarah dapat membantu lebih pantas.">Prepare better with topic notes so lecturers can help you faster.</li>
-        <li data-en="Recover forgotten passwords securely with a 6-digit OTP verification flow." data-bm="Pulihkan kata laluan yang terlupa dengan selamat melalui pengesahan OTP 6 digit.">Recover forgotten passwords securely with a 6-digit OTP verification flow.</li>
       </ul>
+
+      <a href="#tools" class="role-cta" data-en="Explore Student Tools →" data-bm="Terokai Alatan Pelajar →">Explore Student Tools →</a>
     </div>
 
+    <!-- Lecturer Card -->
     <div class="role-card lecturer">
-      <h3 data-en="👩‍🏫 For Lecturers & Counselors" data-bm="👩‍🏫 Untuk Pensyarah & Kaunselor">👩‍🏫 For Lecturers &amp; Counselors</h3>
+      <div class="role-header-box">
+        <div class="role-avatar">
+          <img src="lecturer-role.webp" alt="Lecturer illustration" onerror="this.style.display='none';" />
+        </div>
+        <div class="role-meta">
+          <h3 data-en="For Lecturers & Counselors" data-bm="Untuk Pensyarah & Kaunselor">For Lecturers &amp; Counselors</h3>
+          <span class="role-badge" data-en="Lecturer & Counselor Portal" data-bm="Portal Pensyarah & Kaunselor">Lecturer &amp; Counselor Portal</span>
+        </div>
+      </div>
+
       <ul>
         <li data-en="Publish, edit, or close consultation and counseling slots in seconds." data-bm="Siar, sunting, atau tutup slot konsultasi dan kaunseling dalam beberapa saat.">Publish, edit, or close consultation and counseling slots in seconds.</li>
         <li data-en="Approve or reject student booking and custom-time requests with reasons." data-bm="Luluskan atau tolak tempahan pelajar dan permintaan masa khas beserta sebab.">Approve or reject student booking and custom-time requests with reasons.</li>
         <li data-en="Attach office room numbers or Google Meet URLs automatically on approval." data-bm="Sertakan nombor bilik pejabat atau pautan Google Meet secara automatik semasa kelulusan.">Attach office room numbers or Google Meet URLs automatically on approval.</li>
-        <li data-en="Track upcoming daily sessions and maintain organized student consultation logs." data-bm="Jejaki sesi harian yang akan datang dan simpan rekod konsultasi pelajar dengan teratur.">Track upcoming daily sessions and maintain organized student consultation logs.</li>
-        <li data-en="Reduce back-and-forth emails and missed appointments." data-bm="Kurangkan e-mel berulang-alik dan temu janji yang terlepas.">Reduce back-and-forth emails and missed appointments.</li>
+        <li data-en="Track upcoming daily sessions and maintain consultation records seamlessly." data-bm="Jejaki sesi harian yang akan datang dan simpan rekod konsultasi dengan teratur.">Track upcoming daily sessions and maintain consultation records seamlessly.</li>
       </ul>
+
+      <a href="index.html" class="role-cta" data-en="Explore Educator Tools →" data-bm="Terokai Portal Pensyarah →">Explore Educator Tools →</a>
     </div>
   </div>
 </section>
 
 <!-- ===== GUIDELINES ===== -->
-<div class="section-alt stack-section alt" id="guidelines-wrap">
+<div class="section-alt stack-section alt doodle-section" id="guidelines-wrap">
+  <!-- Rich Background Line-Art Doodles (8 Icons) -->
+  <div class="bg-doodles" aria-hidden="true">
+    <svg class="d1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    <svg class="d2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+    <svg class="d4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+    <svg class="d5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    <svg class="d6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <svg class="d7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+    <svg class="d9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"/></svg>
+    <svg class="d11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg>
+  </div>
+
   <section class="section" id="guidelines">
     <div class="section-head">
       <span class="kicker" data-en="Best Practices" data-bm="Amalan Terbaik">Best Practices</span>
@@ -1368,26 +2174,57 @@ body.dark-mode .fab-item:hover {
       </p>
     </div>
 
-    <div class="grid-3">
+    <div class="grid-2">
       <div class="card">
-        <h3 data-en="⏰ Book Early & Be Punctual" data-bm="⏰ Tempah Awal & Tepati Masa">⏰ Book Early &amp; Be Punctual</h3>
+        <div class="card-head">
+          <div class="card-icon navy" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <h3 data-en="Book Early & Be Punctual" data-bm="Tempah Awal & Tepati Masa">Book Early &amp; Be Punctual</h3>
+        </div>
         <p data-en="Submit requests at least 24 hours in advance. Join Google Meet or arrive at the lecturer’s office 5 minutes early."
            data-bm="Hantar permintaan sekurang-kurangnya 24 jam lebih awal. Sertai Google Meet atau tiba di bilik pensyarah 5 minit awal.">
           Submit requests at least 24 hours in advance. Join Google Meet or arrive at the lecturer’s office 5 minutes early.
         </p>
       </div>
+
       <div class="card">
-        <h3 data-en="📝 Write a Clear Topic" data-bm="📝 Tulis Topik Yang Jelas">📝 Write a Clear Topic</h3>
+        <div class="card-head">
+          <div class="card-icon royal" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          </div>
+          <h3 data-en="Write a Clear Topic" data-bm="Tulis Topik Yang Jelas">Write a Clear Topic</h3>
+        </div>
         <p data-en="Specify your course code, assignment question, or advising issue (e.g., “ER Diagram 4NF normalization review”)."
            data-bm="Nyatakan kod kursus, soalan tugasan, atau isu bimbingan anda (cth. “Semakan normalisasi 4NF Rajah ER”).">
           Specify your course code, assignment question, or advising issue (e.g., “ER Diagram 4NF normalization review”).
         </p>
       </div>
+
       <div class="card">
-        <h3 data-en="❌ Cancel Responsibly" data-bm="❌ Batal Dengan Bertanggungjawab">❌ Cancel Responsibly</h3>
+        <div class="card-head">
+          <div class="card-icon gold" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9.5 14.5l5 5M14.5 14.5l-5 5"/></svg>
+          </div>
+          <h3 data-en="Cancel Responsibly" data-bm="Batal Dengan Bertanggungjawab">Cancel Responsibly</h3>
+        </div>
         <p data-en="If you cannot attend an approved slot, notify your lecturer or update the booking early so other students can use the time."
            data-bm="Jika anda tidak dapat menghadiri slot yang diluluskan, maklumkan pensyarah atau kemas kini tempahan lebih awal agar pelajar lain boleh menggunakan masa tersebut.">
           If you cannot attend an approved slot, notify your lecturer or update the booking early so other students can use the time.
+        </p>
+      </div>
+
+      <!-- New 4th Guideline Card -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon slate" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3 data-en="Prepare Materials & Follow Up" data-bm="Sediakan Bahan & Tindakan Susulan">Prepare Materials &amp; Follow Up</h3>
+        </div>
+        <p data-en="Bring your draft report, code, or questions ready before the session. Afterward, note down action items and key feedback."
+           data-bm="Sediakan draf laporan, kod, atau soalan anda sebelum sesi. Selepas sesi, catatkan tindakan susulan dan maklum balas penting.">
+          Bring your draft report, code, or questions ready before the session. Afterward, note down action items and key feedback.
         </p>
       </div>
     </div>
@@ -1396,7 +2233,7 @@ body.dark-mode .fab-item:hover {
 
 <!-- ===== SUGGESTED INTERACTIVE TOOLS ===== -->
 <section class="section stack-section" id="tools">
-  <div class="section-head">
+  <div class="tools-head">
     <span class="kicker" data-en="Suggested Helper Tools" data-bm="Alatan Bantu Disyorkan">Suggested Helper Tools</span>
     <h2 data-en="Smart Consultation Tools" data-bm="Alatan Konsultasi Pintar">Smart Consultation Tools</h2>
     <p data-en="Quick built-in utilities to help students prepare before booking a session."
@@ -1405,10 +2242,11 @@ body.dark-mode .fab-item:hover {
     </p>
   </div>
 
-  <div class="grid-2">
+  <div class="tools-grid">
+    <!-- Tool 1: Pre-Consultation Readiness Checklist -->
     <div class="tool-box">
       <h3 data-en="✅ Pre-Consultation Readiness Checklist" data-bm="✅ Senarai Semak Persediaan Pra-Konsultasi">✅ Pre-Consultation Readiness Checklist</h3>
-      <p style="font-size:13.5px;color:var(--muted);margin:0;"
+      <p class="tool-desc"
          data-en="Check off these items before joining your consultation:"
          data-bm="Tandakan perkara berikut sebelum menyertai sesi konsultasi anda:">
         Check off these items before joining your consultation:
@@ -1419,24 +2257,69 @@ body.dark-mode .fab-item:hover {
         <label><input type="checkbox" class="prep-chk"> <span data-en="I verified the room number or Google Meet link." data-bm="Saya telah menyemak nombor bilik atau pautan Google Meet.">I verified the room number or Google Meet link.</span></label>
         <label><input type="checkbox" class="prep-chk"> <span data-en="I noted down 2–3 specific things I want clarified." data-bm="Saya telah mencatat 2–3 perkara khusus yang ingin dijelaskan.">I noted down 2–3 specific things I want clarified.</span></label>
       </div>
-      <div class="prep-status" id="prepStatus">0 / 4 completed — Let's get ready!</div>
+      <div class="prep-status" id="prepStatus">0 / 4 completed — Keep going!</div>
       <div class="progress-track"><div class="progress-fill" id="prepBar"></div></div>
+      <div class="tool-btn-row">
+        <button type="button" class="tool-action-btn" id="printChecklist"
+                data-en="🖨️ Print Checklist" data-bm="🖨️ Cetak Senarai">🖨️ Print Checklist</button>
+      </div>
     </div>
 
+    <!-- Tool 2: Booking Mode Recommender -->
     <div class="tool-box">
       <h3 data-en="🧭 Booking Mode Recommender" data-bm="🧭 Pengesyori Mod Tempahan">🧭 Booking Mode Recommender</h3>
-      <p style="font-size:13.5px;color:var(--muted);margin:0;"
+      <p class="tool-desc"
          data-en="Not sure whether to book Online or Face-to-Face? Choose your need:"
          data-bm="Tidak pasti mahu tempah Dalam Talian atau Bersemuka? Pilih keperluan anda:">
         Not sure whether to book Online or Face-to-Face? Choose your need:
       </p>
       <div class="recommender-btns">
-        <button type="button" class="rec-btn on" data-mode="quick" data-en="Quick Q&A" data-bm="Soal Jawab Pantas">Quick Q&amp;A</button>
-        <button type="button" class="rec-btn" data-mode="code" data-en="Code / Screen Review" data-bm="Semakan Kod / Skrin">Code / Screen Review</button>
-        <button type="button" class="rec-btn" data-mode="counsel" data-en="Academic Counseling" data-bm="Kaunseling Akademik">Academic Counseling</button>
-        <button type="button" class="rec-btn" data-mode="group" data-en="Group Project" data-bm="Projek Kumpulan">Group Project</button>
+        <button type="button" class="rec-btn on" data-mode="quick" data-en="💬 Quick Q&A" data-bm="💬 Soal Jawab Pantas">💬 Quick Q&amp;A</button>
+        <button type="button" class="rec-btn" data-mode="code" data-en="💻 Code / Screen Review" data-bm="💻 Semakan Kod / Skrin">💻 Code / Screen Review</button>
+        <button type="button" class="rec-btn" data-mode="counsel" data-en="🎓 Academic Counseling" data-bm="🎓 Kaunseling Akademik">🎓 Academic Counseling</button>
+        <button type="button" class="rec-btn" data-mode="group" data-en="👥 Group Project" data-bm="👥 Projek Kumpulan">👥 Group Project</button>
       </div>
       <div class="rec-out" id="recOut"></div>
+    </div>
+
+    <!-- Tool 3: Topic / Agenda Generator (New Example) -->
+    <div class="tool-box">
+      <h3 data-en="📝 Consultation Topic Generator" data-bm="📝 Penjana Topik Konsultasi">📝 Consultation Topic Generator</h3>
+      <p class="tool-desc"
+         data-en="Build a clear booking topic so your lecturer knows how to help faster:"
+         data-bm="Hasilkan topik tempahan yang jelas supaya pensyarah dapat membantu lebih pantas:">
+        Build a clear booking topic so your lecturer knows how to help faster:
+      </p>
+      <div class="topic-row">
+        <input type="text" id="topicCourse" class="topic-input" placeholder="Course code (e.g. STID3014)" maxlength="20" />
+        <select id="topicType" class="topic-select" aria-label="Consultation purpose">
+          <option value="assignment">Assignment Clarification</option>
+          <option value="fyp">FYP / Project Review</option>
+          <option value="exam">Exam Preparation</option>
+          <option value="advising">Academic Advising</option>
+        </select>
+      </div>
+      <div class="topic-preview" id="topicPreview"></div>
+      <div class="tool-btn-row">
+        <button type="button" class="tool-action-btn" id="copyTopicBtn"
+                data-en="📋 Copy Topic" data-bm="📋 Salin Topik">📋 Copy Topic</button>
+      </div>
+    </div>
+
+    <!-- Tool 4: Session Duration Estimator (New Example) -->
+    <div class="tool-box">
+      <h3 data-en="⏱️ Session Duration Estimator" data-bm="⏱️ Penganggar Tempoh Sesi">⏱️ Session Duration Estimator</h3>
+      <p class="tool-desc"
+         data-en="Pick how many items you want to discuss to get a suggested slot length:"
+         data-bm="Pilih bilangan perkara yang ingin dibincangkan untuk anggaran masa slot:">
+        Pick how many items you want to discuss to get a suggested slot length:
+      </p>
+      <div class="dur-pills">
+        <button type="button" class="dur-btn on" data-dur="15" data-en="1–2 Quick Items" data-bm="1–2 Perkara Ringkas">1–2 Quick Items</button>
+        <button type="button" class="dur-btn" data-dur="30" data-en="3–4 Detailed Items" data-bm="3–4 Perkara Terperinci">3–4 Detailed Items</button>
+        <button type="button" class="dur-btn" data-dur="45" data-en="Full Group / FYP" data-bm="Kumpulan / FYP Penuh">Full Group / FYP</button>
+      </div>
+      <div class="rec-out" id="durOut"></div>
     </div>
   </div>
 </section>
@@ -1588,29 +2471,81 @@ body.dark-mode .fab-item:hover {
 </div>
 
 <script>
-  // Stacking scroll depth effect
-const stackSections = Array.from(document.querySelectorAll('.stack-section'));
+  
+// ===== 1. Multi-Layer Parallax for Hero + Every Slide =====
+const heroWrap = document.getElementById('top');
+const parallaxSlides = Array.from(document.querySelectorAll('.stack-section:not(#top)'));
+let ticking = false;
 
-function updateStackDepth() {
-  if (window.innerWidth <= 768) {
-    stackSections.forEach(s => s.classList.remove('is-covered'));
-    return;
+function updateParallax() {
+  const scrollY = window.scrollY;
+  const vh = window.innerHeight;
+
+  if (heroWrap && scrollY <= vh * 1.4) {
+    heroWrap.style.setProperty('--hero-bg-y', `${(scrollY * 0.42).toFixed(1)}px`);
+    heroWrap.style.setProperty('--hero-bg-scale', (1 + scrollY * 0.00025).toFixed(4));
+    heroWrap.style.setProperty('--hero-title-y', `${(scrollY * 0.24).toFixed(1)}px`);
+    heroWrap.style.setProperty('--hero-text-y', `${(scrollY * 0.14).toFixed(1)}px`);
+    heroWrap.style.setProperty('--hero-text-opacity', Math.max(0, 1 - scrollY / (vh * 0.72)).toFixed(3));
+    heroWrap.style.setProperty('--hero-fg-curve-y', `${(-scrollY * 0.12).toFixed(1)}px`);
   }
-  stackSections.forEach((sec, i) => {
-    const next = stackSections[i + 1];
-    if (!next) {
-      sec.classList.remove('is-covered');
-      return;
-    }
-    const nextTop = next.getBoundingClientRect().top;
-    // When the next card covers more than 60% of the viewport, shrink this card slightly
-    sec.classList.toggle('is-covered', nextTop < window.innerHeight * 0.45);
+
+  parallaxSlides.forEach((slide) => {
+    const rect = slide.getBoundingClientRect();
+    if (rect.bottom < -100 || rect.top > vh + 100) return;
+
+    const progress = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+    slide.style.setProperty('--slide-curve-y', `${(progress * -18).toFixed(1)}px`);
+    slide.style.setProperty('--slide-head-y', `${(progress * -26).toFixed(1)}px`);
+    slide.style.setProperty('--slide-body-y', `${(progress * 18).toFixed(1)}px`);
   });
+
+  ticking = false;
 }
 
-window.addEventListener('scroll', updateStackDepth, { passive: true });
-window.addEventListener('resize', updateStackDepth);
-updateStackDepth();
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    requestAnimationFrame(updateParallax);
+    ticking = true;
+  }
+}, { passive: true });
+window.addEventListener('resize', updateParallax);
+updateParallax();
+
+// ===== 2. Staggered Text & Card Reveal Transitions on Every Slide =====
+const revealTargets = document.querySelectorAll(
+  '.section-head, .tools-head, .card, .step, .role-card, .tool-box, .faq-card-wrap'
+);
+
+revealTargets.forEach((el) => {
+  el.classList.add('reveal-item');
+  const parent = el.parentElement;
+  if (parent && (
+    parent.classList.contains('grid-3') ||
+    parent.classList.contains('grid-2') ||
+    parent.classList.contains('steps') ||
+    parent.classList.contains('tools-grid')
+  )) {
+    const idx = Array.from(parent.children).indexOf(el);
+    el.style.transitionDelay = `${idx * 0.09}s`;
+  }
+});
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+    } else {
+      entry.target.classList.remove('is-visible');
+    }
+  });
+}, {
+  threshold: 0.12,
+  rootMargin: '0px 0px -40px 0px'
+});
+
+revealTargets.forEach((el) => revealObserver.observe(el));
+
 
 // FAB Fan Menu Toggle
 const fabFan = document.getElementById('fabFan');
@@ -1687,24 +2622,24 @@ function updateChecklist() {
 }
 chks.forEach(c => c.addEventListener('change', updateChecklist));
 
-// Tool 2: Booking Mode Recommender
+// Tool 2: Booking Mode Recommender (with status badge)
 const recMap = {
   en: {
-    quick: '<strong>Recommended: Online (Google Meet)</strong><br>Fastest for short assignment clarifications or quick feedback on a document.',
-    code: '<strong>Recommended: Online (Screen Share)</strong><br>Ideal for debugging JavaScript, SQL, or HTML code live with your lecturer.',
-    counsel: '<strong>Recommended: Face-to-Face (HEP Suite / Office)</strong><br>Best for private academic advising, career guidance, or study planning.',
-    group: '<strong>Recommended: Face-to-Face (SOC Room)</strong><br>Great for multi-member project reviews, diagrams, and sprint feedback.'
+    quick: '<strong>🎥 Recommended: Online (Google Meet)</strong><br>Fastest for short assignment clarifications or quick feedback on a document.<div class="rec-badge-row"><span class="rec-badge">⚡ Fast &amp; Convenient</span><span>Selected recommendation</span></div>',
+    code: '<strong>💻 Recommended: Online (Screen Share)</strong><br>Ideal for debugging JavaScript, SQL, or HTML code live with your lecturer.<div class="rec-badge-row"><span class="rec-badge">🖥️ Live Debugging</span><span>Selected recommendation</span></div>',
+    counsel: '<strong>🏢 Recommended: Face-to-Face (HEP Suite / Office)</strong><br>Best for private academic advising, career guidance, or study planning.<div class="rec-badge-row"><span class="rec-badge">🔒 Private &amp; Personal</span><span>Selected recommendation</span></div>',
+    group: '<strong>👥 Recommended: Face-to-Face (SOC Room)</strong><br>Great for multi-member project reviews, diagrams, and sprint feedback.<div class="rec-badge-row"><span class="rec-badge">🤝 Team Collaboration</span><span>Selected recommendation</span></div>'
   },
   bm: {
-    quick: '<strong>Disyorkan: Dalam Talian (Google Meet)</strong><br>Paling pantas untuk penjelasan tugasan ringkas atau maklum balas cepat pada dokumen.',
-    code: '<strong>Disyorkan: Dalam Talian (Kongsi Skrin)</strong><br>Sesuai untuk menyahpepijat kod JavaScript, SQL, atau HTML secara langsung bersama pensyarah.',
-    counsel: '<strong>Disyorkan: Bersemuka (Ruang HEP / Pejabat)</strong><br>Terbaik untuk nasihat akademik peribadi, bimbingan kerjaya, atau perancangan pengajian.',
-    group: '<strong>Disyorkan: Bersemuka (Bilik SOC)</strong><br>Bagus untuk semakan projek berkumpulan, rajah, dan maklum balas sprint.'
+    quick: '<strong>🎥 Disyorkan: Dalam Talian (Google Meet)</strong><br>Paling pantas untuk penjelasan tugasan ringkas atau maklum balas cepat pada dokumen.<div class="rec-badge-row"><span class="rec-badge">⚡ Pantas &amp; Mudah</span><span>Cadangan dipilih</span></div>',
+    code: '<strong>💻 Disyorkan: Dalam Talian (Kongsi Skrin)</strong><br>Sesuai untuk menyahpepijat kod JavaScript, SQL, atau HTML secara langsung bersama pensyarah.<div class="rec-badge-row"><span class="rec-badge">🖥️ Nyahpepijat Langsung</span><span>Cadangan dipilih</span></div>',
+    counsel: '<strong>🏢 Disyorkan: Bersemuka (Ruang HEP / Pejabat)</strong><br>Terbaik untuk nasihat akademik peribadi, bimbingan kerjaya, atau perancangan pengajian.<div class="rec-badge-row"><span class="rec-badge">🔒 Peribadi &amp; Terfokus</span><span>Cadangan dipilih</span></div>',
+    group: '<strong>👥 Disyorkan: Bersemuka (Bilik SOC)</strong><br>Bagus untuk semakan projek berkumpulan, rajah, dan maklum balas sprint.<div class="rec-badge-row"><span class="rec-badge">🤝 Kerjasama Pasukan</span><span>Cadangan dipilih</span></div>'
   }
 };
 const recOut = document.getElementById('recOut');
 function updateRecommender() {
-  recOut.innerHTML = recMap[currentLang][currentRecMode];
+  if (recOut) recOut.innerHTML = recMap[currentLang][currentRecMode];
 }
 document.querySelectorAll('.rec-btn').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -1712,6 +2647,95 @@ document.querySelectorAll('.rec-btn').forEach(btn => {
     btn.classList.add('on');
     currentRecMode = btn.dataset.mode;
     updateRecommender();
+  });
+});
+
+// Tool 1: Print Checklist Button
+const printChecklistBtn = document.getElementById('printChecklist');
+if (printChecklistBtn) {
+  printChecklistBtn.addEventListener('click', () => {
+    const isBM = currentLang === 'bm';
+    const title = isBM ? 'Senarai Semak Persediaan Konsultasi – UUM' : 'Consultation Preparation Checklist – UUM';
+    const items = Array.from(document.querySelectorAll('#prepChecklist label')).map(lbl => {
+      const checked = lbl.querySelector('input').checked;
+      const text = lbl.querySelector('span').textContent;
+      return `<li style="margin:10px 0;font-size:15px;">${checked ? '☑' : '☐'} ${text}</li>`;
+    }).join('');
+    const win = window.open('', '_blank', 'width=680,height=520');
+    if (!win) { window.print(); return; }
+    win.document.write(`<!DOCTYPE html><html><head><title>${title}</title>
+      <style>body{font-family:'Segoe UI',Arial,sans-serif;padding:32px;color:#102a56}h1{font-size:22px;border-bottom:3px solid #fbbf24;padding-bottom:8px}ul{list-style:none;padding:0}button{margin-top:20px;padding:8px 16px;background:#102a56;color:#fff;border:0;border-radius:6px;cursor:pointer}@media print{button{display:none}}</style>
+      </head><body><h1>${title}</h1><ul>${items}</ul>
+      <button onclick="window.print()">${isBM ? 'Cetak / Simpan sebagai PDF' : 'Print / Save as PDF'}</button>
+      </body></html>`);
+    win.document.close();
+  });
+}
+
+// Tool 3: Topic / Agenda Generator
+const topicCourse = document.getElementById('topicCourse');
+const topicType = document.getElementById('topicType');
+const topicPreview = document.getElementById('topicPreview');
+const copyTopicBtn = document.getElementById('copyTopicBtn');
+
+const topicTemplates = {
+  en: {
+    assignment: c => `${c}: Clarification on assignment requirements and draft feedback`,
+    fyp: c => `${c}: Progress review of FYP / group project milestones`,
+    exam: c => `${c}: Exam revision questions on key lecture topics`,
+    advising: c => `${c}: Academic advising and course planning discussion`
+  },
+  bm: {
+    assignment: c => `${c}: Penjelasan keperluan tugasan dan maklum balas draf`,
+    fyp: c => `${c}: Semakan kemajuan projek kumpulan / FYP`,
+    exam: c => `${c}: Soalan ulang kaji peperiksaan bagi topik utama kuliah`,
+    advising: c => `${c}: Nasihat akademik dan perancangan kursus`
+  }
+};
+
+function updateTopicGenerator() {
+  if (!topicPreview || !topicType) return;
+  const course = (topicCourse?.value.trim() || 'COURSE').toUpperCase();
+  topicPreview.textContent = topicTemplates[currentLang][topicType.value](course);
+}
+if (topicCourse) topicCourse.addEventListener('input', updateTopicGenerator);
+if (topicType) topicType.addEventListener('change', updateTopicGenerator);
+if (copyTopicBtn) {
+  copyTopicBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(topicPreview.textContent);
+      copyTopicBtn.textContent = currentLang === 'bm' ? '✅ Disalin!' : '✅ Copied!';
+      setTimeout(() => {
+        copyTopicBtn.textContent = currentLang === 'bm' ? '📋 Salin Topik' : '📋 Copy Topic';
+      }, 1600);
+    } catch (_) {}
+  });
+}
+
+// Tool 4: Session Duration Estimator
+let currentDur = '15';
+const durMap = {
+  en: {
+    '15': '<strong>⏱️ Suggested Slot: 15 Minutes</strong><br>Great for confirming a single question, rubric detail, or quick sign-off.<div class="rec-badge-row"><span class="rec-badge">⚡ Short Session</span><span>Recommended duration</span></div>',
+    '30': '<strong>⏱️ Suggested Slot: 30 Minutes</strong><br>Ideal for reviewing a draft, debugging code, or covering multiple questions.<div class="rec-badge-row"><span class="rec-badge">🎯 Standard Slot</span><span>Recommended duration</span></div>',
+    '45': '<strong>⏱️ Suggested Slot: 45 Minutes</strong><br>Recommended for FYP milestone reviews or full group project walkthroughs.<div class="rec-badge-row"><span class="rec-badge">👥 Extended Review</span><span>Recommended duration</span></div>'
+  },
+  bm: {
+    '15': '<strong>⏱️ Cadangan Slot: 15 Minit</strong><br>Sesuai untuk mengesahkan satu soalan ringkas, rubrik, atau pengesahan pantas.<div class="rec-badge-row"><span class="rec-badge">⚡ Sesi Pendek</span><span>Tempoh disyorkan</span></div>',
+    '30': '<strong>⏱️ Cadangan Slot: 30 Minit</strong><br>Ideal untuk semakan draf, nyahpepijat kod, atau beberapa soalan.<div class="rec-badge-row"><span class="rec-badge">🎯 Slot Standard</span><span>Tempoh disyorkan</span></div>',
+    '45': '<strong>⏱️ Cadangan Slot: 45 Minit</strong><br>Disyorkan untuk semakan kemajuan FYP atau pembentangan projek kumpulan penuh.<div class="rec-badge-row"><span class="rec-badge">👥 Semakan Lanjutan</span><span>Tempoh disyorkan</span></div>'
+  }
+};
+const durOut = document.getElementById('durOut');
+function updateDuration() {
+  if (durOut) durOut.innerHTML = durMap[currentLang][currentDur];
+}
+document.querySelectorAll('.dur-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.dur-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    currentDur = btn.dataset.dur;
+    updateDuration();
   });
 });
 
@@ -1739,6 +2763,8 @@ function setLang(l) {
 
   updateChecklist();
   updateRecommender();
+  updateTopicGenerator();
+  updateDuration();
   if (window.refreshCatChat) window.refreshCatChat();
 }
 btnEn.addEventListener('click', () => setLang('en'));
@@ -1797,6 +2823,8 @@ if (faqAskBtn) {
 // Initial render
 updateChecklist();
 updateRecommender();
+updateTopicGenerator();
+updateDuration();
 </script>
 
 <!-- Standalone Cat Assistant Script (Bug Fix #5: Word-boundary regex) -->
