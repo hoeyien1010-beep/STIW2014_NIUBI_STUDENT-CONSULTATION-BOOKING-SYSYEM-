@@ -1365,6 +1365,7 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
 </div>
 <div id="toasts" aria-live="polite"></div>
 
+<script src="api/db-client.js"></script>
 <script>
 /* ---------- Translations (UI text only; stored data keeps English values) ---------- */
 const T = {
@@ -1580,11 +1581,13 @@ function seed() {
     { id:'u2', type:'Rejected', key:'uRejected', params:{ n:'Dr. Priya Nair', s:'Artificial Intelligence' }, ts:now - 44*h, read:true }
   ]);
 }
-if (!localStorage.getItem(K.slots)) seed();
-else { const s = read(K.slots, []); if (!s.some(x => x.type === 'Counseling')) write(K.slots, s.concat(counselSlots())); }
-if (!read(K.session)) write(K.session, { userId:'S1001' });
-if (!localStorage.getItem(K.reminders)) write(K.reminders, []);
-if (!localStorage.getItem(K.updates)) write(K.updates, []);
+if (!(window.DB && DB.isHttp())) {
+  if (!localStorage.getItem(K.slots)) seed();
+  else { const s = read(K.slots, []); if (!s.some(x => x.type === 'Counseling')) write(K.slots, s.concat(counselSlots())); }
+  if (!read(K.session)) write(K.session, { userId:'S1001' });
+  if (!localStorage.getItem(K.reminders)) write(K.reminders, []);
+  if (!localStorage.getItem(K.updates)) write(K.updates, []);
+}
 
 const getSlots = () => read(K.slots, []);
 const getReqs = () => read(K.reqs, []);
@@ -2324,17 +2327,33 @@ function popSlot() {
     });
   });
 }
-function submitBook() {
+async function submitBook() {
   const s = slotById(state.bookId); if (!s) return;
   const topic = $('topic').value.trim();
   if (!topic) { $('topic').classList.add('bad'); $('topicErr').classList.add('show'); return $('topic').focus(); }
+  const u = me();
+  if (window.DB && DB.isHttp()) {
+    const res = await DB.post('api/requests.php', {
+      action: 'book', slotId: s.id, studentId: u.id, studentName: u.name,
+      topic, simulateConflict: $('sim').checked
+    });
+    if (!res.ok) {
+      const d = res.data || {};
+      if (d.code === 'SIMULATED') return showConflict(t('cSim'), true);
+      if (d.code === 'CLASH' && d.clash) return showConflict(t('cClash', { n:d.clash.name, s:d.clash.start, e:d.clash.end }), false);
+      return showConflict(t('cGone'), true);
+    }
+    closeOv('bookOv'); render();
+    showBookedOk(s, topic);
+    return;
+  }
   const slots = getSlots(), idx = slots.findIndex(x => x.id === state.bookId);
   if ($('sim').checked) { slots[idx].status = 'Booked'; write(K.slots, slots); return showConflict(t('cSim'), true); }
   if (idx < 0 || slots[idx].status !== 'Open') return showConflict(t('cGone'), true);
   const cl = clashFor(s.date, s.startTime, s.endTime);
   if (cl) return showConflict(t('cClash', { n:cl.name, s:cl.start, e:cl.end }), false);
   slots[idx].status = 'Booked'; write(K.slots, slots);
-  const reqs = getReqs(), u = me();
+  const reqs = getReqs();
   reqs.push({ id:'r'+Date.now(), slotId:s.id, studentId:u.id, studentName:u.name, topic, status:'Pending', rejectionReason:'', createdAt:Date.now() });
   write(K.reqs, reqs);
   addUpdate('Booked', 'uBooked', { n:s.lecturerName, s:s.subject, d:fmtDate(s.date) });
@@ -2405,7 +2424,7 @@ function onCounInput() {
   $('rqCoun').classList.remove('bad'); renderCounList();
 }
 
-function sendReq() {
+async function sendReq() {
   const date = $('rqDate').value, time = $('rqTime').value, subject = $('rqSubject').value.trim(), reason = $('rqReason').value.trim();
   const past = !date || !time || new Date(`${date}T${time}`) < new Date();
   if (past || !subject || !reason) { $('rqErr').textContent = t('rqErr'); $('rqErr').classList.add('show'); return; }
@@ -2413,8 +2432,13 @@ function sendReq() {
   const end = fromMin(toMin(time)+60), cl = clashFor(date, time, end);
   if (cl) { $('rqErr').textContent = t('cClash',{n:cl.name,s:cl.start,e:cl.end}); $('rqErr').classList.add('show'); return; }
   const u = me(), req = { id:'r'+Date.now(), slotId:null, studentId:u.id, studentName:u.name, targetType:state.rq.type, ...(state.rq.type === 'Counselor' ? { lecturerName:state.rq.coun, lecturerId:(counselorList().find(o => o.name === state.rq.coun) || {}).id || null } : {}), date, startTime:time, endTime:end, mode:state.rq.mode, subject, topic:reason, status:'Pending', rejectionReason:'', createdAt:Date.now() };
-  const reqs = getReqs(); reqs.push(req); write(K.reqs, reqs);
-  addUpdate('Booked', 'uCustom', { s:subject, d:fmtDate(date) });
+  if (window.DB && DB.isHttp()) {
+    const res = await DB.post('api/requests.php', { action: 'custom', ...req });
+    if (!res.ok) { $('rqErr').textContent = (res.data && res.data.error) || t('rqErr'); $('rqErr').classList.add('show'); return; }
+  } else {
+    const reqs = getReqs(); reqs.push(req); write(K.reqs, reqs);
+    addUpdate('Booked', 'uCustom', { s:subject, d:fmtDate(date) });
+  }
   closeOv('reqOv'); render();
   showReqOk(req);
 }
@@ -2436,7 +2460,7 @@ function openEdit(id) {
   $('edErr').classList.remove('show');
   openOv('editOv'); syncEd(); syncGlides(true);
 }
-function sendEdit() {
+async function sendEdit() {
   const reqs = getReqs(), r = reqs.find(x => x.id === editId); if (!r || !isActive(r)) return closeOv('editOv');
   const date = $('edDate').value, time = $('edTime').value, reason = $('edReason').value.trim();
   const fail = m => { $('edErr').textContent = m; $('edErr').classList.add('show'); };
@@ -2448,10 +2472,15 @@ function sendEdit() {
     .flatMap(o => { const i = info(o), c = o.changeRequest; return c ? [i, { ...i, date:c.date, start:c.startTime, end:c.endTime }] : [i]; })
     .find(o => o.date === date && toMin(o.start) < toMin(end) && toMin(time) < toMin(o.end));
   if (cl) return fail(t('cClash', { n:cl.name, s:cl.start, e:cl.end }));
-  r.changeRequest = { date, startTime:time, endTime:end, mode:editMode, reason, requestedAt:Date.now() };
-  write(K.reqs, reqs);
-  const i = info(r);
-  addUpdate('Booked', 'uChange', { n:i.name, s:i.subject, d:fmtDate(date), h:`${time} – ${end}` });
+  if (window.DB && DB.isHttp()) {
+    const res = await DB.post('api/requests.php', { action: 'change_request', requestId: r.id, date, startTime: time, endTime: end, mode: editMode, reason, userId: me().id });
+    if (!res.ok) return fail((res.data && res.data.error) || t('edNoReason'));
+  } else {
+    r.changeRequest = { date, startTime:time, endTime:end, mode:editMode, reason, requestedAt:Date.now() };
+    write(K.reqs, reqs);
+    const i = info(r);
+    addUpdate('Booked', 'uChange', { n:i.name, s:i.subject, d:fmtDate(date), h:`${time} – ${end}` });
+  }
   closeOv('editOv'); render(); toast(t('tChange'));
 }
 $('edSend').onclick = sendEdit;
@@ -2523,15 +2552,20 @@ function startHold(e) {
     if (fn) fn(reason);
   }, 1200);
 }
-function doCancel(id, cancelReason = '') {
+async function doCancel(id, cancelReason = '') {
   const reqs = getReqs(), r = reqs.find(x => x.id === id); if (!r) return;
   const inf = info(r);
-  r.status = 'Canceled';
-  if (cancelReason) r.cancelReason = cancelReason;
-  write(K.reqs, reqs);
-  if (r.slotId) { const slots = getSlots(), s = slots.find(x => x.id === r.slotId); if (s) { s.status = 'Open'; write(K.slots, slots); } }
-  write(K.reminders, getReminders().filter(x => x !== id));
-  addUpdate('Canceled', 'uCanceled', { n:inf.name, s:inf.subject, d:fmtDate(inf.date) });
+  if (window.DB && DB.isHttp()) {
+    const res = await DB.post('api/requests.php', { action: 'cancel', id, reason: cancelReason, userId: me().id });
+    if (!res.ok) return toast((res.data && res.data.error) || 'Failed to cancel.', true);
+  } else {
+    r.status = 'Canceled';
+    if (cancelReason) r.cancelReason = cancelReason;
+    write(K.reqs, reqs);
+    if (r.slotId) { const slots = getSlots(), s = slots.find(x => x.id === r.slotId); if (s) { s.status = 'Open'; write(K.slots, slots); } }
+    write(K.reminders, getReminders().filter(x => x !== id));
+    addUpdate('Canceled', 'uCanceled', { n:inf.name, s:inf.subject, d:fmtDate(inf.date) });
+  }
   toast(t('tCanceled')); render();
 }
 
@@ -2703,30 +2737,44 @@ function pressRejected(btn) {
   const id = btn.dataset.arm, r = myReqs().find(x => x.id === id);
   if (!r || r.status !== 'Rejected') return;
   const i = info(r);
-  shatterThen(id, () => {
-    write(K.reqs, getReqs().filter(x => x.id !== id));
-    addUpdate('Reset', 'uRemoved', { n:i.name, s:i.subject });
+  shatterThen(id, async () => {
+    if (window.DB && DB.isHttp()) {
+      await DB.post('api/requests.php', { action: 'delete', id, userId: me().id });
+    } else {
+      write(K.reqs, getReqs().filter(x => x.id !== id));
+      addUpdate('Reset', 'uRemoved', { n:i.name, s:i.subject });
+    }
     toast(t('tRemoved')); render();
   }, true);
 }
 
-function toggleReminder(id, btn) {
+async function toggleReminder(id, btn) {
   const req = myReqs().find(x => x.id === id); if (!req) return;
   const inf = info(req);
   let rems = getReminders();
   const isOn = rems.includes(id);
-  if (isOn) {
-    rems = rems.filter(x => x !== id);
-    write(K.reminders, rems);
-    addUpdate('Reminder', 'uRemindOff', { n:inf.name, s:inf.subject });
-    toast(t('tRemindOff', { n:inf.name }));
-  } else {
-    rems.push(id);
-    write(K.reminders, rems);
-    addUpdate('Reminder', 'uRemindOn', { n:inf.name, s:inf.subject, d:fmtDate(inf.date) });
-    toast(t('tRemindOn', { n:inf.name }));
-  }
   const nowOn = !isOn;
+  if (window.DB && DB.isHttp()) {
+    await DB.post('api/reminders.php', { requestId: id, studentId: me().id, enabled: nowOn });
+    await DB.post('api/updates.php', {
+      action: 'add', userId: me().id, type: 'Reminder',
+      key: nowOn ? 'uRemindOn' : 'uRemindOff',
+      params: nowOn ? { n:inf.name, s:inf.subject, d:fmtDate(inf.date) } : { n:inf.name, s:inf.subject }
+    });
+    renderInfoMenu();
+    if (state.tab === 'home') renderHomeProgress();
+  } else {
+    if (isOn) {
+      rems = rems.filter(x => x !== id);
+      write(K.reminders, rems);
+      addUpdate('Reminder', 'uRemindOff', { n:inf.name, s:inf.subject });
+    } else {
+      rems.push(id);
+      write(K.reminders, rems);
+      addUpdate('Reminder', 'uRemindOn', { n:inf.name, s:inf.subject, d:fmtDate(inf.date) });
+    }
+  }
+  toast(t(nowOn ? 'tRemindOn' : 'tRemindOff', { n:inf.name }));
   btn.classList.toggle('on', nowOn);
   btn.setAttribute('aria-pressed', nowOn);
   btn.title = t(nowOn ? 'remindedBtn' : 'remindBtn');
@@ -2759,13 +2807,21 @@ $('updCard').addEventListener('mouseleave', () => {
 });
 
 $('infoBtn').onclick = e => { e.stopPropagation(); toggleInfoMenu(); };
-$('markReadBtn').onclick = () => {
-  write(K.updates, getUpdates().map(u => ({ ...u, read:true })));
+$('markReadBtn').onclick = async () => {
+  if (window.DB && DB.isHttp()) {
+    await DB.post('api/updates.php', { action: 'mark_all_read', userId: me().id });
+  } else {
+    write(K.updates, getUpdates().map(u => ({ ...u, read:true })));
+  }
   renderInfoMenu();
   if (state.tab === 'home') renderHomeProgress();
 };
-$('clearInfoBtn').onclick = () => {
-  write(K.updates, []);
+$('clearInfoBtn').onclick = async () => {
+  if (window.DB && DB.isHttp()) {
+    await DB.post('api/updates.php', { action: 'clear', userId: me().id });
+  } else {
+    write(K.updates, []);
+  }
   renderInfoMenu();
   if (state.tab === 'home') renderHomeProgress();
 };
@@ -2812,10 +2868,14 @@ document.addEventListener('click', e => {
     renderUpdSlide(dir);
   }
   else if (d.jump) {
-    write(K.updates, getUpdates().map(u => {
+    const updList = getUpdates().map(u => {
       const match = (d.jump === 'Pending' && u.type === 'Booked') || u.type === d.jump;
       return match ? { ...u, read:true } : u;
-    }));
+    });
+    write(K.updates, updList);
+    if (window.DB && DB.isHttp()) {
+      DB.post('api/updates.php', { action: 'mark_all_read', userId: me().id });
+    }
     state.status = d.jump; state.focus = null; state.qReq = ''; $('qReq').value = ''; setTab('reqs');
   }
   else if (d.hcal) { state.homeCal.m += +d.hcal; renderHomeCal(); }
@@ -2902,14 +2962,18 @@ $('rqCounList').addEventListener('keydown', e => {
   if (e.key === 'ArrowDown' && k < opts.length - 1) { e.preventDefault(); opts[k + 1].focus(); }
   else if (e.key === 'ArrowUp') { e.preventDefault(); (k > 0 ? opts[k - 1] : $('rqCoun')).focus(); }
 });
-$('logoutBtn').onclick = () => { localStorage.removeItem(K.session); location.href = 'index.html'; };
+$('logoutBtn').onclick = async () => { if (window.DB && DB.isHttp()) await DB.post('api/auth.php', { action: 'logout' }); localStorage.removeItem(K.session); location.href = 'index.html'; };
 $('resetBtn').onclick = () => ask({
   title:t('cfResetT'), text:t('cfResetX'), yes:t('cfResetY'), no:t('cfResetN'),
-  fn:() => {
-    seed();
+  fn:async () => {
+    if (window.DB && DB.isHttp()) {
+      await DB.sync();
+    } else {
+      seed();
+      addUpdate('Reset', 'uReset');
+    }
     Object.assign(state, { tab:'home', q:'', mode:'All', subjects:[], tod:null, time:'', date:null, counsel:false, counselSubj:null, status:'All', focus:null, qReq:'', updIdx:0, homeDate:today() });
     $('q').value = ''; $('qReq').value = ''; state.exp.clear();
-    addUpdate('Reset', 'uReset');
     toast(t('tReset')); render();
   }
 });
@@ -2933,7 +2997,11 @@ addEventListener('resize', () => { syncGlides(true); syncHcalLiquid(false); });
 const onClose = (id, fn) => new MutationObserver(() => { if (!$(id).classList.contains('open')) fn(); }).observe($(id), { attributes:true, attributeFilter:['class'] });
 onClose('failOv', popSlot);
 onClose('reqOkOv', stopReqOk);
-applyI18n(); render();
+if (window.DB && DB.isHttp()) {
+  DB.sync().then(() => { applyI18n(); render(); });
+} else {
+  applyI18n(); render();
+}
 </script>
 </body>
 </html>
