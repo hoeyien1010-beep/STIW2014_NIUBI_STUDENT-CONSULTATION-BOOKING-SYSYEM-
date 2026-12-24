@@ -141,25 +141,242 @@ body.dark header{background:linear-gradient(135deg,#020817,#0d2d61)}
   align-items:center;
   background:radial-gradient(circle at 18% 20%,var(--bg-glow) 0,transparent 38%),var(--bg);
 }
+/* ===== Draggable Cat Assistant ===== */
+.cat-widget{
+  position:fixed;
+  right:28px;
+  bottom:24px;
+  z-index:1200;
+  user-select:none;
+  touch-action:none;
+}
 
-/* Smooth S-shaped blue area on the RIGHT side */
+.cat-btn{
+  position:relative;
+  width:84px;
+  height:70px;
+  border:0;
+  padding:0;
+  background:transparent;
+  cursor:grab;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform .18s ease;
+  filter:drop-shadow(0 8px 16px rgba(10,30,70,.28));
+}
+.cat-btn:active{cursor:grabbing;transform:scale(.96)}
+.cat-btn:hover{transform:translateY(-3px)}
+
+.cat-btn img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  pointer-events:none;
+}
+/* Cat SVG Animations */
+.cat-svg{
+  width:100%;
+  height:100%;
+  overflow:visible;
+  pointer-events:none;
+}
+
+.cat-tail{
+  transform-box:fill-box;
+  transform-origin:15% 80%;
+  animation:catTailSwing 2.2s ease-in-out infinite;
+}
+
+@keyframes catTailSwing{
+  0%,100%{transform:rotate(-8deg)}
+  50%{transform:rotate(14deg)}
+}
+
+.cat-eye{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:catBlink 4s infinite;
+}
+
+@keyframes catBlink{
+  0%,45%,49%,100%{transform:scaleY(1)}
+  47%{transform:scaleY(0.1)}
+}
+
+/* Gentle breathing bounce */
+.cat-body-group{
+  transform-box:fill-box;
+  transform-origin:bottom center;
+  animation:catBreathe 3s ease-in-out infinite;
+}
+
+@keyframes catBreathe{
+  0%,100%{transform:scaleY(1)}
+  50%{transform:scaleY(1.03)}
+}
+
+/* Happy wink/speed-wag when hovering */
+.cat-btn:hover .cat-tail{
+  animation-duration:0.75s;
+}
+/* Question mark badge on the cat's right ear */
+.cat-qmark{
+  position:absolute;
+  top:-6px;
+  right:2px;
+  width:24px;
+  height:24px;
+  border-radius:999px;
+  background:var(--gold);
+  color:#071936;
+  font-family:'Libre Franklin',sans-serif;
+  font-weight:800;
+  font-size:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:2px solid #fff;
+  box-shadow:0 4px 10px rgba(0,0,0,.22);
+  animation:qmarkBob 1.8s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes qmarkBob{
+  0%,100%{transform:translateY(0) rotate(-6deg)}
+  50%{transform:translateY(-4px) rotate(6deg)}
+}
+
+/* Chatbox popup */
+.cat-chat{
+  position:absolute;
+  right:0;
+  bottom:82px;
+  width:300px;
+  max-width:calc(100vw - 32px);
+  background:var(--card);
+  color:var(--text);
+  border:1.5px solid var(--card-border);
+  border-top:4px solid var(--gold);
+  border-radius:16px;
+  box-shadow:0 18px 42px rgba(6,22,51,.28);
+  overflow:hidden;
+  display:none;
+  flex-direction:column;
+  animation:chatPop .18s ease-out;
+}
+.cat-chat.open{display:flex}
+.cat-chat.open-down{bottom:auto;top:82px}
+.cat-chat.open-right{right:auto;left:0}
+
+@keyframes chatPop{
+  from{opacity:0;transform:scale(.94) translateY(6px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+
+.cat-chat-head{
+  background:linear-gradient(135deg,#061633,#16479a);
+  color:#fff;
+  padding:10px 14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-family:'Libre Franklin',sans-serif;
+  font-size:13.5px;
+  font-weight:700;
+}
+.cat-chat-close{
+  border:0;
+  background:rgba(255,255,255,.16);
+  color:#fff;
+  width:24px;
+  height:24px;
+  border-radius:999px;
+  cursor:pointer;
+  font-size:14px;
+  line-height:1;
+}
+.cat-chat-close:hover{background:rgba(255,255,255,.3)}
+
+.cat-chat-body{
+  padding:12px;
+  max-height:195px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  font-size:13px;
+  line-height:1.45;
+}
+.cat-msg{
+  padding:8px 11px;
+  border-radius:12px;
+  max-width:92%;
+}
+.cat-msg.bot{
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid var(--card-border);
+  align-self:flex-start;
+}
+.cat-msg.user{
+  background:var(--royal);
+  color:#fff;
+  align-self:flex-end;
+}
+
+.cat-options{
+  padding:8px 10px 12px;
+  border-top:1px solid var(--card-border);
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.cat-opt{
+  text-align:left;
+  border:1px solid var(--card-border);
+  background:var(--input-bg);
+  color:var(--label);
+  border-radius:9px;
+  padding:7px 10px;
+  font-family:'Libre Franklin',sans-serif;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.15s ease;
+}
+.cat-opt:hover{
+  border-color:var(--gold);
+  background:var(--gold-soft);
+  color:#071936;
+}
+body.dark .cat-opt:hover{
+  background:rgba(251,191,36,.2);
+  color:#fff7db;
+}
+
+/* Smooth S-shaped image area on the RIGHT side */
+/* Smooth curved S-shape filled with UUM.jpg (no clipping polygon) */
 .page::before{
   content:"";
   position:absolute;
   z-index:0;
+  left:auto;
   right:-18%;
   top:-18%;
   width:72%;
   height:136%;
-  background:linear-gradient(
-    215deg,
-    #061b52 0%,
-    #0b4fbd 48%,
-    #1687ef 100%
-  );
+  background:
+    linear-gradient(215deg, rgba(6,27,82,.42) 0%, rgba(11,79,189,.22) 50%, rgba(6,27,82,.38) 100%),
+    url("UUM.jpg") center center / cover no-repeat;
   border-radius:56% 44% 38% 62% / 42% 34% 66% 58%;
   transform:rotate(7deg);
+  clip-path:none;
+  box-shadow:-18px 0 48px rgba(6,27,82,.18);
   animation:sShapeWaveRight 9s ease-in-out infinite alternate;
+}
+
+body.dark .page::before{
+  filter:brightness(.78) contrast(1.06) saturate(1.08);
 }
 
 @keyframes sShapeWaveRight{
@@ -233,14 +450,16 @@ body.dark header{background:linear-gradient(135deg,#020817,#0d2d61)}
   line-height:1.1;
   color:#ffffff;
   letter-spacing:-0.5px;
+  text-shadow:0 3px 16px rgba(6,22,51,.55);
 }
 
 .right-copy .welcome-line{
   width:min(360px,100%);
-  height:2px;
-  background:rgba(7,25,54,.65);
+  height:3px;
+  background:var(--gold);
   margin:0 0 18px;
   border-radius:2px;
+  box-shadow:0 2px 10px rgba(6,22,51,.35);
 }
 
 .right-copy p{
@@ -248,7 +467,8 @@ body.dark header{background:linear-gradient(135deg,#020817,#0d2d61)}
   font-family:'Fira Sans',sans-serif;
   font-weight:700;
   font-size:clamp(1.1rem,1.8vw,1.4rem);
-  color:#eaf4ff;
+  color:#f8fbff;
+  text-shadow:0 2px 12px rgba(6,22,51,.6);
 }
 
 /* ===== Animated glass bubbles (RIGHT side) ===== */
@@ -612,7 +832,42 @@ button.submit:disabled{cursor:default;opacity:1}
   .page::after,
   .page .bubble{animation:none!important}
 }
+/* Campus photo inside the moving wave. Load AFTER the page's <style>. */
+.page::before{
+  left:calc(max(0px,(100% - 1200px) / 2) + 545px);right:0;top:0;width:auto;height:100%;
+  background:linear-gradient(160deg,rgba(4,22,80,.6),rgba(4,22,80,0) 50%),
+    url("UUM.jpg") 52% center/cover no-repeat;
+  border-radius:0;transform:none;
+  clip-path:polygon(32px 0.0%,41px 4.2%,48px 8.3%,55px 12.5%,59px 16.7%,62px 20.8%,62px 25.0%,59px 29.2%,54px 33.3%,48px 37.5%,40px 41.7%,31px 45.8%,23px 50.0%,15px 54.2%,9px 58.3%,4px 62.5%,2px 66.7%,3px 70.8%,5px 75.0%,10px 79.2%,17px 83.3%,25px 87.5%,34px 91.7%,42px 95.8%,50px 100.0%,100% 100%,100% 0);
+  animation:photoWave 9s ease-in-out infinite alternate;
+}
+body.dark .page::before{filter:brightness(.7)}
+@keyframes photoWave{
+  0%{clip-path:polygon(32px 0.0%,41px 4.2%,48px 8.3%,55px 12.5%,59px 16.7%,62px 20.8%,62px 25.0%,59px 29.2%,54px 33.3%,48px 37.5%,40px 41.7%,31px 45.8%,23px 50.0%,15px 54.2%,9px 58.3%,4px 62.5%,2px 66.7%,3px 70.8%,5px 75.0%,10px 79.2%,17px 83.3%,25px 87.5%,34px 91.7%,42px 95.8%,50px 100.0%,100% 100%,100% 0)}
+  50%{clip-path:polygon(61px 0.0%,62px 4.2%,61px 8.3%,57px 12.5%,51px 16.7%,44px 20.8%,35px 25.0%,27px 29.2%,19px 33.3%,12px 37.5%,6px 41.7%,3px 45.8%,2px 50.0%,4px 54.2%,8px 58.3%,14px 62.5%,21px 66.7%,29px 70.8%,38px 75.0%,46px 79.2%,53px 83.3%,58px 87.5%,61px 91.7%,62px 95.8%,60px 100.0%,100% 100%,100% 0)}
+  100%{clip-path:polygon(47px 0.0%,40px 4.2%,31px 8.3%,22px 12.5%,15px 16.7%,9px 20.8%,4px 25.0%,2px 29.2%,3px 33.3%,5px 37.5%,10px 41.7%,17px 45.8%,25px 50.0%,34px 54.2%,42px 58.3%,50px 62.5%,56px 66.7%,60px 70.8%,62px 75.0%,61px 79.2%,58px 83.3%,53px 87.5%,46px 91.7%,38px 95.8%,29px 100.0%,100% 100%,100% 0)}
+}
+.page::after{left:calc(max(0px,(100% - 1200px) / 2) + 545px);right:auto;opacity:.3}
+.right-copy h2,.right-copy p{text-shadow:0 2px 12px rgba(0,20,60,.65)}
+.right-copy .welcome-line{width:44px;height:3px;background:var(--gold)}
+
+
+@media(min-width:921px){
+  .right-copy{align-self:start;padding:80px 8px 0 100px}
+  .right-copy p{max-width:11em;font-weight:500}
+}
+@media(max-width:920px){
+  .page{align-items:flex-start}
+  .page::before{left:0;top:0;height:240px;clip-path:ellipse(90% 100% at 50% 0);
+    animation:photoWaveSmall 9s ease-in-out infinite alternate}
+}
+@keyframes photoWaveSmall{
+  from{clip-path:ellipse(86% 96% at 44% 0)}
+  to{clip-path:ellipse(96% 100% at 56% 0)}
+}
+
 </style>
+<link rel="stylesheet" href="photo-wave.css">
 </head>
 <body>
 <canvas id="pwScreenBounceCanvas" aria-hidden="true"></canvas>
@@ -638,6 +893,7 @@ button.submit:disabled{cursor:default;opacity:1}
 </header>
 
 <main class="page">
+  
   <!-- Right-side floating glass bubbles -->
   <span class="bubble bubble-one" aria-hidden="true"></span>
   <span class="bubble bubble-two" aria-hidden="true"></span>
@@ -707,7 +963,64 @@ button.submit:disabled{cursor:default;opacity:1}
       <p id="welcomeSub">Your consultation starts here ....</p>
     </section>
   </div>
+  
 </main>
+<!-- Floating Draggable Cat Assistant -->
+<div class="cat-widget" id="catWidget">
+  <div class="cat-chat" id="catChat" role="dialog" aria-label="Cat Assistant">
+    <div class="cat-chat-head">
+      <span id="catTitle">🐾 Mimi Helper</span>
+      <button type="button" class="cat-chat-close" id="catClose" aria-label="Close">×</button>
+    </div>
+    <div class="cat-chat-body" id="catBody"></div>
+    <div class="cat-options" id="catOptions"></div>
+  </div>
+
+  <button type="button" class="cat-btn" id="catBtn" aria-label="Open assistant chat">
+    <svg class="cat-svg" viewBox="0 0 120 96" aria-hidden="true">
+  <!-- Swinging Tail -->
+  <g class="cat-tail">
+    <path d="M86 68 C108 66, 114 48, 104 38 C98 32, 90 36, 92 44 C94 50, 92 58, 82 60"
+          fill="#f8d2b6" stroke="#4b140d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M100 42 L106 44 M101 52 L108 55" stroke="#ee9a78" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+  <g class="cat-body-group">
+    <!-- Body -->
+    <ellipse cx="64" cy="64" rx="34" ry="22" fill="#fffaf5" stroke="#4b140d" stroke-width="4"/>
+    <!-- Peach back patch & stripes -->
+    <path d="M52 44 C72 40, 92 48, 94 64 C84 58, 66 56, 52 58 Z" fill="#f8d2b6"/>
+    <path d="M74 44 L72 52 M84 48 L80 56" stroke="#ee9a78" stroke-width="3.5" stroke-linecap="round"/>
+
+    <!-- Paws -->
+    <ellipse cx="38" cy="80" rx="10" ry="6" fill="#fffaf5" stroke="#4b140d" stroke-width="3.5"/>
+    <ellipse cx="56" cy="82" rx="10" ry="6" fill="#fffaf5" stroke="#4b140d" stroke-width="3.5"/>
+
+    <!-- Head -->
+    <path d="M18 52 C14 36, 20 18, 28 16 C32 15, 38 22, 42 26 C46 25, 52 25, 56 26 C60 22, 66 15, 70 16 C78 18, 82 36, 78 52 C74 68, 22 68, 18 52 Z"
+          fill="#fffaf5" stroke="#4b140d" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Peach ear & forehead patches -->
+    <path d="M26 22 C24 30, 26 36, 36 36 L34 26 Z" fill="#f8d2b6"/>
+    <path d="M68 22 C70 30, 68 36, 58 36 L60 26 Z" fill="#f8d2b6"/>
+    <path d="M40 27 L42 36 M54 27 L52 36" stroke="#ee9a78" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Blinking Eyes -->
+    <ellipse class="cat-eye" cx="35" cy="46" rx="4.2" ry="4.8" fill="#4b140d"/>
+    <ellipse class="cat-eye" cx="59" cy="46" rx="4.2" ry="4.8" fill="#4b140d"/>
+
+    <!-- Blush -->
+    <ellipse cx="26" cy="52" rx="4.5" ry="2.2" fill="#f4a28c"/>
+    <ellipse cx="68" cy="52" rx="4.5" ry="2.2" fill="#f4a28c"/>
+
+    <!-- Cute Nose & Mouth -->
+    <ellipse cx="47" cy="50" rx="2.5" ry="1.8" fill="#4b140d"/>
+    <path d="M42 54 Q44.5 58 47 54 Q49.5 58 52 54" fill="none" stroke="#4b140d" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+</svg>
+    <span class="cat-qmark" aria-hidden="true">?</span>
+  </button>
+</div>
 
 <script>
 const T = {
@@ -1331,6 +1644,142 @@ if (localStorage.getItem('cb_darkMode') === 'true') {
 
 updateModeButton();
 updateText();
+// ===== Draggable Cat Assistant =====
+const catWidget = document.getElementById('catWidget');
+const catBtn = document.getElementById('catBtn');
+const catChat = document.getElementById('catChat');
+const catClose = document.getElementById('catClose');
+const catBody = document.getElementById('catBody');
+const catOptions = document.getElementById('catOptions');
+const catTitle = document.getElementById('catTitle');
+
+const CAT_FAQ = {
+  en: {
+    title: '🐾 Mimi Helper',
+    hello: 'Meow! Need help creating your account? Pick a question below:',
+    items: [
+      {
+        q: 'What ID format should I use?',
+        a: 'Students use S + 4 digits (e.g., S1005). Lecturers use L + 4 digits (e.g., L2005).'
+      },
+      {
+        q: 'What are the password rules?',
+        a: 'At least 8 characters, 2 numbers, and 1 symbol (like !, @, or #).'
+      },
+      {
+        q: 'What if my ID is already used?',
+        a: 'That account already exists. Try signing in instead or click "Reset Demo Data" in the top bar.'
+      },
+      {
+        q: 'How do I switch language or theme?',
+        a: 'Use EN / BM or the 🌓 button at the top-right header anytime!'
+      }
+    ]
+  },
+  bm: {
+    title: '🐾 Pembantu Mimi',
+    hello: 'Meow! Perlukan bantuan untuk mendaftar akaun? Pilih soalan di bawah:',
+    items: [
+      {
+        q: 'Apakah format ID yang betul?',
+        a: 'Pelajar guna S + 4 nombor (contoh: S1005). Pensyarah guna L + 4 nombor (contoh: L2005).'
+      },
+      {
+        q: 'Apakah syarat kata laluan?',
+        a: 'Sekurang-kurangnya 8 aksara, 2 nombor, dan 1 simbol (seperti !, @, atau #).'
+      },
+      {
+        q: 'Bagaimana jika ID sudah digunakan?',
+        a: 'Akaun itu sudah wujud. Cuba log masuk atau tekan "Set Semula Data Demo" di atas.'
+      },
+      {
+        q: 'Cara tukar bahasa atau tema?',
+        a: 'Guna butang EN / BM atau ikon 🌓 di bahagian atas kanan.'
+      }
+    ]
+  }
+};
+
+function renderCatChat() {
+  const data = CAT_FAQ[lang] || CAT_FAQ.en;
+  catTitle.textContent = data.title;
+  catBody.innerHTML = `<div class="cat-msg bot">${data.hello}</div>`;
+  catOptions.innerHTML = '';
+  data.items.forEach(item => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cat-opt';
+    btn.textContent = item.q;
+    btn.addEventListener('click', () => {
+      const u = document.createElement('div');
+      u.className = 'cat-msg user';
+      u.textContent = item.q;
+      const b = document.createElement('div');
+      b.className = 'cat-msg bot';
+      b.textContent = item.a;
+      catBody.append(u, b);
+      catBody.scrollTop = catBody.scrollHeight;
+    });
+    catOptions.appendChild(btn);
+  });
+}
+
+function positionCatChat() {
+  const rect = catWidget.getBoundingClientRect();
+  catChat.classList.toggle('open-down', rect.top < 360);
+  catChat.classList.toggle('open-right', rect.left < 240);
+}
+
+let isDragging = false;
+let moved = false;
+let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+catBtn.addEventListener('pointerdown', (e) => {
+  isDragging = true;
+  moved = false;
+  const rect = catWidget.getBoundingClientRect();
+  origLeft = rect.left;
+  origTop = rect.top;
+  startX = e.clientX;
+  startY = e.clientY;
+  catWidget.style.left = origLeft + 'px';
+  catWidget.style.top = origTop + 'px';
+  catWidget.style.right = 'auto';
+  catWidget.style.bottom = 'auto';
+  catBtn.setPointerCapture(e.pointerId);
+});
+
+catBtn.addEventListener('pointermove', (e) => {
+  if (!isDragging) return;
+  const dx = e.clientX - startX;
+  const dy = e.clientY - startY;
+  if (Math.hypot(dx, dy) > 5) moved = true;
+  if (!moved) return;
+
+  const maxX = window.innerWidth - catWidget.offsetWidth - 8;
+  const maxY = window.innerHeight - catWidget.offsetHeight - 8;
+  const nextX = Math.max(8, Math.min(maxX, origLeft + dx));
+  const nextY = Math.max(8, Math.min(maxY, origTop + dy));
+  catWidget.style.left = nextX + 'px';
+  catWidget.style.top = nextY + 'px';
+  if (catChat.classList.contains('open')) positionCatChat();
+});
+
+catBtn.addEventListener('pointerup', () => {
+  if (!isDragging) return;
+  isDragging = false;
+  if (!moved) {
+    renderCatChat();
+    catChat.classList.toggle('open');
+    if (catChat.classList.contains('open')) positionCatChat();
+  }
+});
+
+catClose.addEventListener('click', () => {
+  catChat.classList.remove('open');
+});
+
+renderCatChat();
 </script>
 </body>
 </html>
