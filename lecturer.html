@@ -749,7 +749,19 @@ main{min-width:0}
    cb_users, cb_slots, cb_requests, cb_session, cb_lang
    ===================================================================== */
 const K={users:'cb_users',slots:'cb_slots',reqs:'cb_requests',session:'cb_session',lang:'cb_lang'};
-
+async function apiPost(action, payload) {
+  try {
+    const res = await fetch(`api.php?action=${action}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    return await res.json();
+  } catch (e) {
+    console.error("API error:", e);
+    return { ok: false };
+  }
+}
 /* ---------- storage helpers ---------- */
 const read=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}};
 const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -1057,20 +1069,23 @@ function saveSlot(){
   const d=$('sDate').value,a=$('sStart').value,b=$('sEnd').value,subj=$('sSubject').value,place=$('sPlace').value;
   const err=validateSlot(d,a,b,subj,place);
   if(err)return showErr('slotErr',err);
-  const all=getSlots();
-  all.push({
+  const newSlot={
     id:'SL'+Date.now(),type:'Lecturer',lecturerId:me().id,isCounseling:false,lecturerName:me().name,
     subject:subj.trim(),date:d,startTime:a,endTime:b,mode:slotMode,status:'Open',
     room:slotMode==='Face-to-Face'?place.trim():'',meetingLink:slotMode==='Online'?place.trim():''
-  });
-  write(K.slots,all);closeM('slotOv');toast(t('tSlotAdded'));render();
+  };
+  const all=getSlots();
+  all.push(newSlot);
+  write(K.slots,all);
+  apiPost('create_slot',newSlot);
+  closeM('slotOv');toast(t('tSlotAdded'));render();
 }
 function deleteSlot(id){
   const s=slotById(id);if(!s)return;
   if(s.status==='Booked'||activeReqs(id).length)return toast(t('tSlotBusy'),true);
   confirmBox({
     title:t('cDelT'),body:t('cDelB',{date:fmtDate(s.date),start:s.startTime,end:s.endTime}),yes:t('yesDel'),
-    onYes:()=>{write(K.slots,getSlots().filter(x=>x.id!==id));toast(t('tSlotDel'));render()}
+    onYes:()=>{write(K.slots,getSlots().filter(x=>x.id!==id));apiPost('delete_slot', { id });toast(t('tSlotDel'));render()}
   });
 }
 function approve(id){
@@ -1108,7 +1123,7 @@ function doApprove(id,place){
     sl.push(s);r.slotId=s.id;r.endTime=end;
   }
   r.status='Approved';r.rejectionReason='';
-  write(K.slots,sl);write(K.reqs,rs);closeM('apOv');toast(t('tApproved'));render();
+  write(K.slots,sl);write(K.reqs,rs);apiPost('update_request', { id, status: 'Approved' });closeM('apOv');toast(t('tApproved'));render();
 }
 function openReject(id){
   const r0=getReqs().find(x=>x.id===id),r=r0&&info(r0);
@@ -1120,7 +1135,7 @@ function doReject(){
   const rs=getReqs(),r=rs.find(x=>x.id===rejId);
   if(!r||r.status!=='Pending')return toast(t('tNotPending'),true);
   r.status='Rejected';r.rejectionReason=$('rjReason').value.trim();
-  write(K.reqs,rs);
+  write(K.reqs,rs);apiPost('update_request', { id: rejId, status: 'Rejected', rejectionReason: r.rejectionReason });
   if(r.slotId&&!activeReqs(r.slotId,r.id).length){
     const sl=getSlots(),s=sl.find(x=>x.id===r.slotId);if(s){s.status='Open';write(K.slots,sl)}
   }
@@ -1130,7 +1145,7 @@ function completeReq(id){
   const r0=getReqs().find(x=>x.id===id),r=r0&&info(r0);if(!r||r.status!=='Approved')return;
   confirmBox({
     title:t('cDoneT'),body:t('cDoneB',{name:r.studentName,date:fmtDate(r.date)}),yes:t('yesDone'),
-    onYes:()=>{const rs=getReqs(),x=rs.find(y=>y.id===id);x.status='Completed';write(K.reqs,rs);toast(t('tDone'));render()}
+    onYes:()=>{const rs=getReqs(),x=rs.find(y=>y.id===id);x.status='Completed';write(K.reqs,rs);apiPost('update_request', { id, status: 'Completed' });toast(t('tDone'));render()}
   });
 }
 
@@ -1556,6 +1571,10 @@ function saveProfile(){
   if(phone&&!/^[0-9+\-\s]{8,15}$/.test(phone))return pfMsg('pfMsg',t('pfErrPhone'));
   if(bio.length>200)return pfMsg('pfMsg',t('pfErrBio'));
   updateUser({dept:g('pfDept'),office:g('pfOffice'),email,phone,subject:g('pfSubject'),bio});
+  apiPost('update_profile', {
+  id: me().id, dept: g('pfDept'), office: g('pfOffice'),
+  email, phone, subject: g('pfSubject'), bio, avatarColor: avBg(me())
+});
   toast(t('pfSaved'));render();
 }
 function savePassword(){
