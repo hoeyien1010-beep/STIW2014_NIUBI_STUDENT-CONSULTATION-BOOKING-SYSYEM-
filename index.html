@@ -926,6 +926,261 @@ body.dark-mode{
 @keyframes bubbleFloatSeven{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(-18px,22px) rotate(180deg)}}
 @keyframes bubbleFloatEight{0%,100%{transform:translate(0,0)}50%{transform:translate(16px,-15px)}}
 
+/* ===== Draggable Cat Assistant (Login Page) ===== */
+.cat-widget{
+  position:fixed;
+  right:28px;
+  bottom:24px;
+  z-index:1250;
+  user-select:none;
+  touch-action:none;
+}
+
+.cat-btn{
+  position:relative;
+  width:84px;
+  height:70px;
+  border:0;
+  padding:0;
+  background:transparent;
+  cursor:grab;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform .18s ease;
+  filter:drop-shadow(0 8px 16px rgba(10,30,70,.28));
+}
+.cat-btn:active{cursor:grabbing;transform:scale(.96)}
+.cat-btn:hover{transform:translateY(-3px)}
+
+.cat-svg{
+  width:100%;
+  height:100%;
+  overflow:visible;
+  pointer-events:none;
+}
+
+.cat-tail{
+  transform-box:fill-box;
+  transform-origin:15% 80%;
+  animation:catTailSwing 2.2s ease-in-out infinite;
+}
+
+@keyframes catTailSwing{
+  0%,100%{transform:rotate(-8deg)}
+  50%{transform:rotate(14deg)}
+}
+
+.cat-eye{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:catBlink 4s infinite;
+}
+
+@keyframes catBlink{
+  0%,45%,49%,100%{transform:scaleY(1)}
+  47%{transform:scaleY(0.1)}
+}
+
+.cat-body-group{
+  transform-box:fill-box;
+  transform-origin:bottom center;
+  animation:catBreathe 3s ease-in-out infinite;
+}
+
+@keyframes catBreathe{
+  0%,100%{transform:scaleY(1)}
+  50%{transform:scaleY(1.03)}
+}
+
+.cat-btn:hover .cat-tail{
+  animation-duration:0.75s;
+}
+
+.cat-qmark{
+  position:absolute;
+  top:-6px;
+  right:2px;
+  width:24px;
+  height:24px;
+  border-radius:999px;
+  background:var(--gold);
+  color:#071936;
+  font-weight:800;
+  font-size:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:2px solid #fff;
+  box-shadow:0 4px 10px rgba(0,0,0,.22);
+  animation:qmarkBob 1.8s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes qmarkBob{
+  0%,100%{transform:translateY(0) rotate(-6deg)}
+  50%{transform:translateY(-4px) rotate(6deg)}
+}
+
+.cat-chat{
+  position:absolute;
+  right:0;
+  bottom:82px;
+  width:300px;
+  max-width:calc(100vw - 32px);
+  background:#ffffff;
+  color:var(--ink);
+  border:1.5px solid #d8e5f7;
+  border-top:4px solid var(--gold);
+  border-radius:16px;
+  box-shadow:0 18px 42px rgba(6,22,51,.28);
+  overflow:hidden;
+  display:none;
+  flex-direction:column;
+  animation:chatPop .18s ease-out;
+}
+.cat-chat.open{display:flex}
+.cat-chat.open-down{bottom:auto;top:82px}
+.cat-chat.open-right{right:auto;left:0}
+
+@keyframes chatPop{
+  from{opacity:0;transform:scale(.94) translateY(6px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+
+.cat-chat-head{
+  background:linear-gradient(135deg,#061633,#16479a);
+  color:#fff;
+  padding:10px 14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:13.5px;
+  font-weight:700;
+}
+.cat-chat-close{
+  border:0;
+  background:rgba(255,255,255,.16);
+  color:#fff;
+  width:24px;
+  height:24px;
+  border-radius:999px;
+  cursor:pointer;
+  font-size:14px;
+  line-height:1;
+}
+.cat-chat-close:hover{background:rgba(255,255,255,.3)}
+
+.cat-chat-body{
+  padding:12px;
+  max-height:195px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  font-size:13px;
+  line-height:1.45;
+}
+.cat-msg{
+  padding:8px 11px;
+  border-radius:12px;
+  max-width:92%;
+}
+.cat-msg.bot{
+  background:#f1f6ff;
+  color:var(--ink);
+  border:1px solid var(--line);
+  align-self:flex-start;
+}
+.cat-msg.user{
+  background:var(--royal);
+  color:#fff;
+  align-self:flex-end;
+}
+
+.cat-options{
+  padding:8px 10px 10px;
+  border-top:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.cat-opt{
+  text-align:left;
+  border:1px solid #cbdcf5;
+  background:#ffffff;
+  color:var(--navy);
+  border-radius:9px;
+  padding:7px 10px;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.15s ease;
+}
+.cat-opt:hover{
+  border-color:var(--gold);
+  background:var(--gold-soft);
+  color:#071936;
+}
+
+.cat-input-row{
+  display:flex;
+  gap:6px;
+  padding:8px 10px 10px;
+  border-top:1px solid var(--line);
+  background:#ffffff;
+}
+.cat-input-row input{
+  flex:1;
+  min-width:0;
+  padding:7px 10px;
+  font-size:12.5px;
+  border-radius:9px;
+  border:1px solid #b9cbea;
+  background:#ffffff;
+  color:var(--ink);
+}
+.cat-send{
+  border:0;
+  border-radius:9px;
+  padding:0 12px;
+  background:var(--gold);
+  color:#071936;
+  font-size:12.5px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.15s ease;
+}
+.cat-send:hover{background:var(--gold-hover)}
+
+body.dark-mode .cat-chat,
+body.dark-mode .cat-input-row{
+  background:#081d3e;
+  border-color:#1d477f;
+  color:#eef4ff;
+}
+body.dark-mode .cat-msg.bot{
+  background:#030d24;
+  border-color:#234a82;
+  color:#eef4ff;
+}
+body.dark-mode .cat-opt{
+  background:#030d24;
+  border-color:#5278b5;
+  color:#fff7db;
+}
+body.dark-mode .cat-opt:hover{
+  background:rgba(251,191,36,.2);
+  color:#fff7db;
+}
+body.dark-mode .cat-input-row input{
+  background:#030d24;
+  border-color:#5278b5;
+  color:#ffffff;
+}
+body.dark-mode .cat-options{
+  border-top-color:#1d477f;
+}
+
 @media(max-width:920px){
   .hero-grid{grid-template-columns:1fr;gap:30px;padding-top:32px}
   .left-copy h2{font-size:34px}
@@ -1143,6 +1398,51 @@ body.dark-mode{
 </footer>
 
 <div id="toast" role="status" aria-live="polite"></div>
+
+<!-- Floating Draggable Cat Assistant -->
+<div class="cat-widget" id="catWidget">
+  <div class="cat-chat" id="catChat" role="dialog" aria-label="Cat Assistant">
+    <div class="cat-chat-head">
+      <span id="catTitle">🐾 Mimi Helper</span>
+      <button type="button" class="cat-chat-close" id="catClose" aria-label="Close">×</button>
+    </div>
+    <div class="cat-chat-body" id="catBody"></div>
+    <div class="cat-options" id="catOptions"></div>
+    <form class="cat-input-row" id="catForm">
+      <input type="text" id="catInput" placeholder="Ask Mimi a question..." autocomplete="off">
+      <button type="submit" class="cat-send" id="catSend">Send</button>
+    </form>
+  </div>
+
+  <button type="button" class="cat-btn" id="catBtn" aria-label="Open assistant chat">
+    <svg class="cat-svg" viewBox="0 0 120 96" aria-hidden="true">
+      <g class="cat-tail">
+        <path d="M86 68 C108 66, 114 48, 104 38 C98 32, 90 36, 92 44 C94 50, 92 58, 82 60"
+              fill="#f8d2b6" stroke="#4b140d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M100 42 L106 44 M101 52 L108 55" stroke="#ee9a78" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+      <g class="cat-body-group">
+        <ellipse cx="64" cy="64" rx="34" ry="22" fill="#fffaf5" stroke="#4b140d" stroke-width="4"/>
+        <path d="M52 44 C72 40, 92 48, 94 64 C84 58, 66 56, 52 58 Z" fill="#f8d2b6"/>
+        <path d="M74 44 L72 52 M84 48 L80 56" stroke="#ee9a78" stroke-width="3.5" stroke-linecap="round"/>
+        <ellipse cx="38" cy="80" rx="10" ry="6" fill="#fffaf5" stroke="#4b140d" stroke-width="3.5"/>
+        <ellipse cx="56" cy="82" rx="10" ry="6" fill="#fffaf5" stroke="#4b140d" stroke-width="3.5"/>
+        <path d="M18 52 C14 36, 20 18, 28 16 C32 15, 38 22, 42 26 C46 25, 52 25, 56 26 C60 22, 66 15, 70 16 C78 18, 82 36, 78 52 C74 68, 22 68, 18 52 Z"
+              fill="#fffaf5" stroke="#4b140d" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M26 22 C24 30, 26 36, 36 36 L34 26 Z" fill="#f8d2b6"/>
+        <path d="M68 22 C70 30, 68 36, 58 36 L60 26 Z" fill="#f8d2b6"/>
+        <path d="M40 27 L42 36 M54 27 L52 36" stroke="#ee9a78" stroke-width="3" stroke-linecap="round"/>
+        <ellipse class="cat-eye" cx="35" cy="46" rx="4.2" ry="4.8" fill="#4b140d"/>
+        <ellipse class="cat-eye" cx="59" cy="46" rx="4.2" ry="4.8" fill="#4b140d"/>
+        <ellipse cx="26" cy="52" rx="4.5" ry="2.2" fill="#f4a28c"/>
+        <ellipse cx="68" cy="52" rx="4.5" ry="2.2" fill="#f4a28c"/>
+        <ellipse cx="47" cy="50" rx="2.5" ry="1.8" fill="#4b140d"/>
+        <path d="M42 54 Q44.5 58 47 54 Q49.5 58 52 54" fill="none" stroke="#4b140d" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <span class="cat-qmark" aria-hidden="true">?</span>
+  </button>
+</div>
 
 <script>
 const KEYS = {
@@ -1484,7 +1784,6 @@ function playOtpResultAnimation(isSuccess, messageText, onComplete) {
   const rowRect = otpRow.getBoundingClientRect();
   const modalRect = modal.getBoundingClientRect();
 
-  // Hide digits while dots animate
   otpBoxes.forEach((b) => b.classList.add('hidden-for-anim'));
 
   modal.classList.remove('state-success', 'state-error');
@@ -1534,7 +1833,6 @@ function playOtpResultAnimation(isSuccess, messageText, onComplete) {
     const elapsed = now - startTime;
     ctx.clearRect(0, 0, viewW, viewH);
 
-    // Phase 3: Ring sweeps in green (success) or red (wrong)
     if (elapsed >= phaseQueueEnd) {
       const ringT = Math.min(1, (elapsed - phaseQueueEnd) / (phaseRingEnd - phaseQueueEnd));
       const eased = easeOutCubic(ringT);
@@ -1550,7 +1848,6 @@ function playOtpResultAnimation(isSuccess, messageText, onComplete) {
       ctx.restore();
     }
 
-    // Phase 1 & 2: Bouncing & queuing dots
     const dotFade = elapsed < phaseQueueEnd
       ? 1
       : Math.max(0, 1 - (elapsed - phaseQueueEnd) / ((phaseRingEnd - phaseQueueEnd) * 0.85));
@@ -1585,7 +1882,6 @@ function playOtpResultAnimation(isSuccess, messageText, onComplete) {
       });
     }
 
-    // Phase 4: Filled circle + white Checkmark (success) or white X (wrong)
     if (elapsed >= phaseRingEnd) {
       if (!showedMsg) {
         showedMsg = true;
@@ -1611,7 +1907,6 @@ function playOtpResultAnimation(isSuccess, messageText, onComplete) {
       ctx.lineJoin = 'round';
 
       if (isSuccess) {
-        // White Checkmark
         const p1 = { x: centerX - 23, y: ringCenterY - 2 };
         const p2 = { x: centerX - 6,  y: ringCenterY + 15 };
         const p3 = { x: centerX + 26, y: ringCenterY - 19 };
@@ -1627,15 +1922,12 @@ function playOtpResultAnimation(isSuccess, messageText, onComplete) {
         }
         ctx.stroke();
       } else {
-        // White X (Cross)
         const s = 21;
-        // First stroke: top-left to bottom-right
         ctx.beginPath();
         const k1 = Math.min(1, iconT / 0.5);
         ctx.moveTo(centerX - s, ringCenterY - s);
         ctx.lineTo(centerX - s + s * 2 * k1, ringCenterY - s + s * 2 * k1);
         ctx.stroke();
-        // Second stroke: top-right to bottom-left
         if (iconT > 0.5) {
           const k2 = Math.min(1, (iconT - 0.5) / 0.5);
           ctx.beginPath();
@@ -1744,7 +2036,6 @@ document.getElementById('fpChangeMethod').addEventListener('click', () => {
   fpMsg.textContent = '';
 });
 
-// Auto-advance & paste support for 6 OTP boxes
 otpInputs.forEach((inp, idx) => {
   inp.addEventListener('input', () => {
     inp.value = inp.value.replace(/\D/g, '').slice(0, 1);
@@ -1907,6 +2198,172 @@ if (localStorage.getItem('cb_darkMode') === 'true') {
 
 seedDemoData(false);
 applyTranslations();
+</script>
+
+<!-- Standalone Cat Assistant Script -->
+<script>
+(() => {
+  const catWidget = document.getElementById('catWidget');
+  const catBtn = document.getElementById('catBtn');
+  const catChat = document.getElementById('catChat');
+  const catClose = document.getElementById('catClose');
+  const catBody = document.getElementById('catBody');
+  const catOptions = document.getElementById('catOptions');
+  const catTitle = document.getElementById('catTitle');
+  const catForm = document.getElementById('catForm');
+  const catInput = document.getElementById('catInput');
+
+  if (!catWidget || !catBtn || !catChat || !catClose || !catBody || !catOptions || !catForm || !catInput) {
+    return;
+  }
+
+  const getLang = () => (typeof lang !== 'undefined' ? lang : 'en');
+
+  const CAT_FAQ = {
+    en: {
+      title: '🐾 Mimi Helper',
+      hello: 'Meow! Need help signing in? Pick a question or type below:',
+      items: [
+        { q: 'What are the demo accounts?', a: 'Student: S1001 / Demo1234!  •  Lecturer: L2001 / Demo1234!' },
+        { q: 'I forgot my password!', a: 'Click "Forgot Password?" above the Sign In button to verify with a 6-digit OTP.' },
+        { q: 'How do I create an account?', a: 'Click "Create an account" below the Sign In button to go to the registration page.' },
+        { q: 'How do I switch theme or language?', a: 'Use EN / BM or the 🌓 button in the top header bar anytime!' }
+      ]
+    },
+    bm: {
+      title: '🐾 Pembantu Mimi',
+      hello: 'Meow! Perlukan bantuan untuk log masuk? Pilih soalan atau taip di bawah:',
+      items: [
+        { q: 'Apakah akaun demo?', a: 'Pelajar: S1001 / Demo1234!  •  Pensyarah: L2001 / Demo1234!' },
+        { q: 'Saya lupa kata laluan!', a: 'Tekan "Lupa Kata Laluan?" di atas butang Log Masuk untuk pengesahan OTP 6 digit.' },
+        { q: 'Bagaimana cara daftar akaun?', a: 'Tekan "Create an account" di bawah butang Log Masuk untuk ke halaman pendaftaran.' },
+        { q: 'Cara tukar tema atau bahasa?', a: 'Guna butang EN / BM atau ikon 🌓 di bahagian atas!' }
+      ]
+    }
+  };
+
+  function appendCatMsg(text, sender) {
+    const div = document.createElement('div');
+    div.className = `cat-msg ${sender}`;
+    div.textContent = text;
+    catBody.appendChild(div);
+    catBody.scrollTop = catBody.scrollHeight;
+  }
+
+  function renderCatChat() {
+    const data = CAT_FAQ[getLang()] || CAT_FAQ.en;
+    catTitle.textContent = data.title;
+    catBody.innerHTML = `<div class="cat-msg bot">${data.hello}</div>`;
+    catOptions.innerHTML = '';
+    data.items.forEach(item => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cat-opt';
+      btn.textContent = item.q;
+      btn.addEventListener('click', () => {
+        appendCatMsg(item.q, 'user');
+        setTimeout(() => appendCatMsg(item.a, 'bot'), 250);
+      });
+      catOptions.appendChild(btn);
+    });
+  }
+
+  function getCatReply(rawText) {
+    const msg = rawText.toLowerCase();
+    const isBM = getLang() === 'bm';
+
+    if (/(hi|hello|hey|hai|meow|salam)/.test(msg)) {
+      return isBM ? 'Meow! Hai! Ada apa saya boleh bantu tentang log masuk? 🐾' : 'Meow! Hi! How can I help you sign in? 🐾';
+    }
+    if (/(demo|test|akaun|account|s1001|l2001)/.test(msg)) {
+      return isBM
+        ? 'Pelajar: S1001 (Demo1234!) • Pensyarah: L2001 (Demo1234!). Anda juga boleh tekan butang demo di bawah borang.'
+        : 'Student: S1001 (Demo1234!) • Lecturer: L2001 (Demo1234!). You can also click the quick demo pills below the form.';
+    }
+    if (/(forgot|lupa|reset|otp|code|kod)/.test(msg)) {
+      return isBM
+        ? 'Tekan pautan "Lupa Kata Laluan?" di atas butang Log Masuk untuk terima OTP 6 digit melalui emel atau telefon.'
+        : 'Click "Forgot Password?" above the Sign In button to get a 6-digit OTP via email or phone.';
+    }
+    if (/(register|daftar|create|cipta|sign up)/.test(msg)) {
+      return isBM
+        ? 'Tekan pautan "Create an account" di bawah butang Log Masuk untuk mendaftar akaun baru.'
+        : 'Click "Create an account" below the Sign In button to register a new student or lecturer profile.';
+    }
+    if (/(dark|light|theme|tema|gelap|cerah|mode|mod)/.test(msg)) {
+      return isBM
+        ? 'Tekan ikon 🌓 di bahagian atas untuk tukar mod gelap atau cerah.'
+        : 'Click the 🌓 icon in the top header to toggle Dark / Light mode.';
+    }
+    if (/(thank|terima kasih|tq|thx|bye|ok)/.test(msg)) {
+      return isBM ? 'Sama-sama! Meow~ 🐾' : 'You’re welcome! Meow~ 🐾';
+    }
+    return isBM
+      ? 'Meow? Cuba tanya tentang akaun demo, lupa kata laluan, daftar akaun, atau klik soalan contoh di atas!'
+      : 'Meow? Try asking about demo accounts, forgot password, registering, or click a quick question above!';
+  }
+
+  function positionCatChat() {
+    const rect = catWidget.getBoundingClientRect();
+    catChat.classList.toggle('open-down', rect.top < 380);
+    catChat.classList.toggle('open-right', rect.left < 240);
+  }
+
+  function toggleCatChat() {
+    renderCatChat();
+    catChat.classList.toggle('open');
+    if (catChat.classList.contains('open')) positionCatChat();
+  }
+
+  catForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = catInput.value.trim();
+    if (!text) return;
+    appendCatMsg(text, 'user');
+    catInput.value = '';
+    setTimeout(() => appendCatMsg(getCatReply(text), 'bot'), 350);
+  });
+
+  let isDragging = false, moved = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+  catBtn.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    moved = false;
+    const rect = catWidget.getBoundingClientRect();
+    origLeft = rect.left;
+    origTop = rect.top;
+    startX = e.clientX;
+    startY = e.clientY;
+    catBtn.setPointerCapture(e.pointerId);
+  });
+
+  catBtn.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    if (Math.hypot(dx, dy) > 10) moved = true;
+    if (!moved) return;
+
+    catWidget.style.right = 'auto';
+    catWidget.style.bottom = 'auto';
+    const maxX = window.innerWidth - catWidget.offsetWidth - 8;
+    const maxY = window.innerHeight - catWidget.offsetHeight - 8;
+    catWidget.style.left = Math.max(8, Math.min(maxX, origLeft + dx)) + 'px';
+    catWidget.style.top = Math.max(8, Math.min(maxY, origTop + dy)) + 'px';
+    if (catChat.classList.contains('open')) positionCatChat();
+  });
+
+  catBtn.addEventListener('pointerup', (e) => {
+    if (!isDragging) return;
+    isDragging = false;
+    if (catBtn.hasPointerCapture(e.pointerId)) catBtn.releasePointerCapture(e.pointerId);
+    if (!moved) toggleCatChat();
+  });
+
+  catClose.addEventListener('click', () => catChat.classList.remove('open'));
+
+  renderCatChat();
+})();
 </script>
 </body>
 </html>
