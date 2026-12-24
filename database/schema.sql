@@ -7,7 +7,16 @@ USE universitydb;
 CREATE TABLE IF NOT EXISTS users (
     id VARCHAR(20) PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
-    role ENUM('student', 'lecturer', 'counselor', 'admin') NOT NULL
+    role ENUM('student', 'lecturer', 'counselor', 'admin') NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    dept VARCHAR(60),
+    office VARCHAR(60),
+    phone VARCHAR(20),
+    subject VARCHAR(60),
+    bio VARCHAR(200),
+    avatar_color VARCHAR(10) DEFAULT '#dfe6ff',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE IF NOT EXISTS slots (
@@ -40,7 +49,7 @@ CREATE TABLE IF NOT EXISTS requests (
     mode ENUM('Online', 'Face-to-Face'),
     subject VARCHAR(100) NOT NULL,
     topic VARCHAR(300) NOT NULL,
-    status ENUM('Pending', 'Approved', 'Rejected', 'Canceled') NOT NULL DEFAULT 'Pending',
+    status ENUM('Pending', 'Approved', 'Completed', 'Rejected', 'Canceled') NOT NULL DEFAULT 'Pending',
     rejection_reason TEXT,
     cancel_reason TEXT,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
