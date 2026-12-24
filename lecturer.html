@@ -6,304 +6,696 @@
 <title>Consultation Desk – Lecturer</title>
 <style>
 :root{
-  --navy:#212a5f; --navy-d:#18204b; --ink:#16205a; --gold:#f2b705; --gold-d:#d9a400;
-  --blue:#1d4ed8; --bg:#f5f8fe; --line:#dbe3f1; --muted:#5b6788; --white:#fff;
-  --red:#b42323; --green:#17693a;
-  --serif:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
-  --sans:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  --navy:#212a5f; --navy-d:#18204b; --navy-s:#eef1f8; --ink:#19213a;
+  --gold:#f2b705; --gold-d:#d9a400; --gold-s:#fef3c7; --gold-t:#8a5a00;
+  --blue:#1d4ed8; --bg:#f4f5f7; --surface:#fff; --subtle:#f8f9fc;
+  --line:#e4e7ee; --line-d:#d3d8e4; --muted:#636c82; --muted-l:#8a93a6;
+  --red:#b42323; --red-s:#feeaea; --green:#166534; --green-s:#e4f4ea;
+  --mint:#d3e4e1; --pink:#fcd5e6; --yel:#fde4a4; --lav:#d9cdea;
+  --sans:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  --r-sm:8px; --r-md:12px; --r-lg:16px;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15px}
-button{font-family:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--ink);
+  font-size:14.5px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ico-sm{width:15px;height:15px}
 
-.app{display:grid;grid-template-columns:395px 1fr;min-height:100vh}
-/* ---------- sidebar ---------- */
-.side{background:var(--navy);color:#fff;display:flex;flex-direction:column;border-right:5px solid var(--gold);position:sticky;top:0;height:100vh}
-.brand{display:flex;gap:16px;align-items:center;padding:24px 28px 18px}
-.logo{width:56px;height:56px;border:2px solid var(--gold);display:grid;place-items:center;font:600 32px var(--serif);color:var(--gold)}
-.brand h1{margin:0;font:600 28px var(--serif)}
-.brand p{margin:2px 0 0;font-size:15px;color:#b9c3f2}
-.user{display:flex;gap:14px;align-items:center;padding:6px 28px;cursor:pointer}
-.bav{cursor:pointer}
-.avatar{width:50px;height:50px;border-radius:50%;background:#dfe6ff;color:var(--navy);display:grid;place-items:center;font-weight:700}
-.user b{display:block;font-size:17px}.user small{color:#b9c3f2;font-size:14px}
-.lang{margin:16px 28px 22px;display:inline-flex;border:2px solid #9aa6e0;border-radius:30px;padding:3px;align-self:flex-start}
-.lang button{border:0;background:none;color:#fff;font-weight:700;padding:8px 20px;border-radius:30px}
-.lang button.on{background:var(--gold);color:var(--navy)}
-.nav{flex:1;overflow:auto;border-top:1px solid #3a4580;padding:6px 28px}
-.sec{border-bottom:1px solid #3a4580}
-.sec>button{width:100%;background:none;border:0;color:#fff;text-align:left;display:flex;align-items:center;gap:14px;padding:18px 0;font:600 21px var(--serif)}
-.sec>button .chev{color:var(--gold);font:700 16px var(--sans);width:14px}
-.sec>button .dot{margin-left:auto;width:9px;height:9px;border-radius:50%;background:var(--gold)}
-.sec.active>button{color:var(--gold)}
-.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0 0 18px 28px}
-.chip{background:none;border:1.5px solid #8a96d6;color:#fff;padding:8px 14px;font-size:15px;font-weight:600}
-.chip small{opacity:.7;margin-left:4px}
-.chip.on{background:var(--gold);border-color:var(--gold);color:var(--navy)}
-.sidefoot{padding:18px 28px 22px;border-top:1px solid #3a4580}
-.btn-outline{width:100%;background:none;border:2px solid #aab4ea;color:#fff;font:600 17px var(--sans);padding:14px}
-.row2{display:flex;gap:10px;margin-top:14px}
-.row2 button{flex:1;background:none;border:1.5px solid #6a77c0;color:#cfd6fb;padding:11px;font-size:14px}
-.btn-outline:hover,.row2 button:hover{background:#2b3675}
+/* ---------- App Shell ---------- */
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}
 
-/* ---------- main ---------- */
-.tabs{display:flex;gap:42px;background:#fff;border-bottom:1px solid var(--line);padding:0 140px;position:sticky;top:0;z-index:5}
-.tab{background:none;border:0;padding:18px 0 16px;font:500 18px var(--sans);color:var(--muted);border-bottom:4px solid transparent;display:flex;gap:10px;align-items:center}
-.tab.on{color:var(--ink);font-weight:600;border-color:var(--gold)}
-.pill{background:var(--navy);color:#fff;border-radius:20px;font-size:13px;font-weight:700;padding:2px 9px}
-.tab.on .pill{background:var(--gold);color:var(--navy)}
-.wrap{padding:42px 140px 70px;max-width:1500px}
-.hero{display:flex;justify-content:space-between;gap:40px;align-items:flex-start;margin-bottom:26px}
-.hero h2{margin:46px 0 16px;font:600 52px/1.1 var(--serif);color:var(--ink)}
-.hero p{margin:0;max-width:560px;font:19px/1.7 var(--serif);color:var(--muted)}
-.glance{border-left:4px solid var(--gold);padding-left:22px;min-width:300px;margin-top:10px}
-.glance h4{margin:0 0 12px;font:600 21px var(--serif)}
-.glance div{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);color:var(--muted)}
-.glance div:first-of-type{border-top:0}
-.glance b{font:600 27px var(--serif);color:var(--blue);line-height:1}
-.toolbar{display:flex;gap:14px;align-items:stretch;margin-top:6px}
-.search{flex:1;display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);padding:0 18px}
-.search:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px #c9d6fb}
-.search input{flex:1;border:0;outline:0;padding:18px 0;font:17px var(--sans);background:none;color:var(--ink)}
-.search svg{width:20px;height:20px;stroke:var(--muted);fill:none;stroke-width:2}
-.viewtog{display:flex;border:2px solid var(--line);background:#fff}
-.viewtog button{border:0;background:none;padding:0 16px;font-weight:600;color:var(--muted)}
-.viewtog button.on{background:var(--navy);color:#fff}
-.btn-gold{background:var(--gold);border:0;color:var(--navy);font:700 17px var(--sans);padding:14px 26px}
-.btn-gold:hover{background:var(--gold-d)}
-.count{margin:20px 0 14px;color:var(--muted);font-size:16px}
-.list{border-top:4px solid var(--navy);background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy)}
-.list.card{display:grid;grid-template-columns:repeat(auto-fill,minmax(480px,1fr));gap:18px;background:none;border:0;border-top:4px solid var(--navy);padding-top:18px}
-.list.card .item{border:1px solid var(--line);background:#fff}
-.item{display:flex;gap:34px;padding:30px 36px 28px 32px;border-bottom:1px solid var(--line);position:relative;border-left:4px solid transparent}
-.item:last-child{border-bottom:0}
-.item.hi{border-left-color:var(--gold)}
-.date{min-width:116px;padding-top:12px;border-top:4px solid var(--gold);align-self:flex-start}
-.date.s-Approved{border-color:var(--green)} .date.s-Rejected{border-color:#d33}
-.date.s-Canceled{border-color:#9aa6bd} .date.s-Completed{border-color:var(--blue)}
-.date b{display:block;font:600 52px/1 var(--serif);color:var(--ink)}
-.date .mon{display:block;color:var(--blue);font-weight:700;font-size:18px;margin-top:8px}
-.date .wd{color:var(--muted);font-size:15px}
-.body{flex:1;min-width:0}
-.body h3{margin:0;font:600 27px var(--serif);color:var(--ink)}
-.body .sub{color:var(--blue);font-weight:600;font-size:18px;margin:6px 0 18px;word-break:break-all}
-.meta{display:flex;gap:0;flex-wrap:wrap}
-.meta>div{border-left:2px solid var(--line);padding:2px 26px 2px 16px;margin-right:6px}
-.meta label{display:block;color:var(--muted);font-size:15px}
-.meta span{font-weight:600;font-size:18px;color:var(--ink);overflow-wrap:anywhere}
-.sq{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:baseline}
-.sq.F{background:var(--gold)} .sq.O{background:var(--blue)}
-.topic{margin-top:18px;border-left:3px solid var(--line);padding-left:18px;color:var(--muted)}
-.topic i{font:italic 19px var(--serif);color:var(--ink);margin-left:6px}
-.stamp{margin-top:14px;color:var(--muted);font-size:14px}
-.rejnote{margin-top:12px;color:var(--red);font-size:15px}
-.right{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:16px}
-.badge{border:1px solid;padding:7px 14px;font-weight:700;font-size:15px;white-space:nowrap}
-.b-Pending{background:#fdf0bf;color:#8a6100;border-color:#e9cf70}
-.b-Approved{background:#dff3e4;color:var(--green);border-color:#8fcfa0}
-.b-Rejected{background:#fde4e4;color:#a31f1f;border-color:#efb0b0}
-.b-Completed{background:#e0e9ff;color:#1e3a9f;border-color:#a9bdf3}
-.b-Canceled{background:#eaeef5;color:#4a5570;border-color:#c5cddd}
-.b-Open{background:#e6f3ff;color:#0e4f9a;border-color:#a9cdf0}
-.b-Booked{background:#fdf0bf;color:#8a6100;border-color:#e9cf70}
-.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-.acts:not(:empty){margin-top:18px}
-.bdg{position:absolute;top:30px;right:34px}
-.body h3,.body .sub{padding-right:140px}
-.item .body{min-width:0}
-.btn{background:#fff;border:1.5px solid;padding:13px 22px;font-weight:700;font-size:16px}
-.btn-ok{background:var(--gold);border-color:var(--gold);color:var(--navy)}
-.btn-ok:hover{background:var(--gold-d)}
-.btn-no{color:var(--red);border-color:#e7b4b4}.btn-no:hover{background:#fdf0f0}
-.btn-ln{color:var(--blue);border-color:#b6c6f3}.btn-ln:hover{background:#eef3ff}
-.empty{padding:60px 30px;text-align:center;color:var(--muted);font:19px/1.6 var(--serif)}
-.sectitle{margin:44px 0 14px;font:600 28px var(--serif)}
-.foot{border-top:1px solid var(--line);margin-top:34px;padding-top:20px;color:var(--muted)}
+/* ---------- UUM Photo Sidebar (Scheme 2 - Transparent Overlay) ---------- */
+.side{
+  background-color:var(--navy-d);
+  background-image:
+    linear-gradient(180deg,
+      rgba(20,30,68,.88) 0%,
+      rgba(24,36,76,.62) 38%,
+      rgba(18,28,58,.58) 70%,
+      rgba(14,22,46,.80) 100%),
+    url("uum-bg.jpg");
+  background-size:cover;
+  background-position:44% 38%;
+  background-repeat:no-repeat;
+  border-right:1px solid rgba(255,255,255,.14);
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  position:sticky;
+  top:0;
+  height:100vh;
+  padding:24px 16px 16px;
+  z-index:20;
+}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 10px 18px}
+.logo{
+  width:54px;height:54px;
+  background:transparent;
+  display:grid;place-items:center;
+  flex:none;overflow:visible;
+  box-shadow:none;padding:0;
+}
+.logo img{
+  width:100%;height:100%;object-fit:contain;display:block;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.35));
+}
+.logo.fb{
+  border-radius:11px;
+  background:var(--navy);color:var(--gold);
+  font-weight:800;font-size:19px;letter-spacing:-.5px;
+  border:1px solid rgba(255,255,255,.22);
+}
+.brand h1{
+  margin:0;font-size:18px;font-weight:700;letter-spacing:-.2px;
+  color:#fff;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.45);
+}
+.brand p{
+  margin:3px 0 0;font-size:13.5px;
+  color:rgba(255,255,255,.88);text-shadow:0 1px 3px rgba(0,0,0,.45);
+}
 
+.nav-sec{
+  font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  color:rgba(255,255,255,.84);padding:12px 14px 8px;
+  text-shadow:0 1px 3px rgba(0,0,0,.45);
+}
+.sidenav{display:flex;flex-direction:column;gap:3px}
+.navbtn{
+  width:100%;border:0;background:transparent;color:rgba(255,255,255,.92);
+  display:flex;align-items:center;gap:11px;
+  padding:12px 14px;border-radius:12px;
+  font-size:15.5px;font-weight:500;text-align:left;
+  position:relative;transition:background .15s,color .15s;
+  text-shadow:0 1px 3px rgba(0,0,0,.45);
+}
+.navbtn:hover{background:rgba(255,255,255,.14);color:#fff}
+.navbtn.on{
+  background:rgba(20,30,68,.46);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  color:#fff;font-weight:600;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.20);
+}
+.navbtn.on::before{
+  content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;
+  border-radius:0 3px 3px 0;background:var(--gold);
+}
+.navbtn .lbl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.npill{
+  font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;
+  background:rgba(255,255,255,.24);color:#fff;font-variant-numeric:tabular-nums;
+  text-shadow:none;
+}
+.npill.alert{background:var(--gold);color:var(--navy-d)}
+.navbtn.on .npill:not(.alert){background:rgba(255,255,255,.30);color:#fff}
 
-/* ---------- pastel bento overview ---------- */
-.bento{overflow:hidden;background:#f3f4f4;border-radius:30px;padding:28px 30px;color:#1c1f26;--mint:#d3e4e1;--pink:#fcd5e6;--yel:#fde4a4;--lav:#d9cdea}
-.bh{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:26px}
-.bh h2{margin:0;font:500 36px/1.15 var(--sans);letter-spacing:-.5px}
-.bsr{display:flex;align-items:center;gap:12px}
-.bsr input{border:0;background:#fff;border-radius:40px;padding:14px 22px;font:15px var(--sans);min-width:240px;outline:0;color:#1c1f26}
-.bsr input:focus{box-shadow:0 0 0 3px #c9d6fb}
-.bav{width:48px;height:48px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:600}
-.bgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px}
-.bt{font:500 26px var(--sans);margin:0 0 14px;letter-spacing:-.3px}
-.bt small{color:#a9aec0;font-size:inherit;font-weight:500}
-.bcards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:30px}
-.bc{border-radius:30px;padding:16px 16px 16px 22px;min-height:168px;display:flex;flex-direction:column;justify-content:space-between;position:relative;text-align:left;border:0;font:inherit;color:inherit}
+.side-cta{
+  margin:16px 6px 0;
+  border:0;border-radius:10px;
+  background:var(--gold);color:var(--navy-d);
+  padding:14px 16px;font-size:15.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 4px 14px rgba(0,0,0,.24);
+  transition:background .15s,transform .1s;
+}
+.side-cta:hover{background:#ffca28}
+.side-cta:active{transform:scale(.985)}
+
+.side-spacer{flex:1;min-height:16px}
+
+.sidenext{
+  margin:0 4px 12px;padding:12px 13px;border-radius:12px;
+  background:rgba(12,18,46,.62);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.22);
+  text-align:left;width:calc(100% - 8px);color:#fff;
+  transition:border-color .15s,background .15s;
+}
+.sidenext:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.38)}
+.sn-top{
+  font-size:11.5px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.07em;color:rgba(255,255,255,.86);
+}
+.sn-name{
+  font-size:15.5px;font-weight:600;margin-top:5px;color:#fff;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.sn-time{
+  font-size:13px;color:rgba(255,255,255,.88);margin-top:3px;
+  font-variant-numeric:tabular-nums;
+}
+
+.sidefoot{border-top:1px solid rgba(255,255,255,.18);padding:12px 4px 0}
+.userbtn{
+  width:100%;border:0;background:transparent;border-radius:11px;
+  padding:8px;display:flex;align-items:center;gap:10px;text-align:left;
+  transition:background .15s;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);
+}
+.userbtn:hover,.userbtn.on{background:rgba(255,255,255,.16)}
+.avatar{
+  width:38px;height:38px;border-radius:50%;background:#dfe6ff;color:var(--navy);
+  display:grid;place-items:center;font-weight:700;font-size:13.5px;flex:none;
+  border:2px solid rgba(255,255,255,.55);text-shadow:none;
+}
+.uinfo{flex:1;min-width:0}
+.uinfo b{display:block;font-size:13.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uinfo small{display:block;font-size:12px;color:rgba(255,255,255,.80);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.userbtn .ico{color:rgba(255,255,255,.78)}
+
+/* ---------- Main Area ---------- */
+main{min-width:0}
+.wrap{padding:32px 40px 56px;max-width:1240px;margin:0 auto}
+.wrap.ovw{padding:28px 34px 48px;max-width:1320px}
+
+/* ---------- Page Header (My Slots / Requests) ---------- */
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.ph h2{margin:0;font-size:27px;font-weight:700;letter-spacing:-.4px;color:var(--ink);line-height:1.2}
+.ph p{margin:5px 0 0;font-size:14px;color:var(--muted);max-width:580px}
+.ph-stats{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.pstat{display:flex;align-items:baseline;gap:7px;font-size:13px;color:var(--muted)}
+.pstat b{font-size:21px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1}
+.pstat.amber b{color:#a16207}
+.pstat.green b{color:var(--green)}
+.btn-primary{
+  background:var(--navy);border:0;color:#fff;border-radius:10px;
+  padding:10px 18px;font-size:14px;font-weight:600;
+  display:inline-flex;align-items:center;gap:7px;transition:background .15s;
+}
+.btn-primary:hover{background:var(--navy-d)}
+
+/* ---------- In-Page Status Tabs ---------- */
+.stbar{
+  display:flex;align-items:center;gap:6px;
+  border-bottom:1px solid var(--line-d);
+  margin-bottom:16px;overflow-x:auto;scrollbar-width:none;
+}
+.stbar::-webkit-scrollbar{display:none}
+.sttab{
+  border:0;background:transparent;color:var(--muted);
+  padding:11px 14px 12px;font-size:13.5px;font-weight:500;
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  border-bottom:2.5px solid transparent;margin-bottom:-1px;
+  transition:color .15s,border-color .15s;
+}
+.sttab:hover{color:var(--ink)}
+.sttab.on{color:var(--navy);font-weight:600;border-bottom-color:var(--gold)}
+.sttab .cnt{
+  font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;
+  background:#e8ebf2;color:#4f5870;font-variant-numeric:tabular-nums;
+}
+.sttab.on .cnt{background:var(--navy-s);color:var(--navy)}
+.sttab .cnt.hot{background:var(--gold-s);color:var(--gold-t)}
+
+/* ---------- Inline Filter Toolbar ---------- */
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.search{
+  flex:1;min-width:220px;display:flex;align-items:center;gap:9px;
+  background:var(--surface);border:1px solid var(--line-d);
+  border-radius:10px;padding:0 13px;height:40px;transition:border-color .15s,box-shadow .15s;
+}
+.search:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+.search .ico{color:var(--muted-l)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:14px;color:var(--ink);padding:8px 0}
+.fsel{
+  height:40px;border:1px solid var(--line-d);border-radius:10px;
+  background:var(--surface);color:var(--ink);font-size:13.5px;font-weight:500;
+  padding:0 30px 0 12px;cursor:pointer;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23636c82' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;
+}
+.fsel:hover{border-color:#b7bfcf}
+.viewtog{
+  display:inline-flex;background:#e9ecf2;padding:3px;border-radius:10px;height:40px;gap:2px;
+}
+.viewtog button{
+  border:0;background:transparent;border-radius:7px;padding:0 11px;
+  font-size:13px;font-weight:600;color:var(--muted);
+  display:inline-flex;align-items:center;gap:5px;transition:background .15s,color .15s;
+}
+.viewtog button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.08)}
+
+.countline{font-size:12.5px;color:var(--muted);margin:2px 0 10px;font-variant-numeric:tabular-nums}
+
+/* ---------- Clean Editorial Rows & Cards ---------- */
+.grp-head{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 20px;background:var(--subtle);
+  border-bottom:1px solid var(--line);
+  font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);
+}
+.grp-head .gc{
+  background:#e6eaf2;color:#4a5368;border-radius:999px;
+  padding:1px 7px;font-size:11px;font-variant-numeric:tabular-nums;
+}
+.grp-head.card-grp{
+  background:none;border:0;padding:18px 2px 8px;
+}
+.grp-head.card-grp:first-child{padding-top:4px}
+
+.sheet{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;overflow:hidden;
+}
+.row-item{
+  display:grid;
+  grid-template-columns:148px minmax(0,1fr) auto auto;
+  gap:20px;align-items:center;
+  padding:18px 22px;
+  border-bottom:1px solid var(--line);
+  transition:background .14s;
+  position:relative;
+}
+.row-item:last-child{border-bottom:0}
+.row-item:hover{background:#fafbfe}
+.row-item.is-hi{box-shadow:inset 3px 0 0 var(--gold)}
+.row-item.is-muted{opacity:.82}
+
+.dt-col{display:flex;flex-direction:column;gap:2px;font-variant-numeric:tabular-nums}
+.dt-main{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;font-weight:600;color:var(--ink)}
+.dt-time{font-size:13px;color:var(--muted);font-weight:500}
+.dt-wd{font-size:12px;color:var(--muted-l)}
+.mini-tag{
+  font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;
+  background:#edf2ff;color:var(--blue);letter-spacing:.01em;
+}
+.mini-tag.past{background:#eef0f5;color:#667085}
+.mini-tag.cust{background:#f3efff;color:#5b3cc4}
+
+.info-col{min-width:0;display:flex;flex-direction:column;gap:5px}
+.title-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.title-line h3{margin:0;font-size:15.5px;font-weight:650;color:var(--ink);line-height:1.3}
+.sid{font-size:12.5px;color:var(--muted-l);font-weight:500;font-variant-numeric:tabular-nums}
+.meta-line{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.mchip{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:100%}
+.mchip a{color:var(--blue);text-decoration:none;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.mchip a:hover{text-decoration:underline}
+.mdot{width:7px;height:7px;border-radius:50%;flex:none}
+.mdot.F{background:var(--gold-d)}
+.mdot.O{background:var(--blue)}
+.icobtn{
+  border:0;background:transparent;color:var(--muted-l);
+  width:24px;height:24px;border-radius:6px;display:inline-grid;place-items:center;padding:0;
+}
+.icobtn:hover{background:#eceff5;color:var(--ink)}
+.topic-line{
+  font-size:13px;color:#4a5368;border-left:2px solid #d5dce9;padding-left:9px;margin-top:2px;
+}
+.topic-line span{color:var(--muted-l);margin-right:4px}
+.rej-line{
+  font-size:12.5px;color:var(--red);background:var(--red-s);
+  padding:5px 9px;border-radius:7px;display:inline-block;margin-top:2px;max-width:fit-content;
+}
+.stamp-line{font-size:11.5px;color:var(--muted-l);font-variant-numeric:tabular-nums}
+
+.status-col{display:flex;justify-content:flex-end}
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;
+}
+.b-Pending,.b-Requested{background:var(--gold-s);color:var(--gold-t)}
+.b-Approved,.b-Booked{background:var(--green-s);color:var(--green)}
+.b-Completed{background:#e7edff;color:#1e3a9f}
+.b-Open{background:#e6f2fc;color:#0c4f8f}
+.b-Rejected{background:var(--red-s);color:#a31f1f}
+.b-Canceled{background:#eceff4;color:#525d73}
+
+.acts-col{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap;min-width:168px}
+.btn{
+  border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600;
+  border:1px solid transparent;display:inline-flex;align-items:center;gap:5px;
+  transition:background .14s,border-color .14s,color .14s;white-space:nowrap;
+}
+.btn-ok{background:var(--navy);color:#fff}
+.btn-ok:hover{background:var(--navy-d)}
+.btn-gold-sm{background:var(--gold);color:var(--navy)}
+.btn-gold-sm:hover{background:var(--gold-d)}
+.btn-no{background:var(--surface);border-color:#e8c4c4;color:var(--red)}
+.btn-no:hover{background:var(--red-s)}
+.btn-ln{background:var(--surface);border-color:var(--line-d);color:#3b455e}
+.btn-ln:hover{background:#f3f5fa;border-color:#bcc4d6}
+
+/* Card view */
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(350px,1fr));
+  gap:14px;
+}
+.card-item{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:18px 18px 15px;display:flex;flex-direction:column;gap:12px;
+  transition:border-color .15s,box-shadow .15s;
+}
+.card-item:hover{border-color:#ccd3e1;box-shadow:0 6px 18px rgba(25,33,58,.05)}
+.card-item.is-hi{border-top:3px solid var(--gold);padding-top:16px}
+.card-item.is-muted{opacity:.85}
+.ci-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ci-foot{
+  margin-top:auto;padding-top:12px;border-top:1px solid var(--line);
+  display:flex;justify-content:flex-end;gap:7px;flex-wrap:wrap;
+}
+
+.empty{
+  padding:52px 24px;text-align:center;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+}
+.empty .eico{
+  width:44px;height:44px;border-radius:12px;background:var(--subtle);
+  color:var(--muted-l);display:grid;place-items:center;
+}
+.empty p{margin:0;font-size:14.5px;max-width:360px}
+
+/* ---------- Pastel Bento Overview ---------- */
+.bento{
+  overflow:hidden;background:#f3f4f4;border-radius:26px;padding:24px 26px;color:#1c1f26;
+  --mint:#d3e4e1;--pink:#fcd5e6;--yel:#fde4a4;--lav:#d9cdea;
+}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.bh h2{margin:0;font-size:30px;font-weight:600;line-height:1.2;letter-spacing:-.5px}
+.bsr{display:flex;align-items:center;gap:10px}
+.bsr input{
+  border:1px solid rgba(28,31,38,.08);background:#fff;border-radius:40px;
+  padding:11px 18px;font-size:14px;min-width:220px;outline:0;color:#1c1f26;
+}
+.bsr input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,78,216,.14)}
+.bav{
+  width:42px;height:42px;border-radius:50%;background:var(--gold);color:var(--navy);
+  display:grid;place-items:center;font-weight:700;font-size:14px;border:0;cursor:pointer;flex:none;
+}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:26px}
+.bt-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.bt{font-size:21px;font-weight:600;margin:0 0 12px;letter-spacing:-.3px}
+.bt-row .bt{margin:0}
+.bt small{color:#8c92a4;font-size:18px;font-weight:500}
+.ovrange{display:inline-flex;background:#e6e8ec;border-radius:999px;padding:3px;gap:2px}
+.ovrange button{
+  border:0;background:transparent;border-radius:999px;padding:4px 10px;
+  font-size:12px;font-weight:600;color:#5b6270;transition:background .14s,color .14s;
+}
+.ovrange button.on{background:#fff;color:#1c1f26;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+.bcards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+.bc{
+  border-radius:26px;padding:15px 15px 15px 20px;min-height:156px;
+  display:flex;flex-direction:column;justify-content:space-between;position:relative;
+  text-align:left;border:0;color:inherit;
+}
 .bc.pink{background:var(--pink)}.bc.mint{background:var(--mint)}
-.btag{position:absolute;right:16px;top:14px;background:#fff;border-radius:20px;font-size:12px;padding:4px 11px}
-.bav2{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;display:grid;place-items:center;margin-top:26px;border:2px solid rgba(255,255,255,.7)}
+.btag{position:absolute;right:15px;top:13px;background:#fff;border-radius:20px;font-size:12px;font-weight:500;padding:3px 10px}
+.bav2{
+  width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;
+  font-size:12px;font-weight:600;display:grid;place-items:center;margin-top:22px;border:2px solid rgba(255,255,255,.75);
+}
 .bc .row{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
-.bc b{display:block;font:500 21px var(--sans)}.bc span.s{font-size:13px;color:#4c5160}
-.arr{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;border:0;flex:none;cursor:pointer;color:#1c1f26}
+.bc b{display:block;font-size:18px;font-weight:600;line-height:1.25}
+.bc span.s{font-size:12.5px;color:#4c5160;font-variant-numeric:tabular-nums}
+.arr{
+  width:40px;height:40px;border-radius:50%;background:#fff;
+  display:grid;place-items:center;font-size:18px;border:0;flex:none;color:#1c1f26;
+}
 .arr:hover{background:var(--gold)}
-.bc.empty{grid-column:1/-1;background:var(--mint);min-height:110px;justify-content:center;font-size:17px}
+.bc.empty{grid-column:1/-1;background:var(--mint);min-height:102px;justify-content:center;font-size:15.5px;font-weight:500}
+
 .bstats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
-.bs{border-radius:28px;padding:16px 14px 14px 20px;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.bs{border-radius:24px;padding:15px 13px 13px 18px;border:0;text-align:left;color:inherit}
 .bs.m{background:var(--mint)}.bs.y{background:var(--yel)}.bs.l{background:var(--lav)}
-.bs .lb{font-size:15px}.bs .vr{display:flex;justify-content:space-between;align-items:flex-end}
-.bs .n{font:500 46px/1.15 var(--sans)}
-.bs .arr{width:38px;height:38px;font-size:17px}
-.bnext{background:var(--yel);border-radius:30px;padding:18px 68px 24px 68px;min-height:178px}
-.bnext .top{display:flex;justify-content:space-between;align-items:center;font-size:15px;gap:10px}
-.bnext .where{font-size:14px;color:#6b5a28;margin:14px 0 4px}
-.bnext h3{margin:0 0 14px;font:500 28px/1.2 var(--sans)}
-.pbar{height:8px;background:#e3c877;border-radius:8px;overflow:hidden}.pbar i{display:block;height:100%;background:#1c1f26;border-radius:8px}
-.bcal{background:#fff;border-radius:30px;padding:18px 16px 14px}
-.bcal .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.bcal .hd b{font:500 20px var(--sans)}
-.bcal .nv button{border:0;background:none;font-size:22px;padding:0 8px;color:#444}
-.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0;text-align:center}
-.cwd{font-size:12px;color:#8a8f98;padding-bottom:6px}
-.cd{border:0;background:none;width:36px;height:36px;border-radius:50%;margin:auto;font:14px var(--sans);color:#1c1f26;cursor:pointer}
-.cd.o{color:#c3c7d0}.cd.book{background:var(--mint)}.cd.pend{background:var(--yel)}
-.cd.today{background:#1c1f26;color:#fff}
-.cd{transition:background .15s ease}
-.cd:hover:not(:disabled):not(.today){background:#dcdfe4}.cd.sel{outline:2px solid var(--navy);outline-offset:1px}
-.leg{display:flex;gap:14px;font-size:12px;color:#6b7080;margin-top:10px}
-.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
-.dtitle{font:500 17px var(--sans);margin:18px 0 10px}
-.dp{border-radius:24px;padding:10px 14px 10px 10px;margin-bottom:8px;display:flex;gap:12px;align-items:center;font-size:15px}
-.dp.b{background:var(--mint)}.dp.p{background:var(--yel)}.dp.o{background:#ece6f6}
-.dp .dt{background:#fff;border-radius:18px;padding:8px 10px;font-weight:600;font-size:13px;min-width:56px;text-align:center}
-.dp small{display:block;color:#4c5160;font-size:12px;word-break:break-all}
-.dp.none{background:#fff;color:#8a8f98;font-size:14px;padding:16px}
-.bmore{background:none;border:0;color:var(--blue);font:600 14px var(--sans);margin-top:6px;cursor:pointer}
-/* hover "sink" effect: cards look raised, then press down when the mouse is over them */
-.bc,.bs,.bnext,.bcal,.dp:not(.none){box-shadow:0 6px 0 rgba(28,31,38,.10),0 12px 22px rgba(28,31,38,.08);
-  transition:transform .18s ease,box-shadow .18s ease;will-change:transform}
-.bc:hover,.bs:hover,.bnext:hover,.bcal:hover,.dp:not(.none):hover{transform:translateY(5px) scale(.99);
-  box-shadow:0 1px 0 rgba(28,31,38,.10),inset 0 4px 10px rgba(28,31,38,.10)}
-.bc:active,.bs:active,.bnext:active,.dp:not(.none):active{transform:translateY(6px) scale(.98);box-shadow:inset 0 6px 14px rgba(28,31,38,.16)}
-.bc .arr,.bs .arr,.bnext .arr{transition:transform .18s ease,background .18s ease}
-.bc:hover .arr,.bs:hover .arr,.bnext:hover .arr{background:var(--gold);transform:translate(2px,-2px)}
-@media(prefers-reduced-motion:reduce){.bc,.bs,.bnext,.bcal,.dp,.arr{transition:none!important}.bc:hover,.bs:hover,.bnext:hover,.bcal:hover,.dp:hover{transform:none}}
-.b-Requested{background:#fdf0bf;color:#8a6100;border-color:#e9cf70}
+.bs .lb{font-size:14px;font-weight:500}
+.bs .vr{display:flex;justify-content:space-between;align-items:flex-end;margin-top:4px}
+.bs .n{font-size:40px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.bs .arr{width:34px;height:34px;font-size:15px}
+
+.bnext{background:var(--yel);border-radius:26px;padding:18px 60px 22px;min-height:164px}
+.bnext .top{display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:10px}
+.bnext .where{font-size:13.5px;color:#6b5a28;margin:12px 0 4px;font-variant-numeric:tabular-nums;word-break:break-word}
+.bnext h3{margin:0;font-size:24px;font-weight:600;line-height:1.25}
 .nxwrap{position:relative}
-.nxstage{position:relative;overflow:hidden;border-radius:30px;padding:0 6px 26px;margin:0 -6px}
-.nxstage .mini{position:absolute;top:calc(50% - 13px);transform:translateY(-50%);z-index:3;width:42px;height:42px;font-size:26px}
-.nxstage .nxp{left:20px}.nxstage .nxn{right:20px}
-.nxcount{text-align:center;font-size:14px;font-weight:600;color:#6b7080;margin:-8px 0 6px}
-.mini{width:36px;height:36px;border-radius:50%;background:#fff;border:0;font-size:22px;line-height:1;display:grid;place-items:center;cursor:pointer;color:#1c1f26;padding:0 0 3px;transition:background .18s}
+.nxstage{position:relative;overflow:hidden;border-radius:26px;padding:0 6px 22px;margin:0 -6px}
+.nxstage .mini{position:absolute;top:calc(50% - 11px);transform:translateY(-50%);z-index:3;width:38px;height:38px;font-size:24px}
+.nxstage .nxp{left:18px}.nxstage .nxn{right:18px}
+.nxcount{text-align:center;font-size:13px;font-weight:600;color:#6b7080;margin:-8px 0 4px;font-variant-numeric:tabular-nums}
+.mini{
+  width:34px;height:34px;border-radius:50%;background:#fff;border:0;
+  font-size:22px;line-height:1;display:grid;place-items:center;color:#1c1f26;padding:0 0 2px;transition:background .15s;
+}
 .mini:hover:not(:disabled){background:var(--gold)}
 .mini:disabled{opacity:.35;cursor:default}
-.wrap.ovw{padding-left:48px;padding-right:48px;max-width:none}
-.bc b{font-size:19px}
-@media(max-width:1200px){.bgrid{grid-template-columns:1fr}}
-@media(max-width:700px){.bcards,.bstats{grid-template-columns:1fr}.bh h2{font-size:28px}}
 
-/* hover "sink" effect for My Slots and Requests rows/cards */
-.item{transition:transform .18s ease,box-shadow .18s ease,background .18s ease;will-change:transform}
-.list.card .item{box-shadow:0 6px 0 rgba(28,31,38,.08),0 12px 22px rgba(28,31,38,.06)}
-.item:hover{transform:translateY(4px) scale(.992);background:#fbfcff;z-index:2;box-shadow:0 1px 0 rgba(28,31,38,.08),inset 0 4px 12px rgba(28,31,38,.09)}
-.item:active{transform:translateY(5px) scale(.988);box-shadow:inset 0 6px 14px rgba(28,31,38,.14)}
-@media(prefers-reduced-motion:reduce){.item{transition:none}.item:hover{transform:none}}
+.bcal{background:#fff;border-radius:26px;padding:16px 14px 13px}
+.bcal .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.bcal .hd b{font-size:17px;font-weight:600}
+.bcal .nv button{border:0;background:none;font-size:21px;padding:0 7px;color:#444}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px 0;text-align:center}
+.cwd{font-size:11.5px;color:#8a8f98;padding-bottom:5px;font-weight:500}
+.cd{
+  border:0;background:none;width:34px;height:34px;border-radius:50%;margin:auto;
+  font-size:13px;color:#1c1f26;font-variant-numeric:tabular-nums;transition:background .14s;
+}
+.cd.o{color:#c3c7d0}.cd.book{background:var(--mint)}.cd.pend{background:var(--yel)}
+.cd.today{background:#1c1f26;color:#fff}
+.cd:hover:not(:disabled):not(.today){background:#dcdfe4}
+.cd.sel{outline:2px solid var(--navy);outline-offset:1px}
+.leg{display:flex;gap:14px;font-size:12px;color:#6b7080;margin-top:8px}
+.leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
 
+.dtitle{font-size:15.5px;font-weight:600;margin:16px 0 9px}
+.dp{border-radius:20px;padding:9px 12px 9px 9px;margin-bottom:7px;display:flex;gap:10px;align-items:center;font-size:13.5px}
+.dp.b{background:var(--mint)}.dp.p{background:var(--yel)}.dp.o{background:#ece6f6}
+.dp .dt{background:#fff;border-radius:14px;padding:6px 8px;font-weight:600;font-size:12px;min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+.dp small{display:block;color:#4c5160;font-size:12px;overflow-wrap:anywhere}
+.dp.none{background:#fff;color:#8a8f98;font-size:13.5px;padding:14px}
+.bmore{background:none;border:0;color:var(--blue);font-weight:600;font-size:13.5px;margin-top:6px;padding:4px 0}
+.bmore:hover{text-decoration:underline}
 
-/* ---------- my profile ---------- */
-.pfgrid{grid-template-columns:minmax(0,390px) minmax(0,1fr)!important}
-.pfhero{background:var(--pink);border-radius:30px;padding:26px 24px 24px}
-.pfav{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font:600 30px var(--sans);color:var(--navy);border:4px solid rgba(255,255,255,.75)}
-.pfhero h3{margin:16px 0 2px;font:500 28px/1.2 var(--sans)}
-.pfhero .role{font-size:15px;color:#5a4a55}
-.pfline{display:flex;gap:10px;font-size:14px;margin-top:10px;color:#3d3340}
-.pfline b{font-weight:600;min-width:62px;color:#6a5864}
+.bc,.bs,.bnext,.bcal,.dp:not(.none){
+  box-shadow:0 5px 0 rgba(28,31,38,.09),0 10px 20px rgba(28,31,38,.07);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.bc:hover,.bs:hover,.bnext:hover,.bcal:hover,.dp:not(.none):hover{
+  transform:translateY(4px) scale(.99);
+  box-shadow:0 1px 0 rgba(28,31,38,.09),inset 0 3px 9px rgba(28,31,38,.09);
+}
+.bc:active,.bs:active,.bnext:active,.dp:not(.none):active{
+  transform:translateY(5px) scale(.985);
+  box-shadow:inset 0 5px 12px rgba(28,31,38,.14);
+}
+.bc .arr,.bs .arr,.bnext .arr{transition:transform .18s,background .18s}
+.bc:hover .arr,.bs:hover .arr,.bnext:hover .arr{background:var(--gold);transform:translate(2px,-2px)}
+
+/* ---------- My Profile ---------- */
+.pfgrid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:22px;align-items:start}
+.pfhero{background:var(--pink);border-radius:26px;padding:24px 22px}
+.pfav{
+  width:78px;height:78px;border-radius:50%;display:grid;place-items:center;
+  font-weight:700;font-size:26px;color:var(--navy);border:4px solid rgba(255,255,255,.78);
+}
+.pfhero h3{margin:14px 0 2px;font-size:24px;font-weight:650;line-height:1.2}
+.pfhero .role{font-size:13.5px;color:#5a4a55;font-variant-numeric:tabular-nums}
+.pfline{display:flex;gap:10px;font-size:13.5px;margin-top:9px;color:#3d3340;overflow-wrap:anywhere}
+.pfline b{font-weight:600;min-width:68px;color:#6a5864;flex:none}
 .pfline .no{color:#9b8d96}
-.pfbio{margin-top:14px;background:rgba(255,255,255,.65);border-radius:20px;padding:12px 16px;font-size:14px;line-height:1.55}
-.swatches{display:flex;gap:10px;margin-top:16px;align-items:center;flex-wrap:wrap;font-size:13px;color:#5a4a55}
-.sw{width:30px;height:30px;border-radius:50%;border:3px solid #fff;cursor:pointer;padding:0;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
-.sw.on{box-shadow:0 0 0 3px #1c1f26}
-.pfst{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pst{border-radius:26px;padding:16px 18px}
-.pst.m{background:var(--mint)}.pst.y{background:var(--yel)}.pst.l{background:var(--lav)}.pst.p{background:var(--pink)}
-.pst .n{font:500 38px/1.1 var(--sans)}.pst .lb{font-size:14px;margin-top:4px;color:#3f4350}
-.pfcard{background:#fff;border-radius:30px;padding:22px 24px;margin-bottom:18px}
-.pff{margin-bottom:14px}
-.pff label{display:block;font-size:13px;color:#5b6070;margin-bottom:6px;font-weight:600}
-.pff input,.pff textarea{width:100%;border:2px solid transparent;background:#f3f4f4;border-radius:18px;padding:12px 16px;font:15px var(--sans);color:#1c1f26}
-.pff textarea{min-height:92px;resize:vertical}
-.pff input:focus,.pff textarea:focus{background:#fff;border-color:var(--blue);outline:0;box-shadow:0 0 0 3px #c9d6fb}
+.pfbio{margin-top:12px;background:rgba(255,255,255,.68);border-radius:16px;padding:11px 14px;font-size:13.5px;line-height:1.55}
+.swatches{display:flex;gap:8px;margin-top:14px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:#5a4a55}
+.sw{width:27px;height:27px;border-radius:50%;border:2.5px solid #fff;padding:0;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
+.sw.on{box-shadow:0 0 0 2.5px #1c1f26}
+
+.pfcard{background:#fff;border-radius:22px;padding:20px 22px;margin-bottom:16px;border:1px solid rgba(28,31,38,.05)}
+.pfcard .bt{font-size:17px;font-weight:650;margin:0 0 14px}
+.pff{margin-bottom:12px}
+.pff label{display:block;font-size:12.5px;color:#5b6070;margin-bottom:5px;font-weight:600}
+.pff input,.pff textarea{
+  width:100%;border:1.5px solid transparent;background:#f3f4f6;
+  border-radius:12px;padding:10px 13px;font-size:14px;color:#1c1f26;
+}
+.pff textarea{min-height:84px;resize:vertical}
+.pff input:focus,.pff textarea:focus{background:#fff;border-color:var(--blue);outline:0;box-shadow:0 0 0 3px rgba(29,78,216,.12)}
 .pff input[readonly]{color:#8a8f98;cursor:not-allowed}
-.pf2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
-.pfhint{font-size:12px;color:#8a8f98;margin:-6px 0 14px}
-.pfmsg{border-radius:16px;padding:10px 14px;font-size:14px;margin-bottom:14px;display:none}
-.pfmsg.show{display:block}.pfmsg.bad{background:#fde4e4;color:#8f1d1d}.pfmsg.ok{background:#dff3e4;color:#17693a}
-.pfbtn{background:var(--gold);border:0;border-radius:30px;padding:13px 28px;font:700 16px var(--sans);color:var(--navy)}
-.pfbtn:hover{background:var(--gold-d)}
-.pfchk{display:flex;gap:8px;align-items:center;font-size:14px;color:#5b6070;margin:0 0 14px}
-.bcount{float:right;font-weight:400;color:#8a8f98}
-.pfhero,.pst{box-shadow:0 6px 0 rgba(28,31,38,.10),0 12px 22px rgba(28,31,38,.08);transition:transform .18s ease,box-shadow .18s ease}
-.pfhero:hover,.pst:hover{transform:translateY(5px) scale(.99);box-shadow:0 1px 0 rgba(28,31,38,.10),inset 0 4px 10px rgba(28,31,38,.10)}
-@media(max-width:1200px){.pfgrid{grid-template-columns:1fr!important}}
-@media(max-width:700px){.pf2{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.pfhero,.pst{transition:none}.pfhero:hover,.pst:hover{transform:none}}
+.pf2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.pfhint{font-size:12px;color:#8a8f98;margin:-4px 0 12px}
+.pfmsg{border-radius:10px;padding:9px 12px;font-size:13.5px;margin-bottom:12px;display:none}
+.pfmsg.show{display:block}.pfmsg.bad{background:var(--red-s);color:#8f1d1d}.pfmsg.ok{background:var(--green-s);color:var(--green)}
+.pflang{display:inline-flex;background:#f1f2f5;border-radius:999px;padding:3px}
+.pflang button{border:0;background:none;padding:8px 22px;border-radius:999px;font-weight:700;font-size:13.5px;color:#5b6070}
+.pflang button.on{background:var(--gold);color:var(--navy)}
+.pfbtn{
+  background:var(--navy);border:0;border-radius:10px;padding:10px 20px;
+  font-weight:600;font-size:14px;color:#fff;transition:background .15s;
+}
+.pfbtn:hover{background:var(--navy-d)}
+.pfchk{display:flex;gap:7px;align-items:center;font-size:13px;color:#5b6070;margin:0 0 12px;cursor:pointer}
+.bcount{float:right;font-weight:500;color:#8a8f98;font-variant-numeric:tabular-nums}
 
-/* ---------- modal ---------- */
-.ov{position:fixed;inset:0;background:rgba(22,32,90,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.pf-row{
+  display:grid;
+  grid-template-columns:minmax(220px,.9fr) minmax(0,1.3fr);
+  gap:16px;
+  align-items:stretch;
+}
+.pf-row .pfcard{margin-bottom:0}
+.pf-session{
+  display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:14px;
+  background:#fff;border-radius:22px;padding:20px 22px;border:1px solid #f0d7d7;
+}
+.pf-session h4{margin:0;font-size:17px;font-weight:650;color:var(--ink)}
+.pf-session p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.btn-logout{
+  border:1.5px solid #e7b4b4;background:#fff;color:var(--red);
+  border-radius:10px;padding:9px 18px;font-size:13.5px;font-weight:600;
+  display:inline-flex;align-items:center;gap:7px;transition:background .15s;
+}
+.btn-logout:hover{background:var(--red-s)}
+
+.pfhero{
+  box-shadow:0 5px 0 rgba(28,31,38,.09),0 10px 20px rgba(28,31,38,.07);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.pfhero:hover{
+  transform:translateY(4px) scale(.99);
+  box-shadow:0 1px 0 rgba(28,31,38,.09),inset 0 3px 9px rgba(28,31,38,.09);
+}
+
+/* ---------- Modal ---------- */
+.ov{
+  position:fixed;inset:0;background:rgba(15,23,42,.5);backdrop-filter:blur(2px);
+  display:none;align-items:center;justify-content:center;z-index:50;padding:18px;
+}
 .ov.show{display:flex}
-.modal{background:#fff;width:100%;max-width:580px;max-height:92vh;overflow:auto;border-top:6px solid var(--gold);box-shadow:0 20px 60px rgba(0,0,0,.3)}
-.mh{display:flex;justify-content:space-between;align-items:center;padding:22px 32px;border-bottom:1px solid var(--line)}
-.mh h3{margin:0;font:600 28px var(--serif);color:var(--ink)}
-.x{background:none;border:0;font-size:28px;color:var(--muted);line-height:1}
-.mb{padding:26px 32px}
-.mf{padding:0 32px 28px;display:flex;justify-content:flex-end;gap:12px}
-.fld{margin-bottom:20px}
-.fld>label{display:block;font:600 19px var(--serif);margin-bottom:8px}
-.fld input,.fld select,.fld textarea{width:100%;border:2px solid var(--line);padding:14px 16px;font:17px var(--sans);color:var(--ink);background:#fff}
-.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--blue);outline:0;box-shadow:0 0 0 3px #c9d6fb}
-.fld textarea{min-height:100px;resize:vertical}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--line)}
-.seg button{border:0;background:#fff;padding:14px;font:600 17px var(--sans);color:var(--muted)}
+.modal{
+  background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;
+  border-radius:16px;border-top:4px solid var(--gold);
+  box-shadow:0 24px 60px rgba(15,23,42,.26);
+}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line)}
+.mh h3{margin:0;font-size:19px;font-weight:700;color:var(--ink)}
+.x{
+  background:none;border:0;font-size:24px;color:var(--muted);line-height:1;
+  width:32px;height:32px;border-radius:8px;display:grid;place-items:center;
+}
+.x:hover{background:#f1f3f7;color:var(--ink)}
+.mb{padding:20px 24px}
+.mf{padding:0 24px 20px;display:flex;justify-content:flex-end;gap:10px}
+.fld{margin-bottom:16px}
+.fld:last-child{margin-bottom:0}
+.fld>label{display:block;font-size:13px;font-weight:600;color:#3f475b;margin-bottom:6px}
+.fld input,.fld select,.fld textarea{
+  width:100%;border:1px solid var(--line-d);border-radius:10px;
+  padding:10px 13px;font-size:14px;color:var(--ink);background:#fff;
+}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--blue);outline:0;box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+.fld textarea{min-height:92px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#f1f3f7;border-radius:10px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;padding:9px;border-radius:8px;font-size:13.5px;font-weight:600;color:var(--muted)}
 .seg button.on{background:var(--navy);color:#fff}
-.err{background:#fde4e4;border-left:4px solid #d33;color:#8f1d1d;padding:12px 16px;margin-bottom:18px;display:none;font-size:15px}
+.err{
+  background:var(--red-s);border-left:3px solid #d33;color:#8f1d1d;
+  padding:10px 13px;border-radius:6px;margin-bottom:14px;display:none;font-size:13.5px;
+}
 .err.show{display:block}
-.mb p{margin:0;font-size:17px;line-height:1.6}
-.hint{color:var(--muted);font-size:14px;margin-top:6px}
+.mb p{margin:0;font-size:14.5px;line-height:1.55;color:#3f475b}
+.hint{color:var(--muted-l);font-size:12px;margin-top:5px}
 
-.toast{position:fixed;right:24px;bottom:24px;background:var(--navy-d);border-left:5px solid var(--gold);color:#fff;padding:18px 26px;max-width:380px;z-index:80;transform:translateY(30px);opacity:0;pointer-events:none;transition:.25s}
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;right:22px;bottom:22px;background:var(--navy-d);border-left:4px solid var(--gold);
+  color:#fff;padding:13px 18px;border-radius:10px;max-width:360px;font-size:13.5px;font-weight:500;
+  box-shadow:0 12px 32px rgba(15,23,42,.24);
+  z-index:80;transform:translateY(24px);opacity:0;pointer-events:none;transition:.22s ease;
+}
 .toast.show{transform:none;opacity:1}
 .toast.bad{border-left-color:#ff6b6b}
-@media(prefers-reduced-motion:reduce){.toast{transition:none}}
 
-@media(max-width:1200px){.tabs,.wrap{padding-left:40px;padding-right:40px}.hero{flex-direction:column;gap:10px}}
-@media(max-width:900px){
+/* ---------- Responsive ---------- */
+@media(prefers-reduced-motion:reduce){
+  .bc,.bs,.bnext,.bcal,.dp,.arr,.pfhero,.toast,.navbtn{transition:none!important}
+  .bc:hover,.bs:hover,.bnext:hover,.bcal:hover,.dp:hover,.pfhero:hover{transform:none}
+}
+@media(max-width:1120px){
+  .bgrid{grid-template-columns:1fr}
+  .pfgrid{grid-template-columns:1fr}
+  .row-item{grid-template-columns:130px minmax(0,1fr) auto;gap:14px}
+  .acts-col{grid-column:2 / -1;justify-content:flex-start;min-width:0;padding-top:4px}
+}
+@media(max-width:920px){
   .app{grid-template-columns:1fr}
-  .side{position:static;height:auto;border-right:0;border-bottom:5px solid var(--gold)}
-  .nav{max-height:300px}
-  .tabs{padding:0 16px;gap:20px;overflow:auto}.wrap{padding:24px 16px 60px}
-  .hero h2{font-size:36px;margin-top:20px}
-  .item{flex-direction:column;gap:18px;padding:22px 18px}
-  .right{align-items:flex-start}.list.card{grid-template-columns:1fr}
-  .toolbar{flex-wrap:wrap}.two{grid-template-columns:1fr}
+  .side{
+    position:sticky;top:0;height:auto;border-right:0;
+    border-bottom:1px solid rgba(255,255,255,.14);
+    background-position:44% 34%;
+    padding:10px 14px;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px;
+  }
+  .brand{padding:0;margin-right:auto}
+  .brand p,.nav-sec,.side-spacer,.sidenext,.uinfo,.userbtn .ico{display:none}
+  .sidefoot{border-top:0;padding:0;order:2}
+  .userbtn{padding:2px}
+  .sidenav{
+    order:3;width:100%;flex-direction:row;overflow-x:auto;padding-bottom:2px;gap:4px;scrollbar-width:none;
+  }
+  .sidenav::-webkit-scrollbar{display:none}
+  .navbtn{width:auto;padding:7px 12px;white-space:nowrap;font-size:13.5px}
+  .navbtn.on::before{display:none}
+  .side-cta{order:1;margin:0;padding:8px 12px;font-size:13px}
+  .wrap,.wrap.ovw{padding:20px 16px 48px}
+  .row-item{grid-template-columns:1fr auto;gap:10px 12px;padding:16px}
+  .dt-col{grid-column:1}
+  .status-col{grid-column:2;grid-row:1;align-self:start}
+  .info-col{grid-column:1 / -1}
+  .acts-col{grid-column:1 / -1;justify-content:flex-start;padding-top:4px}
+}
+@media(max-width:680px){
+  .bcards,.bstats,.pf2,.two,.pf-row{grid-template-columns:1fr}
+  .card-grid{grid-template-columns:1fr}
+  .bh h2{font-size:24px}
+  .bento{padding:18px 16px;border-radius:20px}
+  .bnext{padding:16px 48px 20px}
+  .bsr input{min-width:0;width:100%}
+  .bsr{width:100%}
 }
 </style>
 </head>
 <body>
 <div class="app">
   <aside class="side">
-    <div class="brand"><div class="logo">C</div><div><h1 data-i18n="appName">Consultation Desk</h1><p data-i18n="appSub">Academic consultation booking</p></div></div>
-    <div class="user"><div class="avatar" id="avatar">--</div><div><b id="uname">—</b><small id="uid">—</small></div></div>
-    <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="bm">BM</button></div>
-    <div class="nav" id="nav"></div>
+    <div class="brand">
+      <div class="logo">
+        <img src="uum-crest.png" alt="UUM crest" onerror="this.remove();this.parentElement.textContent='C';this.parentElement.classList.add('fb')">
+      </div>
+      <div>
+        <h1 data-i18n="appName">Consultation Desk</h1>
+        <p data-i18n="portalRole">Lecturer Portal</p>
+      </div>
+    </div>
+
+    <div class="nav-sec" data-i18n="navTitle">Workspace</div>
+    <nav class="sidenav" id="sideNav" aria-label="Primary"></nav>
+
+    <button class="side-cta" id="sideNewSlot" type="button">
+      <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      <span data-i18n="createSlot">Create slot</span>
+    </button>
+
+    <div class="side-spacer"></div>
+    <div id="sideNext"></div>
+
     <div class="sidefoot">
-      <button class="btn-outline" id="clearBtn" data-i18n="clear">Clear Filter</button>
-      <div class="row2"><button id="resetBtn" data-i18n="reset">Reset Demo Data</button><button id="logoutBtn" data-i18n="logout">Log out</button></div>
+      <button class="userbtn" id="sideUserBtn" data-profile="1" type="button">
+        <div class="avatar" id="avatar">--</div>
+        <div class="uinfo"><b id="uname">—</b><small id="uid">—</small></div>
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
     </div>
   </aside>
+
   <main>
-    <nav class="tabs" role="tablist">
-      <button class="tab" id="tab-ov" data-tab="ov" role="tab"><span data-i18n="tabOv">Overview</span></button>
-      <button class="tab" id="tab-slots" data-tab="slots" role="tab"><span data-i18n="tabSlots">My Slots</span><span class="pill" id="cSlots">0</span></button>
-      <button class="tab" id="tab-reqs" data-tab="reqs" role="tab"><span data-i18n="tabReqs">Requests</span><span class="pill" id="cReqs">0</span></button>
-      <button class="tab" id="tab-prof" data-tab="prof" role="tab"><span data-i18n="tabProf">My Profile</span></button>
-    </nav>
     <div class="wrap" id="main"></div>
   </main>
 </div>
@@ -323,13 +715,13 @@ button{font-family:inherit;cursor:pointer}
     <div class="fld"><label for="sSubject" data-i18n="fSubject">Subject</label><input id="sSubject" list="subjList" autocomplete="off"><datalist id="subjList"></datalist></div>
     <div class="fld"><label for="sPlace" id="sPlaceL">Room</label><input id="sPlace" autocomplete="off"><div class="hint" id="sPlaceH"></div></div>
   </div>
-  <div class="mf"><button class="btn btn-ln" data-close="slotOv" data-i18n="cancel">Cancel</button><button class="btn btn-ok" id="slotSave" data-i18n="saveSlot">Save slot</button></div>
+  <div class="mf"><button class="btn btn-ln" data-close="slotOv" data-i18n="cancel">Cancel</button><button class="btn btn-gold-sm" id="slotSave" data-i18n="saveSlot">Save slot</button></div>
 </div></div>
 
 <!-- Reject -->
 <div class="ov" id="rejOv"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="rejT">
   <div class="mh"><h3 id="rejT" data-i18n="rejTitle">Reject this request?</h3><button class="x" data-close="rejOv" aria-label="Close">×</button></div>
-  <div class="mb"><p id="rejBody"></p><div class="fld" style="margin-top:20px"><label for="rjReason" data-i18n="rejReason">Reason (optional)</label><textarea id="rjReason" data-i18n-ph="rejPh"></textarea></div></div>
+  <div class="mb"><p id="rejBody"></p><div class="fld" style="margin-top:16px"><label for="rjReason" data-i18n="rejReason">Reason (optional)</label><textarea id="rjReason" data-i18n-ph="rejPh"></textarea></div></div>
   <div class="mf"><button class="btn btn-ln" data-close="rejOv" data-i18n="keepReq">Keep request</button><button class="btn btn-no" id="rejSend" data-i18n="rejBtn">Reject request</button></div>
 </div></div>
 
@@ -337,7 +729,7 @@ button{font-family:inherit;cursor:pointer}
 <div class="ov" id="apOv"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="apT">
   <div class="mh"><h3 id="apT" data-i18n="apTitle">Approve this request</h3><button class="x" data-close="apOv" aria-label="Close">×</button></div>
   <div class="mb"><div class="err" id="apErr" role="alert"></div><p id="apBody"></p>
-    <div class="fld" style="margin-top:20px"><label for="apPlace" id="apPlaceL">Room</label><input id="apPlace" autocomplete="off"></div></div>
+    <div class="fld" style="margin-top:16px"><label for="apPlace" id="apPlaceL">Room</label><input id="apPlace" autocomplete="off"></div></div>
   <div class="mf"><button class="btn btn-ln" data-close="apOv" data-i18n="cancel">Cancel</button><button class="btn btn-ok" id="apSend" data-i18n="approve">Approve</button></div>
 </div></div>
 
@@ -353,12 +745,12 @@ button{font-family:inherit;cursor:pointer}
 <script>
 /* =====================================================================
    Consultation Desk – Lecturer module (lecturer.html)
-   Uses the shared localStorage contract from student.html:
+   Shared localStorage contract with index.html / student.html:
    cb_users, cb_slots, cb_requests, cb_session, cb_lang
    ===================================================================== */
 const K={users:'cb_users',slots:'cb_slots',reqs:'cb_requests',session:'cb_session',lang:'cb_lang'};
 
-/* ---------- storage helpers (same names as student.html) ---------- */
+/* ---------- storage helpers ---------- */
 const read=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}};
 const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const getSlots=()=>read(K.slots,[]);
@@ -366,10 +758,10 @@ const getReqs=()=>read(K.reqs,[]);
 const me=()=>{const s=read(K.session,null);if(!s)return null;return read(K.users,[]).find(u=>u.id===(s.id||s.userId)&&u.role==='lecturer')||null};
 const mySlots=()=>getSlots().filter(s=>s.lecturerId?s.lecturerId===me().id:s.lecturerName===me().name);
 const slotById=id=>getSlots().find(s=>s.id===id);
-/* A normal booking only stores slotId; date/time/mode/lecturer live in cb_slots. info() merges them.
-   A custom request (slotId:null) already carries its own fields. */
-const info=r=>{const s=r.slotId?slotById(r.slotId):null;
-  return s?{...r,lecturerId:s.lecturerId,lecturerName:s.lecturerName,subject:s.subject,date:s.date,startTime:s.startTime,endTime:s.endTime,mode:s.mode,room:s.room,meetingLink:s.meetingLink}:{...r}};
+const info=r=>{
+  const s=r.slotId?slotById(r.slotId):null;
+  return s?{...r,lecturerId:s.lecturerId,lecturerName:s.lecturerName,subject:s.subject,date:s.date,startTime:s.startTime,endTime:s.endTime,mode:s.mode,room:s.room,meetingLink:s.meetingLink}:{...r};
+};
 const myReqs=()=>getReqs().map(info).filter(r=>r.date&&(r.lecturerId?r.lecturerId===me().id:r.lecturerName===me().name));
 
 /* ---------- time / format helpers ---------- */
@@ -377,44 +769,86 @@ const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const iso=o=>{const d=new Date();d.setDate(d.getDate()+o);return ymd(d)};
 const today=()=>ymd(new Date());
+const nowHM=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
 const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const toMin=h=>{const [a,b]=h.split(':').map(Number);return a*60+b};
 const fromMin=m=>`${pad(Math.floor(m/60))}:${pad(m%60)}`;
+const endOf=r=>r.endTime||fromMin(toMin(r.startTime)+60);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeHttpUrl=u=>/^https?:\/\/\S+/i.test(String(u||'').trim())?String(u).trim():'';
+const shortUrl=u=>String(u||'').replace(/^https?:\/\//i,'').replace(/\/$/,'');
 const sortSlots=(a,b)=>(a.date+a.startTime).localeCompare(b.date+b.startTime);
+const sortDesc=(a,b)=>(b.date+b.startTime).localeCompare(a.date+a.startTime);
+const isPastSlot=s=>s.date<today()||(s.date===today()&&endOf(s)<nowHM());
+
 const DAYS={en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],bm:['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu']};
 const MONS={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],bm:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis']};
 const MONF={en:['January','February','March','April','May','June','July','August','September','October','November','December'],bm:['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember']};
 const fmtDate=s=>{const d=parse(s);return `${DAYS[lang][d.getDay()].slice(0,3)}, ${d.getDate()} ${MONS[lang][d.getMonth()]} ${d.getFullYear()}`};
-const fmtStamp=ts=>{const d=new Date(ts);return `${d.getDate()} ${MONS[lang][d.getMonth()]}, ${pad(d.getHours())}:${pad(d.getMinutes())}`};
-const inRange=ds=>{
-  const r=f.range;if(r==='All')return true;
-  const t=parse(today()),x=parse(ds);
+const fmtCompact=s=>{const d=parse(s);return `${d.getDate()} ${MONS[lang][d.getMonth()]} ${d.getFullYear()}`};
+const fmtDayName=s=>DAYS[lang][parse(s).getDay()];
+const fmtStamp=ts=>{if(!ts)return'';const d=new Date(ts);return `${d.getDate()} ${MONS[lang][d.getMonth()]}, ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const relTag=ds=>{
+  if(ds===today())return{lbl:t('lblToday'),cls:''};
+  if(ds===iso(1))return{lbl:t('lblTomorrow'),cls:''};
+  if(ds<today())return{lbl:t('pastSlot'),cls:'past'};
+  return null;
+};
+const inRange=(ds,r=f.range)=>{
+  if(r==='All')return true;
+  const tp=parse(today()),x=parse(ds);
   if(r==='Today')return ds===today();
-  if(r==='Week'){const s=new Date(t);s.setDate(t.getDate()-((t.getDay()+6)%7));const e=new Date(s);e.setDate(s.getDate()+6);return x>=s&&x<=e}
-  if(r==='Month')return x.getMonth()===t.getMonth()&&x.getFullYear()===t.getFullYear();
-  return true};
+  if(r==='Week'){
+    const s=new Date(tp);s.setDate(tp.getDate()-((tp.getDay()+6)%7));
+    const e=new Date(s);e.setDate(s.getDate()+6);
+    return x>=s&&x<=e;
+  }
+  if(r==='Month')return x.getMonth()===tp.getMonth()&&x.getFullYear()===tp.getFullYear();
+  return true;
+};
+
+/* ---------- icons ---------- */
+const I={
+  ov:'<svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  slots:'<svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+  reqs:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><path d="m2 9 10 6 10-6"/></svg>',
+  prof:'<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>',
+  search:'<svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
+  list:'<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
+  card:'<svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+  pin:'<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+  link:'<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4"/><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 20"/></svg>',
+  copy:'<svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  user:'<svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 19a7 7 0 0 1 14 0"/></svg>',
+  book:'<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>',
+  plus:'<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  logout:'<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>',
+  inbox:'<svg class="ico" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11Z"/></svg>'
+};
 
 /* ---------- translations ---------- */
 const T={
-en:{appName:'Consultation Desk',appSub:'Academic consultation booking',
- tabOv:'Overview',tabSlots:'My Slots',tabReqs:'Requests',
- clear:'Clear Filter',reset:'Reset Demo Data',logout:'Log out',
- secRange:'Date Range',secMode:'Consultation Mode',secSlotSt:'Slot Status',secReqSt:'Request Status',
- all:'All',rToday:'Today',rWeek:'This Week',rMonth:'This Month',Online:'Online','Face-to-Face':'Face-to-Face',Open:'Open',Booked:'Booked',
+en:{appName:'Consultation Desk',portalRole:'Lecturer Portal',navTitle:'Workspace',
+ tabOv:'Overview',tabSlots:'My Slots',tabReqs:'Requests',tabProf:'My Profile',
+ logout:'Log out',
+ all:'All',allModes:'All modes',allDates:'All dates',rToday:'Today',rWeek:'This Week',rMonth:'This Month',
+ Online:'Online','Face-to-Face':'Face-to-Face',Open:'Open',Booked:'Booked',Requested:'Requested',
  stPending:'Pending',stApproved:'Approved',stRejected:'Rejected',stCompleted:'Completed',stCanceled:'Canceled',
- glance:'At a glance',
- ovTitle:'Welcome back, {name}',ovSub:'See what needs your reply and what is coming up next.',
- gPending:'Pending requests',gUpcoming:'Upcoming approved',gCompleted:'Completed',
- next:'Your next consultation',noNext:'No upcoming consultation yet. Approved requests will appear here.',upcoming:'Upcoming consultations',
- slTitle:'Your consultation slots',slSub:'Publish open hours for students to book. Overlapping slots are blocked automatically.',
- gOpen:'Open slots',gBooked:'Booked slots',gTotal:'Total slots',
- createSlot:'Create slot',sSearch:'Search by subject, room or link',rSearch:'Search by student name or topic',
+ vList:'List',vCard:'Card',
+ lblToday:'Today',lblTomorrow:'Tomorrow',pastSlot:'Past',customTag:'Custom time',
+ grpActive:'Upcoming & active',grpPast:'Completed & past',grpClosed:'Rejected & canceled',grpApproved:'Approved',
+ noLoc:'Not assigned yet',pendApproval:'Pending approval',
+ ovTitle:'Welcome back, {name}',
+ gPending:'Pending',gUpcoming:'Upcoming',gCompleted:'Completed',
+ next:'Your next consultation',noNext:'No upcoming consultation yet. Approved requests will appear here.',
+ slTitle:'My Slots',slSub:'Publish available consultation hours. Overlapping slots are blocked automatically.',
+ gOpen:'Open',gBooked:'Booked',
+ createSlot:'Create slot',sSearch:'Search subject, room, link, or student',rSearch:'Search student name, ID, subject, or topic',
  showing:'Showing {a} of {b} {what}',wSlots:'slots',wReqs:'requests',
- rqTitle:'Student requests',rqSub:'Approving locks the slot for that student. Rejecting keeps it open for others.',
- time:'Time',mode:'Mode',room:'Room',link:'Meeting link',topic:'Topic',student:'Student',requested:'Requested {x}',reasonL:'Reason',
- approve:'Approve',reject:'Reject',complete:'Mark completed',del:'Delete slot',cancel:'Cancel',copy:'Copy link',copied:'Link copied.',
- newSlot:'Create consultation slot',fDate:'Date',fStart:'Start time',fEnd:'End time',fSubject:'Subject',
+ rqTitle:'Requests',rqSub:'Approving locks the slot for that student. Rejecting keeps it open for others.',
+ topic:'Topic',requested:'Requested {x}',reasonL:'Reason',
+ approve:'Approve',reject:'Reject',complete:'Mark completed',del:'Delete',cancel:'Cancel',copy:'Copy link',copied:'Link copied.',copyFail:'Could not copy link. Copy it manually.',
+ newSlot:'Create consultation slot',fDate:'Date',fStart:'Start time',fEnd:'End time',fSubject:'Subject',mode:'Mode',
  roomL:'Room / location',linkL:'Meeting link',roomPh:'e.g. Block B, Room 204',linkPh:'https://meet.example.com/your-room',
  roomH:'Students see this once they are approved.',linkH:'Students see this link once they are approved.',saveSlot:'Save slot',
  rejTitle:'Reject this request?',rejBody:'Reject {name}’s request for {date}? The slot stays open for other students.',rejReason:'Reason (optional)',rejPh:'Tell the student why',rejBtn:'Reject request',keepReq:'Keep request',
@@ -422,38 +856,60 @@ en:{appName:'Consultation Desk',appSub:'Academic consultation booking',
  eDate:'Choose a date.',ePast:'The date cannot be in the past.',eTime:'Choose a start and end time.',eOrder:'End time must be after the start time.',eSubj:'Enter a subject.',
  ePlaceRoom:'Enter the room or location.',ePlaceLink:'Enter a valid meeting link that starts with http:// or https://.',
  eOverlap:'This overlaps your slot on {date}, {start}–{end}.',
- tSlotAdded:'Slot created. Students can now book it.',tSlotDel:'Slot deleted.',tSlotBusy:'This slot is booked. Cancel the booking first.',
+ tSlotAdded:'Slot created. Students can now book it.',tSlotDel:'Slot deleted.',tSlotBusy:'This slot has an active request. Handle or cancel it first.',
  tApproved:'Request approved. The slot is now locked.',tRejected:'Request rejected. The slot is open again.',tDone:'Consultation marked as completed.',
- tTaken:'This slot is already approved for another student.',tNotPending:'This request is no longer pending.',tReset:'Demo data restored.',
+ tTaken:'This slot is already approved for another student.',tNotPending:'This request is no longer pending.',
  cDelT:'Delete this slot?',cDelB:'Remove your slot on {date}, {start}–{end}? Students will no longer see it.',
  cDoneT:'Mark as completed?',cDoneB:'Mark the consultation with {name} on {date} as completed?',
- cResetT:'Reset demo data?',cResetB:'This clears all demo data and returns to the login page, which restores the sample data.',
  cLogoutT:'Log out?',cLogoutB:'You will return to the login page.',yesLogout:'Log out',stay:'Stay signed in',
- yesDel:'Delete slot',yesDone:'Mark completed',yesReset:'Reset data',keep:'Keep',
- lgTitle:'Sign in as a lecturer',lgSub:'Demo sign-in. In the full system, the login page creates this session.',
- emptySlots:'You have no slots yet. Create one so students can book you.',emptyReqs:'No requests match this view.',emptyNone:'Nothing matches your filters.',
- needReply:'Needs your reply',progress:'Consultation progress',schedule:'Schedule',legBooked:'Booked',legReply:'Needs reply',startsIn:'Starts in {x}',inProg:'In progress now',uMin:' min',uHr:'h ',uDay:' day(s)',caught:'You’re all caught up. New requests will show up here.',seeAll:'See all requests',nothingDay:'Nothing scheduled on this day.',openSlot:'Open slot',awaiting:'Awaiting your reply',searchStu:'Search a student',lblUpcoming:'Upcoming',lblPending:'Pending',lblDone:'Completed',
- Requested:'Requested',reqBy:'Requested by {name}',reviewReq:'Review request',cancelBk:'Cancel booking',cCancelT:'Cancel this booking?',cCancelB:'{name}’s request on {date}, {start}–{end} will be marked Canceled and the slot opens again.',cCancelB0:'This booked slot will open again.',yesCancel:'Cancel booking',tCancelled:'Booking canceled. The slot is open again.',cancByLect:'Canceled by the lecturer',nxMore:'Upcoming consultation',prevL:'Previous consultation',nextL:'Next consultation',
- tabProf:'My Profile',pfTitle:'My profile',pfSub:'Keep your details up to date so students know how to reach you.',pfDetails:'Your details',pfNums:'Your numbers',pfName:'Full name',pfId:'Lecturer ID',pfDept:'Department',pfEmail:'Email',pfPhone:'Phone',pfOffice:'Office / room',pfSubject:'Default subject',pfBio:'About me',pfBioPh:'A short note for students, for example your consultation style',pfLocked:'Name and ID are set by the system and cannot be changed here.',pfSave:'Save changes',pfSaved:'Profile saved.',pfColor:'Avatar colour',pfRole:'Lecturer',pfErrEmail:'Enter a valid email address, for example name@uum.edu.my.',pfErrPhone:'Phone can only contain digits, spaces, + and -, and must be 8 to 15 characters.',pfErrBio:'About me must be 200 characters or fewer.',pwTitle:'Change password',pwCur:'Current password',pwNew:'New password',pwCon:'Confirm new password',pwShow:'Show passwords',pwBtn:'Update password',pwErrCur:'Your current password is incorrect.',pwErrLen:'The new password must be at least 6 characters.',pwErrSame:'The new password must be different from the current one.',pwErrMatch:'The two new passwords do not match.',pwErrEmpty:'Fill in all three password fields.',pwOk:'Password updated. Use it the next time you log in.',stDone:'Consultations completed',stStud:'Students helped',stHours:'Hours given',stRate:'Approval rate',pfNotSet:'Not set yet',
- where:'Where'},
-bm:{appName:'Meja Konsultasi',appSub:'Tempahan konsultasi akademik',
- tabOv:'Gambaran',tabSlots:'Slot Saya',tabReqs:'Permohonan',
- clear:'Kosongkan Penapis',reset:'Set Semula Data Demo',logout:'Log keluar',
- secRange:'Julat Tarikh',secMode:'Mod Konsultasi',secSlotSt:'Status Slot',secReqSt:'Status Permohonan',
- all:'Semua',rToday:'Hari Ini',rWeek:'Minggu Ini',rMonth:'Bulan Ini',Online:'Dalam Talian','Face-to-Face':'Bersemuka',Open:'Terbuka',Booked:'Ditempah',
+ yesDel:'Delete slot',yesDone:'Mark completed',keep:'Keep',
+ emptySlots:'No consultation slots yet. Create one so students can book you.',emptyReqs:'No requests match this view.',emptyNone:'Nothing matches your filters.',
+ needReply:'Needs your reply',progress:'Consultation progress',schedule:'Schedule',legBooked:'Booked',legReply:'Needs reply',
+ startsIn:'Starts in {x}',inProg:'In progress now',uMin:' min',uHr:'h ',uDay:' day(s)',
+ caught:'You’re all caught up. New requests will show up here.',seeAll:'See all requests',
+ nothingDay:'Nothing scheduled on this day.',openSlot:'Open slot',awaiting:'Awaiting your reply',
+ searchStu:'Search a student',lblUpcoming:'Upcoming',lblPending:'Pending',lblDone:'Completed',
+ reviewReq:'Review request',cancelBk:'Cancel booking',
+ cCancelT:'Cancel this booking?',cCancelB:'{name}’s request on {date}, {start}–{end} will be marked Canceled and the slot opens again.',cCancelB0:'This booked slot will open again.',
+ yesCancel:'Cancel booking',tCancelled:'Booking canceled. The slot is open again.',cancByLect:'Canceled by the lecturer',
+ nxMore:'Upcoming consultation',prevL:'Previous consultation',nextL:'Next consultation',
+ nextUpLabel:'Next consultation',
+ pfTitle:'My profile',pfSub:'Keep your details up to date so students know how to reach you.',pfDetails:'Your details',
+ pfName:'Full name',pfId:'Lecturer ID',pfDept:'Department',pfEmail:'Email',pfPhone:'Phone',pfOffice:'Office / room',pfSubject:'Default subject',
+ pfBio:'About me',pfBioPh:'A short note for students, for example your consultation style',
+ pfLocked:'Name and ID are set by the system and cannot be changed here.',
+ pfSave:'Save changes',pfSaved:'Profile saved.',pfColor:'Avatar colour',pfRole:'Lecturer',
+ pfErrEmail:'Enter a valid email address, for example name@uum.edu.my.',
+ pfErrPhone:'Phone can only contain digits, spaces, + and -, and must be 8 to 15 characters.',
+ pfErrBio:'About me must be 200 characters or fewer.',
+ pwTitle:'Change password',pwCur:'Current password',pwNew:'New password',pwCon:'Confirm new password',pwShow:'Show passwords',pwBtn:'Update password',
+ pwErrCur:'Your current password is incorrect.',pwErrLen:'The new password must be at least 6 characters.',
+ pwErrSame:'The new password must be different from the current one.',pwErrMatch:'The two new passwords do not match.',pwErrEmpty:'Fill in all three password fields.',
+ pwOk:'Password updated. Use it the next time you log in.',
+ pfNotSet:'Not set yet',
+ pfLang:'Language',pfLangHint:'Choose the language used across this page.',
+ sessionTitle:'Session',sessionDesc:'Sign out of Consultation Desk on this browser. Your saved data remains intact.'},
+bm:{appName:'Meja Konsultasi',portalRole:'Portal Pensyarah',navTitle:'Ruang Kerja',
+ tabOv:'Gambaran',tabSlots:'Slot Saya',tabReqs:'Permohonan',tabProf:'Profil Saya',
+ logout:'Log keluar',
+ all:'Semua',allModes:'Semua mod',allDates:'Semua tarikh',rToday:'Hari Ini',rWeek:'Minggu Ini',rMonth:'Bulan Ini',
+ Online:'Dalam Talian','Face-to-Face':'Bersemuka',Open:'Terbuka',Booked:'Ditempah',Requested:'Dimohon',
  stPending:'Menunggu',stApproved:'Diluluskan',stRejected:'Ditolak',stCompleted:'Selesai',stCanceled:'Dibatalkan',
- glance:'Sekilas pandang',
- ovTitle:'Selamat kembali, {name}',ovSub:'Lihat apa yang perlu dibalas dan apa yang akan datang.',
- gPending:'Permohonan menunggu',gUpcoming:'Diluluskan akan datang',gCompleted:'Selesai',
- next:'Konsultasi seterusnya',noNext:'Belum ada konsultasi akan datang. Permohonan yang diluluskan akan dipaparkan di sini.',upcoming:'Konsultasi akan datang',
- slTitle:'Slot konsultasi anda',slSub:'Terbitkan waktu terbuka untuk ditempah pelajar. Slot bertindih disekat secara automatik.',
- gOpen:'Slot terbuka',gBooked:'Slot ditempah',gTotal:'Jumlah slot',
- createSlot:'Cipta slot',sSearch:'Cari ikut subjek, bilik atau pautan',rSearch:'Cari ikut nama pelajar atau topik',
+ vList:'Senarai',vCard:'Kad',
+ lblToday:'Hari ini',lblTomorrow:'Esok',pastSlot:'Lepas',customTag:'Masa khas',
+ grpActive:'Akan datang & aktif',grpPast:'Selesai & lepas',grpClosed:'Ditolak & dibatalkan',grpApproved:'Diluluskan',
+ noLoc:'Belum ditetapkan',pendApproval:'Menunggu kelulusan',
+ ovTitle:'Selamat kembali, {name}',
+ gPending:'Menunggu',gUpcoming:'Akan datang',gCompleted:'Selesai',
+ next:'Konsultasi seterusnya',noNext:'Belum ada konsultasi akan datang. Permohonan yang diluluskan akan dipaparkan di sini.',
+ slTitle:'Slot Saya',slSub:'Terbitkan waktu konsultasi terbuka. Slot bertindih disekat secara automatik.',
+ gOpen:'Terbuka',gBooked:'Ditempah',
+ createSlot:'Cipta slot',sSearch:'Cari subjek, bilik, pautan, atau pelajar',rSearch:'Cari nama pelajar, ID, subjek, atau topik',
  showing:'Menunjukkan {a} daripada {b} {what}',wSlots:'slot',wReqs:'permohonan',
- rqTitle:'Permohonan pelajar',rqSub:'Kelulusan mengunci slot untuk pelajar itu. Penolakan mengekalkan slot terbuka.',
- time:'Masa',mode:'Mod',room:'Bilik',link:'Pautan mesyuarat',topic:'Topik',student:'Pelajar',requested:'Dimohon {x}',reasonL:'Sebab',
- approve:'Luluskan',reject:'Tolak',complete:'Tanda selesai',del:'Padam slot',cancel:'Batal',copy:'Salin pautan',copied:'Pautan disalin.',
- newSlot:'Cipta slot konsultasi',fDate:'Tarikh',fStart:'Masa mula',fEnd:'Masa tamat',fSubject:'Subjek',
+ rqTitle:'Permohonan',rqSub:'Kelulusan mengunci slot untuk pelajar itu. Penolakan mengekalkan slot terbuka.',
+ topic:'Topik',requested:'Dimohon {x}',reasonL:'Sebab',
+ approve:'Luluskan',reject:'Tolak',complete:'Tanda selesai',del:'Padam',cancel:'Batal',copy:'Salin pautan',copied:'Pautan disalin.',copyFail:'Gagal menyalin pautan. Sila salin secara manual.',
+ newSlot:'Cipta slot konsultasi',fDate:'Tarikh',fStart:'Masa mula',fEnd:'Masa tamat',fSubject:'Subjek',mode:'Mod',
  roomL:'Bilik / lokasi',linkL:'Pautan mesyuarat',roomPh:'cth. Blok B, Bilik 204',linkPh:'https://meet.example.com/bilik-anda',
  roomH:'Pelajar nampak ini selepas diluluskan.',linkH:'Pelajar nampak pautan ini selepas diluluskan.',saveSlot:'Simpan slot',
  rejTitle:'Tolak permohonan ini?',rejBody:'Tolak permohonan {name} untuk {date}? Slot kekal terbuka untuk pelajar lain.',rejReason:'Sebab (pilihan)',rejPh:'Beritahu pelajar sebabnya',rejBtn:'Tolak permohonan',keepReq:'Kekalkan',
@@ -461,76 +917,128 @@ bm:{appName:'Meja Konsultasi',appSub:'Tempahan konsultasi akademik',
  eDate:'Pilih tarikh.',ePast:'Tarikh tidak boleh pada masa lalu.',eTime:'Pilih masa mula dan tamat.',eOrder:'Masa tamat mesti selepas masa mula.',eSubj:'Masukkan subjek.',
  ePlaceRoom:'Masukkan bilik atau lokasi.',ePlaceLink:'Masukkan pautan sah yang bermula dengan http:// atau https://.',
  eOverlap:'Ini bertindih dengan slot anda pada {date}, {start}–{end}.',
- tSlotAdded:'Slot dicipta. Pelajar kini boleh menempahnya.',tSlotDel:'Slot dipadam.',tSlotBusy:'Slot ini sudah ditempah. Batalkan tempahan dahulu.',
+ tSlotAdded:'Slot dicipta. Pelajar kini boleh menempahnya.',tSlotDel:'Slot dipadam.',tSlotBusy:'Slot ini mempunyai permohonan aktif. Selesaikan atau batalkan dahulu.',
  tApproved:'Permohonan diluluskan. Slot kini dikunci.',tRejected:'Permohonan ditolak. Slot terbuka semula.',tDone:'Konsultasi ditanda selesai.',
- tTaken:'Slot ini sudah diluluskan untuk pelajar lain.',tNotPending:'Permohonan ini tidak lagi menunggu.',tReset:'Data demo dipulihkan.',
+ tTaken:'Slot ini sudah diluluskan untuk pelajar lain.',tNotPending:'Permohonan ini tidak lagi menunggu.',
  cDelT:'Padam slot ini?',cDelB:'Buang slot anda pada {date}, {start}–{end}? Pelajar tidak akan melihatnya lagi.',
  cDoneT:'Tanda sebagai selesai?',cDoneB:'Tanda konsultasi dengan {name} pada {date} sebagai selesai?',
- cResetT:'Set semula data demo?',cResetB:'Ini memadam semua data demo dan kembali ke halaman log masuk yang memulihkan data contoh.',
  cLogoutT:'Log keluar?',cLogoutB:'Anda akan kembali ke halaman log masuk.',yesLogout:'Log keluar',stay:'Kekal log masuk',
- yesDel:'Padam slot',yesDone:'Tanda selesai',yesReset:'Set semula',keep:'Kekalkan',
- lgTitle:'Log masuk sebagai pensyarah',lgSub:'Log masuk demo. Dalam sistem penuh, halaman log masuk mencipta sesi ini.',
- emptySlots:'Anda belum ada slot. Cipta satu supaya pelajar boleh menempah.',emptyReqs:'Tiada permohonan sepadan dengan paparan ini.',emptyNone:'Tiada yang sepadan dengan penapis anda.',
- needReply:'Perlu balasan anda',progress:'Kemajuan konsultasi',schedule:'Jadual',legBooked:'Ditempah',legReply:'Perlu balasan',startsIn:'Bermula dalam {x}',inProg:'Sedang berlangsung',uMin:' min',uHr:'j ',uDay:' hari',caught:'Semua sudah dibalas. Permohonan baharu akan dipaparkan di sini.',seeAll:'Lihat semua permohonan',nothingDay:'Tiada jadual pada hari ini.',openSlot:'Slot terbuka',awaiting:'Menunggu balasan anda',searchStu:'Cari pelajar',lblUpcoming:'Akan datang',lblPending:'Menunggu',lblDone:'Selesai',
- Requested:'Dimohon',reqBy:'Dimohon oleh {name}',reviewReq:'Semak permohonan',cancelBk:'Batalkan tempahan',cCancelT:'Batalkan tempahan ini?',cCancelB:'Permohonan {name} pada {date}, {start}–{end} akan ditanda Dibatalkan dan slot dibuka semula.',cCancelB0:'Slot yang ditempah ini akan dibuka semula.',yesCancel:'Batalkan tempahan',tCancelled:'Tempahan dibatalkan. Slot terbuka semula.',cancByLect:'Dibatalkan oleh pensyarah',nxMore:'Konsultasi akan datang',prevL:'Konsultasi sebelumnya',nextL:'Konsultasi seterusnya',
- tabProf:'Profil Saya',pfTitle:'Profil saya',pfSub:'Kemas kini butiran anda supaya pelajar tahu cara menghubungi anda.',pfDetails:'Butiran anda',pfNums:'Angka anda',pfName:'Nama penuh',pfId:'ID pensyarah',pfDept:'Jabatan',pfEmail:'E-mel',pfPhone:'Telefon',pfOffice:'Pejabat / bilik',pfSubject:'Subjek lalai',pfBio:'Tentang saya',pfBioPh:'Nota ringkas untuk pelajar, contohnya gaya konsultasi anda',pfLocked:'Nama dan ID ditetapkan oleh sistem dan tidak boleh diubah di sini.',pfSave:'Simpan perubahan',pfSaved:'Profil disimpan.',pfColor:'Warna avatar',pfRole:'Pensyarah',pfErrEmail:'Masukkan alamat e-mel yang sah, contohnya nama@uum.edu.my.',pfErrPhone:'Telefon hanya boleh mengandungi digit, ruang, + dan -, sepanjang 8 hingga 15 aksara.',pfErrBio:'Tentang saya mesti 200 aksara atau kurang.',pwTitle:'Tukar kata laluan',pwCur:'Kata laluan semasa',pwNew:'Kata laluan baharu',pwCon:'Sahkan kata laluan baharu',pwShow:'Tunjuk kata laluan',pwBtn:'Kemas kini kata laluan',pwErrCur:'Kata laluan semasa anda tidak betul.',pwErrLen:'Kata laluan baharu mesti sekurang-kurangnya 6 aksara.',pwErrSame:'Kata laluan baharu mesti berbeza daripada yang semasa.',pwErrMatch:'Kedua-dua kata laluan baharu tidak sepadan.',pwErrEmpty:'Isi ketiga-tiga medan kata laluan.',pwOk:'Kata laluan dikemas kini. Gunakannya semasa log masuk seterusnya.',stDone:'Konsultasi selesai',stStud:'Pelajar dibantu',stHours:'Jam diberi',stRate:'Kadar kelulusan',pfNotSet:'Belum ditetapkan',
- where:'Lokasi'}};
+ yesDel:'Padam slot',yesDone:'Tanda selesai',keep:'Kekalkan',
+ emptySlots:'Belum ada slot konsultasi. Cipta satu supaya pelajar boleh menempah.',emptyReqs:'Tiada permohonan sepadan dengan paparan ini.',emptyNone:'Tiada yang sepadan dengan penapis anda.',
+ needReply:'Perlu balasan anda',progress:'Kemajuan konsultasi',schedule:'Jadual',legBooked:'Ditempah',legReply:'Perlu balasan',
+ startsIn:'Bermula dalam {x}',inProg:'Sedang berlangsung',uMin:' min',uHr:'j ',uDay:' hari',
+ caught:'Semua sudah dibalas. Permohonan baharu akan dipaparkan di sini.',seeAll:'Lihat semua permohonan',
+ nothingDay:'Tiada jadual pada hari ini.',openSlot:'Slot terbuka',awaiting:'Menunggu balasan anda',
+ searchStu:'Cari pelajar',lblUpcoming:'Akan datang',lblPending:'Menunggu',lblDone:'Selesai',
+ reviewReq:'Semak permohonan',cancelBk:'Batalkan tempahan',
+ cCancelT:'Batalkan tempahan ini?',cCancelB:'Permohonan {name} pada {date}, {start}–{end} akan ditanda Dibatalkan dan slot dibuka semula.',cCancelB0:'Slot yang ditempah ini akan dibuka semula.',
+ yesCancel:'Batalkan tempahan',tCancelled:'Tempahan dibatalkan. Slot terbuka semula.',cancByLect:'Dibatalkan oleh pensyarah',
+ nxMore:'Konsultasi akan datang',prevL:'Konsultasi sebelumnya',nextL:'Konsultasi seterusnya',
+ nextUpLabel:'Konsultasi seterusnya',
+ pfTitle:'Profil saya',pfSub:'Kemas kini butiran anda supaya pelajar tahu cara menghubungi anda.',pfDetails:'Butiran anda',
+ pfName:'Nama penuh',pfId:'ID pensyarah',pfDept:'Jabatan',pfEmail:'E-mel',pfPhone:'Telefon',pfOffice:'Pejabat / bilik',pfSubject:'Subjek lalai',
+ pfBio:'Tentang saya',pfBioPh:'Nota ringkas untuk pelajar, contohnya gaya konsultasi anda',
+ pfLocked:'Nama dan ID ditetapkan oleh sistem dan tidak boleh diubah di sini.',
+ pfSave:'Simpan perubahan',pfSaved:'Profil disimpan.',pfColor:'Warna avatar',pfRole:'Pensyarah',
+ pfErrEmail:'Masukkan alamat e-mel yang sah, contohnya nama@uum.edu.my.',
+ pfErrPhone:'Telefon hanya boleh mengandungi digit, ruang, + dan -, sepanjang 8 hingga 15 aksara.',
+ pfErrBio:'Tentang saya mesti 200 aksara atau kurang.',
+ pwTitle:'Tukar kata laluan',pwCur:'Kata laluan semasa',pwNew:'Kata laluan baharu',pwCon:'Sahkan kata laluan baharu',pwShow:'Tunjuk kata laluan',pwBtn:'Kemas kini kata laluan',
+ pwErrCur:'Kata laluan semasa anda tidak betul.',pwErrLen:'Kata laluan baharu mesti sekurang-kurangnya 6 aksara.',
+ pwErrSame:'Kata laluan baharu mesti berbeza daripada yang semasa.',pwErrMatch:'Kedua-dua kata laluan baharu tidak sepadan.',pwErrEmpty:'Isi ketiga-tiga medan kata laluan.',
+ pwOk:'Kata laluan dikemas kini. Gunakannya semasa log masuk seterusnya.',
+ pfNotSet:'Belum ditetapkan',
+ pfLang:'Bahasa',pfLangHint:'Pilih bahasa yang digunakan di seluruh halaman ini.',
+ sessionTitle:'Sesi',sessionDesc:'Log keluar daripada Meja Konsultasi pada pelayar ini. Data yang disimpan akan kekal.'}};
+
 let lang=read(K.lang,'en');if(!T[lang])lang='en';
 const t=(k,p={})=>String(T[lang][k]??T.en[k]??k).replace(/\{(\w+)\}/g,(m,x)=>p[x]??'');
 function applyLang(){
   document.documentElement.lang=lang==='bm'?'ms':'en';
   document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
   document.querySelectorAll('[data-i18n-ph]').forEach(e=>e.placeholder=t(e.dataset.i18nPh));
-  document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
   $('mF').textContent=t('Face-to-Face');$('mO').textContent=t('Online');
 }
 function setLang(l){lang=l;write(K.lang,l);applyLang();render()}
 
 /* ---------- state ---------- */
 const $=id=>document.getElementById(id);
-const state={tab:'ov',view:{slots:'list',reqs:'list'},cal:{y:new Date().getFullYear(),m:new Date().getMonth()},sel:ymd(new Date()),nx:0};
-const f={range:'All',mode:'All',slotSt:'All',reqSt:'All',q:''};
-const openSec={};
+const state={
+  tab:'ov',
+  view:{slots:'list',reqs:'list'},
+  cal:{y:new Date().getFullYear(),m:new Date().getMonth()},
+  sel:ymd(new Date()),
+  nx:0,
+  ovRange:'All'
+};
+const f={mode:'All',range:'All',slotSt:'All',reqSt:'All',q:''};
 let slotMode='Face-to-Face',rejId=null,apId=null,confCb=null;
-
-/* ---------- subjects (default per lecturer; data itself is seeded by index.html) ---------- */
 const SUBJ={L2001:'Data Structures',L2002:'Database Systems',L2003:'Web Programming',L2004:'Software Engineering'};
 
 /* ---------- ui helpers ---------- */
 let toastT;
-function toast(msg,bad){const e=$('toast');e.textContent=msg;e.className='toast show'+(bad?' bad':'');clearTimeout(toastT);toastT=setTimeout(()=>e.className='toast',3400)}
-const openM=id=>$(id).classList.add('show'), closeM=id=>$(id).classList.remove('show');
+function toast(msg,bad){
+  const e=$('toast');e.textContent=msg;e.className='toast show'+(bad?' bad':'');
+  clearTimeout(toastT);toastT=setTimeout(()=>e.className='toast',3400);
+}
+const openM=id=>$(id).classList.add('show'),closeM=id=>$(id).classList.remove('show');
 function confirmBox({title,body,yes,no,onYes}){
-  $('confT').textContent=title;$('confBody').textContent=body;$('confYes').textContent=yes;$('confNo').textContent=no||t('keep');
+  $('confT').textContent=title;$('confBody').textContent=body;
+  $('confYes').textContent=yes;$('confNo').textContent=no||t('keep');
   confCb=onYes;openM('confOv');
 }
 const showErr=(id,msg)=>{const e=$(id);e.textContent=msg;e.classList.add('show')};
 const hideErr=id=>$(id).classList.remove('show');
+function copyText(val){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(val).then(()=>toast(t('copied')),()=>fallbackCopy(val));
+  }else fallbackCopy(val);
+}
+function fallbackCopy(val){
+  try{
+    const ta=document.createElement('textarea');ta.value=val;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();
+    toast(ok?t('copied'):t('copyFail'),!ok);
+  }catch(e){toast(t('copyFail'),true)}
+}
 
 /* ---------- business logic ---------- */
-/* Overlap check for the lecturer's own slots (FR07). Same date + time ranges intersect. */
 function clashFor(date,start,end,excludeId){
   return mySlots().find(s=>s.id!==excludeId&&s.date===date&&toMin(s.startTime)<toMin(end)&&toMin(start)<toMin(s.endTime));
 }
 const activeReqs=(slotId,exceptId)=>getReqs().filter(r=>r.slotId===slotId&&r.id!==exceptId&&['Pending','Approved','Completed'].includes(r.status));
 
-/* One list that always matches Requests: every real slot (status derived from its requests)
-   + every custom request that has no slot yet (shown as a "Requested" entry). */
 function slotRows(){
   const rs=getReqs(),act={},pr={Completed:0,Approved:1,Pending:2};
   rs.forEach(r=>{if(r.slotId&&pr[r.status]!==undefined)(act[r.slotId]=act[r.slotId]||[]).push(r)});
-  const real=mySlots().map(x=>{const a=(act[x.id]||[]).sort((p,q)=>pr[p.status]-pr[q.status]);return{...x,status:a.length?(a[0].status==='Completed'?'Completed':'Booked'):x.status,_req:a[0]||null}});
-  const virt=rs.map(info).filter(r=>!r.slotId&&r.date&&(r.lecturerId?r.lecturerId===me().id:r.lecturerName===me().name))
-    .map(r=>({id:'v-'+r.id,virtual:true,reqId:r.id,subject:r.subject,date:r.date,startTime:r.startTime,endTime:r.endTime||fromMin(toMin(r.startTime)+60),mode:r.mode,status:r.status==='Pending'?'Requested':r.status,_req:r}));
+  const real=mySlots().map(x=>{
+    const a=(act[x.id]||[]).sort((p,q)=>pr[p.status]-pr[q.status]);
+    let status=x.status;
+    if(a.length){
+      status=a[0].status==='Completed'?'Completed':(a[0].status==='Pending'?'Requested':'Booked');
+    }
+    return {...x,status,_req:a[0]||null};
+  });
+  const virt=rs.map(info)
+    .filter(r=>!r.slotId&&r.status==='Pending'&&r.date&&(r.lecturerId?r.lecturerId===me().id:r.lecturerName===me().name))
+    .map(r=>({id:'v-'+r.id,virtual:true,reqId:r.id,subject:r.subject,date:r.date,startTime:r.startTime,endTime:endOf(r),mode:r.mode,status:'Requested',_req:r}));
   return [...real,...virt].sort(sortSlots);
 }
+
 function cancelBooking(id){
   const s=slotById(id);if(!s)return;
   const a=getReqs().filter(r=>r.slotId===id&&['Pending','Approved'].includes(r.status)),r=a[0]?info(a[0]):null;
-  confirmBox({title:t('cCancelT'),body:r?t('cCancelB',{name:r.studentName,date:fmtDate(s.date),start:s.startTime,end:s.endTime}):t('cCancelB0'),yes:t('yesCancel'),onYes:()=>{
-    const rs=getReqs();rs.forEach(x=>{if(x.slotId===id&&['Pending','Approved'].includes(x.status)){x.status='Canceled';x.rejectionReason=t('cancByLect')}});
-    const sl=getSlots(),z=sl.find(x=>x.id===id);if(z)z.status='Open';
-    write(K.reqs,rs);write(K.slots,sl);toast(t('tCancelled'));render()}});
+  confirmBox({
+    title:t('cCancelT'),
+    body:r?t('cCancelB',{name:r.studentName,date:fmtDate(s.date),start:s.startTime,end:s.endTime}):t('cCancelB0'),
+    yes:t('yesCancel'),
+    onYes:()=>{
+      const rs=getReqs();
+      rs.forEach(x=>{if(x.slotId===id&&['Pending','Approved'].includes(x.status)){x.status='Canceled';x.rejectionReason=t('cancByLect')}});
+      const sl=getSlots(),z=sl.find(x=>x.id===id);if(z)z.status='Open';
+      write(K.reqs,rs);write(K.slots,sl);toast(t('tCancelled'));render();
+    }
+  });
 }
 
 function validateSlot(d,a,b,subj,place){
@@ -550,24 +1058,31 @@ function saveSlot(){
   const err=validateSlot(d,a,b,subj,place);
   if(err)return showErr('slotErr',err);
   const all=getSlots();
-  all.push({id:'SL'+Date.now(),type:'Lecturer',lecturerId:me().id,isCounseling:false,lecturerName:me().name,subject:subj.trim(),date:d,startTime:a,endTime:b,mode:slotMode,status:'Open',
-    room:slotMode==='Face-to-Face'?place.trim():'',meetingLink:slotMode==='Online'?place.trim():''});
+  all.push({
+    id:'SL'+Date.now(),type:'Lecturer',lecturerId:me().id,isCounseling:false,lecturerName:me().name,
+    subject:subj.trim(),date:d,startTime:a,endTime:b,mode:slotMode,status:'Open',
+    room:slotMode==='Face-to-Face'?place.trim():'',meetingLink:slotMode==='Online'?place.trim():''
+  });
   write(K.slots,all);closeM('slotOv');toast(t('tSlotAdded'));render();
 }
 function deleteSlot(id){
   const s=slotById(id);if(!s)return;
   if(s.status==='Booked'||activeReqs(id).length)return toast(t('tSlotBusy'),true);
-  confirmBox({title:t('cDelT'),body:t('cDelB',{date:fmtDate(s.date),start:s.startTime,end:s.endTime}),yes:t('yesDel'),onYes:()=>{
-    write(K.slots,getSlots().filter(x=>x.id!==id));toast(t('tSlotDel'));render()}});
+  confirmBox({
+    title:t('cDelT'),body:t('cDelB',{date:fmtDate(s.date),start:s.startTime,end:s.endTime}),yes:t('yesDel'),
+    onYes:()=>{write(K.slots,getSlots().filter(x=>x.id!==id));toast(t('tSlotDel'));render()}
+  });
 }
 function approve(id){
   const r0=getReqs().find(x=>x.id===id),r=r0&&info(r0);
   if(!r||r.status!=='Pending')return toast(t('tNotPending'),true);
-  if(!r.slotId||!slotById(r.slotId)){ // custom request: lecturer supplies the place
+  if(!r.slotId||!slotById(r.slotId)){
     apId=id;hideErr('apErr');
     const on=r.mode==='Online';
-    $('apBody').textContent=t('apBody',{name:r.studentName,date:fmtDate(r.date),start:r.startTime,end:r.endTime||fromMin(toMin(r.startTime)+60)});
-    $('apPlaceL').textContent=t(on?'linkL':'roomL');$('apPlace').placeholder=t(on?'linkPh':'roomPh');$('apPlace').value='';
+    $('apBody').textContent=t('apBody',{name:r.studentName,date:fmtDate(r.date),start:r.startTime,end:endOf(r)});
+    $('apPlaceL').textContent=t(on?'linkL':'roomL');
+    $('apPlace').placeholder=t(on?'linkPh':'roomPh');
+    $('apPlace').value='';
     return openM('apOv');
   }
   doApprove(id);
@@ -575,19 +1090,21 @@ function approve(id){
 function doApprove(id,place){
   const rs=getReqs(),r=rs.find(x=>x.id===id),sl=getSlots();
   if(!r||r.status!=='Pending')return toast(t('tNotPending'),true);
-  // lock check: another student already holds this slot
   if(r.slotId&&rs.some(x=>x.id!==id&&x.slotId===r.slotId&&['Approved','Completed'].includes(x.status)))return toast(t('tTaken'),true);
   let s=sl.find(x=>x.id===r.slotId);
   if(s){s.status='Booked'}
   else{
-    const end=r.endTime||fromMin(toMin(r.startTime)+60);
+    const end=endOf(r);
     const c=clashFor(r.date,r.startTime,end);
     if(c){showErr('apErr',t('eOverlap',{date:fmtDate(c.date),start:c.startTime,end:c.endTime}));return}
     const on=r.mode==='Online';
     if(on&&!/^https?:\/\/\S+\.\S+/i.test((place||'').trim())){showErr('apErr',t('ePlaceLink'));return}
     if(!on&&!(place||'').trim()){showErr('apErr',t('ePlaceRoom'));return}
-    s={id:'SL'+Date.now(),type:'Lecturer',lecturerId:r.lecturerId||me().id,isCounseling:false,lecturerName:r.lecturerName,subject:r.subject,date:r.date,startTime:r.startTime,endTime:end,mode:r.mode,status:'Booked',
-       room:on?'':place.trim(),meetingLink:on?place.trim():''};
+    s={
+      id:'SL'+Date.now(),type:'Lecturer',lecturerId:r.lecturerId||me().id,isCounseling:false,lecturerName:r.lecturerName,
+      subject:r.subject,date:r.date,startTime:r.startTime,endTime:end,mode:r.mode,status:'Booked',
+      room:on?'':place.trim(),meetingLink:on?place.trim():''
+    };
     sl.push(s);r.slotId=s.id;r.endTime=end;
   }
   r.status='Approved';r.rejectionReason='';
@@ -596,122 +1113,583 @@ function doApprove(id,place){
 function openReject(id){
   const r0=getReqs().find(x=>x.id===id),r=r0&&info(r0);
   if(!r||r.status!=='Pending')return toast(t('tNotPending'),true);
-  rejId=id;$('rejBody').textContent=t('rejBody',{name:r.studentName,date:fmtDate(r.date)});$('rjReason').value='';openM('rejOv');
+  rejId=id;$('rejBody').textContent=t('rejBody',{name:r.studentName,date:fmtDate(r.date)});
+  $('rjReason').value='';openM('rejOv');
 }
 function doReject(){
   const rs=getReqs(),r=rs.find(x=>x.id===rejId);
   if(!r||r.status!=='Pending')return toast(t('tNotPending'),true);
   r.status='Rejected';r.rejectionReason=$('rjReason').value.trim();
   write(K.reqs,rs);
-  if(r.slotId&&!activeReqs(r.slotId,r.id).length){ // keep the slot open for others
+  if(r.slotId&&!activeReqs(r.slotId,r.id).length){
     const sl=getSlots(),s=sl.find(x=>x.id===r.slotId);if(s){s.status='Open';write(K.slots,sl)}
   }
   closeM('rejOv');toast(t('tRejected'));render();
 }
 function completeReq(id){
   const r0=getReqs().find(x=>x.id===id),r=r0&&info(r0);if(!r||r.status!=='Approved')return;
-  confirmBox({title:t('cDoneT'),body:t('cDoneB',{name:r.studentName,date:fmtDate(r.date)}),yes:t('yesDone'),onYes:()=>{
-    const rs=getReqs(),x=rs.find(y=>y.id===id);x.status='Completed';write(K.reqs,rs);toast(t('tDone'));render()}});
+  confirmBox({
+    title:t('cDoneT'),body:t('cDoneB',{name:r.studentName,date:fmtDate(r.date)}),yes:t('yesDone'),
+    onYes:()=>{const rs=getReqs(),x=rs.find(y=>y.id===id);x.status='Completed';write(K.reqs,rs);toast(t('tDone'));render()}
+  });
 }
 
-/* ---------- rendering ---------- */
-const badge=s=>`<span class="badge b-${s}">${esc(T[lang]['st'+s]||T.en['st'+s]||t(s))}</span>`;
-const modeSq=m=>`<span class="sq ${m==='Online'?'O':'F'}"></span>${esc(t(m))}`;
-const dateBlock=(ds,cls)=>{const d=parse(ds);return `<div class="date s-${cls||''}"><b>${d.getDate()}</b><span class="mon">${MONS[lang][d.getMonth()]}</span><span class="wd">${DAYS[lang][d.getDay()]}</span></div>`};
-const where=o=>o.mode==='Online'?(o.meetingLink?{l:t('link'),v:o.meetingLink,link:true}:null):(o.room?{l:t('room'),v:o.room}:null);
-const metaBox=(l,v)=>`<div><label>${esc(l)}</label><span>${v}</span></div>`;
-const glance=rows=>`<div class="glance"><h4>${t('glance')}</h4>${rows.map(r=>`<div><span>${esc(r[0])}</span><b>${r[1]}</b></div>`).join('')}</div>`;
-const hero=(title,sub,rows,extra)=>`<div class="hero"><div><h2>${esc(title)}</h2><p>${esc(sub)}</p></div>${glance(rows)}</div>${extra||''}`;
-const searchBar=(ph,withBtn,view)=>`<div class="toolbar"><label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" value="${esc(f.q)}" placeholder="${esc(ph)}" aria-label="${esc(ph)}"></label>
- <div class="viewtog" role="group"><button data-view="list" class="${view==='list'?'on':''}">List</button><button data-view="card" class="${view==='card'?'on':''}">Card</button></div>
- ${withBtn?`<button class="btn-gold" id="newSlotBtn">+ ${t('createSlot')}</button>`:''}</div><div id="listWrap"></div>`;
-
-const slotBadge=st=>['Open','Booked','Requested'].includes(st)?`<span class="badge b-${st}">${esc(t(st))}</span>`:badge(st);
-function slotItem(s){
-  const r=s._req,loc=s.mode==='Online'?(s.meetingLink||'—'):(s.room||'—');
-  const sub=s.virtual?t('reqBy',{name:r.studentName}):loc;
-  const stu=(!s.virtual&&r)?metaBox(t('student'),`${esc(r.studentName)} · ${esc(T[lang]['st'+r.status]||r.status)}`):'';
-  const acts=[];
-  if(s.virtual)acts.push(`<button class="btn btn-ln" data-openreq="${s.reqId}">${t('reviewReq')}</button>`);
-  else{
-    if(s.status==='Open')acts.push(`<button class="btn btn-no" data-delslot="${s.id}">${t('del')}</button>`);
-    if(s.status==='Booked')acts.push(`<button class="btn btn-no" data-cancelslot="${s.id}">${t('cancelBk')}</button>`);
+/* ---------- shared formatters for slots/requests ---------- */
+const statusLabel=s=>T[lang]['st'+s]||t(s);
+const badge=s=>`<span class="badge b-${s}">${esc(statusLabel(s))}</span>`;
+const modeChip=m=>`<span class="mchip"><span class="mdot ${m==='Online'?'O':'F'}"></span>${esc(t(m))}</span>`;
+const where=o=>o.mode==='Online'?(o.meetingLink?{l:'link',v:o.meetingLink,link:true}:null):(o.room?{l:'room',v:o.room,link:false}:null);
+const locChip=o=>{
+  const w=where(o);
+  if(!w)return `<span class="mchip">${I.pin}${esc(t('noLoc'))}</span>`;
+  if(w.link){
+    const safe=safeHttpUrl(w.v);
+    return safe
+      ? `<span class="mchip">${I.link}<a href="${esc(safe)}" target="_blank" rel="noopener" title="${esc(safe)}">${esc(shortUrl(safe))}</a><button class="icobtn" type="button" data-copy="${esc(safe)}" title="${esc(t('copy'))}" aria-label="${esc(t('copy'))}">${I.copy}</button></span>`
+      : `<span class="mchip">${I.link}${esc(w.v)}</span>`;
   }
-  const dc=s.status==='Booked'?'Approved':(['Rejected','Canceled','Completed'].includes(s.status)?s.status:'');
-  return `<article class="item ${s.status==='Open'||s.status==='Requested'?'hi':''}">${dateBlock(s.date,dc)}
-   <div class="body"><h3>${esc(s.subject)}</h3><div class="sub">${esc(sub)}</div>
-   <div class="meta">${metaBox(t('time'),`${s.startTime} – ${s.endTime}`)}${metaBox(t('mode'),modeSq(s.mode))}${stu}</div>
-   <div class="acts">${acts.join('')}</div></div>
-   <div class="bdg">${slotBadge(s.status)}</div></article>`;
-}
+  return `<span class="mchip">${I.pin}${esc(w.v)}</span>`;
+};
+const dateCell=(ds,st,en,showPast=true)=>{
+  const rt=relTag(ds);
+  const tag=(rt&&(showPast||rt.cls!=='past'))?`<span class="mini-tag ${rt.cls}">${esc(rt.lbl)}</span>`:'';
+  return `<div class="dt-col"><div class="dt-main"><span>${esc(fmtCompact(ds))}</span>${tag}</div><div class="dt-time">${esc(st)} – ${esc(en)}</div><div class="dt-wd">${esc(fmtDayName(ds))}</div></div>`;
+};
 
-function reqItem(r,opts={}){
-  const w=where(r);
-  const acts=[];
-  if(r.status==='Pending')acts.push(`<button class="btn btn-no" data-reject="${r.id}">${t('reject')}</button><button class="btn btn-ok" data-approve="${r.id}">${t('approve')}</button>`);
-  if(r.status==='Approved')acts.push(`<button class="btn btn-no" data-cancelreq="${r.id}">${t('cancelBk')}</button><button class="btn btn-ok" data-complete="${r.id}">${t('complete')}</button>`);
-  if(w&&w.link&&['Approved','Completed'].includes(r.status))acts.unshift(`<button class="btn btn-ln" data-copy="${esc(w.v)}">${t('copy')}</button>`);
-  const wv=w?(w.link?`<a href="${esc(w.v)}" target="_blank" rel="noopener" style="color:var(--blue)">${esc(w.v)}</a>`:esc(w.v)):'';
-  return `<article class="item ${r.status==='Pending'?'hi':''}">${dateBlock(r.date,r.status)}
-   <div class="body"><h3>${esc(r.studentName)}</h3><div class="sub" style="word-break:normal">${esc(r.subject)} · ${esc(r.studentId)}</div>
-   <div class="meta">${metaBox(t('time'),`${r.startTime} – ${r.endTime||fromMin(toMin(r.startTime)+60)}`)}${metaBox(t('mode'),modeSq(r.mode))}${w&&['Approved','Completed'].includes(r.status)?metaBox(w.l,wv):''}</div>
-   ${r.topic?`<div class="topic">${t('topic')} <i>${esc(r.topic)}</i></div>`:''}
-   ${r.rejectionReason?`<div class="rejnote">${t('reasonL')}: ${esc(r.rejectionReason)}</div>`:''}
-   <div class="stamp">${t('requested',{x:fmtStamp(r.createdAt)})}</div>
-   <div class="acts">${acts.join('')}</div></div>
-   <div class="bdg">${badge(r.status)}</div></article>`;
-}
-const upcomingList=()=>myReqs().filter(r=>r.status==='Approved'&&r.date>=today()&&inRange(r.date)).sort((a,b)=>sortSlots(a,b));
+/* ---------- sidebar ---------- */
+const initials=n=>String(n||'').replace(/^(Dr\.|Prof\.|Ms\.|Mr\.)\s*/,'').split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'--';
+const nextList=()=>myReqs().filter(r=>r.status==='Approved'&&(r.date>today()||(r.date===today()&&endOf(r)>=nowHM()))).sort(sortSlots);
+const upcomingList=()=>myReqs().filter(r=>r.status==='Approved'&&r.date>=today()&&inRange(r.date,state.ovRange)).sort(sortSlots);
 
 function renderSide(){
-  const mine=slotRows(),rq=myReqs();
-  const cnt=(arr,fn)=>arr.filter(fn).length;
-  const secs=[];
-  const range={key:'range',title:t('secRange'),cur:f.range,items:[['All',t('all')],['Today',t('rToday')],['Week',t('rWeek')],['Month',t('rMonth')]]};
-  if(state.tab==='ov')secs.push(range);
+  const m=me();if(!m)return;
+  const openCnt=slotRows().filter(s=>s.status==='Open').length;
+  const pendCnt=myReqs().filter(r=>r.status==='Pending').length;
+  const items=[
+    {id:'ov',lbl:t('tabOv'),ico:I.ov},
+    {id:'slots',lbl:t('tabSlots'),ico:I.slots,cnt:openCnt,alert:false},
+    {id:'reqs',lbl:t('tabReqs'),ico:I.reqs,cnt:pendCnt,alert:pendCnt>0},
+    {id:'prof',lbl:t('tabProf'),ico:I.prof}
+  ];
+  $('sideNav').innerHTML=items.map(it=>{
+    const on=state.tab===it.id;
+    const pill=(it.cnt!=null&&it.cnt>0)?`<span class="npill ${it.alert?'alert':''}">${it.cnt}</span>`:'';
+    return `<button class="navbtn ${on?'on':''}" type="button" data-tab="${it.id}" aria-current="${on?'page':'false'}">${it.ico}<span class="lbl">${esc(it.lbl)}</span>${pill}</button>`;
+  }).join('');
+
+  const nl=nextList();
+  $('sideNext').innerHTML=nl.length
+    ? `<button class="sidenext" type="button" data-tonext="1"><div class="sn-top">${esc(t('nextUpLabel'))}</div><div class="sn-name">${esc(nl[0].studentName)}</div><div class="sn-time">${esc(fmtCompact(nl[0].date))} · ${esc(nl[0].startTime)}</div></button>`
+    : '';
+
+  $('uname').textContent=m.name;
+  $('uid').textContent=`${t('pfRole')} · ${m.id}`;
+  $('avatar').textContent=initials(m.name);
+  $('sideUserBtn').classList.toggle('on',state.tab==='prof');
+}
+
+/* ---------- My Slots & Requests rendering ---------- */
+function slotActions(s){
+  const acts=[];
+  if(s._req&&s._req.status==='Pending'){
+    acts.push(`<button class="btn btn-gold-sm" type="button" data-openreq="${esc(s._req.id)}">${esc(t('reviewReq'))}</button>`);
+  }else if(!s.virtual){
+    if(s.status==='Open')acts.push(`<button class="btn btn-no" type="button" data-delslot="${esc(s.id)}">${esc(t('del'))}</button>`);
+    if(s.status==='Booked')acts.push(`<button class="btn btn-no" type="button" data-cancelslot="${esc(s.id)}">${esc(t('cancelBk'))}</button>`);
+  }
+  return acts.join('');
+}
+function slotBody(s){
+  const r=s._req;
+  const cust=s.virtual?`<span class="mini-tag cust">${esc(t('customTag'))}</span>`:'';
+  const stu=r?`<span class="mchip">${I.user}${esc(r.studentName)}${r.status==='Pending'?' · '+esc(t('pendApproval')):''}</span>`:'';
+  return `<div class="title-line"><h3>${esc(s.subject)}</h3>${cust}</div>
+    <div class="meta-line">${modeChip(s.mode)}${s.virtual?'':locChip(s)}${stu}</div>`;
+}
+function slotRow(s){
+  const hi=s.status==='Requested',muted=s.status==='Completed'||(isPastSlot(s)&&s.status==='Open');
+  return `<div class="row-item ${hi?'is-hi':''} ${muted?'is-muted':''}">${dateCell(s.date,s.startTime,s.endTime)}
+    <div class="info-col">${slotBody(s)}</div>
+    <div class="status-col">${badge(s.status)}</div>
+    <div class="acts-col">${slotActions(s)}</div></div>`;
+}
+function slotCard(s){
+  const hi=s.status==='Requested',muted=s.status==='Completed'||(isPastSlot(s)&&s.status==='Open');
+  const acts=slotActions(s);
+  return `<div class="card-item ${hi?'is-hi':''} ${muted?'is-muted':''}">
+    <div class="ci-top">${dateCell(s.date,s.startTime,s.endTime)}${badge(s.status)}</div>
+    <div class="info-col">${slotBody(s)}</div>
+    ${acts?`<div class="ci-foot">${acts}</div>`:''}</div>`;
+}
+
+function reqActions(r){
+  const acts=[];
+  if(r.status==='Pending'){
+    acts.push(`<button class="btn btn-no" type="button" data-reject="${esc(r.id)}">${esc(t('reject'))}</button>`);
+    acts.push(`<button class="btn btn-ok" type="button" data-approve="${esc(r.id)}">${esc(t('approve'))}</button>`);
+  }else if(r.status==='Approved'){
+    acts.push(`<button class="btn btn-no" type="button" data-cancelreq="${esc(r.id)}">${esc(t('cancelBk'))}</button>`);
+    acts.push(`<button class="btn btn-ok" type="button" data-complete="${esc(r.id)}">${esc(t('complete'))}</button>`);
+  }
+  return acts.join('');
+}
+function reqBody(r){
+  const cust=(!r.slotId||r.isCustom)?`<span class="mini-tag cust">${esc(t('customTag'))}</span>`:'';
+  const showLoc=['Approved','Completed'].includes(r.status)&&where(r);
+  return `<div class="title-line"><h3>${esc(r.studentName)}</h3><span class="sid">${esc(r.studentId||'')}</span>${cust}</div>
+    <div class="meta-line"><span class="mchip">${I.book}${esc(r.subject||'—')}</span>${modeChip(r.mode)}${showLoc?locChip(r):''}</div>
+    ${r.topic?`<div class="topic-line"><span>${esc(t('topic'))}:</span>${esc(r.topic)}</div>`:''}
+    ${r.rejectionReason?`<div class="rej-line">${esc(t('reasonL'))}: ${esc(r.rejectionReason)}</div>`:''}
+    ${r.createdAt?`<div class="stamp-line">${esc(t('requested',{x:fmtStamp(r.createdAt)}))}</div>`:''}`;
+}
+function reqRow(r){
+  const hi=r.status==='Pending',muted=['Completed','Rejected','Canceled'].includes(r.status);
+  return `<div class="row-item ${hi?'is-hi':''} ${muted?'is-muted':''}">${dateCell(r.date,r.startTime,endOf(r),false)}
+    <div class="info-col">${reqBody(r)}</div>
+    <div class="status-col">${badge(r.status)}</div>
+    <div class="acts-col">${reqActions(r)}</div></div>`;
+}
+function reqCard(r){
+  const hi=r.status==='Pending',muted=['Completed','Rejected','Canceled'].includes(r.status);
+  const acts=reqActions(r);
+  return `<div class="card-item ${hi?'is-hi':''} ${muted?'is-muted':''}">
+    <div class="ci-top">${dateCell(r.date,r.startTime,endOf(r),false)}${badge(r.status)}</div>
+    <div class="info-col">${reqBody(r)}</div>
+    ${acts?`<div class="ci-foot">${acts}</div>`:''}</div>`;
+}
+
+function emptyBox(msg,withCta){
+  return `<div class="empty"><div class="eico">${I.inbox}</div><p>${esc(msg)}</p>${withCta?`<button class="btn-primary" type="button" data-newslot="1">${I.plus}<span>${esc(t('createSlot'))}</span></button>`:''}</div>`;
+}
+
+function renderStatusBar(){
+  const sb=$('statusBar');if(!sb)return;
+  const base=(arr)=>arr.filter(x=>(f.mode==='All'||x.mode===f.mode)&&inRange(x.date));
   if(state.tab==='slots'){
-    secs.push({key:'mode',title:t('secMode'),cur:f.mode,items:[['All',t('all'),mine.length],['Online',t('Online'),cnt(mine,s=>s.mode==='Online')],['Face-to-Face',t('Face-to-Face'),cnt(mine,s=>s.mode==='Face-to-Face')]]});
-    secs.push({key:'slotSt',title:t('secSlotSt'),cur:f.slotSt,items:[['All',t('all')],['Open',t('Open'),cnt(mine,s=>s.status==='Open')],['Booked',t('Booked'),cnt(mine,s=>s.status==='Booked')],['Requested',t('Requested'),cnt(mine,s=>s.status==='Requested')],['Completed',t('stCompleted'),cnt(mine,s=>s.status==='Completed')]]});
-    secs.push(range);
+    const src=base(slotRows());
+    const tabs=[['All',t('all')],['Open',t('Open')],['Booked',t('Booked')],['Requested',t('Requested')],['Completed',t('stCompleted')]];
+    sb.innerHTML=tabs.map(([k,lbl])=>{
+      const c=k==='All'?src.length:src.filter(s=>s.status===k).length;
+      const hot=k==='Requested'&&c>0;
+      return `<button class="sttab ${f.slotSt===k?'on':''}" type="button" data-slotst="${k}" role="tab" aria-selected="${f.slotSt===k}">${esc(lbl)}<span class="cnt ${hot?'hot':''}">${c}</span></button>`;
+    }).join('');
+  }else if(state.tab==='reqs'){
+    const src=base(myReqs());
+    const tabs=[['All',t('all')],['Pending',t('stPending')],['Approved',t('stApproved')],['Completed',t('stCompleted')],['Rejected',t('stRejected')],['Canceled',t('stCanceled')]];
+    sb.innerHTML=tabs.map(([k,lbl])=>{
+      const c=k==='All'?src.length:src.filter(r=>r.status===k).length;
+      const hot=k==='Pending'&&c>0;
+      return `<button class="sttab ${f.reqSt===k?'on':''}" type="button" data-reqst="${k}" role="tab" aria-selected="${f.reqSt===k}">${esc(lbl)}<span class="cnt ${hot?'hot':''}">${c}</span></button>`;
+    }).join('');
   }
-  if(state.tab==='reqs'){
-    secs.push({key:'reqSt',title:t('secReqSt'),cur:f.reqSt,items:[['All',t('all'),rq.length],...['Pending','Approved','Completed','Rejected','Canceled'].map(s=>[s,t('st'+s),cnt(rq,r=>r.status===s)])]});
-    secs.push({key:'mode',title:t('secMode'),cur:f.mode,items:[['All',t('all')],['Online',t('Online')],['Face-to-Face',t('Face-to-Face')]]});
-    secs.push(range);
-  }
-  $('nav').innerHTML=secs.map(s=>{
-    const active=s.cur!=='All',isOpen=openSec[s.key];
-    return `<div class="sec ${active?'active':''}"><button data-sec="${s.key}" aria-expanded="${!!isOpen}"><span class="chev">${isOpen?'v':'>'}</span>${esc(s.title)}${active?'<span class="dot"></span>':''}</button>
-    ${isOpen?`<div class="chips">${s.items.map(i=>`<button class="chip ${s.cur===i[0]?'on':''}" data-f="${s.key}:${i[0]}">${esc(i[1])}${i[2]!=null?`<small>${i[2]}</small>`:''}</button>`).join('')}</div>`:''}</div>`}).join('');
 }
 
 function renderList(){
+  renderStatusBar();
   const w=$('listWrap');if(!w)return;
   const q=f.q.trim().toLowerCase();
+  const isCard=state.view[state.tab==='slots'?'slots':'reqs']==='card';
+
   if(state.tab==='slots'){
     const all=slotRows();
     const list=all.filter(s=>(f.mode==='All'||s.mode===f.mode)&&(f.slotSt==='All'||s.status===f.slotSt)&&inRange(s.date)&&
-      (!q||[s.subject,s.room,s.meetingLink,s._req&&s._req.studentName].join(' ').toLowerCase().includes(q))).sort(sortSlots);
-    w.innerHTML=`<div class="count">${t('showing',{a:list.length,b:all.length,what:t('wSlots')})}</div>`+
-      (list.length?`<div class="list ${state.view.slots}">${list.map(slotItem).join('')}</div>`:`<div class="list"><div class="empty">${all.length?t('emptyNone'):t('emptySlots')}</div></div>`);
+      (!q||[s.subject,s.room,s.meetingLink,s._req&&s._req.studentName].join(' ').toLowerCase().includes(q)));
+    const countHtml=`<div class="countline">${esc(t('showing',{a:list.length,b:all.length,what:t('wSlots')}))}</div>`;
+    if(!list.length){w.innerHTML=countHtml+emptyBox(all.length?t('emptyNone'):t('emptySlots'),!all.length);return}
+    const draw=isCard?slotCard:slotRow;
+    if(f.slotSt==='All'){
+      const active=list.filter(s=>s.status!=='Completed'&&!isPastSlot(s)).sort(sortSlots);
+      const past=list.filter(s=>s.status==='Completed'||isPastSlot(s)).sort(sortDesc);
+      const sections=[[t('grpActive'),active],[t('grpPast'),past]].filter(([,a])=>a.length);
+      w.innerHTML=countHtml+(isCard
+        ? sections.map(([lbl,arr])=>`<div class="grp-head card-grp">${esc(lbl)}<span class="gc">${arr.length}</span></div><div class="card-grid">${arr.map(draw).join('')}</div>`).join('')
+        : `<div class="sheet">${sections.map(([lbl,arr])=>`<div class="grp-head">${esc(lbl)}<span class="gc">${arr.length}</span></div>${arr.map(draw).join('')}`).join('')}</div>`);
+    }else{
+      const sorted=f.slotSt==='Completed'?list.sort(sortDesc):list.sort(sortSlots);
+      w.innerHTML=countHtml+(isCard?`<div class="card-grid">${sorted.map(draw).join('')}</div>`:`<div class="sheet">${sorted.map(draw).join('')}</div>`);
+    }
   }else if(state.tab==='reqs'){
     const all=myReqs();
-    const rank={Pending:0,Approved:1,Completed:2,Rejected:3,Canceled:4};
     const list=all.filter(r=>(f.reqSt==='All'||r.status===f.reqSt)&&(f.mode==='All'||r.mode===f.mode)&&inRange(r.date)&&
-      (!q||[r.studentName,r.studentId,r.topic,r.subject].join(' ').toLowerCase().includes(q)))
-      .sort(sortSlots);
-    w.innerHTML=`<div class="count">${t('showing',{a:list.length,b:all.length,what:t('wReqs')})}</div>`+
-      (list.length?`<div class="list ${state.view.reqs}">${list.map(r=>reqItem(r)).join('')}</div>`:`<div class="list"><div class="empty">${t('emptyReqs')}</div></div>`);
+      (!q||[r.studentName,r.studentId,r.topic,r.subject].join(' ').toLowerCase().includes(q)));
+    const countHtml=`<div class="countline">${esc(t('showing',{a:list.length,b:all.length,what:t('wReqs')}))}</div>`;
+    if(!list.length){w.innerHTML=countHtml+emptyBox(all.length?t('emptyNone'):t('emptyReqs'),false);return}
+    const draw=isCard?reqCard:reqRow;
+    if(f.reqSt==='All'){
+      const groups=[
+        [t('needReply'),list.filter(r=>r.status==='Pending').sort(sortSlots)],
+        [t('grpApproved'),list.filter(r=>r.status==='Approved').sort(sortSlots)],
+        [t('stCompleted'),list.filter(r=>r.status==='Completed').sort(sortDesc)],
+        [t('grpClosed'),list.filter(r=>['Rejected','Canceled'].includes(r.status)).sort(sortDesc)]
+      ].filter(([,a])=>a.length);
+      w.innerHTML=countHtml+(isCard
+        ? groups.map(([lbl,arr])=>`<div class="grp-head card-grp">${esc(lbl)}<span class="gc">${arr.length}</span></div><div class="card-grid">${arr.map(draw).join('')}</div>`).join('')
+        : `<div class="sheet">${groups.map(([lbl,arr])=>`<div class="grp-head">${esc(lbl)}<span class="gc">${arr.length}</span></div>${arr.map(draw).join('')}`).join('')}</div>`);
+    }else{
+      const sorted=['Completed','Rejected','Canceled'].includes(f.reqSt)?list.sort(sortDesc):list.sort(sortSlots);
+      w.innerHTML=countHtml+(isCard?`<div class="card-grid">${sorted.map(draw).join('')}</div>`:`<div class="sheet">${sorted.map(draw).join('')}</div>`);
+    }
   }
 }
 
+function pageShell(title,sub,rightHtml,ph){
+  const v=state.view[state.tab==='slots'?'slots':'reqs'];
+  return `<div class="ph"><div><h2>${esc(title)}</h2><p>${esc(sub)}</p></div>${rightHtml}</div>
+    <div class="stbar" id="statusBar" role="tablist"></div>
+    <div class="toolbar">
+      <label class="search">${I.search}<input id="q" value="${esc(f.q)}" placeholder="${esc(ph)}" aria-label="${esc(ph)}"></label>
+      <select class="fsel" id="fMode" aria-label="${esc(t('mode'))}">
+        <option value="All" ${f.mode==='All'?'selected':''}>${esc(t('allModes'))}</option>
+        <option value="Face-to-Face" ${f.mode==='Face-to-Face'?'selected':''}>${esc(t('Face-to-Face'))}</option>
+        <option value="Online" ${f.mode==='Online'?'selected':''}>${esc(t('Online'))}</option>
+      </select>
+      <select class="fsel" id="fRange" aria-label="${esc(t('allDates'))}">
+        <option value="All" ${f.range==='All'?'selected':''}>${esc(t('allDates'))}</option>
+        <option value="Today" ${f.range==='Today'?'selected':''}>${esc(t('rToday'))}</option>
+        <option value="Week" ${f.range==='Week'?'selected':''}>${esc(t('rWeek'))}</option>
+        <option value="Month" ${f.range==='Month'?'selected':''}>${esc(t('rMonth'))}</option>
+      </select>
+      <div class="viewtog" role="group">
+        <button type="button" data-view="list" class="${v==='list'?'on':''}">${I.list}<span>${esc(t('vList'))}</span></button>
+        <button type="button" data-view="card" class="${v==='card'?'on':''}">${I.card}<span>${esc(t('vCard'))}</span></button>
+      </div>
+    </div>
+    <div id="listWrap"></div>`;
+}
 
+/* ---------- pastel bento overview ---------- */
+function startsIn(r){
+  const st=new Date(r.date+'T'+r.startTime+':00'),en=new Date(r.date+'T'+endOf(r)+':00'),now=new Date();
+  if(now>=st&&now<en)return t('inProg');
+  const m=Math.max(0,Math.round((st-now)/60000));
+  const x=m<60?m+t('uMin'):m<1440?Math.floor(m/60)+t('uHr')+(m%60)+t('uMin'):Math.round(m/1440)+t('uDay');
+  return t('startsIn',{x});
+}
+function calHtml(){
+  const {y,m}=state.cal,off=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),pdim=new Date(y,m,0).getDate();
+  const rq=myReqs(),book=new Set(rq.filter(r=>['Approved','Completed'].includes(r.status)).map(r=>r.date)),pend=new Set(rq.filter(r=>r.status==='Pending').map(r=>r.date));
+  let h=[1,2,3,4,5,6,0].map(i=>`<div class="cwd">${DAYS[lang][i].slice(0,3)}</div>`).join('');
+  for(let i=0;i<off;i++)h+=`<button class="cd o" type="button" disabled>${pdim-off+1+i}</button>`;
+  for(let d=1;d<=dim;d++){
+    const ds=`${y}-${pad(m+1)}-${pad(d)}`;
+    h+=`<button class="cd ${pend.has(ds)?'pend':book.has(ds)?'book':''} ${ds===today()?'today':''} ${ds===state.sel?'sel':''}" type="button" data-day="${ds}">${d}</button>`;
+  }
+  const tail=(7-((off+dim)%7))%7;for(let i=1;i<=tail;i++)h+=`<button class="cd o" type="button" disabled>${i}</button>`;
+  return `<div class="bcal"><div class="hd"><b>${MONF[lang][m]} ${y}</b><span class="nv"><button type="button" data-cal="-1" aria-label="Previous month">‹</button><button type="button" data-cal="1" aria-label="Next month">›</button></span></div>
+   <div class="cg">${h}</div><div class="leg"><span><i style="background:var(--mint)"></i>${esc(t('legBooked'))}</span><span><i style="background:var(--yel)"></i>${esc(t('legReply'))}</span></div></div>`;
+}
+function dayList(){
+  const ds=state.sel;
+  const items=[
+    ...myReqs().filter(r=>r.date===ds&&['Pending','Approved','Completed'].includes(r.status)).map(r=>{
+      const w=where(r);
+      return {s:r.startTime,k:r.status==='Pending'?'p':'b',a:r.studentName,b:r.status==='Pending'?t('awaiting'):(w?(w.link?shortUrl(w.v):w.v):t(r.mode))};
+    }),
+    ...slotRows().filter(x=>x.date===ds&&x.status==='Open').map(x=>({s:x.startTime,k:'o',a:t('openSlot'),b:x.subject}))
+  ].sort((a,b)=>a.s.localeCompare(b.s));
+  return `<div class="dtitle">${esc(fmtDate(ds))}</div>`+(items.length
+    ? items.map(i=>`<div class="dp ${i.k}"><span class="dt">${esc(i.s)}</span><span>${esc(i.a)}<small>${esc(i.b)}</small></span></div>`).join('')
+    : `<div class="dp none">${esc(t('nothingDay'))}</div>`);
+}
+function nextInner(list){
+  if(!list.length)return `<div class="top"><span>${esc(t('next'))}</span></div><h3 style="margin-top:12px">${esc(t('noNext'))}</h3>`;
+  const i=Math.min(state.nx,list.length-1),nx=list[i],nw=where(nx);
+  return `<div class="top"><span><b>${esc(t(i?'nxMore':'next'))}</b> · ${esc(startsIn(nx))}</span>
+    <button class="arr" type="button" data-gostat="Approved" aria-label="${esc(t('stApproved'))}">↗</button></div>
+    <div class="where">${esc(fmtDate(nx.date))} · ${esc(nx.startTime)}–${esc(endOf(nx))} · ${esc(t(nx.mode))}${nw?' · '+esc(nw.link?shortUrl(nw.v):nw.v):''}</div>
+    <h3>${esc(nx.studentName)} · ${esc(nx.topic||nx.subject)}</h3>`;
+}
+function nxSync(list){
+  const i=state.nx;
+  document.querySelectorAll('.nxstage .mini').forEach(b=>b.disabled=b.dataset.nx==='-1'?i<=0:i>=list.length-1);
+  const c=$('nxcount');if(c)c.textContent=`${i+1} / ${list.length}`;
+}
+let nxBusy=false;
+async function navNext(dir){
+  if(nxBusy)return;const list=nextList(),ni=state.nx+dir;if(ni<0||ni>=list.length)return;
+  const el=document.querySelector('.bnext');if(!el)return;
+  state.nx=ni;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!el.animate){el.innerHTML=nextInner(list);nxSync(list);return}
+  nxBusy=true;
+  const run=(kf,o)=>el.animate(kf,{fill:'forwards',...o}).finished;
+  const away=(dir>0?'-':'')+'115%';
+  try{
+    await run([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate(0,14px) scale(.97)',opacity:1}],{duration:190,easing:'ease-out'});
+    await run([{transform:'translate(0,14px) scale(.97)',opacity:1},{transform:`translate(${away},14px) scale(.97)`,opacity:0}],{duration:300,easing:'cubic-bezier(.5,0,.8,.4)'});
+    el.innerHTML=nextInner(list);nxSync(list);
+    await run([{transform:'translate(0,36px) scale(.97)',opacity:0},{transform:'translate(0,0) scale(1)',opacity:1}],{duration:440,easing:'cubic-bezier(.2,.9,.3,1.15)'});
+  }finally{el.getAnimations().forEach(a=>a.cancel());nxBusy=false}
+}
+function bentoHtml(){
+  const m=me(),rq=myReqs();
+  const pendAll=rq.filter(r=>r.status==='Pending').sort(sortSlots);
+  const pend=rq.filter(r=>r.status==='Pending'&&inRange(r.date,state.ovRange)).length;
+  const done=rq.filter(r=>r.status==='Completed'&&inRange(r.date,state.ovRange)).length;
+  const up=upcomingList().length;
+  const cards=pendAll.slice(0,2).map((r,i)=>{
+    const w=r.mode==='Online'?t('Online'):(r.room||t('Face-to-Face'));
+    return `<div class="bc ${i?'mint':'pink'}"><span class="btag">${esc(w)}</span><span class="bav2">${esc(initials(r.studentName))}</span>
+      <div class="row"><div><b>${esc(r.studentName)}</b><span class="s">${esc(fmtDate(r.date))} · ${esc(r.startTime)}</span></div>
+      <button class="arr" type="button" data-goreq="${esc(r.id)}" aria-label="${esc(t('reviewReq'))}">↗</button></div></div>`;
+  }).join('')||`<div class="bc empty">${esc(t('caught'))}</div>`;
 
-/* ---------- sample data (so Overview has something to show) ---------- */
+  const nl=nextList();state.nx=Math.min(state.nx,Math.max(0,nl.length-1));
+  const ni=state.nx;
+  const next=`<div class="nxwrap"><div class="nxstage">${nl.length?`<button class="mini nxp" type="button" data-nx="-1" ${ni<=0?'disabled':''} aria-label="${esc(t('prevL'))}">‹</button><button class="mini nxn" type="button" data-nx="1" ${ni>=nl.length-1?'disabled':''} aria-label="${esc(t('nextL'))}">›</button>`:''}<div class="bnext">${nextInner(nl)}</div></div>${nl.length?`<div class="nxcount" id="nxcount">${ni+1} / ${nl.length}</div>`:''}</div>`;
+  const rangeBtns=[['All',t('all')],['Today',t('rToday')],['Week',t('rWeek')],['Month',t('rMonth')]].map(([k,l])=>`<button type="button" data-ovrange="${k}" class="${state.ovRange===k?'on':''}">${esc(l)}</button>`).join('');
+
+  return `<div class="bento">
+    <div class="bh"><h2>${esc(t('ovTitle',{name:m.name}))}</h2>
+      <div class="bsr"><input id="ovSearch" placeholder="${esc(t('searchStu'))}" aria-label="${esc(t('searchStu'))}"><button class="bav" type="button" data-profile="1" aria-label="${esc(t('tabProf'))}">${esc(initials(m.name))}</button></div></div>
+    <div class="bgrid">
+      <div>
+        <div class="bt">${esc(t('needReply'))} <small>(${pendAll.length})</small></div>
+        <div class="bcards">${cards}</div>
+        <div class="bt-row"><div class="bt">${esc(t('progress'))}</div><div class="ovrange" role="group">${rangeBtns}</div></div>
+        <div class="bstats">
+          <button class="bs m" type="button" data-gostat="Completed"><div class="lb">${esc(t('lblDone'))}</div><div class="vr"><span class="n">${done}</span><span class="arr">↗</span></div></button>
+          <button class="bs y" type="button" data-gostat="Pending"><div class="lb">${esc(t('lblPending'))}</div><div class="vr"><span class="n">${pend}</span><span class="arr">↗</span></div></button>
+          <button class="bs l" type="button" data-gostat="Approved"><div class="lb">${esc(t('lblUpcoming'))}</div><div class="vr"><span class="n">${up}</span><span class="arr">↗</span></div></button>
+        </div>
+        ${next}
+      </div>
+      <div>
+        <div class="bt">${esc(t('schedule'))}</div>
+        ${calHtml()}${dayList()}
+        <button class="bmore" type="button" data-gostat="All">${esc(t('seeAll'))} →</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- My Profile ---------- */
+const AV=['#f2b705','#fcd5e6','#d3e4e1','#d9cdea','#fde4a4','#dfe6ff'];
+const avBg=u=>(u&&u.avatarColor)||'#dfe6ff';
+function updateUser(patch){
+  const us=read(K.users,[]),s=read(K.session,{}),u=us.find(x=>x.id===(s.id||s.userId));
+  if(u){Object.assign(u,patch);write(K.users,us)}return u;
+}
+function applyAvatarColor(){
+  const m=me();if(!m)return;
+  document.querySelectorAll('#avatar,.bav,.pfav').forEach(e=>e.style.background=avBg(m));
+  document.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on',b.dataset.av===avBg(m)));
+}
+function profileHtml(){
+  const m=me();
+  const v=x=>esc(m[x]||'');
+  const line=(l,x)=>`<div class="pfline"><b>${esc(l)}</b>${m[x]?`<span>${esc(m[x])}</span>`:`<span class="no">${esc(t('pfNotSet'))}</span>`}</div>`;
+
+  return `<div class="bento">
+    <div class="bh"><div><h2>${esc(t('pfTitle'))}</h2><p style="margin:4px 0 0;color:#5b6070;font-size:14.5px">${esc(t('pfSub'))}</p></div><span class="bav">${esc(initials(m.name))}</span></div>
+    <div class="pfgrid">
+      <div>
+        <div class="pfhero">
+          <div class="pfav">${esc(initials(m.name))}</div>
+          <h3>${esc(m.name)}</h3>
+          <div class="role">${esc(t('pfRole'))} · ${esc(m.id)}</div>
+          ${line(t('pfDept'),'dept')}${line(t('pfEmail'),'email')}${line(t('pfPhone'),'phone')}${line(t('pfOffice'),'office')}
+          ${m.bio?`<div class="pfbio">${esc(m.bio)}</div>`:''}
+          <div class="swatches">${esc(t('pfColor'))}: ${AV.map(c=>`<button class="sw" type="button" data-av="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}</div>
+        </div>
+
+        <div class="pfcard" style="margin-top:18px;margin-bottom:0">
+          <div class="bt">${esc(t('pwTitle'))}</div>
+          <div class="pfmsg" id="pwMsg" role="alert"></div>
+          <div class="pff"><label for="pwCur">${esc(t('pwCur'))}</label><input id="pwCur" type="password" autocomplete="current-password"></div>
+          <div class="pf2">
+            <div class="pff"><label for="pwNew">${esc(t('pwNew'))}</label><input id="pwNew" type="password" autocomplete="new-password"></div>
+            <div class="pff"><label for="pwCon">${esc(t('pwCon'))}</label><input id="pwCon" type="password" autocomplete="new-password"></div>
+          </div>
+          <label class="pfchk"><input type="checkbox" id="pwShow"> ${esc(t('pwShow'))}</label>
+          <button class="pfbtn" type="button" id="pwSave">${esc(t('pwBtn'))}</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="pfcard">
+          <div class="bt">${esc(t('pfDetails'))}</div>
+          <div class="pfmsg" id="pfMsg" role="alert"></div>
+          <div class="pf2">
+            <div class="pff"><label for="pfName">${esc(t('pfName'))}</label><input id="pfName" value="${v('name')}" readonly></div>
+            <div class="pff"><label for="pfId">${esc(t('pfId'))}</label><input id="pfId" value="${v('id')}" readonly></div>
+          </div>
+          <div class="pfhint">${esc(t('pfLocked'))}</div>
+          <div class="pf2">
+            <div class="pff"><label for="pfDept">${esc(t('pfDept'))}</label><input id="pfDept" value="${v('dept')}" maxlength="60"></div>
+            <div class="pff"><label for="pfOffice">${esc(t('pfOffice'))}</label><input id="pfOffice" value="${v('office')}" maxlength="60" placeholder="SOC Room 3.12"></div>
+          </div>
+          <div class="pf2">
+            <div class="pff"><label for="pfEmail">${esc(t('pfEmail'))}</label><input id="pfEmail" type="email" value="${v('email')}" maxlength="80" placeholder="name@uum.edu.my"></div>
+            <div class="pff"><label for="pfPhone">${esc(t('pfPhone'))}</label><input id="pfPhone" value="${v('phone')}" maxlength="20" placeholder="+60 12-345 6789"></div>
+          </div>
+          <div class="pff"><label for="pfSubject">${esc(t('pfSubject'))}</label><input id="pfSubject" value="${esc(m.subject||SUBJ[m.id]||'')}" maxlength="60"></div>
+          <div class="pff"><label for="pfBio">${esc(t('pfBio'))} <span class="bcount" id="bioCount">${(m.bio||'').length}/200</span></label><textarea id="pfBio" maxlength="200" placeholder="${esc(t('pfBioPh'))}">${v('bio')}</textarea></div>
+          <button class="pfbtn" type="button" id="pfSave">${esc(t('pfSave'))}</button>
+        </div>
+
+        <div class="pf-row">
+          <div class="pfcard">
+            <div class="bt">${esc(t('pfLang'))}</div>
+            <div class="pflang" role="group" aria-label="${esc(t('pfLang'))}">
+              <button type="button" data-lang="en" class="${lang==='en'?'on':''}">EN</button>
+              <button type="button" data-lang="bm" class="${lang==='bm'?'on':''}">BM</button>
+            </div>
+            <div class="pfhint" style="margin:9px 0 0">${esc(t('pfLangHint'))}</div>
+          </div>
+
+          <div class="pf-session">
+            <div>
+              <h4>${esc(t('sessionTitle'))}</h4>
+              <p>${esc(t('sessionDesc'))}</p>
+            </div>
+            <button class="btn-logout" type="button" id="pfLogoutBtn">${I.logout}<span>${esc(t('logout'))}</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+const pfMsg=(id,msg,ok)=>{const e=$(id);e.textContent=msg;e.className='pfmsg show '+(ok?'ok':'bad')};
+function saveProfile(){
+  const g=i=>$(i).value.trim(),email=g('pfEmail'),phone=g('pfPhone'),bio=$('pfBio').value.trim();
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return pfMsg('pfMsg',t('pfErrEmail'));
+  if(phone&&!/^[0-9+\-\s]{8,15}$/.test(phone))return pfMsg('pfMsg',t('pfErrPhone'));
+  if(bio.length>200)return pfMsg('pfMsg',t('pfErrBio'));
+  updateUser({dept:g('pfDept'),office:g('pfOffice'),email,phone,subject:g('pfSubject'),bio});
+  toast(t('pfSaved'));render();
+}
+function savePassword(){
+  const cur=$('pwCur').value,nw=$('pwNew').value,cf=$('pwCon').value,m=me();
+  if(!cur||!nw||!cf)return pfMsg('pwMsg',t('pwErrEmpty'));
+  if(cur!==m.password)return pfMsg('pwMsg',t('pwErrCur'));
+  if(nw.length<6)return pfMsg('pwMsg',t('pwErrLen'));
+  if(nw===cur)return pfMsg('pwMsg',t('pwErrSame'));
+  if(nw!==cf)return pfMsg('pwMsg',t('pwErrMatch'));
+  updateUser({password:nw});
+  ['pwCur','pwNew','pwCon'].forEach(i=>$(i).value='');
+  pfMsg('pwMsg',t('pwOk'),true);toast(t('pwOk'));
+}
+
+/* ---------- main render ---------- */
+function renderMain(){
+  const el=$('main');
+  if(state.tab==='ov'){
+    el.innerHTML=bentoHtml();
+  }else if(state.tab==='prof'){
+    el.innerHTML=profileHtml();
+  }else if(state.tab==='slots'){
+    const mine=slotRows();
+    const right=`<div class="ph-stats">
+      <div class="pstat"><b>${mine.filter(s=>s.status==='Open').length}</b><span>${esc(t('gOpen'))}</span></div>
+      <div class="pstat green"><b>${mine.filter(s=>s.status==='Booked').length}</b><span>${esc(t('gBooked'))}</span></div>
+      <div class="pstat amber"><b>${mine.filter(s=>s.status==='Requested').length}</b><span>${esc(t('Requested'))}</span></div>
+      <button class="btn-primary" type="button" data-newslot="1">${I.plus}<span>${esc(t('createSlot'))}</span></button>
+    </div>`;
+    el.innerHTML=pageShell(t('slTitle'),t('slSub'),right,t('sSearch'));
+    renderList();
+  }else{
+    const rq=myReqs();
+    const right=`<div class="ph-stats">
+      <div class="pstat amber"><b>${rq.filter(r=>r.status==='Pending').length}</b><span>${esc(t('gPending'))}</span></div>
+      <div class="pstat green"><b>${rq.filter(r=>r.status==='Approved').length}</b><span>${esc(t('stApproved'))}</span></div>
+      <div class="pstat"><b>${rq.filter(r=>r.status==='Completed').length}</b><span>${esc(t('stCompleted'))}</span></div>
+    </div>`;
+    el.innerHTML=pageShell(t('rqTitle'),t('rqSub'),right,t('rSearch'));
+    renderList();
+  }
+}
+function render(){
+  if(!me())return showLogin();
+  $('main').classList.toggle('ovw',state.tab==='ov'||state.tab==='prof');
+  renderSide();renderMain();applyAvatarColor();
+}
+function showLogin(){location.replace('index.html')}
+
+/* ---------- modal helpers ---------- */
+function setMode(){
+  document.querySelectorAll('#sMode button').forEach(b=>b.classList.toggle('on',b.dataset.mode===slotMode));
+  const on=slotMode==='Online';
+  $('sPlaceL').textContent=t(on?'linkL':'roomL');
+  $('sPlace').placeholder=t(on?'linkPh':'roomPh');
+  $('sPlaceH').textContent=t(on?'linkH':'roomH');
+}
+function openSlotForm(){
+  hideErr('slotErr');
+  $('sDate').min=today();$('sDate').value=iso(1);$('sStart').value='09:00';$('sEnd').value='10:00';
+  $('sSubject').value=me().subject||SUBJ[me().id]||'';$('sPlace').value='';
+  $('subjList').innerHTML=[...new Set([...Object.values(SUBJ),'Software Engineering','Academic Advisor Counseling'])].map(s=>`<option value="${esc(s)}">`).join('');
+  slotMode='Face-to-Face';setMode();openM('slotOv');
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  if(e.target.classList&&e.target.classList.contains('ov'))return e.target.classList.remove('show');
+  const c=e.target.closest('button,[data-close]');if(!c)return;
+  const d=c.dataset;
+  if(d.close)return closeM(d.close);
+  if(d.profile){state.tab='prof';return render()}
+  if(d.tab){state.tab=d.tab;f.q='';return render()}
+  if(d.lang)return setLang(d.lang);
+  if(d.day){state.sel=d.day;return renderMain()}
+  if(d.cal){let {y,m}=state.cal;m+=Number(d.cal);if(m<0){m=11;y--}if(m>11){m=0;y++}state.cal={y,m};return renderMain()}
+  if(d.ovrange){state.ovRange=d.ovrange;return renderMain()}
+  if(d.goreq){Object.assign(f,{reqSt:'Pending',mode:'All',range:'All',q:''});state.tab='reqs';return render()}
+  if(d.gostat||d.tonext){Object.assign(f,{reqSt:d.gostat||'Approved',mode:'All',range:'All',q:''});state.tab='reqs';return render()}
+  if(d.nx)return navNext(Number(d.nx));
+  if(d.av){updateUser({avatarColor:d.av});return applyAvatarColor()}
+  if(c.id==='pfSave')return saveProfile();
+  if(c.id==='pwSave')return savePassword();
+  if(c.id==='pfLogoutBtn'){
+    return confirmBox({
+      title:t('cLogoutT'),body:t('cLogoutB'),yes:t('yesLogout'),no:t('stay'),
+      onYes:()=>{localStorage.removeItem(K.session);location.href='index.html'}
+    });
+  }
+  if(d.slotst){f.slotSt=d.slotst;return renderList()}
+  if(d.reqst){f.reqSt=d.reqst;return renderList()}
+  if(d.view){state.view[state.tab==='slots'?'slots':'reqs']=d.view;return renderMain()}
+  if(d.mode){slotMode=d.mode;return setMode()}
+  if(d.cancelslot)return cancelBooking(d.cancelslot);
+  if(d.cancelreq){const r=getReqs().find(x=>x.id===d.cancelreq);return r&&r.slotId&&cancelBooking(r.slotId)}
+  if(d.openreq){
+    const r=getReqs().find(x=>x.id===d.openreq);
+    Object.assign(f,{reqSt:r&&r.status==='Pending'?'Pending':'All',mode:'All',range:'All',q:r?r.studentName:''});
+    state.tab='reqs';return render();
+  }
+  if(d.delslot)return deleteSlot(d.delslot);
+  if(d.approve)return approve(d.approve);
+  if(d.reject)return openReject(d.reject);
+  if(d.complete)return completeReq(d.complete);
+  if(d.copy)return copyText(d.copy);
+  if(d.newslot||c.id==='sideNewSlot')return openSlotForm();
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='pwShow')['pwCur','pwNew','pwCon'].forEach(i=>$(i).type=e.target.checked?'text':'password');
+  if(e.target.id==='fMode'){f.mode=e.target.value;renderList()}
+  if(e.target.id==='fRange'){f.range=e.target.value;renderList()}
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.id==='ovSearch'&&e.key==='Enter'){
+    Object.assign(f,{q:e.target.value,reqSt:'All',mode:'All',range:'All'});
+    state.tab='reqs';render();
+  }
+  if(e.key==='Escape')document.querySelectorAll('.ov.show').forEach(o=>o.classList.remove('show'));
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='q'){f.q=e.target.value;renderList()}
+  if(e.target.id==='pfBio')$('bioCount').textContent=e.target.value.length+'/200';
+});
+$('slotSave').onclick=saveSlot;
+$('rejSend').onclick=doReject;
+$('apSend').onclick=()=>doApprove(apId,$('apPlace').value);
+$('confYes').onclick=()=>{closeM('confOv');const cb=confCb;confCb=null;cb&&cb()};
+$('confNo').onclick=()=>closeM('confOv');
+
+/* ---------- sample data: added automatically so Overview / My Slots / Requests are never empty ---------- */
 function addSample(){
   const m=me(),tag='demo-'+m.id+'-',hrs=h=>Date.now()-h*3600e3;
   const slots=getSlots().filter(x=>!String(x.id).startsWith(tag)),reqs=getReqs().filter(x=>!String(x.id).startsWith(tag));
-  const subj=SUBJ[m.id]||'Software Engineering',ROOM='SOC Room 3.12';
+  const subj=m.subject||SUBJ[m.id]||'Software Engineering',ROOM=m.office||'SOC Room 3.12';
   const S=(k,o,a,b,mode,st,room,link)=>({id:tag+k,type:'Lecturer',lecturerId:m.id,isCounseling:false,lecturerName:m.name,subject:subj,date:iso(o),startTime:a,endTime:b,mode,status:st,room:room||'',meetingLink:link||''});
   slots.push(
     S('s1',-6,'09:00','10:00','Face-to-Face','Booked',ROOM),
@@ -738,260 +1716,13 @@ function addSample(){
     {...R('r10',null,'S1010','Syafiqah Noor','Extra guidance on sorting algorithms','Pending',2),lecturerId:m.id,lecturerName:m.name,subject:subj,date:iso(7),startTime:'16:00',endTime:'17:00',mode:'Online'});
   write(K.slots,slots);write(K.reqs,reqs);
 }
-
-/* ---------- pastel bento overview ---------- */
-const initials=n=>n.replace(/^(Dr\.|Prof\.|Ms\.|Mr\.)\s*/,'').split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
-const nowHM=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
-const endOf=r=>r.endTime||fromMin(toMin(r.startTime)+60);
-function nextConsult(){return myReqs().filter(r=>r.status==='Approved'&&(r.date>today()||(r.date===today()&&endOf(r)>=nowHM()))).sort(sortSlots)[0]}
-function startsIn(r){
-  const st=new Date(r.date+'T'+r.startTime+':00'),en=new Date(r.date+'T'+endOf(r)+':00'),now=new Date();
-  if(now>=st&&now<en)return{label:t('inProg'),pct:100};
-  const m=Math.max(0,Math.round((st-now)/60000));
-  const x=m<60?m+t('uMin'):m<1440?Math.floor(m/60)+t('uHr')+(m%60)+t('uMin'):Math.round(m/1440)+t('uDay');
-  return{label:t('startsIn',{x}),pct:Math.max(6,Math.round((1-Math.min(m,1440)/1440)*100))};
-}
-function calHtml(){
-  const {y,m}=state.cal,off=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),pdim=new Date(y,m,0).getDate();
-  const rq=myReqs(),book=new Set(rq.filter(r=>['Approved','Completed'].includes(r.status)).map(r=>r.date)),pend=new Set(rq.filter(r=>r.status==='Pending').map(r=>r.date));
-  let h=[1,2,3,4,5,6,0].map(i=>`<div class="cwd">${DAYS[lang][i].slice(0,3)}</div>`).join('');
-  for(let i=0;i<off;i++)h+=`<button class="cd o" disabled>${pdim-off+1+i}</button>`;
-  for(let d=1;d<=dim;d++){
-    const ds=`${y}-${pad(m+1)}-${pad(d)}`;
-    h+=`<button class="cd ${pend.has(ds)?'pend':book.has(ds)?'book':''} ${ds===today()?'today':''} ${ds===state.sel?'sel':''}" data-day="${ds}">${d}</button>`;
-  }
-  const tail=(7-((off+dim)%7))%7;for(let i=1;i<=tail;i++)h+=`<button class="cd o" disabled>${i}</button>`;
-  return `<div class="bcal"><div class="hd"><b>${MONF[lang][m]} ${y}</b><span class="nv"><button data-cal="-1" aria-label="Previous month">‹</button><button data-cal="1" aria-label="Next month">›</button></span></div>
-   <div class="cg">${h}</div><div class="leg"><span><i style="background:var(--mint,#d3e4e1)"></i>${t('legBooked')}</span><span><i style="background:#fde4a4"></i>${t('legReply')}</span></div></div>`;
-}
-function dayList(){
-  const ds=state.sel;
-  const items=[...myReqs().filter(r=>r.date===ds&&['Pending','Approved','Completed'].includes(r.status)).map(r=>{const w=where(r);
-      return{s:r.startTime,k:r.status==='Pending'?'p':'b',a:r.studentName,b:r.status==='Pending'?t('awaiting'):(w?w.v:t(r.mode))}}),
-    ...slotRows().filter(x=>x.date===ds&&x.status==='Open').map(x=>({s:x.startTime,k:'o',a:t('openSlot'),b:x.subject}))].sort((a,b)=>a.s.localeCompare(b.s));
-  return `<div class="dtitle">${esc(fmtDate(ds))}</div>`+(items.length?items.map(i=>`<div class="dp ${i.k}"><span class="dt">${i.s}</span><span>${esc(i.a)}<small>${esc(i.b)}</small></span></div>`).join(''):`<div class="dp none">${t('nothingDay')}</div>`);
-}
-const nextList=()=>myReqs().filter(r=>r.status==='Approved'&&(r.date>today()||(r.date===today()&&endOf(r)>=nowHM()))).sort(sortSlots);
-function nextInner(list){
-  if(!list.length)return `<div class="top"><span>${t('next')}</span></div><h3 style="margin-top:14px">${t('noNext')}</h3>`;
-  const i=Math.min(state.nx,list.length-1),nx=list[i],si=startsIn(nx),nw=where(nx);
-  return `<div class="top"><span><b style="font-weight:500">${t(i?'nxMore':'next')}</b> · ${esc(si.label)}</span>
-    <button class="arr" data-gostat="Approved" aria-label="${t('stApproved')}">↗</button></div>
-    <div class="where">${esc(fmtDate(nx.date))} · ${nx.startTime}–${endOf(nx)} · ${esc(t(nx.mode))}${nw?' · '+esc(nw.v):''}</div>
-    <h3>${esc(nx.studentName)} · ${esc(nx.topic||nx.subject)}</h3>`;
-}
-/* keep the side buttons and the "1 / 3" counter in step with the card */
-function nxSync(list){
-  const i=state.nx;
-  document.querySelectorAll('.nxstage .mini').forEach(b=>b.disabled=b.dataset.nx==='-1'?i<=0:i>=list.length-1);
-  const c=$('nxcount');if(c)c.textContent=`${i+1} / ${list.length}`;
-}
-/* Card change animation: current card sinks, slides out (left for Next, right for Previous),
-   then the new card floats up in the same place. */
-let nxBusy=false;
-async function navNext(dir){
-  if(nxBusy)return;const list=nextList(),ni=state.nx+dir;if(ni<0||ni>=list.length)return;
-  const el=document.querySelector('.bnext');if(!el)return;
-  state.nx=ni;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!el.animate){el.innerHTML=nextInner(list);nxSync(list);return}
-  nxBusy=true;
-  const run=(kf,o)=>el.animate(kf,{fill:'forwards',...o}).finished;
-  const away=(dir>0?'-':'')+'115%';
-  try{
-    await run([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate(0,16px) scale(.97)',opacity:1}],{duration:200,easing:'ease-out'});
-    await run([{transform:'translate(0,16px) scale(.97)',opacity:1},{transform:`translate(${away},16px) scale(.97)`,opacity:0}],{duration:320,easing:'cubic-bezier(.5,0,.8,.4)'});
-    el.innerHTML=nextInner(list);nxSync(list);
-    await run([{transform:'translate(0,40px) scale(.97)',opacity:0},{transform:'translate(0,0) scale(1)',opacity:1}],{duration:480,easing:'cubic-bezier(.2,.9,.3,1.15)'});
-  }finally{el.getAnimations().forEach(a=>a.cancel());nxBusy=false}
-}
-
-function bentoHtml(){
-  const m=me(),rq=myReqs();
-  const pendAll=rq.filter(r=>r.status==='Pending').sort(sortSlots);
-  const pend=rq.filter(r=>r.status==='Pending'&&inRange(r.date)).length,done=rq.filter(r=>r.status==='Completed'&&inRange(r.date)).length,up=upcomingList().length;
-  const cards=pendAll.slice(0,2).map((r,i)=>{const w=r.mode==='Online'?t('Online'):(r.room||t('Face-to-Face'));
-    return `<div class="bc ${i?'mint':'pink'}"><span class="btag">${esc(w)}</span><span class="bav2">${esc(initials(r.studentName))}</span>
-     <div class="row"><div><b>${esc(r.studentName)}</b><span class="s">${esc(fmtDate(r.date))} · ${r.startTime}</span></div><button class="arr" data-goreq="${r.id}" aria-label="${t('reject')}/${t('approve')}">↗</button></div></div>`}).join('')
-    ||`<div class="bc empty">${t('caught')}</div>`;
-  const nl=nextList();state.nx=Math.min(state.nx,Math.max(0,nl.length-1));
-  const ni=state.nx;
-  const next=`<div class="nxwrap"><div class="nxstage">${nl.length?`<button class="mini nxp" data-nx="-1" ${ni<=0?'disabled':''} aria-label="${t('prevL')}">‹</button><button class="mini nxn" data-nx="1" ${ni>=nl.length-1?'disabled':''} aria-label="${t('nextL')}">›</button>`:''}<div class="bnext">${nextInner(nl)}</div></div>${nl.length?`<div class="nxcount" id="nxcount">${ni+1} / ${nl.length}</div>`:''}</div>`;
-  return `<div class="bento"><div class="bh"><h2>${esc(t('ovTitle',{name:m.name}))}</h2><div class="bsr"><input id="ovSearch" placeholder="${esc(t('searchStu'))}" aria-label="${esc(t('searchStu'))}"><span class="bav">${esc(initials(m.name))}</span></div></div>
-   <div class="bgrid"><div>
-     <div class="bt">${t('needReply')} <small>(${pendAll.length})</small></div><div class="bcards">${cards}</div>
-     <div class="bt">${t('progress')}</div>
-     <div class="bstats">
-       <button class="bs m" data-gostat="Completed"><div class="lb">${t('lblDone')}</div><div class="vr"><span class="n">${done}</span><span class="arr">↗</span></div></button>
-       <button class="bs y" data-gostat="Pending"><div class="lb">${t('lblPending')}</div><div class="vr"><span class="n">${pend}</span><span class="arr">↗</span></div></button>
-       <button class="bs l" data-gostat="Approved"><div class="lb">${t('lblUpcoming')}</div><div class="vr"><span class="n">${up}</span><span class="arr">↗</span></div></button>
-     </div>${next}
-   </div><div><div class="bt">${t('schedule')}</div>${calHtml()}${dayList()}<button class="bmore" data-gostat="All">${t('seeAll')} →</button></div></div></div>`;
-}
-
-
-/* ---------- my profile ---------- */
-const AV=['#f2b705','#fcd5e6','#d3e4e1','#d9cdea','#fde4a4','#dfe6ff'];
-const avBg=u=>(u&&u.avatarColor)||'#dfe6ff';
-function updateUser(patch){
-  const us=read(K.users,[]),s=read(K.session,{}),u=us.find(x=>x.id===(s.id||s.userId));
-  if(u){Object.assign(u,patch);write(K.users,us)}return u;
-}
-function profStats(){
-  const rq=myReqs(),done=rq.filter(r=>r.status==='Completed');
-  const mins=done.reduce((n,r)=>n+Math.max(0,toMin(endOf(r))-toMin(r.startTime)),0);
-  const ok=rq.filter(r=>['Approved','Completed'].includes(r.status)).length,no=rq.filter(r=>r.status==='Rejected').length;
-  return{done:done.length,stu:new Set(done.map(r=>r.studentId)).size,hrs:Math.round(mins/6)/10,rate:ok+no?Math.round(ok/(ok+no)*100)+'%':'—'};
-}
-function applyAvatarColor(){
-  const m=me();if(!m)return;
-  document.querySelectorAll('#avatar,.bav,.pfav').forEach(e=>e.style.background=avBg(m));
-  document.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on',b.dataset.av===avBg(m)));
-}
-function profileHtml(){
-  const m=me(),st=profStats(),v=x=>esc(m[x]||''),line=(l,x)=>`<div class="pfline"><b>${l}</b>${m[x]?`<span>${esc(m[x])}</span>`:`<span class="no">${t('pfNotSet')}</span>`}</div>`;
-  return `<div class="bento"><div class="bh"><h2>${t('pfTitle')}</h2><span class="bav">${esc(initials(m.name))}</span></div>
-  <p style="margin:-10px 0 24px;color:#5b6070;font-size:16px">${t('pfSub')}</p>
-  <div class="bgrid pfgrid"><div>
-    <div class="pfhero"><div class="pfav">${esc(initials(m.name))}</div><h3>${esc(m.name)}</h3><div class="role">${t('pfRole')} · ${esc(m.id)}</div>
-      ${line(t('pfDept'),'dept')}${line(t('pfEmail'),'email')}${line(t('pfPhone'),'phone')}${line(t('pfOffice'),'office')}
-      ${m.bio?`<div class="pfbio">${esc(m.bio)}</div>`:''}
-      <div class="swatches">${t('pfColor')}: ${AV.map(c=>`<button class="sw" data-av="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}</div></div>
-    <div class="bt" style="margin-top:26px">${t('pfNums')}</div>
-    <div class="pfst"><div class="pst m"><div class="n">${st.done}</div><div class="lb">${t('stDone')}</div></div><div class="pst y"><div class="n">${st.stu}</div><div class="lb">${t('stStud')}</div></div>
-      <div class="pst l"><div class="n">${st.hrs}</div><div class="lb">${t('stHours')}</div></div><div class="pst p"><div class="n">${st.rate}</div><div class="lb">${t('stRate')}</div></div></div>
-  </div><div>
-    <div class="pfcard"><div class="bt">${t('pfDetails')}</div>
-      <div class="pfmsg" id="pfMsg" role="alert"></div>
-      <div class="pf2"><div class="pff"><label for="pfName">${t('pfName')}</label><input id="pfName" value="${v('name')}" readonly></div>
-        <div class="pff"><label for="pfId">${t('pfId')}</label><input id="pfId" value="${v('id')}" readonly></div></div>
-      <div class="pfhint">${t('pfLocked')}</div>
-      <div class="pf2"><div class="pff"><label for="pfDept">${t('pfDept')}</label><input id="pfDept" value="${v('dept')}" maxlength="60"></div>
-        <div class="pff"><label for="pfOffice">${t('pfOffice')}</label><input id="pfOffice" value="${v('office')}" maxlength="60" placeholder="SOC Room 3.12"></div></div>
-      <div class="pf2"><div class="pff"><label for="pfEmail">${t('pfEmail')}</label><input id="pfEmail" type="email" value="${v('email')}" maxlength="80" placeholder="name@uum.edu.my"></div>
-        <div class="pff"><label for="pfPhone">${t('pfPhone')}</label><input id="pfPhone" value="${v('phone')}" maxlength="20" placeholder="+60 12-345 6789"></div></div>
-      <div class="pff"><label for="pfSubject">${t('pfSubject')}</label><input id="pfSubject" value="${esc(m.subject||SUBJ[m.id]||'')}" maxlength="60"></div>
-      <div class="pff"><label for="pfBio">${t('pfBio')} <span class="bcount" id="bioCount">${(m.bio||'').length}/200</span></label><textarea id="pfBio" maxlength="200" placeholder="${esc(t('pfBioPh'))}">${v('bio')}</textarea></div>
-      <button class="pfbtn" id="pfSave">${t('pfSave')}</button></div>
-    <div class="pfcard"><div class="bt">${t('pwTitle')}</div>
-      <div class="pfmsg" id="pwMsg" role="alert"></div>
-      <div class="pff"><label for="pwCur">${t('pwCur')}</label><input id="pwCur" type="password" autocomplete="current-password"></div>
-      <div class="pf2"><div class="pff"><label for="pwNew">${t('pwNew')}</label><input id="pwNew" type="password" autocomplete="new-password"></div>
-        <div class="pff"><label for="pwCon">${t('pwCon')}</label><input id="pwCon" type="password" autocomplete="new-password"></div></div>
-      <label class="pfchk"><input type="checkbox" id="pwShow"> ${t('pwShow')}</label>
-      <button class="pfbtn" id="pwSave">${t('pwBtn')}</button></div>
-  </div></div></div>`;
-}
-const pfMsg=(id,msg,ok)=>{const e=$(id);e.textContent=msg;e.className='pfmsg show '+(ok?'ok':'bad')};
-function saveProfile(){
-  const g=i=>$(i).value.trim(),email=g('pfEmail'),phone=g('pfPhone'),bio=$('pfBio').value.trim();
-  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return pfMsg('pfMsg',t('pfErrEmail'));
-  if(phone&&!/^[0-9+\-\s]{8,15}$/.test(phone))return pfMsg('pfMsg',t('pfErrPhone'));
-  if(bio.length>200)return pfMsg('pfMsg',t('pfErrBio'));
-  updateUser({dept:g('pfDept'),office:g('pfOffice'),email,phone,subject:g('pfSubject'),bio});
-  toast(t('pfSaved'));render();
-}
-function savePassword(){
-  const cur=$('pwCur').value,nw=$('pwNew').value,cf=$('pwCon').value,m=me();
-  if(!cur||!nw||!cf)return pfMsg('pwMsg',t('pwErrEmpty'));
-  if(cur!==m.password)return pfMsg('pwMsg',t('pwErrCur'));
-  if(nw.length<6)return pfMsg('pwMsg',t('pwErrLen'));
-  if(nw===cur)return pfMsg('pwMsg',t('pwErrSame'));
-  if(nw!==cf)return pfMsg('pwMsg',t('pwErrMatch'));
-  updateUser({password:nw});
-  ['pwCur','pwNew','pwCon'].forEach(i=>$(i).value='');
-  pfMsg('pwMsg',t('pwOk'),true);toast(t('pwOk'));
-}
-
-function renderMain(){
-  const m=me(),mine=slotRows(),rq=myReqs(),el=$('main');
-  if(state.tab==='ov'){
-    el.innerHTML=bentoHtml();
-  }else if(state.tab==='prof'){
-    el.innerHTML=profileHtml();
-  }else if(state.tab==='slots'){
-    el.innerHTML=hero(t('slTitle'),t('slSub'),[[t('gOpen'),mine.filter(s=>s.status==='Open').length],[t('gBooked'),mine.filter(s=>s.status==='Booked').length],[t('Requested'),mine.filter(s=>s.status==='Requested').length]])+searchBar(t('sSearch'),true,state.view.slots);
-    renderList();
-  }else{
-    el.innerHTML=hero(t('rqTitle'),t('rqSub'),[[t('gPending'),rq.filter(r=>r.status==='Pending').length],[t('stApproved'),rq.filter(r=>r.status==='Approved').length],[t('stCompleted'),rq.filter(r=>r.status==='Completed').length]])+searchBar(t('rSearch'),false,state.view.reqs);
-    renderList();
-  }
-}
-function render(){
-  const m=me();if(!m)return showLogin();
-  $('uname').textContent=m.name;$('uid').textContent=`${t('tabOv')==='Overview'?'Lecturer':'Pensyarah'} ${m.id}`;
-  $('avatar').textContent=m.name.replace(/^(Dr\.|Prof\.)\s*/,'').split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
-  document.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.tab===state.tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
-  $('cSlots').textContent=slotRows().filter(s=>s.status==='Open').length;
-  $('cReqs').textContent=myReqs().filter(r=>r.status==='Pending').length;
-  $('main').classList.toggle('ovw',state.tab==='ov'||state.tab==='prof');
-  renderSide();renderMain();applyAvatarColor();
-}
-function showLogin(){location.replace('index.html')} // no lecturer session -> back to the login page
-
-/* ---------- events ---------- */
-document.addEventListener('click',e=>{
-  const c=e.target.closest('button,[data-close]');if(!c)return;
-  const d=c.dataset;
-  if(d.close)return closeM(d.close);
-  if(d.tab){state.tab=d.tab;f.q='';return render()}
-  if(d.lang)return setLang(d.lang);
-  if(d.day){state.sel=d.day;return renderMain()}
-  if(d.cal){let {y,m}=state.cal;m+=Number(d.cal);if(m<0){m=11;y--}if(m>11){m=0;y++}state.cal={y,m};return renderMain()}
-  if(d.goreq){f.reqSt='Pending';f.q='';state.tab='reqs';return render()}
-  if(d.gostat){f.reqSt=d.gostat;f.q='';state.tab='reqs';return render()}
-  if(d.nx)return navNext(Number(d.nx));
-  if(d.av){updateUser({avatarColor:d.av});return applyAvatarColor()}
-  if(c.id==='pfSave')return saveProfile();
-  if(c.id==='pwSave')return savePassword();
-  if(d.cancelslot)return cancelBooking(d.cancelslot);
-  if(d.cancelreq){const r=getReqs().find(x=>x.id===d.cancelreq);return r&&r.slotId&&cancelBooking(r.slotId)}
-  if(d.openreq){const r=getReqs().find(x=>x.id===d.openreq);f.reqSt='All';f.q=r?r.studentName:'';state.tab='reqs';return render()}
-  if(d.sec){openSec[d.sec]=!openSec[d.sec];return renderSide()}
-  if(d.f){const [k,v]=d.f.split(':');f[k]=v;return render()}
-  if(d.view){state.view[state.tab==='slots'?'slots':'reqs']=d.view;return render()}
-    if(d.mode){slotMode=d.mode;return setMode()}
-  if(d.delslot)return deleteSlot(d.delslot);
-  if(d.approve)return approve(d.approve);
-  if(d.reject)return openReject(d.reject);
-  if(d.complete)return completeReq(d.complete);
-  if(d.copy){navigator.clipboard&&navigator.clipboard.writeText(d.copy).then(()=>toast(t('copied')));return}
-  if(c.id==='newSlotBtn')return openSlotForm();
-});
-document.addEventListener('click',e=>{if(e.target.closest('.user,.bav')){state.tab='prof';render()}});
-document.addEventListener('change',e=>{if(e.target.id==='pwShow')['pwCur','pwNew','pwCon'].forEach(i=>$(i).type=e.target.checked?'text':'password')});
-document.addEventListener('keydown',e=>{if(e.target.id==='ovSearch'&&e.key==='Enter'){f.q=e.target.value;f.reqSt='All';state.tab='reqs';render()}});
-document.addEventListener('input',e=>{if(e.target.id==='q'){f.q=e.target.value;renderList()}if(e.target.id==='pfBio')$('bioCount').textContent=e.target.value.length+'/200'});
-$('clearBtn').onclick=()=>{Object.assign(f,{range:'All',mode:'All',slotSt:'All',reqSt:'All',q:''});render()};
-$('logoutBtn').onclick=()=>confirmBox({title:t('cLogoutT'),body:t('cLogoutB'),yes:t('yesLogout'),no:t('stay'),onYes:()=>{localStorage.removeItem(K.session);location.href='index.html'}});
-$('resetBtn').onclick=()=>confirmBox({title:t('cResetT'),body:t('cResetB'),yes:t('yesReset'),onYes:()=>{[K.users,K.slots,K.reqs,K.session].forEach(k=>localStorage.removeItem(k));location.href='index.html'}});
-$('slotSave').onclick=saveSlot;
-$('rejSend').onclick=doReject;
-$('apSend').onclick=()=>doApprove(apId,$('apPlace').value);
-$('confYes').onclick=()=>{closeM('confOv');const cb=confCb;confCb=null;cb&&cb()};
-$('confNo').onclick=()=>closeM('confOv');
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.ov.show').forEach(o=>{if(o.id!=='loginOv')o.classList.remove('show')})});
-
-function setMode(){
-  document.querySelectorAll('#sMode button').forEach(b=>b.classList.toggle('on',b.dataset.mode===slotMode));
-  const on=slotMode==='Online';
-  $('sPlaceL').textContent=t(on?'linkL':'roomL');$('sPlace').placeholder=t(on?'linkPh':'roomPh');$('sPlaceH').textContent=t(on?'linkH':'roomH');
-}
-function openSlotForm(){
-  hideErr('slotErr');
-  $('sDate').min=today();$('sDate').value=iso(1);$('sStart').value='09:00';$('sEnd').value='10:00';
-  $('sSubject').value=me().subject||SUBJ[me().id]||'';$('sPlace').value='';
-  $('subjList').innerHTML=[...new Set([...Object.values(SUBJ),'Software Engineering','Academic Advisor Counseling'])].map(s=>`<option value="${esc(s)}">`).join('');
-  slotMode='Face-to-Face';setMode();openM('slotOv');
+function ensureSample(){
+  const m=me();if(!m)return;const tag='demo-'+m.id+'-';
+  if(getReqs().filter(x=>String(x.id).startsWith(tag)).length<10)addSample();
 }
 
 /* ---------- init ---------- */
 applyLang();
-/* Auto-add example slots/requests the first time this lecturer opens the page (or after a data reset),
-   so the Overview always has something to show. Existing demo records are never overwritten. */
-function ensureSample(){
-  const m=me();if(!m)return;const tag='demo-'+m.id+'-';
-  if(getReqs().filter(x=>String(x.id).startsWith(tag)).length<10)addSample(); // older/smaller demo set -> refresh to the 10-request set
-}
 ensureSample();
 render();
 </script>
