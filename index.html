@@ -483,6 +483,7 @@ header{
 }
 
 .btn-submit:active{transform:translateY(0)}
+.btn-submit:disabled{opacity:.7;cursor:wait;transform:none}
 
 .demo-sec{
   margin-top:20px;
@@ -569,10 +570,13 @@ footer{
   align-items:center;
   justify-content:center;
   padding:18px;
+  overflow:hidden;
 }
 .login-success-overlay.open{display:flex}
 
 .login-success-card{
+  position:relative;
+  z-index:2;
   background:#fff;
   border-top:5px solid #22c55e;
   border-radius:18px;
@@ -1060,8 +1064,7 @@ body.dark-mode .cat-options{border-top-color:#1d477f}
 @media(prefers-reduced-motion:reduce){
   .hero-wrap::before,.hero-wrap::after,.hero-wrap .bubble,.cat-tail,.cat-eye{animation:none!important}
 }
-.login-success-overlay{overflow:hidden}
-.login-success-card{position:relative;z-index:2}
+
 .balloon{
   position:absolute;
   bottom:-110px;
@@ -1368,6 +1371,7 @@ body.dark-mode .cat-options{border-top-color:#1d477f}
   </button>
 </div>
 
+<script src="api/db-client.js"></script>
 <script>
 const KEYS = {
   users: 'cb_users',
@@ -1423,7 +1427,9 @@ const I18N = {
     errIdLecturer: 'Lecturer ID must start with L or l followed by 4 digits (e.g., L2001).',
     errInvalid: 'Invalid ID, password, or role selected. Try the quick demo buttons below.',
     errPolicy: 'Password must contain at least 8 characters, 2 numbers, and 1 symbol.',
+    errServer: 'Unable to reach the server. Please make sure Apache and MySQL are running in XAMPP.',
     toastReset: 'Demo accounts, slots, and requests have been reset.',
+    toastSync: 'Session cleared and synced with database.',
     footer: 'Consultation Desk · Student-Lecturer Consultation Booking System',
     loginOkTitle: 'Sign In Successful',
     loginOkSub: 'Opening your dashboard...',
@@ -1455,6 +1461,7 @@ const I18N = {
     fpOkOtp: 'OTP verified successfully!',
     fpErrPwMismatch: 'Passwords do not match.',
     fpErrUserNotFound: 'Account ID not found. Please check your ID.',
+    fpErrServerReset: 'Password reset is not yet connected to the PHP/MySQL backend.',
     fpOkSaved: 'Password updated! You may now sign in with your new password.'
   },
   bm: {
@@ -1491,7 +1498,9 @@ const I18N = {
     errIdLecturer: 'ID Pensyarah mesti bermula dengan L atau l diikuti 4 nombor (contoh: L2001).',
     errInvalid: 'ID, kata laluan, atau peranan tidak sah. Cuba butang demo di bawah.',
     errPolicy: 'Kata laluan mesti mengandungi sekurang-kurangnya 8 aksara, 2 nombor, dan 1 simbol.',
+    errServer: 'Tidak dapat menghubungi pelayan. Pastikan Apache dan MySQL berjalan di XAMPP.',
     toastReset: 'Akaun, slot, dan permohonan demo telah ditetapkan semula.',
+    toastSync: 'Sesi dikosongkan dan disegerakkan dengan pangkalan data.',
     footer: 'Consultation Desk · Sistem Tempahan Konsultasi Pelajar-Pensyarah',
     loginOkTitle: 'Log Masuk Berjaya',
     loginOkSub: 'Membuka papan pemuka anda...',
@@ -1523,10 +1532,12 @@ const I18N = {
     fpOkOtp: 'OTP berjaya disahkan!',
     fpErrPwMismatch: 'Kata laluan tidak sepadan.',
     fpErrUserNotFound: 'ID akaun tidak dijumpai. Sila semak ID anda.',
+    fpErrServerReset: 'Tetapan semula kata laluan belum disambungkan ke pelayan PHP/MySQL.',
     fpOkSaved: 'Kata laluan berjaya dikemas kini! Sila log masuk dengan kata laluan baharu anda.'
   }
 };
 
+/* Offline fallback only (never runs when served over http/https with PHP/MySQL) */
 function seedDemoData(force = false) {
   if (!force && localStorage.getItem(KEYS.users)) return;
 
@@ -1933,7 +1944,7 @@ document.getElementById('fpVerifyBtn').addEventListener('click', () => {
   }
 });
 
-// Step 3: Save New Password to localStorage
+// Step 3: Save New Password (guarded on HTTP/PHP until api/auth.php adds password reset)
 document.getElementById('fpSavePwBtn').addEventListener('click', () => {
   const t = I18N[lang];
   const targetId = document.getElementById('fpResetId').value.trim().toUpperCase();
@@ -1953,6 +1964,12 @@ document.getElementById('fpSavePwBtn').addEventListener('click', () => {
   if (newPw !== confirmPw) {
     fpMsg.className = 'fp-msg error';
     fpMsg.textContent = t.fpErrPwMismatch;
+    return;
+  }
+
+  if (window.DB && DB.isHttp()) {
+    fpMsg.className = 'fp-msg error';
+    fpMsg.textContent = t.fpErrServerReset;
     return;
   }
 
@@ -2005,18 +2022,31 @@ document.getElementById('btn-bm').addEventListener('click', () => {
   applyTranslations();
 });
 
-document.getElementById('resetBtn').addEventListener('click', () => {
+document.getElementById('resetBtn').addEventListener('click', async () => {
+  if (window.DB && DB.isHttp()) {
+    try {
+      await DB.post('api/auth.php', { action: 'logout' });
+      localStorage.removeItem(KEYS.session);
+      await DB.sync();
+      showToast(I18N[lang].toastSync);
+    } catch {
+      localStorage.removeItem(KEYS.session);
+      showToast(I18N[lang].errServer);
+    }
+    return;
+  }
   seedDemoData(true);
   localStorage.removeItem(KEYS.session);
   showToast(I18N[lang].toastReset);
 });
 
-document.getElementById('loginForm').addEventListener('submit', (e) => {
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const idVal = document.getElementById('userId').value.trim().toUpperCase();
   const pwVal = document.getElementById('userPw').value;
   const rememberChecked = document.getElementById('rememberId').checked;
   const errBox = document.getElementById('errBox');
+  const submitBtn = document.getElementById('submitBtn');
   const t = I18N[lang];
 
   if (!idVal || !pwVal.trim()) {
@@ -2035,16 +2065,39 @@ document.getElementById('loginForm').addEventListener('submit', (e) => {
     return;
   }
 
-  const users = readStoredUsers();
-  const matched = users.find((u) => {
-    const userId = String(u?.id || '').trim().toUpperCase();
-    const userRole = normalizeRole(u?.role);
-    return userId === idVal && u?.password === pwVal && userRole === selectedRole;
-  });
-
-  if (!matched) {
-    triggerElasticFieldBounce(document.getElementById('userPw'), t.errInvalid);
-    return;
+  let matched = null;
+  if (window.DB && DB.isHttp()) {
+    submitBtn.disabled = true;
+    try {
+      const res = await DB.post('api/auth.php', {
+        action: 'login',
+        id: idVal,
+        password: pwVal,
+        role: selectedRole
+      });
+      if (!res.ok) {
+        submitBtn.disabled = false;
+        triggerElasticFieldBounce(document.getElementById('userPw'), res.data && res.data.error ? res.data.error : t.errInvalid);
+        return;
+      }
+      matched = res.data.user;
+    } catch {
+      submitBtn.disabled = false;
+      errBox.textContent = t.errServer;
+      errBox.classList.add('show');
+      return;
+    }
+  } else {
+    const users = readStoredUsers();
+    matched = users.find((u) => {
+      const userId = String(u?.id || '').trim().toUpperCase();
+      const userRole = normalizeRole(u?.role);
+      return userId === idVal && u?.password === pwVal && userRole === selectedRole;
+    });
+    if (!matched) {
+      triggerElasticFieldBounce(document.getElementById('userPw'), t.errInvalid);
+      return;
+    }
   }
 
   // Remember ONLY the ID (never the password)
@@ -2055,20 +2108,22 @@ document.getElementById('loginForm').addEventListener('submit', (e) => {
   }
 
   const normalizedRole = normalizeRole(matched.role);
+  const normalizedId = String(matched.id).trim().toUpperCase();
   errBox.classList.remove('show');
   localStorage.setItem(KEYS.session, JSON.stringify({
-    id: String(matched.id).trim().toUpperCase(),
+    id: normalizedId,
+    userId: normalizedId,
     name: matched.name || matched.id,
     email: matched.email || '',
     role: normalizedRole,
     lang
   }));
 
-  // Show green tick animation before redirecting
+  // Show green tick + balloons animation before redirecting
   const overlay = document.getElementById('loginSuccessOverlay');
   overlay.classList.add('open');
   overlay.setAttribute('aria-hidden', 'false');
-    launchBalloons(overlay);
+  launchBalloons(overlay);
   setTimeout(() => {
     window.location.href = normalizedRole === 'student' ? 'student.html' : 'lecturer.html';
   }, 3000);
@@ -2120,7 +2175,11 @@ if (savedId) {
   if (/^L\d{4}$/i.test(savedId)) setRole('lecturer');
 }
 
-seedDemoData(false);
+if (window.DB && DB.isHttp()) {
+  DB.sync().catch(() => {});
+} else {
+  seedDemoData(false);
+}
 applyTranslations();
 </script>
 
