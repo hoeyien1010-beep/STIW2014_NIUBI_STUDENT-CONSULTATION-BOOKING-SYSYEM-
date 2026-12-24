@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Consultation Desk – Universiti Utara Malaysia</title>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;1,6..96,400&family=Fira+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
 <style>
 :root{
@@ -19,7 +19,7 @@
   --ink:#172554;
   --muted:#64748b;
   --line:#dbe6f5;
-  --serif:'Merriweather', Georgia, "Times New Roman", serif;
+  --display:'Bodoni Moda', Georgia, "Times New Roman", serif;
   --sans:'Fira Sans', "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --shadow:0 16px 40px rgba(15,38,92,.10);
   --shadow-sm:0 4px 14px rgba(15,38,92,.06);
@@ -44,12 +44,15 @@ button,input{font:inherit;color:inherit}
 
 /* ===== Header & Nav ===== */
 header{
-  background:linear-gradient(135deg, #061633, #16479a);
+  background:rgba(6, 22, 51, 0.88);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
   color:#fff;
-  border-bottom:3px solid var(--gold);
-  box-shadow:0 5px 20px rgba(16,42,86,.18);
-  position:sticky;
+  border-bottom:1px solid rgba(255,255,255,.16);
+  position:fixed;
   top:0;
+  left:0;
+  right:0;
   z-index:100;
 }
 
@@ -71,26 +74,26 @@ header{
   text-decoration:none;
   color:#fff;
 }
-.logo{height:40px;display:flex;align-items:center}
+.logo{height:38px;display:flex;align-items:center}
 .logo img{height:100%;width:auto;object-fit:contain;display:block}
-.brand h1{margin:0;font:700 19px/1.15 var(--serif);color:#fff}
-.brand p{margin:1px 0 0;font-size:11.5px;color:#a4b8cc}
+.brand h1{margin:0;font:700 18px/1.15 var(--display);letter-spacing:.6px;color:#fff}
+.brand p{margin:1px 0 0;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#cbd5e1}
 
 .nav-links{
   display:flex;
   align-items:center;
-  gap:18px;
+  gap:20px;
   flex-wrap:wrap;
 }
 .nav-links a{
-  color:#dbe7ff;
+  color:#e2e8f0;
   text-decoration:none;
-  font-size:12.5px;
-  font-weight:700;
-  letter-spacing:.5px;
+  font-size:11.5px;
+  font-weight:600;
+  letter-spacing:1.4px;
   text-transform:uppercase;
   padding:4px 2px;
-  border-bottom:2px solid transparent;
+  border-bottom:1.5px solid transparent;
   transition:.15s;
 }
 .nav-links a:hover{
@@ -100,8 +103,8 @@ header{
 
 .lang-switch{
   display:inline-flex;
-  background:#0f265c;
-  border:1px solid #d1d5db;
+  background:rgba(15,38,92,.7);
+  border:1px solid rgba(255,255,255,.35);
   border-radius:999px;
   padding:3px;
   align-items:center;
@@ -113,7 +116,7 @@ header{
   color:#fff;
   padding:4px 11px;
   border-radius:999px;
-  font-size:12px;
+  font-size:11.5px;
   font-weight:700;
   cursor:pointer;
 }
@@ -128,456 +131,100 @@ header{
   cursor:pointer;
 }
 
-/* ===== Hero Section (Matches index.html design) ===== */
+/* ===== Editorial Full-Screen Hero (uum-background.webp) ===== */
 .hero-wrap{
   position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  min-height:calc(100vh - 70px);
+  min-height:100vh;
   display:flex;
   align-items:center;
-  background:radial-gradient(circle at 15% 30%, #dbeafe 0, transparent 32%), #f1f6ff;
+  justify-content:center;
+  text-align:center;
+  padding:110px 24px 72px;
+  background-color:#0b2447;
+  background-image:
+    linear-gradient(180deg, rgba(6, 22, 51, 0.58) 0%, rgba(11, 36, 71, 0.68) 55%, rgba(6, 22, 51, 0.80) 100%),
+    url('uum-background.webp');
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  overflow:hidden;
 }
 
-.hero-wrap::before{
-  content:"";
-  position:absolute;
-  z-index:0;
-  left:-19%;
-  top:-18%;
-  width:73%;
-  height:136%;
-  background:linear-gradient(145deg,#061b52 0%,#0b4fbd 48%,#1687ef 100%);
-  border-radius:44% 56% 62% 38% / 34% 42% 58% 66%;
-  transform:rotate(-7deg);
-  animation:sShapeWave 9s ease-in-out infinite alternate;
-}
-@keyframes sShapeWave{
-  0%{border-radius:44% 56% 62% 38% / 34% 42% 58% 66%;transform:rotate(-7deg) translateX(0)}
-  50%{border-radius:55% 45% 45% 55% / 42% 62% 38% 58%;transform:rotate(-4deg) translateX(18px)}
-  100%{border-radius:62% 38% 55% 45% / 58% 36% 64% 42%;transform:rotate(-8deg) translateX(-12px)}
-}
-/* ===== Draggable Cat Assistant (Home Page) ===== */
-.cat-widget{
-  position:fixed;
-  right:28px;
-  bottom:24px;
-  z-index:1250;
-  user-select:none;
-  touch-action:none;
-}
-
-.cat-btn{
+.hero-editorial{
   position:relative;
-  width:84px;
-  height:70px;
-  border:0;
-  padding:0;
-  background:transparent;
-  cursor:grab;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  transition:transform .18s ease;
-  filter:drop-shadow(0 8px 16px rgba(10,30,70,.28));
-}
-.cat-btn:active{cursor:grabbing;transform:scale(.96)}
-.cat-btn:hover{transform:translateY(-3px)}
-
-.cat-svg{
-  width:100%;
-  height:100%;
-  overflow:visible;
-  pointer-events:none;
-}
-
-.cat-tail{
-  transform-box:fill-box;
-  transform-origin:15% 80%;
-  animation:catTailSwing 2.2s ease-in-out infinite;
-}
-@keyframes catTailSwing{
-  0%,100%{transform:rotate(-8deg)}
-  50%{transform:rotate(14deg)}
-}
-
-.cat-eye{
-  transform-box:fill-box;
-  transform-origin:center;
-  animation:catBlink 4s infinite;
-}
-@keyframes catBlink{
-  0%,45%,49%,100%{transform:scaleY(1)}
-  47%{transform:scaleY(0.1)}
-}
-
-.cat-body-group{
-  transform-box:fill-box;
-  transform-origin:bottom center;
-  animation:catBreathe 3s ease-in-out infinite;
-}
-@keyframes catBreathe{
-  0%,100%{transform:scaleY(1)}
-  50%{transform:scaleY(1.03)}
-}
-
-.cat-btn:hover .cat-tail{animation-duration:0.75s}
-
-.cat-qmark{
-  position:absolute;
-  top:-6px;
-  right:2px;
-  width:24px;
-  height:24px;
-  border-radius:999px;
-  background:var(--gold);
-  color:#071936;
-  font-weight:800;
-  font-size:14px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border:2px solid #fff;
-  box-shadow:0 4px 10px rgba(0,0,0,.22);
-  animation:qmarkBob 1.8s ease-in-out infinite;
-  pointer-events:none;
-}
-@keyframes qmarkBob{
-  0%,100%{transform:translateY(0) rotate(-6deg)}
-  50%{transform:translateY(-4px) rotate(6deg)}
-}
-
-.cat-chat{
-  position:absolute;
-  right:0;
-  bottom:82px;
-  width:300px;
-  max-width:calc(100vw - 32px);
-  background:#ffffff;
-  color:var(--ink);
-  border:1.5px solid #d8e5f7;
-  border-top:4px solid var(--gold);
-  border-radius:16px;
-  box-shadow:0 18px 42px rgba(6,22,51,.28);
-  overflow:hidden;
-  display:none;
-  flex-direction:column;
-  animation:chatPop .18s ease-out;
-}
-.cat-chat.open{display:flex}
-.cat-chat.open-down{bottom:auto;top:82px}
-.cat-chat.open-right{right:auto;left:0}
-
-@keyframes chatPop{
-  from{opacity:0;transform:scale(.94) translateY(6px)}
-  to{opacity:1;transform:scale(1) translateY(0)}
-}
-
-.cat-chat-head{
-  background:linear-gradient(135deg,#061633,#16479a);
-  color:#fff;
-  padding:10px 14px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  font-size:13.5px;
-  font-weight:700;
-}
-.cat-chat-close{
-  border:0;
-  background:rgba(255,255,255,.16);
-  color:#fff;
-  width:24px;
-  height:24px;
-  border-radius:999px;
-  cursor:pointer;
-  font-size:14px;
-  line-height:1;
-}
-.cat-chat-close:hover{background:rgba(255,255,255,.3)}
-
-.cat-chat-body{
-  padding:12px;
-  max-height:195px;
-  overflow-y:auto;
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-  font-size:13px;
-  line-height:1.45;
-}
-.cat-msg{
-  padding:8px 11px;
-  border-radius:12px;
-  max-width:92%;
-}
-.cat-msg.bot{
-  background:#f1f6ff;
-  color:var(--ink);
-  border:1px solid var(--line);
-  align-self:flex-start;
-}
-.cat-msg.user{
-  background:var(--royal);
-  color:#fff;
-  align-self:flex-end;
-}
-
-.cat-options{
-  padding:8px 10px 10px;
-  border-top:1px solid var(--line);
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-}
-.cat-opt{
-  text-align:left;
-  border:1px solid #cbdcf5;
-  background:#ffffff;
-  color:var(--navy);
-  border-radius:9px;
-  padding:7px 10px;
-  font-size:12px;
-  font-weight:600;
-  cursor:pointer;
-  transition:.15s ease;
-}
-.cat-opt:hover{
-  border-color:var(--gold);
-  background:var(--gold-soft);
-  color:#071936;
-}
-
-.cat-input-row{
-  display:flex;
-  gap:6px;
-  padding:8px 10px 10px;
-  border-top:1px solid var(--line);
-  background:#ffffff;
-}
-.cat-input-row input{
-  flex:1;
-  min-width:0;
-  padding:7px 10px;
-  font-size:12.5px;
-  border-radius:9px;
-  border:1px solid #b9cbea;
-  background:#ffffff;
-  color:var(--ink);
-}
-.cat-send{
-  border:0;
-  border-radius:9px;
-  padding:0 12px;
-  background:var(--gold);
-  color:#071936;
-  font-size:12.5px;
-  font-weight:800;
-  cursor:pointer;
-  transition:.15s ease;
-}
-.cat-send:hover{background:var(--gold-hover)}
-
-body.dark-mode .cat-chat,
-body.dark-mode .cat-input-row{
-  background:#081d3e;
-  border-color:#1d477f;
-  color:#eef4ff;
-}
-body.dark-mode .cat-msg.bot{
-  background:#030d24;
-  border-color:#234a82;
-  color:#eef4ff;
-}
-body.dark-mode .cat-opt{
-  background:#030d24;
-  border-color:#5278b5;
-  color:#fff7db;
-}
-body.dark-mode .cat-opt:hover{
-  background:rgba(251,191,36,.2);
-  color:#fff7db;
-}
-body.dark-mode .cat-input-row input{
-  background:#030d24;
-  border-color:#5278b5;
+  z-index:2;
+  max-width:960px;
+  margin:0 auto;
   color:#ffffff;
 }
-body.dark-mode .cat-options{
-  border-top-color:#1d477f;
-}
-.watermark-crest{
-  position:absolute;
-  left:-38px;
-  top:50%;
-  transform:translateY(-50%);
-  width:460px;
-  max-width:72vw;
-  opacity:.18;
-  pointer-events:none;
-  z-index:1;
-}
 
-.hero-wrap .bubble{
-  position:absolute;
-  z-index:2;
-  pointer-events:none;
-  border:1px solid rgba(255,255,255,.48);
-  border-radius:50%;
-  background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.42),rgba(255,255,255,.10) 42%,rgba(255,255,255,.04) 72%);
-  backdrop-filter:blur(3px);
-}
-.bubble-one{left:7%;top:14%;width:120px;height:120px;animation:bubbleFloat 12s ease-in-out infinite}
-.bubble-two{left:27%;bottom:13%;width:68px;height:68px;animation:bubbleFloat 9s ease-in-out infinite reverse}
-.bubble-three{left:38%;top:12%;width:38px;height:38px;animation:bubbleFloat 7s ease-in-out infinite}
-@keyframes bubbleFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-18px)}}
-
-.hero-grid{
-  position:relative;
-  z-index:3;
-  width:100%;
-  max-width:1200px;
-  margin:auto;
-  padding:48px 24px 64px;
-  display:grid;
-  grid-template-columns:1.2fr 390px;
-  gap:48px;
-  align-items:center;
-}
-
-.eyebrow{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  background:rgba(255,255,255,.16);
-  color:#fff;
-  border:1px solid rgba(255,255,255,.45);
-  padding:5px 14px;
-  border-radius:999px;
-  font-size:12px;
-  font-weight:700;
-  margin-bottom:18px;
-}
-.eyebrow span:first-child{width:8px;height:8px;border-radius:50%;background:var(--gold)}
-
-.left-copy h2{
-  margin:0 0 18px;
-  font-family:var(--serif);
-  font-weight:400;
-  font-size:3.1rem;
-  line-height:1.18;
-  color:#fff;
-}
-.left-copy h2 em{
-  color:var(--gold);
-  font-style:italic;
-  font-weight:700;
-}
-
-.left-copy .lead{
-  margin:0 0 26px;
-  font-size:16.5px;
-  line-height:1.65;
-  max-width:520px;
-  color:#dbeafe;
-}
-
-.hero-pills{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-}
-.hero-pill{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  background:rgba(7,25,54,.45);
-  border:1px solid rgba(255,255,255,.28);
-  color:#fff;
-  padding:8px 14px;
-  border-radius:999px;
-  font-size:13px;
+.hero-title{
+  margin:0;
+  font-family:var(--display);
   font-weight:600;
-  backdrop-filter:blur(6px);
-}
-
-/* Right-hand Auth Action Card */
-.auth-card{
-  background:#fff;
-  border:1px solid #d8e5f7;
-  border-top:5px solid var(--gold);
-  border-radius:16px;
-  padding:30px 26px 26px;
-  box-shadow:0 20px 48px rgba(15,38,92,.18);
-  text-align:center;
-}
-.auth-card .badge-mini{
-  display:inline-block;
-  background:var(--gold-soft);
-  color:#78350f;
-  border:1px solid #f0cf65;
-  font-size:11.5px;
-  font-weight:800;
+  font-size:clamp(3.2rem, 8.8vw, 6.8rem);
+  line-height:0.96;
+  letter-spacing:-0.025em;
   text-transform:uppercase;
-  letter-spacing:.5px;
-  padding:4px 10px;
-  border-radius:999px;
-  margin-bottom:12px;
-}
-.auth-card h3{
-  margin:0 0 8px;
-  font:700 22px/1.25 var(--serif);
-  color:var(--navy);
-}
-.auth-card p{
-  margin:0 0 22px;
-  font-size:13.5px;
-  color:var(--muted);
+  color:#ffffff;
+  text-shadow:0 8px 32px rgba(0, 0, 0, 0.35);
 }
 
-.btn-primary{
-  display:block;
-  width:100%;
-  padding:13px 16px;
-  border-radius:9px;
-  background:linear-gradient(135deg,#fcd34d,#f59e0b);
-  color:#071936;
-  font-weight:800;
-  font-size:15px;
+.hero-spread{
+  margin:14px auto 34px;
+  max-width:720px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  font-family:var(--sans);
+  font-size:clamp(11px, 1.35vw, 13.5px);
+  font-weight:500;
+  letter-spacing:0.26em;
+  text-transform:uppercase;
+  color:#e2e8f0;
+}
+
+.hero-desc{
+  margin:0 auto 38px;
+  max-width:460px;
+  font-size:15.5px;
+  line-height:1.6;
+  font-weight:400;
+  color:#f1f5f9;
+  text-shadow:0 2px 12px rgba(0,0,0,.35);
+}
+
+.hero-actions{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:36px;
+  flex-wrap:wrap;
+}
+
+.hero-enter{
+  display:inline-block;
+  padding:8px 18px 10px;
+  font-family:var(--sans);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:0.24em;
+  text-transform:uppercase;
+  color:#ffffff;
   text-decoration:none;
-  box-shadow:0 8px 20px rgba(245,158,11,.32);
-  transition:.15s;
-  margin-bottom:12px;
+  border-bottom:2px solid #ffffff;
+  transition:color .2s ease, border-color .2s ease, transform .2s ease;
 }
-.btn-primary:hover{transform:translateY(-1px);background:linear-gradient(135deg,#fde68a,#fbbf24)}
-
-.btn-secondary{
-  display:block;
-  width:100%;
-  padding:12px 16px;
-  border-radius:9px;
-  background:#edf4ff;
-  border:1.5px solid #cbdcf5;
-  color:var(--navy);
-  font-weight:800;
-  font-size:15px;
-  text-decoration:none;
-  transition:.15s;
-}
-.btn-secondary:hover{
-  border-color:var(--royal);
-  background:#e0ecff;
+.hero-enter:hover{
+  color:var(--gold);
+  border-bottom-color:var(--gold);
+  transform:translateY(-2px);
 }
 
-.auth-meta{
-  margin-top:18px;
-  padding-top:14px;
-  border-top:1px dashed var(--line);
-  font-size:12px;
-  color:var(--muted);
-  display:grid;
-  gap:6px;
-  text-align:left;
+.hero-enter.secondary{
+  color:#e2e8f0;
+  border-bottom-color:rgba(255,255,255,0.55);
 }
 
 /* ===== Page Sections ===== */
@@ -602,12 +249,12 @@ body.dark-mode .cat-options{
   font-size:12px;
   font-weight:800;
   text-transform:uppercase;
-  letter-spacing:1px;
+  letter-spacing:1.6px;
   margin-bottom:8px;
 }
 .section-head h2{
   margin:0 0 10px;
-  font:700 30px/1.25 var(--serif);
+  font:700 32px/1.2 var(--display);
   color:var(--navy);
 }
 .section-head p{
@@ -674,7 +321,7 @@ body.dark-mode .cat-options{
   border-radius:8px;
   background:var(--navy);
   color:var(--gold);
-  font:700 14px var(--serif);
+  font:700 14px var(--display);
   display:grid;
   place-items:center;
   margin-bottom:12px;
@@ -691,7 +338,7 @@ body.dark-mode .cat-options{
 }
 .role-card.lecturer{border-top:5px solid var(--gold)}
 .role-card.student{border-top:5px solid var(--royal)}
-.role-card h3{margin:0 0 12px;font:700 21px var(--serif);color:var(--navy)}
+.role-card h3{margin:0 0 12px;font:700 22px var(--display);color:var(--navy)}
 .role-card ul{margin:0;padding-left:20px;display:grid;gap:9px;color:var(--ink);font-size:14.5px}
 
 /* FAQ Accordion */
@@ -799,27 +446,227 @@ footer{
 
 /* Dark Mode */
 body.dark-mode{background:#020817;color:#eaf2ff}
-.dark-mode header{background:linear-gradient(135deg,#020817,#0d2d61);border-bottom-color:#fcd34d}
-.dark-mode .hero-wrap{background:radial-gradient(circle at 85% 20%,#123b78 0,transparent 30%),#020817}
+.dark-mode header{background:rgba(2,8,23,0.9);border-bottom-color:rgba(252,211,77,.35)}
 .dark-mode .section-alt{background:#041026;border-color:#1d477f}
-.dark-mode .auth-card,.dark-mode .card,.dark-mode .step,.dark-mode .faq-item,.dark-mode .rec-out,.dark-mode footer{
+.dark-mode .card,.dark-mode .step,.dark-mode .faq-item,.dark-mode .rec-out,.dark-mode footer{
   background:#081d3e;
   border-color:#1d477f;
   color:#eaf2ff;
 }
 .dark-mode .role-card,.dark-mode .tool-box{background:#071936;border-color:#1d477f}
-.dark-mode .auth-card h3,.dark-mode .section-head h2,.dark-mode .card h3,.dark-mode .step h4,.dark-mode .role-card h3,.dark-mode .faq-q,.dark-mode .tool-box h3{color:#fff7db}
-.dark-mode .auth-card p,.dark-mode .section-head p,.dark-mode .card p,.dark-mode .step p,.dark-mode .faq-a,.dark-mode footer{color:#cbd9f2}
-.dark-mode .btn-secondary,.dark-mode .rec-btn{background:#030d24;border-color:#5278b5;color:#fff7db}
+.dark-mode .section-head h2,.dark-mode .card h3,.dark-mode .step h4,.dark-mode .role-card h3,.dark-mode .faq-q,.dark-mode .tool-box h3{color:#fff7db}
+.dark-mode .section-head p,.dark-mode .card p,.dark-mode .step p,.dark-mode .faq-a,.dark-mode footer{color:#cbd9f2}
+.dark-mode .rec-btn{background:#030d24;border-color:#5278b5;color:#fff7db}
+
+/* ===== Draggable Cat Assistant (Home Page) ===== */
+.cat-widget{
+  position:fixed;
+  right:28px;
+  bottom:24px;
+  z-index:1250;
+  user-select:none;
+  touch-action:none;
+}
+
+.cat-btn{
+  position:relative;
+  width:84px;
+  height:70px;
+  border:0;
+  padding:0;
+  background:transparent;
+  cursor:grab;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform .18s ease;
+  filter:drop-shadow(0 8px 16px rgba(10,30,70,.28));
+}
+.cat-btn:active{cursor:grabbing;transform:scale(.96)}
+.cat-btn:hover{transform:translateY(-3px)}
+
+.cat-svg{width:100%;height:100%;overflow:visible;pointer-events:none}
+.cat-tail{
+  transform-box:fill-box;
+  transform-origin:15% 80%;
+  animation:catTailSwing 2.2s ease-in-out infinite;
+}
+@keyframes catTailSwing{
+  0%,100%{transform:rotate(-8deg)}
+  50%{transform:rotate(14deg)}
+}
+.cat-eye{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:catBlink 4s infinite;
+}
+@keyframes catBlink{
+  0%,45%,49%,100%{transform:scaleY(1)}
+  47%{transform:scaleY(0.1)}
+}
+.cat-body-group{
+  transform-box:fill-box;
+  transform-origin:bottom center;
+  animation:catBreathe 3s ease-in-out infinite;
+}
+@keyframes catBreathe{
+  0%,100%{transform:scaleY(1)}
+  50%{transform:scaleY(1.03)}
+}
+.cat-btn:hover .cat-tail{animation-duration:0.75s}
+
+.cat-qmark{
+  position:absolute;
+  top:-6px;
+  right:2px;
+  width:24px;
+  height:24px;
+  border-radius:999px;
+  background:var(--gold);
+  color:#071936;
+  font-weight:800;
+  font-size:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:2px solid #fff;
+  box-shadow:0 4px 10px rgba(0,0,0,.22);
+  animation:qmarkBob 1.8s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes qmarkBob{
+  0%,100%{transform:translateY(0) rotate(-6deg)}
+  50%{transform:translateY(-4px) rotate(6deg)}
+}
+
+.cat-chat{
+  position:absolute;
+  right:0;
+  bottom:82px;
+  width:300px;
+  max-width:calc(100vw - 32px);
+  background:#ffffff;
+  color:var(--ink);
+  border:1.5px solid #d8e5f7;
+  border-top:4px solid var(--gold);
+  border-radius:16px;
+  box-shadow:0 18px 42px rgba(6,22,51,.28);
+  overflow:hidden;
+  display:none;
+  flex-direction:column;
+  animation:chatPop .18s ease-out;
+}
+.cat-chat.open{display:flex}
+.cat-chat.open-down{bottom:auto;top:82px}
+.cat-chat.open-right{right:auto;left:0}
+@keyframes chatPop{
+  from{opacity:0;transform:scale(.94) translateY(6px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+
+.cat-chat-head{
+  background:linear-gradient(135deg,#061633,#16479a);
+  color:#fff;
+  padding:10px 14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:13.5px;
+  font-weight:700;
+}
+.cat-chat-close{
+  border:0;
+  background:rgba(255,255,255,.16);
+  color:#fff;
+  width:24px;
+  height:24px;
+  border-radius:999px;
+  cursor:pointer;
+  font-size:14px;
+  line-height:1;
+}
+.cat-chat-close:hover{background:rgba(255,255,255,.3)}
+
+.cat-chat-body{
+  padding:12px;
+  max-height:195px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  font-size:13px;
+  line-height:1.45;
+}
+.cat-msg{padding:8px 11px;border-radius:12px;max-width:92%}
+.cat-msg.bot{background:#f1f6ff;color:var(--ink);border:1px solid var(--line);align-self:flex-start}
+.cat-msg.user{background:var(--royal);color:#fff;align-self:flex-end}
+
+.cat-options{
+  padding:8px 10px 10px;
+  border-top:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.cat-opt{
+  text-align:left;
+  border:1px solid #cbdcf5;
+  background:#ffffff;
+  color:var(--navy);
+  border-radius:9px;
+  padding:7px 10px;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.15s ease;
+}
+.cat-opt:hover{border-color:var(--gold);background:var(--gold-soft);color:#071936}
+
+.cat-input-row{
+  display:flex;
+  gap:6px;
+  padding:8px 10px 10px;
+  border-top:1px solid var(--line);
+  background:#ffffff;
+}
+.cat-input-row input{
+  flex:1;
+  min-width:0;
+  padding:7px 10px;
+  font-size:12.5px;
+  border-radius:9px;
+  border:1px solid #b9cbea;
+  background:#ffffff;
+  color:var(--ink);
+}
+.cat-send{
+  border:0;
+  border-radius:9px;
+  padding:0 12px;
+  background:var(--gold);
+  color:#071936;
+  font-size:12.5px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.15s ease;
+}
+.cat-send:hover{background:var(--gold-hover)}
+
+body.dark-mode .cat-chat,
+body.dark-mode .cat-input-row{background:#081d3e;border-color:#1d477f;color:#eef4ff}
+body.dark-mode .cat-msg.bot{background:#030d24;border-color:#234a82;color:#eef4ff}
+body.dark-mode .cat-opt{background:#030d24;border-color:#5278b5;color:#fff7db}
+body.dark-mode .cat-opt:hover{background:rgba(251,191,36,.2);color:#fff7db}
+body.dark-mode .cat-input-row input{background:#030d24;border-color:#5278b5;color:#ffffff}
+body.dark-mode .cat-options{border-top-color:#1d477f}
 
 @media(max-width:980px){
-  .hero-grid{grid-template-columns:1fr;gap:32px}
-  .left-copy h2{font-size:2.4rem}
   .grid-3,.steps{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:640px){
   .grid-3,.grid-2,.steps{grid-template-columns:1fr}
   .nav-links{display:none}
+  .hero-spread{flex-wrap:wrap;justify-content:center;gap:14px 22px}
 }
 </style>
 </head>
@@ -831,7 +678,7 @@ body.dark-mode{background:#020817;color:#eaf2ff}
       <div class="logo"><img src="uum-logo.png" alt="UUM Logo" /></div>
       <div>
         <h1>Consultation Desk</h1>
-        <p data-en="Academic Consultation Portal" data-bm="Portal Konsultasi Akademik">Academic Consultation Portal</p>
+        <p data-en="Universiti Utara Malaysia" data-bm="Universiti Utara Malaysia">Universiti Utara Malaysia</p>
       </div>
     </a>
 
@@ -852,50 +699,23 @@ body.dark-mode{background:#020817;color:#eaf2ff}
   </div>
 </header>
 
-<!-- ===== HERO ===== -->
+<!-- ===== EDITORIAL CENTERED HERO ===== -->
 <main class="hero-wrap" id="top">
-  <span class="bubble bubble-one" aria-hidden="true"></span>
-  <span class="bubble bubble-two" aria-hidden="true"></span>
-  <span class="bubble bubble-three" aria-hidden="true"></span>
-
-  <svg class="watermark-crest" viewBox="0 0 320 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M160 12 C188 45 235 64 282 70 L282 204 C282 292 226 346 160 368 C94 346 38 292 38 204 L38 70 C85 64 132 45 160 12 Z" fill="#f5b700"/>
-    <path d="M160 22 C186 52 230 70 273 76 L273 202 C273 284 221 335 160 356 C99 335 47 284 47 202 L47 76 C90 70 134 52 160 22 Z" fill="#253b95"/>
-    <path d="M160 40 L171 54 L171 174 L149 174 L149 54 Z" fill="#ffffff"/>
-    <path d="M138 66 L138 144 C138 176 116 196 86 196 L68 196 L64 176 L86 176 C106 176 118 164 118 144 L118 66 Z" fill="#ffffff"/>
-    <path d="M182 66 L202 66 L202 144 C202 164 214 176 234 176 L256 176 L252 196 L234 196 C204 196 182 176 182 144 Z" fill="#ffffff"/>
-    <path d="M84 206 L104 206 L104 234 C104 274 128 298 160 298 C192 298 216 274 216 234 L216 206 L236 206 L236 234 C236 286 204 318 160 318 C116 318 84 286 84 234 Z" fill="#ffffff"/>
-  </svg>
-
-  <div class="hero-grid">
-    <section class="left-copy">
-      <div class="eyebrow"><span></span><span>Universiti Utara Malaysia · Consultation Portal</span></div>
-      <h2>Make every consultation <em>count.</em></h2>
-      <p class="lead">
-        A simple and organised way for students to book consultation sessions with lecturers and academic counselors — with clear status updates every step of the way.
-      </p>
-      <div class="hero-pills">
-        <span class="hero-pill">💻 Online or face-to-face</span>
-        <span class="hero-pill">🔔 Instant notifications</span>
-        <span class="hero-pill">📄 Printable reports</span>
-      </div>
-    </section>
-
-    <!-- Right-hand Log In / Sign Up Card -->
-    <aside class="auth-card" aria-label="Portal Access">
-      <span class="badge-mini">UUM · School of Computing</span>
-      <h3>Access Your Portal</h3>
-      <p>Sign in to manage bookings or create a new student / lecturer account to get started.</p>
-
-      <a href="index.html" class="btn-primary">Log In to Portal →</a>
-      <a href="register.html" class="btn-secondary">Sign Up (Create Account)</a>
-
-      <div class="auth-meta">
-        <span>✓ Verified consultation &amp; counseling slots</span>
-        <span>✓ 6-digit OTP password recovery support</span>
-        <span>✓ Bilingual interface (English &amp; BM)</span>
-      </div>
-    </aside>
+  <div class="hero-editorial">
+    <h2 class="hero-title">CONSULTATION</h2>
+    <div class="hero-spread" aria-hidden="true">
+      <span>ACADEMIC</span>
+      <span>GUIDANCE</span>
+      <span>MADE</span>
+      <span>SIMPLE</span>
+    </div>
+    <p class="hero-desc">
+      A calm, organised portal for Universiti Utara Malaysia students and lecturers to schedule consultations, share meeting links, and track every session.
+    </p>
+    <div class="hero-actions">
+      <a href="index.html" class="hero-enter">Log In</a>
+      <a href="register.html" class="hero-enter secondary">Sign Up</a>
+    </div>
   </div>
 </main>
 
@@ -1043,7 +863,6 @@ body.dark-mode{background:#020817;color:#eaf2ff}
   </div>
 
   <div class="grid-2">
-    <!-- Tool 1: Readiness Checklist -->
     <div class="tool-box">
       <h3>✅ Pre-Consultation Readiness Checklist</h3>
       <p style="font-size:13.5px;color:var(--muted);margin:0;">Check off these items before joining your consultation:</p>
@@ -1057,7 +876,6 @@ body.dark-mode{background:#020817;color:#eaf2ff}
       <div class="progress-track"><div class="progress-fill" id="prepBar"></div></div>
     </div>
 
-    <!-- Tool 2: Mode Recommender -->
     <div class="tool-box">
       <h3>🧭 Booking Mode Recommender</h3>
       <p style="font-size:13.5px;color:var(--muted);margin:0;">Not sure whether to book Online or Face-to-Face? Choose your need:</p>
@@ -1086,11 +904,11 @@ body.dark-mode{background:#020817;color:#eaf2ff}
     <div class="faq-list">
       <div class="faq-item">
         <button type="button" class="faq-q">How do I log in with a demo account? <span>+</span></button>
-        <div class="faq-a">Click <strong>Log In to Portal</strong> to go to <code>index.html</code>. You can use Student ID <strong>S1001</strong> or Lecturer ID <strong>L2001</strong> with password <strong>Demo1234!</strong>, or click the quick demo fill buttons.</div>
+        <div class="faq-a">Click <strong>Log In</strong> on the home screen to go to <code>index.html</code>. You can use Student ID <strong>S1001</strong> or Lecturer ID <strong>L2001</strong> with password <strong>Demo1234!</strong>, or click the quick demo fill buttons.</div>
       </div>
       <div class="faq-item">
         <button type="button" class="faq-q">How do I create a new account? <span>+</span></button>
-        <div class="faq-a">Click <strong>Sign Up (Create Account)</strong> at the top right of this page to open <code>register.html</code> and register your student or lecturer profile.</div>
+        <div class="faq-a">Click <strong>Sign Up</strong> on the home screen to open <code>register.html</code> and register your student or lecturer profile.</div>
       </div>
       <div class="faq-item">
         <button type="button" class="faq-q">What if I forget my password? <span>+</span></button>
@@ -1107,6 +925,7 @@ body.dark-mode{background:#020817;color:#eaf2ff}
 <footer>
   Consultation Desk · Universiti Utara Malaysia (UUM) · Student-Lecturer Consultation Booking System
 </footer>
+
 <!-- Floating Draggable Cat Assistant -->
 <div class="cat-widget" id="catWidget">
   <div class="cat-chat" id="catChat" role="dialog" aria-label="Cat Assistant">
@@ -1151,6 +970,7 @@ body.dark-mode{background:#020817;color:#eaf2ff}
     <span class="cat-qmark" aria-hidden="true">?</span>
   </button>
 </div>
+
 <script>
 // Dark Mode
 const modeBtn = document.getElementById('mode-toggle');
@@ -1215,6 +1035,7 @@ document.querySelectorAll('.rec-btn').forEach(btn => {
   });
 });
 </script>
+
 <!-- Standalone Cat Assistant Script -->
 <script>
 (() => {
@@ -1239,7 +1060,7 @@ document.querySelectorAll('.rec-btn').forEach(btn => {
       title: '🐾 Mimi Helper',
       hello: 'Meow! Welcome to Consultation Desk. Pick a question or type below:',
       items: [
-        { q: 'How do I log in or sign up?', a: 'Use the right-hand card to click "Log In to Portal" (index.html) or "Sign Up" (register.html).' },
+        { q: 'How do I log in or sign up?', a: 'Click "Log In" (index.html) or "Sign Up" (register.html) right in the center of the page.' },
         { q: 'What are the demo accounts?', a: 'Student: S1001 / Demo1234!  •  Lecturer: L2001 / Demo1234!' },
         { q: 'Where are the consultation tools?', a: 'Scroll to the "Smart Consultation Tools" section for the Readiness Checklist and Booking Mode Recommender.' },
         { q: 'Online or Face-to-Face?', a: 'Use Online (Google Meet) for quick Q&A or screen sharing, and Face-to-Face (SOC Room) for counseling or group reviews.' }
@@ -1249,7 +1070,7 @@ document.querySelectorAll('.rec-btn').forEach(btn => {
       title: '🐾 Pembantu Mimi',
       hello: 'Meow! Selamat datang ke Consultation Desk. Pilih soalan atau taip di bawah:',
       items: [
-        { q: 'Bagaimana cara log masuk atau daftar?', a: 'Guna kad di sebelah kanan untuk tekan "Log In to Portal" (index.html) atau "Sign Up" (register.html).' },
+        { q: 'Bagaimana cara log masuk atau daftar?', a: 'Tekan "Log In" (index.html) atau "Sign Up" (register.html) di bahagian tengah halaman.' },
         { q: 'Apakah akaun demo?', a: 'Pelajar: S1001 / Demo1234!  •  Pensyarah: L2001 / Demo1234!' },
         { q: 'Di mana alatan konsultasi?', a: 'Tatal ke bahagian "Smart Consultation Tools" untuk Senarai Semak Persediaan dan Pengesyori Mod Tempahan.' },
         { q: 'Dalam talian atau bersemuka?', a: 'Guna Online (Google Meet) untuk soal jawab pantas/kod, dan Bersemuka (Bilik SOC) untuk kaunseling atau projek kumpulan.' }
@@ -1292,8 +1113,8 @@ document.querySelectorAll('.rec-btn').forEach(btn => {
     }
     if (/(login|log in|sign in|log masuk|register|daftar|sign up|create)/.test(msg)) {
       return isBM
-        ? 'Tekan "Log In to Portal" untuk ke index.html, atau "Sign Up" untuk ke register.html di kad sebelah kanan.'
-        : 'Click "Log In to Portal" to open index.html, or "Sign Up" to open register.html in the card on the right.';
+        ? 'Tekan "Log In" untuk ke index.html, atau "Sign Up" untuk ke register.html di bahagian tengah.'
+        : 'Click "Log In" to open index.html, or "Sign Up" to open register.html right in the center.';
     }
     if (/(demo|test|akaun|account|s1001|l2001)/.test(msg)) {
       return isBM
