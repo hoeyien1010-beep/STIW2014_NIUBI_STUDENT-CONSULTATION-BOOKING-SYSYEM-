@@ -64,6 +64,7 @@ header{
   align-items:center;
   gap:16px;
   flex-wrap:wrap;
+  position:relative;
 }
 
 .brand{
@@ -131,7 +132,27 @@ header{
   cursor:pointer;
 }
 
-/* ===== Editorial Full-Screen Hero (uum-background.webp) ===== */
+/* Mobile Menu Button (Bug Fix #4) */
+.menu-toggle{
+  display:none;
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(15,38,92,.7);
+  color:#fff;
+  width:38px;
+  height:36px;
+  border-radius:8px;
+  font-size:20px;
+  line-height:1;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+.menu-toggle:hover{
+  border-color:var(--gold);
+  color:var(--gold);
+}
+
+/* ===== Editorial Full-Screen Hero (uum-background_2.webp) ===== */
 .hero-wrap{
   position:relative;
   min-height:100vh;
@@ -143,7 +164,7 @@ header{
   background-color:#0b2447;
   background-image:
     linear-gradient(180deg, rgba(6, 22, 51, 0.58) 0%, rgba(11, 36, 71, 0.68) 55%, rgba(6, 22, 51, 0.80) 100%),
-    url('uum-background.webp');
+    url('uum-background_2.webp');
   background-size:cover;
   background-position:center;
   background-repeat:no-repeat;
@@ -221,7 +242,6 @@ header{
   border-bottom-color:var(--gold);
   transform:translateY(-2px);
 }
-
 .hero-enter.secondary{
   color:#e2e8f0;
   border-bottom-color:rgba(255,255,255,0.55);
@@ -397,6 +417,11 @@ header{
   font-size:14px;
   cursor:pointer;
 }
+.prep-status{
+  font-size:13px;
+  font-weight:700;
+  color:var(--navy);
+}
 .progress-track{
   height:10px;
   background:#dbe6f5;
@@ -421,6 +446,7 @@ header{
   font-size:13px;
   font-weight:700;
   cursor:pointer;
+  transition:.15s ease;
 }
 .rec-btn.on,.rec-btn:hover{
   background:var(--gold-soft);
@@ -444,7 +470,7 @@ footer{
   color:var(--muted);
 }
 
-/* Dark Mode */
+/* Dark Mode (Bug Fixes #2 & #3) */
 body.dark-mode{background:#020817;color:#eaf2ff}
 .dark-mode header{background:rgba(2,8,23,0.9);border-bottom-color:rgba(252,211,77,.35)}
 .dark-mode .section-alt{background:#041026;border-color:#1d477f}
@@ -456,7 +482,17 @@ body.dark-mode{background:#020817;color:#eaf2ff}
 .dark-mode .role-card,.dark-mode .tool-box{background:#071936;border-color:#1d477f}
 .dark-mode .section-head h2,.dark-mode .card h3,.dark-mode .step h4,.dark-mode .role-card h3,.dark-mode .faq-q,.dark-mode .tool-box h3{color:#fff7db}
 .dark-mode .section-head p,.dark-mode .card p,.dark-mode .step p,.dark-mode .faq-a,.dark-mode footer{color:#cbd9f2}
+.dark-mode .role-card ul,
+.dark-mode .checklist label{color:#eaf2ff}
+.dark-mode .prep-status{color:#fff7db}
+.dark-mode .progress-track{background:#1b335c}
 .dark-mode .rec-btn{background:#030d24;border-color:#5278b5;color:#fff7db}
+.dark-mode .rec-btn:hover{background:#102a56;border-color:var(--gold)}
+.dark-mode .rec-btn.on{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:#071936;
+}
 
 /* ===== Draggable Cat Assistant (Home Page) ===== */
 .cat-widget{
@@ -665,7 +701,24 @@ body.dark-mode .cat-options{border-top-color:#1d477f}
 }
 @media(max-width:640px){
   .grid-3,.grid-2,.steps{grid-template-columns:1fr}
-  .nav-links{display:none}
+  .menu-toggle{display:inline-flex}
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    background:rgba(6, 22, 51, 0.96);
+    border-top:1px solid rgba(255,255,255,.14);
+    border-bottom:2px solid var(--gold);
+    flex-direction:column;
+    align-items:flex-start;
+    padding:14px 24px 18px;
+    gap:12px;
+    box-shadow:0 16px 32px rgba(0,0,0,.35);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{font-size:13px;padding:6px 0;width:100%}
   .hero-spread{flex-wrap:wrap;justify-content:center;gap:14px 22px}
 }
 </style>
@@ -682,7 +735,7 @@ body.dark-mode .cat-options{border-top-color:#1d477f}
       </div>
     </a>
 
-    <nav class="nav-links" aria-label="Primary">
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
       <a href="#features" data-en="Features" data-bm="Ciri-ciri">Features</a>
       <a href="#how" data-en="How It Works" data-bm="Cara Berfungsi">How It Works</a>
       <a href="#roles" data-en="Students & Lecturers" data-bm="Pelajar & Pensyarah">Students &amp; Lecturers</a>
@@ -696,25 +749,29 @@ body.dark-mode .cat-options{border-top-color:#1d477f}
       <button type="button" class="lang-btn" id="btn-bm">BM</button>
       <button type="button" class="mode-btn" id="mode-toggle" aria-pressed="false" title="Toggle Dark/Light Mode">🌓</button>
     </div>
+
+    <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">☰</button>
   </div>
 </header>
 
 <!-- ===== EDITORIAL CENTERED HERO ===== -->
 <main class="hero-wrap" id="top">
   <div class="hero-editorial">
-    <h2 class="hero-title">CONSULTATION</h2>
+    <h2 class="hero-title" data-en="CONSULTATION" data-bm="KONSULTASI">CONSULTATION</h2>
     <div class="hero-spread" aria-hidden="true">
-      <span>ACADEMIC</span>
-      <span>GUIDANCE</span>
-      <span>MADE</span>
-      <span>SIMPLE</span>
+      <span data-en="ACADEMIC" data-bm="BIMBINGAN">ACADEMIC</span>
+      <span data-en="GUIDANCE" data-bm="AKADEMIK">GUIDANCE</span>
+      <span data-en="MADE" data-bm="LEBIH">MADE</span>
+      <span data-en="SIMPLE" data-bm="MUDAH">SIMPLE</span>
     </div>
-    <p class="hero-desc">
+    <p class="hero-desc"
+       data-en="A calm, organised portal for Universiti Utara Malaysia students and lecturers to schedule consultations, share meeting links, and track every session."
+       data-bm="Portal yang teratur untuk pelajar dan pensyarah Universiti Utara Malaysia menjadualkan konsultasi, berkongsi pautan mesyuarat, dan menjejaki setiap sesi.">
       A calm, organised portal for Universiti Utara Malaysia students and lecturers to schedule consultations, share meeting links, and track every session.
     </p>
     <div class="hero-actions">
-      <a href="index.html" class="hero-enter">Log In</a>
-      <a href="register.html" class="hero-enter secondary">Sign Up</a>
+      <a href="index.html" class="hero-enter" data-en="Log In" data-bm="Log Masuk">Log In</a>
+      <a href="register.html" class="hero-enter secondary" data-en="Sign Up" data-bm="Daftar">Sign Up</a>
     </div>
   </div>
 </main>
@@ -722,41 +779,62 @@ body.dark-mode .cat-options{border-top-color:#1d477f}
 <!-- ===== FEATURES ===== -->
 <section class="section" id="features">
   <div class="section-head">
-    <span class="kicker">Platform Capabilities</span>
-    <h2>Key Features</h2>
-    <p>Everything students and lecturers need to coordinate academic guidance efficiently without endless email chains.</p>
+    <span class="kicker" data-en="Platform Capabilities" data-bm="Keupayaan Platform">Platform Capabilities</span>
+    <h2 data-en="Key Features" data-bm="Ciri-ciri Utama">Key Features</h2>
+    <p data-en="Everything students and lecturers need to coordinate academic guidance efficiently without endless email chains."
+       data-bm="Semua yang diperlukan oleh pelajar dan pensyarah untuk menyelaraskan bimbingan akademik dengan cekap tanpa e-mel yang berulang.">
+      Everything students and lecturers need to coordinate academic guidance efficiently without endless email chains.
+    </p>
   </div>
 
   <div class="grid-3">
     <div class="card">
       <div class="icon">📅</div>
-      <h3>Real-Time Slot Discovery</h3>
-      <p>Filter open consultation and counseling hours by subject, lecturer, date, time of day, or Online / Face-to-Face mode.</p>
+      <h3 data-en="Real-Time Slot Discovery" data-bm="Carian Slot Masa Nyata">Real-Time Slot Discovery</h3>
+      <p data-en="Filter open consultation and counseling hours by subject, lecturer, date, time of day, or Online / Face-to-Face mode."
+         data-bm="Tapis waktu konsultasi dan kaunseling yang dibuka mengikut subjek, pensyarah, tarikh, masa, atau mod Dalam Talian / Bersemuka.">
+        Filter open consultation and counseling hours by subject, lecturer, date, time of day, or Online / Face-to-Face mode.
+      </p>
     </div>
     <div class="card">
       <div class="icon">✨</div>
-      <h3>Custom Time Requests</h3>
-      <p>Can't make an existing slot? Propose your own preferred date, time, and topic directly for lecturer approval.</p>
+      <h3 data-en="Custom Time Requests" data-bm="Permintaan Masa Khas">Custom Time Requests</h3>
+      <p data-en="Can't make an existing slot? Propose your own preferred date, time, and topic directly for lecturer approval."
+         data-bm="Tidak sempat dengan slot sedia ada? Cadangkan tarikh, masa, dan topik pilihan anda terus untuk kelulusan pensyarah.">
+        Can't make an existing slot? Propose your own preferred date, time, and topic directly for lecturer approval.
+      </p>
     </div>
     <div class="card">
       <div class="icon">🔗</div>
-      <h3>Verified Rooms &amp; Meet Links</h3>
-      <p>Once approved, instantly see confirmed office room numbers (e.g. SOC Room 3.12) or clickable Google Meet links.</p>
+      <h3 data-en="Verified Rooms & Meet Links" data-bm="Bilik & Pautan Meet Disahkan">Verified Rooms &amp; Meet Links</h3>
+      <p data-en="Once approved, instantly see confirmed office room numbers (e.g. SOC Room 3.12) or clickable Google Meet links."
+         data-bm="Selepas diluluskan, lihat nombor bilik pejabat (cth. Bilik SOC 3.12) atau pautan Google Meet yang boleh diklik terus.">
+        Once approved, instantly see confirmed office room numbers (e.g. SOC Room 3.12) or clickable Google Meet links.
+      </p>
     </div>
     <div class="card">
       <div class="icon">🔔</div>
-      <h3>Clear Status Updates</h3>
-      <p>Track every request through <strong>Pending</strong>, <strong>Approved</strong>, or <strong>Rejected</strong> with lecturer feedback notes.</p>
+      <h3 data-en="Clear Status Updates" data-bm="Kemas Kini Status Jelas">Clear Status Updates</h3>
+      <p data-html-en="Track every request through <strong>Pending</strong>, <strong>Approved</strong>, or <strong>Rejected</strong> with lecturer feedback notes."
+         data-html-bm="Jejaki setiap permintaan melalui status <strong>Menunggu</strong>, <strong>Diluluskan</strong>, atau <strong>Ditolak</strong> bersama nota maklum balas pensyarah.">
+        Track every request through <strong>Pending</strong>, <strong>Approved</strong>, or <strong>Rejected</strong> with lecturer feedback notes.
+      </p>
     </div>
     <div class="card">
       <div class="icon">🖨️</div>
-      <h3>Printable Consultation Reports</h3>
-      <p>Export or print clean summaries of your confirmed consultation schedule and completed sessions for academic records.</p>
+      <h3 data-en="Printable Consultation Reports" data-bm="Laporan Konsultasi Boleh Cetak">Printable Consultation Reports</h3>
+      <p data-en="Export or print clean summaries of your confirmed consultation schedule and completed sessions for academic records."
+         data-bm="Eksport atau cetak ringkasan kemas jadual konsultasi yang disahkan dan sesi yang selesai untuk rekod akademik.">
+        Export or print clean summaries of your confirmed consultation schedule and completed sessions for academic records.
+      </p>
     </div>
     <div class="card">
       <div class="icon">🌗</div>
-      <h3>Dark Mode &amp; Bilingual UI</h3>
-      <p>Switch seamlessly between English and Bahasa Melayu, plus Light and Dark themes across the entire portal.</p>
+      <h3 data-en="Dark Mode & Bilingual UI" data-bm="Mod Gelap & Antara Muka Dwibahasa">Dark Mode &amp; Bilingual UI</h3>
+      <p data-en="Switch seamlessly between English and Bahasa Melayu, plus Light and Dark themes across the entire portal."
+         data-bm="Tukar dengan mudah antara Bahasa Inggeris dan Bahasa Melayu, serta tema Cerah dan Gelap di seluruh portal.">
+        Switch seamlessly between English and Bahasa Melayu, plus Light and Dark themes across the entire portal.
+      </p>
     </div>
   </div>
 </section>
@@ -765,31 +843,46 @@ body.dark-mode .cat-options{border-top-color:#1d477f}
 <div class="section-alt">
   <section class="section" id="how">
     <div class="section-head">
-      <span class="kicker">Simple 4-Step Flow</span>
-      <h2>How It Works</h2>
-      <p>From finding an open slot to receiving your meeting confirmation in under two minutes.</p>
+      <span class="kicker" data-en="Simple 4-Step Flow" data-bm="Aliran 4 Langkah Mudah">Simple 4-Step Flow</span>
+      <h2 data-en="How It Works" data-bm="Cara Berfungsi">How It Works</h2>
+      <p data-en="From finding an open slot to receiving your meeting confirmation in under two minutes."
+         data-bm="Dari mencari slot kosong hingga menerima pengesahan mesyuarat dalam masa kurang dua minit.">
+        From finding an open slot to receiving your meeting confirmation in under two minutes.
+      </p>
     </div>
 
     <div class="steps">
       <div class="step">
         <div class="step-num">1</div>
-        <h4>Sign In or Register</h4>
-        <p>Log in with your Matric ID (e.g. S1001) or Staff ID (e.g. L2001), or create a new account via Sign Up.</p>
+        <h4 data-en="Sign In or Register" data-bm="Log Masuk atau Daftar">Sign In or Register</h4>
+        <p data-en="Log in with your Matric ID (e.g. S1001) or Staff ID (e.g. L2001), or create a new account via Sign Up."
+           data-bm="Log masuk dengan ID Matrik (cth. S1001) atau ID Staf (cth. L2001), atau cipta akaun baharu melalui Daftar.">
+          Log in with your Matric ID (e.g. S1001) or Staff ID (e.g. L2001), or create a new account via Sign Up.
+        </p>
       </div>
       <div class="step">
         <div class="step-num">2</div>
-        <h4>Browse or Propose</h4>
-        <p>Pick an available consultation/counseling slot, or submit a custom time request with your discussion topic.</p>
+        <h4 data-en="Browse or Propose" data-bm="Pilih atau Cadang">Browse or Propose</h4>
+        <p data-en="Pick an available consultation/counseling slot, or submit a custom time request with your discussion topic."
+           data-bm="Pilih slot konsultasi/kaunseling yang tersedia, atau hantar permintaan masa khas dengan topik perbincangan anda.">
+          Pick an available consultation/counseling slot, or submit a custom time request with your discussion topic.
+        </p>
       </div>
       <div class="step">
         <div class="step-num">3</div>
-        <h4>Lecturer Review</h4>
-        <p>Lecturers approve or reject requests from their dashboard and provide meeting links, rooms, or feedback.</p>
+        <h4 data-en="Lecturer Review" data-bm="Semakan Pensyarah">Lecturer Review</h4>
+        <p data-en="Lecturers approve or reject requests from their dashboard and provide meeting links, rooms, or feedback."
+           data-bm="Pensyarah meluluskan atau menolak permintaan melalui papan pemuka serta memberikan pautan mesyuarat, bilik, atau maklum balas.">
+          Lecturers approve or reject requests from their dashboard and provide meeting links, rooms, or feedback.
+        </p>
       </div>
       <div class="step">
         <div class="step-num">4</div>
-        <h4>Attend Your Session</h4>
-        <p>Show up at the confirmed SOC office room or join the Google Meet link on time with your questions ready.</p>
+        <h4 data-en="Attend Your Session" data-bm="Hadiri Sesi Anda">Attend Your Session</h4>
+        <p data-en="Show up at the confirmed SOC office room or join the Google Meet link on time with your questions ready."
+           data-bm="Hadir ke bilik pejabat SOC yang disahkan atau sertai pautan Google Meet tepat pada masanya dengan soalan yang disediakan.">
+          Show up at the confirmed SOC office room or join the Google Meet link on time with your questions ready.
+        </p>
       </div>
     </div>
   </section>
@@ -798,31 +891,34 @@ body.dark-mode .cat-options{border-top-color:#1d477f}
 <!-- ===== STUDENTS & LECTURERS ===== -->
 <section class="section" id="roles">
   <div class="section-head">
-    <span class="kicker">Built For Both Roles</span>
-    <h2>Students &amp; Lecturers</h2>
-    <p>Dedicated dashboards tailored to what each role needs to do.</p>
+    <span class="kicker" data-en="Built For Both Roles" data-bm="Direka Untuk Kedua-dua Peranan">Built For Both Roles</span>
+    <h2 data-en="Students & Lecturers" data-bm="Pelajar & Pensyarah">Students &amp; Lecturers</h2>
+    <p data-en="Dedicated dashboards tailored to what each role needs to do."
+       data-bm="Papan pemuka khusus yang disesuaikan mengikut keperluan setiap peranan.">
+      Dedicated dashboards tailored to what each role needs to do.
+    </p>
   </div>
 
   <div class="grid-2">
     <div class="role-card student">
-      <h3>🎓 For Students</h3>
+      <h3 data-en="🎓 For Students" data-bm="🎓 Untuk Pelajar">🎓 For Students</h3>
       <ul>
-        <li>Search open academic consultation &amp; HEP counseling slots instantly.</li>
-        <li>Request custom consultation times when published hours clash with classes.</li>
-        <li>View live approval status, room numbers, and Google Meet links in one list.</li>
-        <li>Prepare better with topic notes so lecturers can help you faster.</li>
-        <li>Recover forgotten passwords securely with a 6-digit OTP verification flow.</li>
+        <li data-en="Search open academic consultation & HEP counseling slots instantly." data-bm="Cari slot konsultasi akademik & kaunseling HEP yang dibuka serta-merta.">Search open academic consultation &amp; HEP counseling slots instantly.</li>
+        <li data-en="Request custom consultation times when published hours clash with classes." data-bm="Minta masa konsultasi khas apabila waktu yang disenaraikan bertembung dengan kelas.">Request custom consultation times when published hours clash with classes.</li>
+        <li data-en="View live approval status, room numbers, and Google Meet links in one list." data-bm="Lihat status kelulusan semasa, nombor bilik, dan pautan Google Meet dalam satu senarai.">View live approval status, room numbers, and Google Meet links in one list.</li>
+        <li data-en="Prepare better with topic notes so lecturers can help you faster." data-bm="Buat persediaan lebih baik dengan nota topik agar pensyarah dapat membantu lebih pantas.">Prepare better with topic notes so lecturers can help you faster.</li>
+        <li data-en="Recover forgotten passwords securely with a 6-digit OTP verification flow." data-bm="Pulihkan kata laluan yang terlupa dengan selamat melalui pengesahan OTP 6 digit.">Recover forgotten passwords securely with a 6-digit OTP verification flow.</li>
       </ul>
     </div>
 
     <div class="role-card lecturer">
-      <h3>👩‍🏫 For Lecturers &amp; Counselors</h3>
+      <h3 data-en="👩‍🏫 For Lecturers & Counselors" data-bm="👩‍🏫 Untuk Pensyarah & Kaunselor">👩‍🏫 For Lecturers &amp; Counselors</h3>
       <ul>
-        <li>Publish, edit, or close consultation and counseling slots in seconds.</li>
-        <li>Approve or reject student booking and custom-time requests with reasons.</li>
-        <li>Attach office room numbers or Google Meet URLs automatically on approval.</li>
-        <li>Track upcoming daily sessions and maintain organized student consultation logs.</li>
-        <li>Reduce back-and-forth emails and missed appointments.</li>
+        <li data-en="Publish, edit, or close consultation and counseling slots in seconds." data-bm="Siar, sunting, atau tutup slot konsultasi dan kaunseling dalam beberapa saat.">Publish, edit, or close consultation and counseling slots in seconds.</li>
+        <li data-en="Approve or reject student booking and custom-time requests with reasons." data-bm="Luluskan atau tolak tempahan pelajar dan permintaan masa khas beserta sebab.">Approve or reject student booking and custom-time requests with reasons.</li>
+        <li data-en="Attach office room numbers or Google Meet URLs automatically on approval." data-bm="Sertakan nombor bilik pejabat atau pautan Google Meet secara automatik semasa kelulusan.">Attach office room numbers or Google Meet URLs automatically on approval.</li>
+        <li data-en="Track upcoming daily sessions and maintain organized student consultation logs." data-bm="Jejaki sesi harian yang akan datang dan simpan rekod konsultasi pelajar dengan teratur.">Track upcoming daily sessions and maintain organized student consultation logs.</li>
+        <li data-en="Reduce back-and-forth emails and missed appointments." data-bm="Kurangkan e-mel berulang-alik dan temu janji yang terlepas.">Reduce back-and-forth emails and missed appointments.</li>
       </ul>
     </div>
   </div>
@@ -832,23 +928,35 @@ body.dark-mode .cat-options{border-top-color:#1d477f}
 <div class="section-alt">
   <section class="section" id="guidelines">
     <div class="section-head">
-      <span class="kicker">Best Practices</span>
-      <h2>Consultation Guidelines</h2>
-      <p>Follow these simple guidelines to make every session productive and respectful.</p>
+      <span class="kicker" data-en="Best Practices" data-bm="Amalan Terbaik">Best Practices</span>
+      <h2 data-en="Consultation Guidelines" data-bm="Garis Panduan Konsultasi">Consultation Guidelines</h2>
+      <p data-en="Follow these simple guidelines to make every session productive and respectful."
+         data-bm="Ikuti garis panduan mudah ini supaya setiap sesi lebih produktif dan teratur.">
+        Follow these simple guidelines to make every session productive and respectful.
+      </p>
     </div>
 
     <div class="grid-3">
       <div class="card">
-        <h3>⏰ Book Early &amp; Be Punctual</h3>
-        <p>Submit requests at least 24 hours in advance. Join Google Meet or arrive at the lecturer’s office 5 minutes early.</p>
+        <h3 data-en="⏰ Book Early & Be Punctual" data-bm="⏰ Tempah Awal & Tepati Masa">⏰ Book Early &amp; Be Punctual</h3>
+        <p data-en="Submit requests at least 24 hours in advance. Join Google Meet or arrive at the lecturer’s office 5 minutes early."
+           data-bm="Hantar permintaan sekurang-kurangnya 24 jam lebih awal. Sertai Google Meet atau tiba di bilik pensyarah 5 minit awal.">
+          Submit requests at least 24 hours in advance. Join Google Meet or arrive at the lecturer’s office 5 minutes early.
+        </p>
       </div>
       <div class="card">
-        <h3>📝 Write a Clear Topic</h3>
-        <p>Specify your course code, assignment question, or advising issue (e.g., “ER Diagram 4NF normalization review”).</p>
+        <h3 data-en="📝 Write a Clear Topic" data-bm="📝 Tulis Topik Yang Jelas">📝 Write a Clear Topic</h3>
+        <p data-en="Specify your course code, assignment question, or advising issue (e.g., “ER Diagram 4NF normalization review”)."
+           data-bm="Nyatakan kod kursus, soalan tugasan, atau isu bimbingan anda (cth. “Semakan normalisasi 4NF Rajah ER”).">
+          Specify your course code, assignment question, or advising issue (e.g., “ER Diagram 4NF normalization review”).
+        </p>
       </div>
       <div class="card">
-        <h3>❌ Cancel Responsibly</h3>
-        <p>If you cannot attend an approved slot, notify your lecturer or update the booking early so other students can use the time.</p>
+        <h3 data-en="❌ Cancel Responsibly" data-bm="❌ Batal Dengan Bertanggungjawab">❌ Cancel Responsibly</h3>
+        <p data-en="If you cannot attend an approved slot, notify your lecturer or update the booking early so other students can use the time."
+           data-bm="Jika anda tidak dapat menghadiri slot yang diluluskan, maklumkan pensyarah atau kemas kini tempahan lebih awal agar pelajar lain boleh menggunakan masa tersebut.">
+          If you cannot attend an approved slot, notify your lecturer or update the booking early so other students can use the time.
+        </p>
       </div>
     </div>
   </section>
@@ -857,38 +965,46 @@ body.dark-mode .cat-options{border-top-color:#1d477f}
 <!-- ===== SUGGESTED INTERACTIVE TOOLS ===== -->
 <section class="section" id="tools">
   <div class="section-head">
-    <span class="kicker">Suggested Helper Tools</span>
-    <h2>Smart Consultation Tools</h2>
-    <p>Quick built-in utilities to help students prepare before booking a session.</p>
+    <span class="kicker" data-en="Suggested Helper Tools" data-bm="Alatan Bantu Disyorkan">Suggested Helper Tools</span>
+    <h2 data-en="Smart Consultation Tools" data-bm="Alatan Konsultasi Pintar">Smart Consultation Tools</h2>
+    <p data-en="Quick built-in utilities to help students prepare before booking a session."
+       data-bm="Utiliti terbina dalam untuk membantu pelajar bersedia sebelum menempah sesi.">
+      Quick built-in utilities to help students prepare before booking a session.
+    </p>
   </div>
 
   <div class="grid-2">
     <div class="tool-box">
-      <h3>✅ Pre-Consultation Readiness Checklist</h3>
-      <p style="font-size:13.5px;color:var(--muted);margin:0;">Check off these items before joining your consultation:</p>
+      <h3 data-en="✅ Pre-Consultation Readiness Checklist" data-bm="✅ Senarai Semak Persediaan Pra-Konsultasi">✅ Pre-Consultation Readiness Checklist</h3>
+      <p style="font-size:13.5px;color:var(--muted);margin:0;"
+         data-en="Check off these items before joining your consultation:"
+         data-bm="Tandakan perkara berikut sebelum menyertai sesi konsultasi anda:">
+        Check off these items before joining your consultation:
+      </p>
       <div class="checklist" id="prepChecklist">
-        <label><input type="checkbox" class="prep-chk"> I wrote a clear topic / question for the session.</label>
-        <label><input type="checkbox" class="prep-chk"> I prepared my assignment draft, code, or slides.</label>
-        <label><input type="checkbox" class="prep-chk"> I verified the room number or Google Meet link.</label>
-        <label><input type="checkbox" class="prep-chk"> I noted down 2–3 specific things I want clarified.</label>
+        <label><input type="checkbox" class="prep-chk"> <span data-en="I wrote a clear topic / question for the session." data-bm="Saya telah menulis topik / soalan yang jelas untuk sesi ini.">I wrote a clear topic / question for the session.</span></label>
+        <label><input type="checkbox" class="prep-chk"> <span data-en="I prepared my assignment draft, code, or slides." data-bm="Saya telah menyediakan draf tugasan, kod, atau slaid.">I prepared my assignment draft, code, or slides.</span></label>
+        <label><input type="checkbox" class="prep-chk"> <span data-en="I verified the room number or Google Meet link." data-bm="Saya telah menyemak nombor bilik atau pautan Google Meet.">I verified the room number or Google Meet link.</span></label>
+        <label><input type="checkbox" class="prep-chk"> <span data-en="I noted down 2–3 specific things I want clarified." data-bm="Saya telah mencatat 2–3 perkara khusus yang ingin dijelaskan.">I noted down 2–3 specific things I want clarified.</span></label>
       </div>
-      <div style="font-size:13px;font-weight:700;color:var(--navy);" id="prepStatus">0 / 4 completed — Let's get ready!</div>
+      <div class="prep-status" id="prepStatus">0 / 4 completed — Let's get ready!</div>
       <div class="progress-track"><div class="progress-fill" id="prepBar"></div></div>
     </div>
 
     <div class="tool-box">
-      <h3>🧭 Booking Mode Recommender</h3>
-      <p style="font-size:13.5px;color:var(--muted);margin:0;">Not sure whether to book Online or Face-to-Face? Choose your need:</p>
+      <h3 data-en="🧭 Booking Mode Recommender" data-bm="🧭 Pengesyori Mod Tempahan">🧭 Booking Mode Recommender</h3>
+      <p style="font-size:13.5px;color:var(--muted);margin:0;"
+         data-en="Not sure whether to book Online or Face-to-Face? Choose your need:"
+         data-bm="Tidak pasti mahu tempah Dalam Talian atau Bersemuka? Pilih keperluan anda:">
+        Not sure whether to book Online or Face-to-Face? Choose your need:
+      </p>
       <div class="recommender-btns">
-        <button type="button" class="rec-btn on" data-mode="quick">Quick Q&amp;A</button>
-        <button type="button" class="rec-btn" data-mode="code">Code / Screen Review</button>
-        <button type="button" class="rec-btn" data-mode="counsel">Academic Counseling</button>
-        <button type="button" class="rec-btn" data-mode="group">Group Project</button>
+        <button type="button" class="rec-btn on" data-mode="quick" data-en="Quick Q&A" data-bm="Soal Jawab Pantas">Quick Q&amp;A</button>
+        <button type="button" class="rec-btn" data-mode="code" data-en="Code / Screen Review" data-bm="Semakan Kod / Skrin">Code / Screen Review</button>
+        <button type="button" class="rec-btn" data-mode="counsel" data-en="Academic Counseling" data-bm="Kaunseling Akademik">Academic Counseling</button>
+        <button type="button" class="rec-btn" data-mode="group" data-en="Group Project" data-bm="Projek Kumpulan">Group Project</button>
       </div>
-      <div class="rec-out" id="recOut">
-        <strong>Recommended: Online (Google Meet)</strong><br>
-        Fastest for short assignment clarifications or quick feedback on a document.
-      </div>
+      <div class="rec-out" id="recOut"></div>
     </div>
   </div>
 </section>
@@ -897,32 +1013,49 @@ body.dark-mode .cat-options{border-top-color:#1d477f}
 <div class="section-alt">
   <section class="section" id="faq">
     <div class="section-head">
-      <span class="kicker">Got Questions?</span>
-      <h2>Frequently Asked Questions</h2>
+      <span class="kicker" data-en="Got Questions?" data-bm="Ada Soalan?">Got Questions?</span>
+      <h2 data-en="Frequently Asked Questions" data-bm="Soalan Lazim">Frequently Asked Questions</h2>
     </div>
 
     <div class="faq-list">
       <div class="faq-item">
-        <button type="button" class="faq-q">How do I log in with a demo account? <span>+</span></button>
-        <div class="faq-a">Click <strong>Log In</strong> on the home screen to go to <code>index.html</code>. You can use Student ID <strong>S1001</strong> or Lecturer ID <strong>L2001</strong> with password <strong>Demo1234!</strong>, or click the quick demo fill buttons.</div>
+        <button type="button" class="faq-q"><span class="q-text" data-en="How do I log in with a demo account?" data-bm="Bagaimana cara log masuk dengan akaun demo?">How do I log in with a demo account?</span> <span>+</span></button>
+        <div class="faq-a"
+             data-html-en="Click <strong>Log In</strong> on the home screen to go to <code>index.html</code>. You can use Student ID <strong>S1001</strong> or Lecturer ID <strong>L2001</strong> with password <strong>Demo1234!</strong>, or click the quick demo fill buttons."
+             data-html-bm="Tekan <strong>Log Masuk</strong> di skrin utama untuk ke <code>index.html</code>. Anda boleh guna ID Pelajar <strong>S1001</strong> atau ID Pensyarah <strong>L2001</strong> dengan kata laluan <strong>Demo1234!</strong>, atau tekan butang isi demo pantas.">
+          Click <strong>Log In</strong> on the home screen to go to <code>index.html</code>. You can use Student ID <strong>S1001</strong> or Lecturer ID <strong>L2001</strong> with password <strong>Demo1234!</strong>, or click the quick demo fill buttons.
+        </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-q">How do I create a new account? <span>+</span></button>
-        <div class="faq-a">Click <strong>Sign Up</strong> on the home screen to open <code>register.html</code> and register your student or lecturer profile.</div>
+        <button type="button" class="faq-q"><span class="q-text" data-en="How do I create a new account?" data-bm="Bagaimana cara mencipta akaun baharu?">How do I create a new account?</span> <span>+</span></button>
+        <div class="faq-a"
+             data-html-en="Click <strong>Sign Up</strong> on the home screen to open <code>register.html</code> and register your student or lecturer profile."
+             data-html-bm="Tekan <strong>Daftar</strong> di skrin utama untuk membuka <code>register.html</code> dan daftarkan profil pelajar atau pensyarah anda.">
+          Click <strong>Sign Up</strong> on the home screen to open <code>register.html</code> and register your student or lecturer profile.
+        </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-q">What if I forget my password? <span>+</span></button>
-        <div class="faq-a">On the login page (<code>index.html</code>), click <strong>Forgot Password?</strong> above the Sign In button to verify your identity using a 6-digit OTP sent via email or phone.</div>
+        <button type="button" class="faq-q"><span class="q-text" data-en="What if I forget my password?" data-bm="Bagaimana jika saya terlupa kata laluan?">What if I forget my password?</span> <span>+</span></button>
+        <div class="faq-a"
+             data-html-en="On the login page (<code>index.html</code>), click <strong>Forgot Password?</strong> above the Sign In button to verify your identity using a 6-digit OTP sent via email or phone."
+             data-html-bm="Di halaman log masuk (<code>index.html</code>), tekan <strong>Forgot Password?</strong> di atas butang Sign In untuk mengesahkan identiti anda menggunakan OTP 6 digit melalui e-mel atau telefon.">
+          On the login page (<code>index.html</code>), click <strong>Forgot Password?</strong> above the Sign In button to verify your identity using a 6-digit OTP sent via email or phone.
+        </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-q">Can I book a time that is not listed by my lecturer? <span>+</span></button>
-        <div class="faq-a">Yes! After logging in as a student, use the <strong>Custom Consultation Request</strong> feature to propose a preferred date, time, and mode for your lecturer to review.</div>
+        <button type="button" class="faq-q"><span class="q-text" data-en="Can I book a time that is not listed by my lecturer?" data-bm="Bolehkah saya menempah masa yang tidak disenaraikan oleh pensyarah?">Can I book a time that is not listed by my lecturer?</span> <span>+</span></button>
+        <div class="faq-a"
+             data-html-en="Yes! After logging in as a student, use the <strong>Custom Consultation Request</strong> feature to propose a preferred date, time, and mode for your lecturer to review."
+             data-html-bm="Ya! Selepas log masuk sebagai pelajar, guna ciri <strong>Permintaan Konsultasi Khas</strong> untuk mencadangkan tarikh, masa, dan mod pilihan anda untuk semakan pensyarah.">
+          Yes! After logging in as a student, use the <strong>Custom Consultation Request</strong> feature to propose a preferred date, time, and mode for your lecturer to review.
+        </div>
       </div>
     </div>
   </section>
 </div>
 
-<footer>
+<footer data-en="Consultation Desk · Universiti Utara Malaysia (UUM) · Student-Lecturer Consultation Booking System"
+        data-bm="Consultation Desk · Universiti Utara Malaysia (UUM) · Sistem Tempahan Konsultasi Pelajar-Pensyarah">
   Consultation Desk · Universiti Utara Malaysia (UUM) · Student-Lecturer Consultation Booking System
 </footer>
 
@@ -972,6 +1105,26 @@ body.dark-mode .cat-options{border-top-color:#1d477f}
 </div>
 
 <script>
+// State
+let currentLang = 'en';
+let currentRecMode = 'quick';
+
+// Mobile Hamburger Menu (Bug Fix #4)
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+menuToggle.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', isOpen);
+  menuToggle.textContent = isOpen ? '✕' : '☰';
+});
+navLinks.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.textContent = '☰';
+  });
+});
+
 // Dark Mode
 const modeBtn = document.getElementById('mode-toggle');
 function applyDark(isDark) {
@@ -986,15 +1139,79 @@ modeBtn.addEventListener('click', () => {
 });
 if (localStorage.getItem('cb_darkMode') === 'true') applyDark(true);
 
-// Simple EN/BM Nav Switcher
+// Tool 1: Pre-Consultation Checklist
+const chks = Array.from(document.querySelectorAll('.prep-chk'));
+const prepBar = document.getElementById('prepBar');
+const prepStatus = document.getElementById('prepStatus');
+function updateChecklist() {
+  const done = chks.filter(x => x.checked).length;
+  const pct = Math.round((done / chks.length) * 100);
+  prepBar.style.width = pct + '%';
+  if (currentLang === 'bm') {
+    prepStatus.textContent = done === chks.length
+      ? '4 / 4 selesai — Anda sudah bersedia untuk konsultasi! 🎉'
+      : `${done} / 4 selesai — Teruskan!`;
+  } else {
+    prepStatus.textContent = done === chks.length
+      ? '4 / 4 completed — You are ready for your consultation! 🎉'
+      : `${done} / 4 completed — Keep going!`;
+  }
+}
+chks.forEach(c => c.addEventListener('change', updateChecklist));
+
+// Tool 2: Booking Mode Recommender
+const recMap = {
+  en: {
+    quick: '<strong>Recommended: Online (Google Meet)</strong><br>Fastest for short assignment clarifications or quick feedback on a document.',
+    code: '<strong>Recommended: Online (Screen Share)</strong><br>Ideal for debugging JavaScript, SQL, or HTML code live with your lecturer.',
+    counsel: '<strong>Recommended: Face-to-Face (HEP Suite / Office)</strong><br>Best for private academic advising, career guidance, or study planning.',
+    group: '<strong>Recommended: Face-to-Face (SOC Room)</strong><br>Great for multi-member project reviews, diagrams, and sprint feedback.'
+  },
+  bm: {
+    quick: '<strong>Disyorkan: Dalam Talian (Google Meet)</strong><br>Paling pantas untuk penjelasan tugasan ringkas atau maklum balas cepat pada dokumen.',
+    code: '<strong>Disyorkan: Dalam Talian (Kongsi Skrin)</strong><br>Sesuai untuk menyahpepijat kod JavaScript, SQL, atau HTML secara langsung bersama pensyarah.',
+    counsel: '<strong>Disyorkan: Bersemuka (Ruang HEP / Pejabat)</strong><br>Terbaik untuk nasihat akademik peribadi, bimbingan kerjaya, atau perancangan pengajian.',
+    group: '<strong>Disyorkan: Bersemuka (Bilik SOC)</strong><br>Bagus untuk semakan projek berkumpulan, rajah, dan maklum balas sprint.'
+  }
+};
+const recOut = document.getElementById('recOut');
+function updateRecommender() {
+  recOut.innerHTML = recMap[currentLang][currentRecMode];
+}
+document.querySelectorAll('.rec-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.rec-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    currentRecMode = btn.dataset.mode;
+    updateRecommender();
+  });
+});
+
+// Full EN/BM Language Switcher (Bug Fix #1)
 const btnEn = document.getElementById('btn-en');
 const btnBm = document.getElementById('btn-bm');
 function setLang(l) {
+  currentLang = l;
+  document.documentElement.lang = l === 'bm' ? 'ms' : 'en';
   btnEn.classList.toggle('on', l === 'en');
   btnBm.classList.toggle('on', l === 'bm');
+
   document.querySelectorAll('[data-en]').forEach(el => {
     el.textContent = el.getAttribute(`data-${l}`);
   });
+  document.querySelectorAll('[data-html-en]').forEach(el => {
+    el.innerHTML = el.getAttribute(`data-html-${l}`);
+  });
+
+  // Update Mimi placeholder & send button
+  const catInput = document.getElementById('catInput');
+  const catSend = document.getElementById('catSend');
+  if (catInput) catInput.placeholder = l === 'bm' ? 'Tanya Mimi soalan...' : 'Ask Mimi a question...';
+  if (catSend) catSend.textContent = l === 'bm' ? 'Hantar' : 'Send';
+
+  updateChecklist();
+  updateRecommender();
+  if (window.refreshCatChat) window.refreshCatChat();
 }
 btnEn.addEventListener('click', () => setLang('en'));
 btnBm.addEventListener('click', () => setLang('bm'));
@@ -1006,37 +1223,12 @@ document.querySelectorAll('.faq-q').forEach(btn => {
   });
 });
 
-// Tool 1: Pre-Consultation Checklist
-const chks = Array.from(document.querySelectorAll('.prep-chk'));
-const prepBar = document.getElementById('prepBar');
-const prepStatus = document.getElementById('prepStatus');
-chks.forEach(c => c.addEventListener('change', () => {
-  const done = chks.filter(x => x.checked).length;
-  const pct = Math.round((done / chks.length) * 100);
-  prepBar.style.width = pct + '%';
-  prepStatus.textContent = done === chks.length
-    ? '4 / 4 completed — You are ready for your consultation! 🎉'
-    : `${done} / 4 completed — Keep going!`;
-}));
-
-// Tool 2: Booking Mode Recommender
-const recMap = {
-  quick: '<strong>Recommended: Online (Google Meet)</strong><br>Fastest for short assignment clarifications or quick feedback on a document.',
-  code: '<strong>Recommended: Online (Screen Share)</strong><br>Ideal for debugging JavaScript, SQL, or HTML code live with your lecturer.',
-  counsel: '<strong>Recommended: Face-to-Face (HEP Suite / Office)</strong><br>Best for private academic advising, career guidance, or study planning.',
-  group: '<strong>Recommended: Face-to-Face (SOC Room)</strong><br>Great for multi-member project reviews, diagrams, and sprint feedback.'
-};
-const recOut = document.getElementById('recOut');
-document.querySelectorAll('.rec-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.rec-btn').forEach(b => b.classList.remove('on'));
-    btn.classList.add('on');
-    recOut.innerHTML = recMap[btn.dataset.mode];
-  });
-});
+// Initial render
+updateChecklist();
+updateRecommender();
 </script>
 
-<!-- Standalone Cat Assistant Script -->
+<!-- Standalone Cat Assistant Script (Bug Fix #5: Word-boundary regex) -->
 <script>
 (() => {
   const catWidget = document.getElementById('catWidget');
@@ -1070,9 +1262,9 @@ document.querySelectorAll('.rec-btn').forEach(btn => {
       title: '🐾 Pembantu Mimi',
       hello: 'Meow! Selamat datang ke Consultation Desk. Pilih soalan atau taip di bawah:',
       items: [
-        { q: 'Bagaimana cara log masuk atau daftar?', a: 'Tekan "Log In" (index.html) atau "Sign Up" (register.html) di bahagian tengah halaman.' },
+        { q: 'Bagaimana cara log masuk atau daftar?', a: 'Tekan "Log Masuk" (index.html) atau "Daftar" (register.html) di bahagian tengah halaman.' },
         { q: 'Apakah akaun demo?', a: 'Pelajar: S1001 / Demo1234!  •  Pensyarah: L2001 / Demo1234!' },
-        { q: 'Di mana alatan konsultasi?', a: 'Tatal ke bahagian "Smart Consultation Tools" untuk Senarai Semak Persediaan dan Pengesyori Mod Tempahan.' },
+        { q: 'Di mana alatan konsultasi?', a: 'Tatal ke bahagian "Alatan Konsultasi Pintar" untuk Senarai Semak Persediaan dan Pengesyori Mod Tempahan.' },
         { q: 'Dalam talian atau bersemuka?', a: 'Guna Online (Google Meet) untuk soal jawab pantas/kod, dan Bersemuka (Bilik SOC) untuk kaunseling atau projek kumpulan.' }
       ]
     }
@@ -1103,38 +1295,40 @@ document.querySelectorAll('.rec-btn').forEach(btn => {
       catOptions.appendChild(btn);
     });
   }
+  window.refreshCatChat = renderCatChat;
 
   function getCatReply(rawText) {
     const msg = rawText.toLowerCase();
     const isBM = getLang() === 'bm';
 
-    if (/(hi|hello|hey|hai|meow|salam)/.test(msg)) {
-      return isBM ? 'Meow! Hai! Ada apa saya boleh bantu tentang portal ini? 🐾' : 'Meow! Hi! How can I help you explore the portal? 🐾';
-    }
-    if (/(login|log in|sign in|log masuk|register|daftar|sign up|create)/.test(msg)) {
+    // Word-boundary (\b) prevents "this" or "which" from matching "hi"
+    if (/\b(login|log in|sign in|log masuk|register|daftar|sign up|create)\b/.test(msg)) {
       return isBM
-        ? 'Tekan "Log In" untuk ke index.html, atau "Sign Up" untuk ke register.html di bahagian tengah.'
+        ? 'Tekan "Log Masuk" untuk ke index.html, atau "Daftar" untuk ke register.html di bahagian tengah.'
         : 'Click "Log In" to open index.html, or "Sign Up" to open register.html right in the center.';
     }
-    if (/(demo|test|akaun|account|s1001|l2001)/.test(msg)) {
+    if (/\b(demo|test|akaun|account|s1001|l2001)\b/.test(msg)) {
       return isBM
         ? 'Pelajar: S1001 (Demo1234!) • Pensyarah: L2001 (Demo1234!).'
         : 'Student: S1001 (Demo1234!) • Lecturer: L2001 (Demo1234!).';
     }
-    if (/(tool|alatan|checklist|recommender|mode)/.test(msg)) {
+    if (/\b(tool|tools|alatan|checklist|recommender|mode)\b/.test(msg)) {
       return isBM
         ? 'Bahagian Alatan (#tools) ada Senarai Semak Persediaan dan Pengesyori Mod Tempahan.'
         : 'Check the Tools section (#tools) for the Pre-Consultation Readiness Checklist and Booking Mode Recommender.';
     }
-    if (/(faq|guideline|panduan|how|cara)/.test(msg)) {
+    if (/\b(faq|guideline|guidelines|panduan|how|cara)\b/.test(msg)) {
       return isBM
-        ? 'Anda boleh guna pautan di bar navigasi atas untuk lompat terus ke Features, How It Works, Guidelines, atau FAQ.'
+        ? 'Anda boleh guna pautan di bar navigasi atas untuk lompat terus ke Ciri-ciri, Cara Berfungsi, Garis Panduan, atau Soalan Lazim.'
         : 'Use the top navigation links to jump straight to Features, How It Works, Guidelines, or FAQ.';
     }
-    if (/(dark|light|theme|tema|gelap|cerah)/.test(msg)) {
+    if (/\b(dark|light|theme|tema|gelap|cerah)\b/.test(msg)) {
       return isBM
         ? 'Tekan ikon 🌓 di bahagian atas untuk tukar mod gelap atau cerah.'
         : 'Click the 🌓 icon in the top header to toggle Dark / Light mode.';
+    }
+    if (/\b(hi|hello|hey|hai|meow|salam)\b/.test(msg)) {
+      return isBM ? 'Meow! Hai! Ada apa saya boleh bantu tentang portal ini? 🐾' : 'Meow! Hi! How can I help you explore the portal? 🐾';
     }
     return isBM
       ? 'Meow? Cuba tanya tentang log masuk, akaun demo, alatan konsultasi, atau klik soalan contoh di atas!'
