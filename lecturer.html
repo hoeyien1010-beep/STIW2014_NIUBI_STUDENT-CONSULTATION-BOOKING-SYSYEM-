@@ -742,6 +742,7 @@ main{min-width:0}
 
 <div class="toast" id="toast" role="status"></div>
 
+<script src="api/db-client.js"></script>
 <script>
 /* =====================================================================
    Consultation Desk – Lecturer module (lecturer.html)
@@ -749,19 +750,7 @@ main{min-width:0}
    cb_users, cb_slots, cb_requests, cb_session, cb_lang
    ===================================================================== */
 const K={users:'cb_users',slots:'cb_slots',reqs:'cb_requests',session:'cb_session',lang:'cb_lang'};
-async function apiPost(action, payload) {
-  try {
-    const res = await fetch(`api.php?action=${action}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-    return await res.json();
-  } catch (e) {
-    console.error("API error:", e);
-    return { ok: false };
-  }
-}
+
 /* ---------- storage helpers ---------- */
 const read=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}};
 const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -1044,11 +1033,17 @@ function cancelBooking(id){
     title:t('cCancelT'),
     body:r?t('cCancelB',{name:r.studentName,date:fmtDate(s.date),start:s.startTime,end:s.endTime}):t('cCancelB0'),
     yes:t('yesCancel'),
-    onYes:()=>{
-      const rs=getReqs();
-      rs.forEach(x=>{if(x.slotId===id&&['Pending','Approved'].includes(x.status)){x.status='Canceled';x.rejectionReason=t('cancByLect')}});
-      const sl=getSlots(),z=sl.find(x=>x.id===id);if(z)z.status='Open';
-      write(K.reqs,rs);write(K.slots,sl);toast(t('tCancelled'));render();
+    onYes:async()=>{
+      if(window.DB&&DB.isHttp()){
+        const res=await DB.post('api/requests.php',{action:'cancel_by_slot',slotId:id,reason:t('cancByLect')});
+        if(!res.ok)return toast((res.data&&res.data.error)||'Failed to cancel booking.',true);
+      }else{
+        const rs=getReqs();
+        rs.forEach(x=>{if(x.slotId===id&&['Pending','Approved'].includes(x.status)){x.status='Canceled';x.rejectionReason=t('cancByLect')}});
+        const sl=getSlots(),z=sl.find(x=>x.id===id);if(z)z.status='Open';
+        write(K.reqs,rs);write(K.slots,sl);
+      }
+      toast(t('tCancelled'));render();
     }
   });
 }
@@ -1065,19 +1060,23 @@ function validateSlot(d,a,b,subj,place){
   if(c)return t('eOverlap',{date:fmtDate(c.date),start:c.startTime,end:c.endTime});
   return '';
 }
-function saveSlot(){
+async function saveSlot(){
   const d=$('sDate').value,a=$('sStart').value,b=$('sEnd').value,subj=$('sSubject').value,place=$('sPlace').value;
   const err=validateSlot(d,a,b,subj,place);
   if(err)return showErr('slotErr',err);
-  const newSlot={
+  const slotObj={
     id:'SL'+Date.now(),type:'Lecturer',lecturerId:me().id,isCounseling:false,lecturerName:me().name,
     subject:subj.trim(),date:d,startTime:a,endTime:b,mode:slotMode,status:'Open',
     room:slotMode==='Face-to-Face'?place.trim():'',meetingLink:slotMode==='Online'?place.trim():''
   };
-  const all=getSlots();
-  all.push(newSlot);
-  write(K.slots,all);
-  apiPost('create_slot',newSlot);
+  if(window.DB&&DB.isHttp()){
+    const res=await DB.post('api/slots.php',slotObj);
+    if(!res.ok)return showErr('slotErr',(res.data&&res.data.error)||'Failed to save slot.');
+  }else{
+    const all=getSlots();
+    all.push(slotObj);
+    write(K.slots,all);
+  }
   closeM('slotOv');toast(t('tSlotAdded'));render();
 }
 function deleteSlot(id){
@@ -1085,7 +1084,15 @@ function deleteSlot(id){
   if(s.status==='Booked'||activeReqs(id).length)return toast(t('tSlotBusy'),true);
   confirmBox({
     title:t('cDelT'),body:t('cDelB',{date:fmtDate(s.date),start:s.startTime,end:s.endTime}),yes:t('yesDel'),
-    onYes:()=>{write(K.slots,getSlots().filter(x=>x.id!==id));apiPost('delete_slot', { id });toast(t('tSlotDel'));render()}
+    onYes:async()=>{
+      if(window.DB&&DB.isHttp()){
+        const res=await DB.del('api/slots.php?id='+encodeURIComponent(id));
+        if(!res.ok)return toast((res.data&&res.data.error)||t('tSlotBusy'),true);
+      }else{
+        write(K.slots,getSlots().filter(x=>x.id!==id));
+      }
+      toast(t('tSlotDel'));render();
+    }
   });
 }
 function approve(id){
@@ -1102,28 +1109,41 @@ function approve(id){
   }
   doApprove(id);
 }
-function doApprove(id,place){
+async function doApprove(id,place){
   const rs=getReqs(),r=rs.find(x=>x.id===id),sl=getSlots();
   if(!r||r.status!=='Pending')return toast(t('tNotPending'),true);
   if(r.slotId&&rs.some(x=>x.id!==id&&x.slotId===r.slotId&&['Approved','Completed'].includes(x.status)))return toast(t('tTaken'),true);
   let s=sl.find(x=>x.id===r.slotId);
-  if(s){s.status='Booked'}
-  else{
+  if(!s){
     const end=endOf(r);
     const c=clashFor(r.date,r.startTime,end);
     if(c){showErr('apErr',t('eOverlap',{date:fmtDate(c.date),start:c.startTime,end:c.endTime}));return}
     const on=r.mode==='Online';
     if(on&&!/^https?:\/\/\S+\.\S+/i.test((place||'').trim())){showErr('apErr',t('ePlaceLink'));return}
     if(!on&&!(place||'').trim()){showErr('apErr',t('ePlaceRoom'));return}
-    s={
-      id:'SL'+Date.now(),type:'Lecturer',lecturerId:r.lecturerId||me().id,isCounseling:false,lecturerName:r.lecturerName,
-      subject:r.subject,date:r.date,startTime:r.startTime,endTime:end,mode:r.mode,status:'Booked',
-      room:on?'':place.trim(),meetingLink:on?place.trim():''
-    };
-    sl.push(s);r.slotId=s.id;r.endTime=end;
   }
-  r.status='Approved';r.rejectionReason='';
-  write(K.slots,sl);write(K.reqs,rs);apiPost('update_request', { id, status: 'Approved' });closeM('apOv');toast(t('tApproved'));render();
+  if(window.DB&&DB.isHttp()){
+    const res=await DB.post('api/requests.php',{action:'approve',id,place:(place||'').trim(),actorId:me().id,actorName:me().name});
+    if(!res.ok){
+      const msg=(res.data&&res.data.error)||t('tNotPending');
+      if(!s)showErr('apErr',msg); else toast(msg,true);
+      return;
+    }
+  }else{
+    if(s){s.status='Booked'}
+    else{
+      const end=endOf(r),on=r.mode==='Online';
+      s={
+        id:'SL'+Date.now(),type:'Lecturer',lecturerId:r.lecturerId||me().id,isCounseling:false,lecturerName:r.lecturerName,
+        subject:r.subject,date:r.date,startTime:r.startTime,endTime:end,mode:r.mode,status:'Booked',
+        room:on?'':place.trim(),meetingLink:on?place.trim():''
+      };
+      sl.push(s);r.slotId=s.id;r.endTime=end;
+    }
+    r.status='Approved';r.rejectionReason='';
+    write(K.slots,sl);write(K.reqs,rs);
+  }
+  closeM('apOv');toast(t('tApproved'));render();
 }
 function openReject(id){
   const r0=getReqs().find(x=>x.id===id),r=r0&&info(r0);
@@ -1131,13 +1151,19 @@ function openReject(id){
   rejId=id;$('rejBody').textContent=t('rejBody',{name:r.studentName,date:fmtDate(r.date)});
   $('rjReason').value='';openM('rejOv');
 }
-function doReject(){
+async function doReject(){
   const rs=getReqs(),r=rs.find(x=>x.id===rejId);
   if(!r||r.status!=='Pending')return toast(t('tNotPending'),true);
-  r.status='Rejected';r.rejectionReason=$('rjReason').value.trim();
-  write(K.reqs,rs);apiPost('update_request', { id: rejId, status: 'Rejected', rejectionReason: r.rejectionReason });
-  if(r.slotId&&!activeReqs(r.slotId,r.id).length){
-    const sl=getSlots(),s=sl.find(x=>x.id===r.slotId);if(s){s.status='Open';write(K.slots,sl)}
+  const reason=$('rjReason').value.trim();
+  if(window.DB&&DB.isHttp()){
+    const res=await DB.post('api/requests.php',{action:'reject',id:rejId,reason,actorId:me().id});
+    if(!res.ok)return toast((res.data&&res.data.error)||t('tNotPending'),true);
+  }else{
+    r.status='Rejected';r.rejectionReason=reason;
+    write(K.reqs,rs);
+    if(r.slotId&&!activeReqs(r.slotId,r.id).length){
+      const sl=getSlots(),s=sl.find(x=>x.id===r.slotId);if(s){s.status='Open';write(K.slots,sl)}
+    }
   }
   closeM('rejOv');toast(t('tRejected'));render();
 }
@@ -1145,7 +1171,15 @@ function completeReq(id){
   const r0=getReqs().find(x=>x.id===id),r=r0&&info(r0);if(!r||r.status!=='Approved')return;
   confirmBox({
     title:t('cDoneT'),body:t('cDoneB',{name:r.studentName,date:fmtDate(r.date)}),yes:t('yesDone'),
-    onYes:()=>{const rs=getReqs(),x=rs.find(y=>y.id===id);x.status='Completed';write(K.reqs,rs);apiPost('update_request', { id, status: 'Completed' });toast(t('tDone'));render()}
+    onYes:async()=>{
+      if(window.DB&&DB.isHttp()){
+        const res=await DB.post('api/requests.php',{action:'complete',id});
+        if(!res.ok)return toast((res.data&&res.data.error)||'Failed to complete request.',true);
+      }else{
+        const rs=getReqs(),x=rs.find(y=>y.id===id);x.status='Completed';write(K.reqs,rs);
+      }
+      toast(t('tDone'));render();
+    }
   });
 }
 
@@ -1480,9 +1514,14 @@ function bentoHtml(){
 /* ---------- My Profile ---------- */
 const AV=['#f2b705','#fcd5e6','#d3e4e1','#d9cdea','#fde4a4','#dfe6ff'];
 const avBg=u=>(u&&u.avatarColor)||'#dfe6ff';
-function updateUser(patch){
-  const us=read(K.users,[]),s=read(K.session,{}),u=us.find(x=>x.id===(s.id||s.userId));
-  if(u){Object.assign(u,patch);write(K.users,us)}return u;
+async function updateUser(patch){
+  const us=read(K.users,[]),s=read(K.session,{}),uid=s.id||s.userId;
+  const u=us.find(x=>x.id===uid);
+  if(u){Object.assign(u,patch);write(K.users,us)}
+  if(window.DB&&DB.isHttp()&&uid){
+    await DB.post('api/users.php',{id:uid,...patch});
+  }
+  return u;
 }
 function applyAvatarColor(){
   const m=me();if(!m)return;
@@ -1565,26 +1604,27 @@ function profileHtml(){
   </div>`;
 }
 const pfMsg=(id,msg,ok)=>{const e=$(id);e.textContent=msg;e.className='pfmsg show '+(ok?'ok':'bad')};
-function saveProfile(){
+async function saveProfile(){
   const g=i=>$(i).value.trim(),email=g('pfEmail'),phone=g('pfPhone'),bio=$('pfBio').value.trim();
   if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return pfMsg('pfMsg',t('pfErrEmail'));
   if(phone&&!/^[0-9+\-\s]{8,15}$/.test(phone))return pfMsg('pfMsg',t('pfErrPhone'));
   if(bio.length>200)return pfMsg('pfMsg',t('pfErrBio'));
-  updateUser({dept:g('pfDept'),office:g('pfOffice'),email,phone,subject:g('pfSubject'),bio});
-  apiPost('update_profile', {
-  id: me().id, dept: g('pfDept'), office: g('pfOffice'),
-  email, phone, subject: g('pfSubject'), bio, avatarColor: avBg(me())
-});
+  await updateUser({dept:g('pfDept'),office:g('pfOffice'),email,phone,subject:g('pfSubject'),bio});
   toast(t('pfSaved'));render();
 }
-function savePassword(){
+async function savePassword(){
   const cur=$('pwCur').value,nw=$('pwNew').value,cf=$('pwCon').value,m=me();
   if(!cur||!nw||!cf)return pfMsg('pwMsg',t('pwErrEmpty'));
-  if(cur!==m.password)return pfMsg('pwMsg',t('pwErrCur'));
   if(nw.length<6)return pfMsg('pwMsg',t('pwErrLen'));
   if(nw===cur)return pfMsg('pwMsg',t('pwErrSame'));
   if(nw!==cf)return pfMsg('pwMsg',t('pwErrMatch'));
-  updateUser({password:nw});
+  if(window.DB&&DB.isHttp()){
+    const res=await DB.post('api/auth.php',{action:'change_password',id:m.id,currentPassword:cur,newPassword:nw});
+    if(!res.ok)return pfMsg('pwMsg',(res.data&&res.data.error)||t('pwErrCur'));
+  }else{
+    if(cur!==m.password)return pfMsg('pwMsg',t('pwErrCur'));
+    updateUser({password:nw});
+  }
   ['pwCur','pwNew','pwCon'].forEach(i=>$(i).value='');
   pfMsg('pwMsg',t('pwOk'),true);toast(t('pwOk'));
 }
@@ -1661,7 +1701,7 @@ document.addEventListener('click',e=>{
   if(c.id==='pfLogoutBtn'){
     return confirmBox({
       title:t('cLogoutT'),body:t('cLogoutB'),yes:t('yesLogout'),no:t('stay'),
-      onYes:()=>{localStorage.removeItem(K.session);location.href='index.html'}
+      onYes:async()=>{if(window.DB&&DB.isHttp())await DB.post('api/auth.php',{action:'logout'});localStorage.removeItem(K.session);location.href='index.html'}
     });
   }
   if(d.slotst){f.slotSt=d.slotst;return renderList()}
@@ -1742,8 +1782,12 @@ function ensureSample(){
 
 /* ---------- init ---------- */
 applyLang();
-ensureSample();
-render();
+if(window.DB&&DB.isHttp()){
+  DB.sync().then(()=>render());
+}else{
+  ensureSample();
+  render();
+}
 </script>
 </body>
 </html>
