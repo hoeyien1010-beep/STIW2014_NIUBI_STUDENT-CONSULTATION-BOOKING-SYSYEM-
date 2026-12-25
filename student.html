@@ -1040,7 +1040,7 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
 .fab-del.armed .l3{transform:translate(2px,-3px) rotate(90deg) scaleX(.36)}
 .entry .radial .fab-del.armed{color:#fff;background:linear-gradient(155deg,#ef4444,#b91c1c);border-color:#fecaca;animation:armWiggle .5s .3s}
 @keyframes armWiggle{30%{transform:rotate(-10deg)}65%{transform:rotate(8deg)}}
-.uum{height:46px;width:auto;max-width:130px;object-fit:contain;background:#fff;border-radius:10px;padding:3px 5px;flex:none}
+.uum{height:46px;width:auto;max-width:130px;object-fit:contain;background:transparent;border-radius:10px;padding:3px 5px;flex:none}
 .mini,.mini-head{display:none}
 #slotList.compact{gap:0;background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 28px rgba(33,40,87,.08)}
 #slotList.compact .mini,#slotList.compact .mini-head{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) 110px;gap:14px;align-items:center}
@@ -1069,6 +1069,18 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
 #view-slots .vsw button svg{flex:none;width:17px;height:17px}
 #view-slots .vsw button span{max-width:0;margin-left:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .35s cubic-bezier(.34,1.2,.64,1),margin .35s,opacity .2s}
 #view-slots .vsw button[aria-pressed=true] span{max-width:130px;margin-left:7px;opacity:1}
+.update-card[data-kind="counsel"]{--ucol:#6d28d9;--ucol-rgb:109,40,217;--ucol-glow:rgba(139,92,246,.22)}
+.know{margin-top:28px;scroll-margin-top:90px;color:var(--navy)}
+.cd-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:start}
+.cd-list{display:grid;gap:10px}
+.cd-pick{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:16px;background:rgba(255,255,255,.75);color:var(--navy);cursor:pointer}
+.cd-pick:hover,.cd-pick.on{border-color:var(--blue);background:#dbeafe}
+.cd-pick small{display:block;color:var(--muted)}
+.cd-av{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700}
+.cd-info{padding:20px 22px;overflow-wrap:anywhere}
+.cd-info dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:12px 0 16px}
+.cd-info dt{color:var(--muted)}.cd-info dd{margin:0}
+@media(max-width:720px){.cd-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="home-bg">
@@ -1178,6 +1190,10 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
         <div class="glass hevent-box" id="homeEvents"></div>
       </aside>
     </div>
+    <div class="know" id="counDir">
+      <h3 class="home-sec-h" data-i18n="cdH"></h3>
+      <div class="cd-grid"><div class="cd-list" id="cdList"></div><div class="glass cd-info" id="cdInfo" aria-live="polite"></div></div>
+    </div>
   </section>
 
   <section class="content hero" id="heroBar" hidden>
@@ -1283,6 +1299,7 @@ label.f{display:block;font:700 16px var(--serif);margin:14px 0 4px}
         <input type="text" id="rqCoun" maxlength="60" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="rqCounList" data-i18n-ph="rqCounPh">
         <p class="hint" id="rqCounHint" style="margin:6px 0 0"></p>
         <div class="coun-list" id="rqCounList" role="listbox"></div>
+        <button type="button" class="btn btn-line" id="rqKnow" data-i18n="rqKnow" style="margin-top:8px"></button>
       </div>
       <label class="f" for="rqSubject" data-i18n="rqSubject"></label>
       <input type="text" id="rqSubject" list="subjList" maxlength="80" autocomplete="off" data-i18n-ph="rqSubjectPh">
@@ -1377,7 +1394,7 @@ en:{
   prevSlide:'Previous update', nextSlide:'Next update',
   noEventDay:'No approved consultation on this day.',
   uTagReminder:'Reminder', uTagApproved:'Approved Consultation', uTagSoon:'Next Few Days', uTagOpen:'New Slot Open',
-  uCtaReqs:'View in My Requests', uCtaSlots:'Browse Available Slots',
+  uCtaReqs:'View in My Requests', cdTag:'Know our counsellors', cdTitle:'Not sure who to talk to?', cdDesc:'Read about each counsellor before you request a session.', cdCta:'Meet them', cdH:'Know our counsellors', cdHint:'Select a counsellor to see their details.', cdEmpty:'No counsellors found yet.', cdNoBio:'No bio added yet.', cdSubject:'Subject in charge', cdDept:'Department', cdOffice:'Office', cdPhone:'Phone', cdEmail:'Email', cdReq:'Request this counsellor', rqKnow:'Know our counsellors', uCtaSlots:'Browse Available Slots',
   uEmptyTitle:'All caught up!', uEmptyDesc:'No new updates right now. Browse open consultation slots to book your next session.',
   uSoonTitle:'{n} with {l}', uSoonDesc:'Coming up in the next few days — book early before it fills up.',
   uOpenTitle:'Open slot: {s}', uOpenDesc:'Available with {l}. Click to view and reserve your slot.',
@@ -1455,7 +1472,7 @@ bm:{
   prevSlide:'Kemas kini sebelumnya', nextSlide:'Kemas kini seterusnya',
   noEventDay:'Tiada konsultasi yang diluluskan pada hari ini.',
   uTagReminder:'Peringatan', uTagApproved:'Konsultasi Diluluskan', uTagSoon:'Beberapa Hari Lagi', uTagOpen:'Slot Baharu Dibuka',
-  uCtaReqs:'Lihat di Permohonan Saya', uCtaSlots:'Layari Slot Tersedia',
+  uCtaReqs:'Lihat di Permohonan Saya', cdTag:'Kenali kaunselor kami', cdTitle:'Tidak pasti mahu jumpa siapa?', cdDesc:'Baca tentang setiap kaunselor sebelum memohon sesi.', cdCta:'Kenali mereka', cdH:'Kenali kaunselor kami', cdHint:'Pilih kaunselor untuk melihat butiran.', cdEmpty:'Belum ada kaunselor.', cdNoBio:'Belum ada bio.', cdSubject:'Subjek dikendalikan', cdDept:'Jabatan', cdOffice:'Pejabat', cdPhone:'Telefon', cdEmail:'E-mel', cdReq:'Mohon kaunselor ini', rqKnow:'Kenali kaunselor kami', uCtaSlots:'Layari Slot Tersedia',
   uEmptyTitle:'Tiada kemas kini baharu', uEmptyDesc:'Layari slot konsultasi yang dibuka untuk menempah sesi seterusnya.',
   uSoonTitle:'{n} bersama {l}', uSoonDesc:'Akan datang dalam beberapa hari lagi — tempah awal sebelum penuh.',
   uOpenTitle:'Slot dibuka: {s}', uOpenDesc:'Tersedia bersama {l}. Klik untuk melihat dan menempah slot anda.',
@@ -1549,42 +1566,35 @@ const counselSlots = () => [
   mk('c4','Mr. Joseph Tan','Study Skills',6,'20:00','21:00','Online','Open','Counseling')
 ];
 function seed() {
-  const users = [ { id:'S1001', name:'Aisyah Rahman', role:'student' }, { id:'S1002', name:'Daniel Wong', role:'student' } ];
-  const slots = [
-    mk('s1','Dr. Aminah Hassan','Data Structures',1,'09:00','10:00','Face-to-Face','Open'),
-    mk('s2','Prof. Lim Wei Jie','Database Systems',1,'14:00','15:00','Online','Open'),
-    mk('s3','Dr. Farid Ismail','Web Programming',2,'10:00','11:00','Online','Open'),
-    mk('s4','Ms. Nurul Huda','Software Engineering',2,'15:00','16:00','Face-to-Face','Open'),
-    mk('s5','Dr. Priya Nair','Artificial Intelligence',3,'11:00','12:00','Online','Open'),
-    mk('s6','Mr. Haziq Zulkifli','Computer Networks',3,'16:00','17:00','Face-to-Face','Open'),
-    mk('s7','Prof. Tan Mei Ling','Final Year Project',4,'09:30','10:30','Online','Open'),
-    mk('s8','Dr. Aminah Hassan','Algorithms',5,'13:00','14:00','Face-to-Face','Open'),
-    mk('s9','Prof. Lim Wei Jie','Database Systems',6,'10:00','11:00','Online','Booked'),
-    mk('s10','Dr. Farid Ismail','Web Programming',7,'14:00','15:00','Online','Booked'),
-    mk('s11','Ms. Nurul Huda','Software Engineering',8,'09:00','10:00','Face-to-Face','Booked'),
-    mk('s12','Dr. Priya Nair','Artificial Intelligence',9,'15:00','16:00','Online','Open'),
-    mk('s13','Mr. Haziq Zulkifli','Computer Networks',10,'11:00','12:00','Face-to-Face','Open')
-  ].concat(counselSlots());
-  const now = Date.now(), h = 3600000;
-  const R = (id,slotId,topic,status,hrsAgo,reason='') => ({ id, slotId, studentId:'S1001', studentName:'Aisyah Rahman', topic, status, rejectionReason:reason, createdAt:now - hrsAgo*h });
-  const reqs = [
-    R('r1','s9','Normalisation and ER diagram review','Pending',2),
-    R('r2','s10','Help with my JavaScript DOM assignment','Approved',20),
-    R('r3','s11','Clarify UML use case requirements','Approved',30),
-    R('r4','s12','Questions about search algorithm marks','Rejected',48,'I am away at a conference on this date. Please choose another slot or email me for a time next week.'),
-    R('r5','s13','Subnetting practice problems','Canceled',60)
+  const users = [
+    { id:'S1001', name:'Aisyah Rahman', role:'student', email:'aisyah@student.uum.edu.my' },
+    { id:'L2001', name:'Dr. Aminah Hassan', role:'lecturer', email:'aminah@uum.edu.my' },
+    { id:'L2002', name:'Prof. Lim Wei Jie', role:'lecturer', email:'limwj@uum.edu.my' }
   ];
-  write(K.users, users); write(K.slots, slots); write(K.reqs, reqs); write(K.session, { userId:'S1001' });
+  const slots = [
+    { id:'s1', type:'Lecturer', lecturerId:'L2001', lecturerName:'Dr. Aminah Hassan', subject:'Data Structures', date:iso(1), startTime:'09:00', endTime:'10:00', mode:'Face-to-Face', status:'Booked', room:'Block C, Room C3-12', meetingLink:'' },
+    { id:'s2', type:'Lecturer', lecturerId:'L2001', lecturerName:'Dr. Aminah Hassan', subject:'Data Structures', date:iso(2), startTime:'14:00', endTime:'15:00', mode:'Online', status:'Open', room:'', meetingLink:'https://meet.google.com/ds-amh-101' },
+    { id:'s3', type:'Lecturer', lecturerId:'L2002', lecturerName:'Prof. Lim Wei Jie', subject:'Database Systems', date:iso(3), startTime:'10:00', endTime:'11:00', mode:'Face-to-Face', status:'Booked', room:'SOC Room 4.02', meetingLink:'' },
+    { id:'s4', type:'Lecturer', lecturerId:'L2002', lecturerName:'Prof. Lim Wei Jie', subject:'Database Systems', date:iso(4), startTime:'15:00', endTime:'16:00', mode:'Online', status:'Open', room:'', meetingLink:'https://meet.google.com/dbs-lim-202' }
+  ];
+  const now = Date.now(), h = 3600000;
+  const reqs = [
+    { id:'r1', slotId:'s1', isCustom:false, studentId:'S1001', studentName:'Aisyah Rahman', lecturerId:'L2001', lecturerName:'Dr. Aminah Hassan', targetType:'Lecturer', date:iso(1), startTime:'09:00', endTime:'10:00', mode:'Face-to-Face', subject:'Data Structures', topic:'Binary tree traversal revision', status:'Approved', rejectionReason:'', createdAt:now - 20*h },
+    { id:'r2', slotId:'s3', isCustom:false, studentId:'S1001', studentName:'Aisyah Rahman', lecturerId:'L2002', lecturerName:'Prof. Lim Wei Jie', targetType:'Lecturer', date:iso(3), startTime:'10:00', endTime:'11:00', mode:'Face-to-Face', subject:'Database Systems', topic:'Normalisation and ER diagram review', status:'Pending', rejectionReason:'', createdAt:now - 2*h },
+    { id:'r3', slotId:'s2', isCustom:false, studentId:'S1001', studentName:'Aisyah Rahman', lecturerId:'L2001', lecturerName:'Dr. Aminah Hassan', targetType:'Lecturer', date:iso(2), startTime:'14:00', endTime:'15:00', mode:'Online', subject:'Data Structures', topic:'Questions about assignment 2 recursion', status:'Rejected', rejectionReason:'Sorry, I have an urgent faculty meeting during this time. Please choose another slot.', createdAt:now - 30*h }
+  ];
+  const updates = [
+    { id:'u1', type:'Approved', key:'uApproved', params:{ n:'Dr. Aminah Hassan', s:'Data Structures' }, ts:now - 18*h, read:false },
+    { id:'u2', type:'Rejected', key:'uRejected', params:{ n:'Dr. Aminah Hassan', s:'Data Structures' }, ts:now - 26*h, read:true }
+  ];
+  write(K.users, users);
+  write(K.slots, slots);
+  write(K.reqs, reqs);
   write(K.reminders, []);
-  write(K.updates, [
-    { id:'u1', type:'Approved', key:'uApproved', params:{ n:'Dr. Farid Ismail', s:'Web Programming' }, ts:now - 18*h, read:false },
-    { id:'u2', type:'Rejected', key:'uRejected', params:{ n:'Dr. Priya Nair', s:'Artificial Intelligence' }, ts:now - 44*h, read:true }
-  ]);
+  write(K.updates, updates);
 }
 if (!(window.DB && DB.isHttp())) {
   if (!localStorage.getItem(K.slots)) seed();
-  else { const s = read(K.slots, []); if (!s.some(x => x.type === 'Counseling')) write(K.slots, s.concat(counselSlots())); }
-  if (!read(K.session)) write(K.session, { userId:'S1001' });
   if (!localStorage.getItem(K.reminders)) write(K.reminders, []);
   if (!localStorage.getItem(K.updates)) write(K.updates, []);
 }
@@ -1593,7 +1603,7 @@ const getSlots = () => read(K.slots, []);
 const getReqs = () => read(K.reqs, []);
 const getReminders = () => read(K.reminders, []);
 const getUpdates = () => read(K.updates, []);
-const me = () => { const s = read(K.session, {}); return read(K.users, []).find(x => x.id === (s.userId || s.id)) || { id:'S1001', name:'Aisyah Rahman' }; };
+const me = () => { const s = read(K.session, {}) || {}; return read(K.users, []).find(x => x.id === (s.userId || s.id)) || { id: s.userId || s.id || '', name: s.name || '' }; };
 const myReqs = () => getReqs().filter(r => r.studentId === me().id);
 const slotById = id => getSlots().find(s => s.id === id);
 
@@ -1698,6 +1708,49 @@ function scheduleUpd(ms) {
   }
 }
 
+/* ---------- Know our counsellors ---------- */
+let counData = null, counSel = null, rqDraft = null;
+async function loadStaff() {
+  if (!(window.DB && DB.isHttp())) return;
+  try {
+    const list = await (await fetch('api/counsellors.php', { cache:'no-store' })).json();
+    if (Array.isArray(list)) { counData = list; renderCounDir(); }
+  } catch (e) { console.warn('counsellors.php not available', e); }
+}
+function directory() {
+  return counselorUsers().map(u => ({ ...u, subjects:[u.subject].filter(Boolean) }));
+}
+function renderCounDir() {
+  const list = directory(), cur = list.find(c => c.name === counSel);
+  $('cdList').innerHTML = list.length ? list.map(c => `<button type="button" class="cd-pick${c === cur ? ' on' : ''}" data-cdpick="${esc(c.name)}" aria-pressed="${c === cur}"><span class="cd-av">${esc(initials(c.name))}</span><span><b>${esc(c.name)}</b><small>${esc(c.subjects.join(', ') || t('rqCounNoSubj'))}</small></span></button>`).join('') : `<p>${t('cdEmpty')}</p>`;
+  if (!cur) { $('cdInfo').innerHTML = `<p>${t('cdHint')}</p>`; return; }
+  const rows = [['cdSubject', cur.subjects.join(', ')], ['cdDept', cur.dept], ['cdOffice', cur.office], ['cdPhone', cur.phone], ['cdEmail', cur.email]];
+  $('cdInfo').innerHTML = `<h4>${esc(cur.name)}</h4><p>${esc(cur.bio || t('cdNoBio'))}</p><dl>${rows.map(([k, v]) => `<dt>${t(k)}</dt><dd>${esc(v || '—')}</dd>`).join('')}</dl><button type="button" class="btn btn-blue" data-cdreq="${esc(cur.name)}">${t('cdReq')}</button>`;
+}
+function goCounDir() {
+  setTab('home');
+  setTimeout(() => $('counDir').scrollIntoView({ behavior: REDUCED() ? 'auto' : 'smooth' }), 350);
+}
+$('rqKnow').onclick = () => {
+  rqDraft = { date:$('rqDate').value, time:$('rqTime').value, subject:$('rqSubject').value, reason:$('rqReason').value, mode:state.rq.mode };
+  closeOv('reqOv'); goCounDir();
+};
+$('counDir').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.cdpick) {
+    counSel = b.dataset.cdpick; renderCounDir();
+    if (matchMedia('(max-width:720px)').matches) $('cdInfo').scrollIntoView({ behavior:'smooth', block:'nearest' });
+  }
+  if (b.dataset.cdreq) {
+    openReq(); state.rq.type = 'Counselor';
+    if (rqDraft) {
+      $('rqDate').value = rqDraft.date; $('rqTime').value = rqDraft.time; $('rqSubject').value = rqDraft.subject; $('rqReason').value = rqDraft.reason;
+      state.rq.mode = rqDraft.mode; rqDraft = null;
+    }
+    syncRq(); pickCoun(b.dataset.cdreq); syncGlides(true);
+  }
+};
+
 function buildHomeSlides() {
   const slides = [], seen = new Set();
   const add = sl => { if (seen.has(sl.kind)) return; seen.add(sl.kind); slides.push(sl); };
@@ -1753,6 +1806,7 @@ function buildHomeSlides() {
       cta:t('uCtaSlots'), action:() => setTab('slots')
     });
   }
+  slides.push({ kind:'counsel', tag:t('cdTag'), title:t('cdTitle'), desc:t('cdDesc'), date:'', time:'', modeLabel:'', cta:t('cdCta'), action:() => goCounDir() });
   return slides;
 }
 
@@ -1933,6 +1987,7 @@ function renderHome() {
   const u = me();
   $('homeName').textContent = u.name;
   state.updSlides = buildHomeSlides();
+  renderCounDir();
   if (state.updIdx >= state.updSlides.length) state.updIdx = 0;
   renderUpdSlide(0);
   renderHomeProgress();
@@ -2383,19 +2438,13 @@ function syncRq() {
 /* ---------- Pick counselor: choose from the list, or type and the list narrows down ---------- */
 const normName = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   .replace(/\b(dr|prof|mr|ms|mrs|miss|puan|encik|cik|dato|datuk)\b\.?/g, ' ').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+function counselorUsers() {
+  // same rule as: SELECT * FROM users WHERE role = 'counselor'
+  return (counData || read(K.users, [])).filter(u => String(u.role || '').trim().toLowerCase() === 'counselor')
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
 function counselorList() {
-  const map = new Map(), users = read(K.users, []);
-  const add = (name, id, subj) => {
-    if (!name) return;
-    const k = normName(name); if (!k) return;
-    if (!map.has(k)) map.set(k, { name, id:null, subjects:new Set() });
-    const o = map.get(k); if (id && !o.id) o.id = id; if (subj) o.subjects.add(subj);
-  };
-  users.filter(u => /counsel/i.test(u.role || '')).forEach(u => add(u.name, u.id));
-  getSlots().filter(x => x.type === 'Counseling').forEach(x => add(x.lecturerName, x.lecturerId, x.subject));
-  getReqs().filter(r => r.targetType === 'Counselor' && r.lecturerName).forEach(r => add(r.lecturerName, r.lecturerId));
-  map.forEach(o => { if (!o.id) { const u = users.find(x => normName(x.name) === normName(o.name)); if (u) o.id = u.id; } });
-  return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
+  return counselorUsers().map(u => ({ name:u.name, id:u.id, subjects:new Set([u.subject].filter(Boolean)) }));
 }
 function counselorMatches(q) {
   const toks = normName(q).split(' ').filter(Boolean), list = counselorList();
@@ -2410,7 +2459,7 @@ function renderCounList() {
         <span class="coun-av">${esc(initials(o.name))}</span>
         <span class="coun-n"><b>${esc(o.name)}</b><small>${esc([...o.subjects].join(' · ') || t('rqCounNoSubj'))}</small></span>
         <span class="coun-ck" aria-hidden="true">✓</span></button>`).join('')
-    : `<p class="coun-none">${t('rqCounNone', { q:esc(q.trim()) })}</p>`;
+    : `<p class="coun-none">${q.trim() ? t('rqCounNone', { q:esc(q.trim()) }) : t('cdEmpty')}</p>`;
 }
 function pickCoun(name) {
   state.rq.coun = name; $('rqCoun').value = name; $('rqCoun').classList.remove('bad');
@@ -2970,7 +3019,7 @@ $('resetBtn').onclick = () => ask({
       await DB.sync();
     } else {
       seed();
-      addUpdate('Reset', 'uReset');
+      localStorage.removeItem(K.session);
     }
     Object.assign(state, { tab:'home', q:'', mode:'All', subjects:[], tod:null, time:'', date:null, counsel:false, counselSubj:null, status:'All', focus:null, qReq:'', updIdx:0, homeDate:today() });
     $('q').value = ''; $('qReq').value = ''; state.exp.clear();
@@ -2997,6 +3046,7 @@ addEventListener('resize', () => { syncGlides(true); syncHcalLiquid(false); });
 const onClose = (id, fn) => new MutationObserver(() => { if (!$(id).classList.contains('open')) fn(); }).observe($(id), { attributes:true, attributeFilter:['class'] });
 onClose('failOv', popSlot);
 onClose('reqOkOv', stopReqOk);
+loadStaff();
 if (window.DB && DB.isHttp()) {
   DB.sync().then(() => { applyI18n(); render(); });
 } else {
