@@ -2382,11 +2382,15 @@ function popSlot() {
     });
   });
 }
+
+  //double booking
 async function submitBook() {
   const s = slotById(state.bookId); if (!s) return;
   const topic = $('topic').value.trim();
   if (!topic) { $('topic').classList.add('bad'); $('topicErr').classList.add('show'); return $('topic').focus(); }
   const u = me();
+
+  //Connected PHP / MySQL Database
   if (window.DB && DB.isHttp()) {
     const res = await DB.post('api/requests.php', {
       action: 'book', slotId: s.id, studentId: u.id, studentName: u.name,
@@ -2402,6 +2406,8 @@ async function submitBook() {
     showBookedOk(s, topic);
     return;
   }
+
+  //Offline localStorage Fallback
   const slots = getSlots(), idx = slots.findIndex(x => x.id === state.bookId);
   if ($('sim').checked) { slots[idx].status = 'Booked'; write(K.slots, slots); return showConflict(t('cSim'), true); }
   if (idx < 0 || slots[idx].status !== 'Open') return showConflict(t('cGone'), true);
